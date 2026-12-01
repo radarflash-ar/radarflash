@@ -52,7 +52,7 @@
   var S = {
     vista: 'home', titulo: 'Productos', q: '', cat: '', rubro: '', marca: '', talle: '', gen: '', tiendas: {}, multi: false, sale: false, extra: null,
     sort: store.sort || 'ahorro', entidad: store.entidad != null ? store.entidad : '*', dia: hoy, soloFavs: false, linea: '', filtrosVisibles: true,
-    tienda: '', offMin: 0, soloMin: false, conPromo: false, otroDia: false, pmin: 0, pmax: 0
+    tienda: '', offMin: 0, soloMin: false, conPromo: false, otroDia: false, pmin: 0, pmax: 0, hc: 'todo'
   };
 
   /* ---------- 3. UTILIDADES ---------- */
@@ -296,6 +296,8 @@
   function maxOff(p) { return Math.max.apply(null, ofertasVisibles(p).map(function (o) { return o.off || 0; }).concat([0])); }
   function cumple(p, f) {
     f = f || {};
+    if (f.tag && !(p._t && p._t[f.tag])) return false;
+    if (f.off && maxOff(p) < f.off) return false;
     if (f.cat && p.categoria !== f.cat) return false;
     if (f.rubro && p.rubro !== f.rubro) return false;
     if (f.marca && p.marca !== f.marca) return false;
@@ -461,7 +463,32 @@
       '<button class="arrow" type="button" data-rail="' + sec.id + '" data-dir="1" aria-label="Siguientes">›</button></div></div>' +
       '<div class="rail" id="rail-' + sec.id + '">' + l.map(htmlCard).join('') + '</div></section>';
   }
+  var HC_CHIPS = [
+    { id: 'todo', t: 'Todo', f: {} }, { id: 'zap', t: 'Zapatillas', f: { rubro: 'calzado' } }, { id: 'ropa', t: 'Ropa', f: { rubro: 'indumentaria' } },
+    { id: 'acc', t: 'Accesorios', f: { rubro: 'accesorios' } }, { id: 'dep', t: 'Deportes', f: { tag: 'dep' } }, { id: 'moda', t: 'Moda', f: { tag: 'moda' } },
+    { id: 'h', t: 'Hombre', f: { gen: 'Hombre' } }, { id: 'm', t: 'Mujer', f: { gen: 'Mujer' } },
+    { id: 'o30', t: '30%+ OFF', f: { off: 30 } }, { id: 'o50', t: '50%+ OFF', f: { off: 50 } }
+  ];
+  function hcActual() { return HC_CHIPS.filter(function (c) { return c.id === S.hc; })[0] || HC_CHIPS[0]; }
+  function renderChipsHome() {
+    var box = $('quick'); if (!box) return;
+    var maxPct = Math.max.apply(null, DATA.productos.map(maxOff).concat([0]));
+    box.innerHTML = HC_CHIPS.map(function (c) { return '<button type="button" class="hc-chip" data-hc="' + c.id + '" aria-pressed="' + (S.hc === c.id) + '">' + esc(c.t) + '</button>'; }).join('') +
+      '<span class="hc-sep" aria-hidden="true"></span><button type="button" class="hc-chip alt" data-q="sale">Hasta <b>' + maxPct + '% OFF</b></button><button type="button" class="hc-chip alt" data-q="nuevo">Nuevos ✨</button>' +
+      '<button type="button" class="hc-chip alt" data-q="bajo">Menos de $50.000</button><button type="button" class="hc-chip alt" data-open-cal>Promos por día 💳</button>';
+  }
+  function cantHome() { var w = window.innerWidth; return w < 600 ? 10 : w < 1200 ? 16 : 20; }
+  function renderHomeGrid() {
+    var g = $('homeGrid'); if (!g) return;
+    var c = hcActual();
+    var l = ordenar(DATA.productos.filter(function (p) { return ofertasVisibles(p).length && cumple(p, c.f) && cumple(p, { cat: S.cat, rubro: S.rubro, marca: S.marca }); }), S.sort || 'ahorro');
+    $('hcCount').textContent = l.length + (l.length === 1 ? ' producto con descuento' : ' productos con descuento') + (c.id !== 'todo' ? ' · ' + c.t : '');
+    g.innerHTML = l.length ? l.slice(0, cantHome()).map(htmlCard).join('') : '<div class="empty">No hay ofertas con este filtro hoy.</div>';
+    $('btnVerTodo').textContent = 'Ver las ' + l.length + ' ofertas con filtros →';
+    $('btnVerTodo').hidden = !l.length;
+  }
   function renderHome() {
+    renderHomeGrid();
     var html = '';
     SECCIONES.forEach(function (sec) {
       if (sec.tipo === 'ad') { html += htmlAd('infeed', 'ad-slot-infeed'); return; }
@@ -525,6 +552,8 @@
     gridLayout = { movil: movil, cols: columnasGrid() };
   }
   var gridLayout = { movil: null, cols: 0 };
+  var hcAncho = 0;
+  window.addEventListener('resize', function () { var n = cantHome(); if (S.vista === 'home' && n !== hcAncho && DATA.productos.length) { hcAncho = n; renderHomeGrid(); } });
   function esMovil() { return window.innerWidth < CONFIG.BP_MOVIL; }
   function columnasGrid() {
     var g = $('grid'); if (!g || !g.offsetParent) return 4;
@@ -766,7 +795,7 @@
     $('menu').querySelectorAll('.mi > .top').forEach(function (b) {
       var k = b.getAttribute('data-k') || '';
       var act = S.vista === 'home' ? k === 'home'
-        : (k === 'r:' + rub && !!rub && !gen) || (k === 'g:' + gen && !!gen) || (k === 'marcas' && !!S.marca) || (k === 'sale' && S.extra && S.extra.sale);
+        : (S.extra && S.extra.tag && (k === 'dep' || k === 'moda') && S.extra.tag.split(':')[0] === k) || (k === 'r:' + rub && !!rub && !gen) || (k === 'g:' + gen && !!gen) || (k === 'marcas' && !!S.marca) || (k === 'sale' && S.extra && S.extra.sale);
       b.setAttribute('aria-current', !!act);
     });
   }
@@ -775,7 +804,7 @@
   var MARCAS_PRINCIPALES = ['Nike', 'adidas', 'Puma', 'Topper', 'Reebok', 'Fila', 'New Balance', 'Under Armour', 'Asics', 'Vans', 'Converse', 'Head'];
   var NOMBRE_RUBRO = { calzado: 'Calzado', indumentaria: 'Indumentaria', accesorios: 'Accesorios' };
   function cumpleMenu(p, f) {
-    return (!f.rubro || p.rubro === f.rubro) && (!f.cat || p.categoria === f.cat) && (!f.gen || p.genero === f.gen) && (!f.marca || p.marca === f.marca);
+    return (!f.tag || !!(p._t && p._t[f.tag])) && (!f.rubro || p.rubro === f.rubro) && (!f.cat || p.categoria === f.cat) && (!f.gen || p.genero === f.gen) && (!f.marca || p.marca === f.marca);
   }
   function cuenta(f) { return DATA.productos.filter(function (p) { return cumpleMenu(p, f); }).length; }
   function ddLink(txt, f, extraCls) {
@@ -812,9 +841,40 @@
     return '<div class="dd-col"><h4>Principales</h4><ul class="dd-main">' + princ.map(function (m) { return ddLink(m, { marca: m }); }).join('') + '</ul></div>' +
       '<div class="dd-col dd-wide"><h4>Todas las marcas (A–Z)</h4><ul class="dd-brands">' + todas.map(function (m) { return ddLink(m, { marca: m }); }).join('') + '</ul></div>';
   }
+  // Mega-menú en columnas (Deportes / Moda) armado con las reglas de assets/clasificacion.js
+  function marcaReal(nombre) {
+    var n = norm(nombre), hit = '';
+    DATA.productos.some(function (p) { if (norm(p.marca) === n) { hit = p.marca; return true; } return false; });
+    return hit || nombre;
+  }
+  function ddTag(txt, f, extraCls, ayuda) {
+    var n = cuenta(f), g = {}; Object.keys(f).forEach(function (k) { g[k] = f[k]; }); g.t = g.t || txt;
+    return '<li><button type="button" class="dd-link' + (extraCls || '') + (n ? '' : ' vacio') + '" data-f="' + esc(JSON.stringify(g)) + '"' + (n ? '' : ' title="Sin ofertas hoy"') + '><span>' + esc(txt) + (ayuda ? '<em class="dd-help">' + esc(ayuda) + '</em>' : '') + '</span> <small>' + n + '</small></button></li>';
+  }
+  function panelMega(def) {
+    if (!def) return '';
+    var cols = def.cols.map(function (c) {
+      var items = '';
+      if (c.marcas) {
+        var usadas = {};
+        items = c.marcas.map(function (m) { var real = marcaReal(m[1]); usadas[norm(real)] = 1; return ddTag(m[0], { tag: def.tag, marca: real, t: m[0] }); }).join('');
+        // el resto de las marcas urbanas / lifestyle que hoy tienen productos de Moda
+        items += agrupar({ tag: def.tag }, 'marca').filter(function (m) { return !usadas[norm(m)] && m !== 'Otras'; }).slice(0, 8)
+          .map(function (m) { return ddTag(m, { tag: def.tag, marca: m, t: m + ' · Moda' }); }).join('');
+      } else {
+        items = c.items.map(function (it) { return ddTag(it[0], { tag: it[1], t: (c.t ? c.t + ' · ' : '') + it[0] }, '', it[2]); }).join('');
+        if (c.sub) items += '<li class="dd-subt">' + esc(c.sub.t) + '</li>' + c.sub.items.filter(function (it) { return cuenta({ tag: it[1] }); }).map(function (it) { return ddTag(it[0], { tag: it[1], t: c.t + ' · ' + it[0] }); }).join('');
+      }
+      var head = c.tag ? '<button type="button" class="dd-h" data-f="' + esc(JSON.stringify({ tag: c.tag, t: c.t })) + '">' + esc(c.t) + ' <small>' + cuenta({ tag: c.tag }) + '</small></button>' : esc(c.t);
+      return '<div class="dd-col"><h4>' + head + '</h4><ul>' + items + '</ul></div>';
+    }).join('');
+    return cols + '<div class="dd-foot"><button type="button" class="btn btn-go" data-f="' + esc(JSON.stringify({ tag: def.tag, t: def.titulo })) + '">' + esc(def.pie) + ' (' + cuenta({ tag: def.tag }) + ')</button></div>';
+  }
   function montarMenu() {
     var it = [
       { k: 'home', t: 'Inicio' },
+      { k: 'dep', t: 'Deportes', dd: panelMega(window.RadarClasif && window.RadarClasif.MENU_DEPORTES), mega: 1 },
+      { k: 'moda', t: 'Moda', dd: panelMega(window.RadarClasif && window.RadarClasif.MENU_MODA), mega: 1 },
       { k: 'r:calzado', t: 'Zapatillas', dd: panelRubro('calzado') },
       { k: 'r:indumentaria', t: 'Indumentaria', dd: panelRubro('indumentaria') },
       { k: 'r:accesorios', t: 'Accesorios', dd: panelRubro('accesorios') },
@@ -826,7 +886,7 @@
     ];
     $('menu').innerHTML = it.map(function (x, i) {
       var id = 'dd-' + i;
-      return '<div class="mi' + (x.dd ? ' has-dd' : '') + '">' +
+      return '<div class="mi' + (x.dd ? ' has-dd' : '') + (x.mega ? ' mega' : '') + '">' +
         '<button type="button" class="top' + (x.cls || '') + '" data-k="' + esc(x.k) + '"' + (x.dd ? ' aria-haspopup="true" aria-expanded="false" aria-controls="' + id + '"' : '') + '>' + esc(x.t) + (x.dd ? '<span class="caret" aria-hidden="true">▾</span>' : '') + '</button>' +
         (x.dd ? '<div class="dd" id="' + id + '" role="region" aria-label="' + esc(x.t) + '"><div class="dd-in">' + x.dd + '</div></div>' : '') + '</div>';
     }).join('');
@@ -853,6 +913,12 @@
       if (link) {
         e.stopPropagation();
         var f = JSON.parse(link.getAttribute('data-f'));
+        if (f.tag) {
+          S.rubro = S.cat = S.gen = ''; S.marca = f.marca || ''; S.q = ''; $('q').value = '';
+          sincGen(); syncToolbar(); cerrarTodos();
+          irListado({ extra: { tag: f.tag }, titulo: f.t || 'Productos' });
+          return;
+        }
         S.rubro = f.rubro || ''; S.cat = f.cat || ''; S.gen = f.gen || ''; S.marca = f.marca || ''; S.q = ''; $('q').value = '';
         sincGen(); syncToolbar(); cerrarTodos();
         irListado({ titulo: [f.cat || (f.rubro ? NOMBRE_RUBRO[f.rubro] : ''), f.gen, f.marca].filter(Boolean).join(' · ') || 'Productos' });
@@ -883,9 +949,7 @@
     var catsOrd = Object.keys(cats).sort(function (a, b) { return cats[b] - cats[a]; });
     var marcasOrd = Object.keys(marcas).sort(function (a, b) { return marcas[b] - marcas[a]; });
     // Pastillas de acceso rápido
-    var maxPct = Math.max.apply(null, DATA.productos.map(maxOff));
-    $('quick').innerHTML = '<button type="button" data-q="sale">Hasta <b>' + maxPct + '% OFF</b></button><button type="button" data-q="nuevo">Nuevos ingresos ✨</button>' +
-      '<button type="button" data-q="multi">Comparables en 2+ tiendas</button><button type="button" data-q="bajo">Menos de $50.000</button><button type="button" data-open-cal>Promos bancarias por día 💳</button>';
+    renderChipsHome();
     // Menú
     montarMenu();
     // Toolbar
@@ -967,6 +1031,8 @@
       if ((x = e.target.closest('[data-open-cal]'))) { e.preventDefault(); if ($('calendario').hidden) toggleCal(); else $('calendario').scrollIntoView({ behavior: 'smooth' }); return; }
       if ((x = e.target.closest('[data-legal]'))) { e.preventDefault(); abrirLegal(x.getAttribute('data-legal')); return; }
       if ((x = e.target.closest('[data-close-legal]'))) { $('legal').close(); return; }
+      if ((x = e.target.closest('[data-hc]'))) { S.hc = x.getAttribute('data-hc'); renderChipsHome(); renderHomeGrid(); return; }
+      if ((x = e.target.closest('#btnVerTodo'))) { var hc = hcActual(); irListado({ extra: Object.keys(hc.f).length ? hc.f : null, titulo: hc.id === 'todo' ? 'Todas las ofertas' : hc.t }); return; }
       if ((x = e.target.closest('[data-q]'))) {
         var k = x.getAttribute('data-q'); S.cat = S.rubro = S.marca = ''; syncToolbar();
         if (k === 'sale') irListado({ extra: { sale: true }, titulo: 'Sale', sort: 'off' });
@@ -980,6 +1046,7 @@
         if (v === 'marcas') return;
         if (v === 'home') { irInicio(); return; }
         if (v === 'sale') { syncToolbar(); irListado({ extra: { sale: true }, titulo: 'Sale', sort: 'off' }); return; }
+        if (v === 'dep' || v === 'moda') { syncToolbar(); irListado({ extra: { tag: v }, titulo: v === 'dep' ? 'Deportes' : 'Moda' }); return; }
         if (v.indexOf('r:') === 0) S.rubro = v.slice(2);
         if (v.indexOf('m:') === 0) S.marca = v.slice(2);
         syncToolbar();
@@ -1450,6 +1517,7 @@
       p.ofertas.forEach(function (o) { if (!DATA.tiendas[o.tienda]) DATA.tiendas[o.tienda] = { nombre: o.tienda_nombre || o.tienda }; });
       p._busca = norm([p.nombre, p.marca, p.categoria, p.genero].concat(p.ofertas.map(function (o) { return o.producto_tienda + ' ' + tiendaNombre(o); })).join(' '));
       p._linea = lineaDe(p);
+      p._t = window.RadarClasif ? window.RadarClasif.clasificar(p) : {};
       p._primera = p.ofertas.reduce(function (m, o) { var s = HIST.series[claveUrl(o.url)]; var f = s && s.puntos && s.puntos[0] ? s.puntos[0].fecha : '9999'; return f < m ? f : m; }, '9999');
       BY_ID[p.id] = p;
     });

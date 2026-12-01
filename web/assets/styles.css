@@ -858,3 +858,58 @@ table.cmp td:last-child { width: 1%; }
 .card{min-width:0}
 .card-foot .btn-ir{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block;text-align:center}
 .card-foot .ico-sq{flex:0 0 42px}
+
+/* =============================================================
+   v16 · Portada directa al catálogo + mega-menús Deportes / Moda
+   ============================================================= */
+/* Portada: grilla de productos en el primer pantallazo */
+.hc { padding-top: 14px; }
+.hc-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+.hc-head h1 { font: 700 clamp(20px, 2.2vw, 26px)/1.15 var(--display, 'Space Grotesk', sans-serif); margin: 0; letter-spacing: -.01em; color: var(--carbon, #111315); }
+.hc-count { color: var(--ink-3, #4b5563); font-size: 14px; }
+.hc-chips { display: flex; gap: 8px; overflow-x: auto; padding: 2px 0 14px; scrollbar-width: none; }
+.hc-chips::-webkit-scrollbar { display: none; }
+.hc-chip { flex: 0 0 auto; border: 1px solid var(--border, #E5E7EB); background: #fff; border-radius: 999px; padding: 7px 15px; font-size: 14px; font-weight: 600; cursor: pointer; white-space: nowrap; color: var(--carbon, #111315); transition: border-color .15s, background .15s; }
+.hc-chip:hover { border-color: var(--carbon, #111315); }
+.hc-chip[aria-pressed="true"] { background: var(--carbon, #111315); border-color: var(--carbon, #111315); color: var(--volt, #C8FF00); }
+.hc-chip.alt { font-weight: 500; }
+.hc-chip b { background: var(--volt, #C8FF00); color: var(--carbon, #111315); padding: 0 5px; border-radius: 4px; }
+.hc-sep { flex: 0 0 1px; background: var(--border, #E5E7EB); margin: 4px 4px; }
+.hc-grid { gap: 30px 16px; }
+.hc-more { display: flex; justify-content: center; margin: 26px 0 8px; }
+.hc-more .btn { min-width: 280px; }
+.intro-x { padding-top: 34px; }
+.intro-x h2 { font: 700 clamp(24px, 3vw, 34px)/1.1 'Space Grotesk', sans-serif; letter-spacing: -.02em; margin: 0 0 8px; color: #111315; }
+.intro-x h2 mark { background: #C8FF00; color: #111315; padding: 0 .12em; border-radius: 6px; }
+.ad-leader { margin-top: 24px; }
+@media (max-width: 600px) {
+  .hc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 10px; }
+  .hc-grid .card-foot { flex-direction: column; }
+  .hc-grid .card-foot .btn { font-size: 13px; padding: 8px 6px; }
+}
+
+/* Encabezado compacto en celulares: sin franja informativa y filtros en una sola fila deslizable */
+@media (max-width: 820px) {
+  .strip { display: none; }
+  .top-in { padding: 10px 0; }
+  .toolbar-in { display: flex; overflow-x: auto; gap: 8px; padding: 8px 0; scrollbar-width: none; }
+  .toolbar-in::-webkit-scrollbar { display: none; }
+  .tb { flex: 0 0 140px; font-size: 11px; }
+  .tb-pay { flex-basis: 190px; grid-column: auto; }
+  .tb select { padding: 8px 10px; font-size: 14px; }
+  .paynote { display: none; }
+}
+
+/* Mega-menú en columnas (estilo Adidas) */
+.mi.mega .dd-in { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px 30px; }
+.dd-col h4 .dd-h { all: unset; cursor: pointer; display: flex; justify-content: space-between; gap: 8px; width: 100%; color: var(--carbon, #111315); font-weight: 700; }
+.dd-col h4 .dd-h:hover, .dd-col h4 .dd-h:focus-visible { text-decoration: underline; text-decoration-color: var(--volt, #C8FF00); text-decoration-thickness: 3px; text-underline-offset: 4px; }
+.dd-col h4 .dd-h small { color: var(--muted, #9CA3AF); font-size: 12px; }
+.dd-subt { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-3, #4b5563); margin: 12px 0 4px; }
+.dd-link > span { display: flex; flex-direction: column; align-items: flex-start; }
+.dd-help { font-style: normal; font-size: 12px; color: var(--muted, #9CA3AF); margin-top: 1px; }
+.dd-foot { grid-column: 1 / -1; display: flex; justify-content: center; border-top: 1px solid var(--border, #E5E7EB); padding-top: 18px; }
+.dd-foot .btn { min-width: 320px; }
+@media (max-width: 1100px) { .mi.mega .dd-in { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 820px) { .mi.mega .dd-in { grid-template-columns: 1fr 1fr; } .dd-foot .btn { min-width: 0; width: 100%; } }
+@media (max-width: 560px) { .mi.mega .dd-in { grid-template-columns: 1fr; } }

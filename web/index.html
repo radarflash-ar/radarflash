@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/styles.css?v=15" />
+  <link rel="stylesheet" href="assets/styles.css?v=16" />
   <!-- PUBLICIDAD: pegá acá el script de tu red (ej. AdSense) y completá CONFIG.ADS en assets/app.js -->
 </head>
 <body>
@@ -35,8 +35,6 @@
     </div>
   </header>
 
-  <!-- Accesos rápidos (pastillas) -->
-  <nav class="quick" aria-label="Accesos rápidos"><div class="wrap quick-in" id="quick"></div></nav>
   <!-- Menú por categoría y marca -->
   <nav class="menu" aria-label="Categorías"><div class="wrap menu-in" id="menu"></div></nav>
 
@@ -53,15 +51,24 @@
   </section>
 
   <div class="wrap">
-    <div class="ad ad-leader" data-ad="top" aria-label="Publicidad"></div>
     <section class="calendario" id="calendario" hidden aria-label="Promos bancarias por día"></section>
     <div class="alert-banner" id="alertBanner" hidden></div>
   </div>
 
-  <!-- INICIO -->
+  <!-- INICIO: catálogo directo, sin banners arriba -->
   <main id="viewHome">
+    <section class="hc wrap" aria-labelledby="hcTitle">
+      <div class="hc-head">
+        <h1 id="hcTitle">Ofertas de hoy en zapatillas y ropa</h1>
+        <span class="hc-count" id="hcCount" aria-live="polite"></span>
+      </div>
+      <div class="hc-chips" id="quick" role="group" aria-label="Filtros rápidos"></div>
+      <div class="grid hc-grid" id="homeGrid"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
+      <div class="hc-more"><button class="btn btn-go" id="btnVerTodo" type="button">Ver todas las ofertas →</button></div>
+    </section>
+    <div class="wrap"><div class="ad ad-leader" data-ad="top" aria-label="Publicidad"></div></div>
     <section class="intro-x wrap" aria-labelledby="introTitle">
-      <h1 id="introTitle">El precio <mark>REAL</mark> de tus zapatillas</h1>
+      <h2 id="introTitle">El precio <mark>REAL</mark> de tus zapatillas y tu ropa</h2>
       <p>Comparamos tiendas oficiales de Argentina, te mostramos si el descuento es de verdad y cuánto pagás con tu banco o billetera.</p>
     </section>
     <section class="pay-x wrap" aria-labelledby="payTitle">
@@ -188,6 +195,7 @@
     <div id="dlgBody"></div>
   </dialog>
 
-  <script src="assets/app.js?v=15" defer></script>
+  <script src="assets/clasificacion.js?v=1" defer></script>
+  <script src="assets/app.js?v=16" defer></script>
 </body>
 </html>
