@@ -21,7 +21,7 @@
     BP_MOVIL: 992,
     ATIPICO_BAJO: 0.35,       // un precio < 35% de la mediana de su tienda se marca atípico
     ATIPICO_ALTO: 3,          // un precio > 3 veces la mediana se marca atípico
-    ADS: { client: '', slots: { top: '', bottom: '', side: '', side2: '', infeed: '' } },
+    ADS: { client: '', slots: { top: '', bottom: '', side: '', side2: '', infeed: '', producto: '' } },
     /* AVISOS POR EMAIL / WHATSAPP: un sitio estático no puede enviar mensajes solo.
        Poné acá la URL de tu servicio (Google Apps Script, Formspree, Make, tu backend…) que reciba un POST con JSON.
        Vacío = las alertas se guardan solo en el navegador del usuario. */
@@ -572,6 +572,7 @@
   function render() { if (S.vista === 'home') renderHome(); else renderGrid(); }
   function irListado(o) {
     o = o || {};
+    if (fichaAbierta()) { cerrarFicha(true); }
     S.vista = 'list'; S.extra = o.extra || null; S.titulo = o.titulo || S.titulo || 'Productos'; S.linea = o.linea || '';
     if (o.sort) { S.sort = o.sort; $('sort').value = o.sort; }
     $('viewHome').hidden = true; $('viewList').hidden = false;
@@ -579,6 +580,7 @@
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
   function irInicio() {
+    if (fichaAbierta()) { cerrarFicha(true); }
     S.vista = 'home'; S.q = ''; $('q').value = ''; S.extra = null; S.soloFavs = false; S.cat = S.rubro = S.marca = S.gen = ''; sincGen();
     $('btnFavs').setAttribute('aria-pressed', 'false');
     syncToolbar();
@@ -588,19 +590,44 @@
 
   /* ---------- 12. FICHA DE PRODUCTO ---------- */
   var F = { id: null, talle: '', img: 0, ent: '', dia: hoy, rango: 90, desde: '', hasta: '' };
+  /* Página de producto: ruta propia #p=ID (se puede compartir, y "atrás" vuelve al catálogo) */
+  var TITULO_BASE = document.title, fichaScroll = 0, fichaPush = false;
+  function fichaAbierta() { return !$('ficha').hidden; }
   function abrirFicha(id, sinHash) {
     var p = BY_ID[id]; if (!p) return;
-    F = { id: id, talle: S.talle || '', img: 0, ent: S.entidad || '*', dia: S.dia, rango: 90, desde: '', hasta: '' };
+    if (!fichaAbierta()) fichaScroll = window.scrollY;
+    F = { id: id, talle: S.talle || '', img: 0, ent: S.entidad || '*', dia: S.dia, rango: 90, desde: '', hasta: '', anaOpen: false };
+    if (chartInst) { chartInst.destroy(); chartInst = null; }
+    $('viewHome').hidden = true; $('viewList').hidden = true; $('ficha').hidden = false;
+    document.body.classList.add('en-ficha');
+    cerrarTodos();
     renderFicha();
-    var d = $('ficha'); if (!d.open) { if (d.showModal) d.showModal(); else d.setAttribute('open', ''); }
-    d.scrollTop = 0;
-    if (!sinHash) history.replaceState(null, '', '#p=' + encodeURIComponent(id));
+    document.title = p.nombre + ' · RadarFlash';
+    window.scrollTo(0, 0);
+    if (!sinHash) { history.pushState({ p: id }, '', '#p=' + encodeURIComponent(id)); fichaPush = true; }
     if (store.alertas[id]) { store.alertas[id].visto = p.precio_min; guardarLocal(); }
   }
-  function cerrarFicha() {
-    var d = $('ficha'); if (d.open) { if (d.close) d.close(); else d.removeAttribute('open'); }
+  function cerrarFicha(desdeRuta) {
+    if (!fichaAbierta()) return;
+    if (desdeRuta !== true && fichaPush && /#p=/.test(location.hash)) { history.back(); return; }   // el popstate vuelve a llamar acá
     if (chartInst) { chartInst.destroy(); chartInst = null; }
-    history.replaceState(null, '', location.pathname + location.search);
+    $('ficha').hidden = true; document.body.classList.remove('en-ficha');
+    $('viewHome').hidden = S.vista !== 'home'; $('viewList').hidden = S.vista === 'home';
+    document.title = TITULO_BASE;
+    if (/#p=/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search);
+    fichaPush = false;
+    render();
+    window.scrollTo(0, fichaScroll);
+  }
+  function similares(p) {
+    var otros = DATA.productos.filter(function (q) { return q.id !== p.id && ofertasVisibles(q).length; });
+    var misma = otros.filter(function (q) { return q.categoria === p.categoria && q.genero === p.genero; });
+    var marca = otros.filter(function (q) { return q.marca === p.marca; });
+    var lista = [], vistos = {};
+    function sumar(l) { ordenar(l, 'off').forEach(function (q) { if (!vistos[q.id] && lista.length < 6) { vistos[q.id] = 1; lista.push(q); } }); }
+    sumar(misma.filter(function (q) { return q.marca === p.marca; }));
+    sumar(misma); sumar(marca); sumar(otros.filter(function (q) { return q.rubro === p.rubro; }));
+    return lista;
   }
   function ofertasFicha(p) {
     return p.ofertas.filter(function (o) { return S.tiendas[o.tienda] !== false; }).map(function (o) {
@@ -691,7 +718,7 @@
     // Reintegro disponible aunque no gane al más barato
     var conReint = ofsAna.map(function (o) { return promoOferta(o, p, F.ent || '*', F.dia); }).filter(function (r) { return r.reintegro > 0; }).sort(function (a, b) { return a.final - b.final; })[0];
     var entLbl = !F.ent || F.ent === '*' ? 'la tarjeta que más conviene' : entNombre(F.ent);
-    var ana = '<section class="ficha-sec"><h3>¿Qué tarjeta y qué día conviene?</h3><p class="sub">Reintegro = mín(precio × % / 100, tope). Precio neto estimado = precio − reintegro. Orientativo: el tope puede consumirse con otras compras y cada entidad tiene sus condiciones.</p>' +
+    var ana = '<details class="ficha-sec pdp-more"' + (F.anaOpen ? ' open' : '') + '><summary><h3>¿Qué tarjeta y qué día conviene?</h3><span>Ver análisis por banco y por día</span></summary><p class="sub">Reintegro = mín(precio × % / 100, tope). Precio neto estimado = precio − reintegro. Orientativo: el tope puede consumirse con otras compras y cada entidad tiene sus condiciones.</p>' +
       '<div class="ana-ctrl"><label>Banco / tarjeta<select id="anaEnt"><option value="*">Todas las tarjetas</option>' + entidadesReales().map(function (e) { return '<option value="' + esc(e.id) + '"' + (F.ent === e.id ? ' selected' : '') + '>' + esc(e.nombre) + '</option>'; }).join('') + '</select></label>' +
       '<label>Día<select id="anaDia">' + DIAS.map(function (d) { return '<option value="' + d.id + '"' + (d.id === F.dia ? ' selected' : '') + '>' + (d.id === hoy ? 'Hoy (' + d.n.toLowerCase() + ')' : d.n) + '</option>'; }).join('') + '</select></label></div>' +
       (r0 && r0.aplica && r0.reintegro > 0
@@ -713,7 +740,7 @@
         return '<tr class="' + (i === 0 ? 'win' : '') + '"><td>' + esc(entNombre(r.entidad)) + (r.verificado ? '' : ' <em>(a confirmar)</em>') + '</td><td>' + esc(tiendaNombre(r.oferta)) + '</td><td>' + (r.reintegro ? $$(r.reintegro) : '—') + '</td><td>' + $$(r.final) + '</td><td>' + (r.cuotas ? r.cuotas.n + ' s/int.' : '—') + linkBases((r.promo || (r.cuotas && r.cuotas.item) || {}).fuente) + '</td></tr>';
       }).join('') + '</table>' + (csiGeneral ? '<p class="note">Además, cualquier tarjeta bancaria tiene hasta ' + csiGeneral + ' cuotas sin interés de la tienda.</p>' : '')
         : '<p class="meta">Hoy ninguna tarjeta tiene reintegro cargado en las tiendas de este producto' + (csiGeneral ? '; cualquier tarjeta bancaria tiene hasta ' + csiGeneral + ' cuotas sin interés de la tienda' : '') + '. Mirá arriba qué día conviene.</p>') +
-      '</section>';
+      '</details>';
 
     // Historial
     var hist = '<section class="ficha-sec" id="secHist"><h3>Historial de precios y cuándo conviene comprar</h3><p class="sub">Precio de cada tienda por día según nuestros relevamientos (sin promos bancarias).</p>' +
@@ -722,7 +749,14 @@
       '<div id="histBody"></div>' +
       '<div class="hist-cta"><span>¿Todavía no es el momento? Te avisamos por email o WhatsApp cuando baje.</span><button class="btn btn-go btn-sm" type="button" data-alerta="' + esc(p.id) + '">🔔 Avisame cuando baje</button></div></section>';
 
-    $('fichaBody').innerHTML = top + tabla + ana + hist;
+    var sims = similares(p);
+    var cat = [p.marca, p.categoria].filter(Boolean);
+    var nav = '<nav class="pdp-nav" aria-label="Ruta"><button class="pdp-back" id="fichaClose" type="button">← Volver al catálogo</button>' +
+      '<span class="pdp-crumbs">' + cat.map(esc).join(' <i aria-hidden="true">/</i> ') + '</span></nav>';
+    var aviso = '<div class="pdp-ad">' + htmlAd('producto', 'ad-slot-producto') + '</div>';
+    var simHtml = sims.length ? '<section class="ficha-sec pdp-sim"><h3>Ofertas similares · Más de ' + esc(p.marca || 'esta marca') + '</h3><div class="grid pdp-sim-grid">' + sims.map(htmlCard).join('') + '</div></section>' : '';
+    $('fichaBody').innerHTML = nav + '<div class="pdp-main">' + top + tabla + ana + '</div>' + hist + aviso + simHtml;
+    montarAds($('fichaBody'));
     renderHistorial(p, base);
   }
 
@@ -974,7 +1008,7 @@
     n.textContent = act.length ? diaNombre(S.dia) + ': ' + act.map(function (p) { return entNombre(p.entidad) + ' en ' + p.tiendas.map(function (t) { return t === '*' ? 'todas' : (DATA.tiendas[t] || {}).nombre || t; }).join(', ') + ' ' + resumenPromo(p); }).join(' · ') + '. Orientativo.'
       : 'No hay reintegros cargados para ' + (S.entidad === '*' ? 'ninguna tarjeta' : entNombre(S.entidad)) + ' el ' + diaNombre(S.dia).toLowerCase() + '. Se muestran cuotas sin interés de cada tienda.';
   }
-  function refrescar() { notaPago(); render(); if ($('ficha').open) { F.ent = S.entidad || '*'; F.dia = S.dia; renderFicha(); } if (!$('calendario').hidden) renderCalendario(); }
+  function refrescar() { notaPago(); render(); if (fichaAbierta()) { F.ent = S.entidad || '*'; F.dia = S.dia; renderFicha(); } if (!$('calendario').hidden) renderCalendario(); }
 
   var LEGALES = {
     como: ['Cómo funciona', '<p>Relevamos automáticamente precios, talles y stock de tiendas oficiales de Argentina y los agrupamos por modelo para que veas dónde está más barato. Al tocar "Ir a la tienda" vas a la página oficial del producto y comprás ahí.</p><p>El historial de precios se arma con cada relevamiento. El analizador de tarjetas calcula reintegro = mín(precio × % / 100, tope) con las promos que publican tiendas y bancos.</p>'],
@@ -1027,7 +1061,7 @@
       if ((x = e.target.closest('[data-alerta]'))) { abrirAlerta(x.getAttribute('data-alerta')); return; }
       if ((x = e.target.closest('[data-hist]'))) { abrirFicha(x.getAttribute('data-hist')); setTimeout(function () { var h = $('secHist'); if (h) h.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 80); return; }
       if ((x = e.target.closest('[data-copiar]'))) { var cod = x.getAttribute('data-copiar'); (navigator.clipboard ? navigator.clipboard.writeText(cod) : Promise.reject()).then(function () { x.textContent = '¡Copiado!'; }, function () { x.textContent = cod; }); return; }
-      if ((x = e.target.closest('[data-fav]'))) { var id = x.getAttribute('data-fav'); if (store.favs[id]) delete store.favs[id]; else store.favs[id] = 1; guardarLocal(); contarFavs(); render(); if ($('ficha').open) renderFicha(); return; }
+      if ((x = e.target.closest('[data-fav]'))) { var id = x.getAttribute('data-fav'); if (store.favs[id]) delete store.favs[id]; else store.favs[id] = 1; guardarLocal(); contarFavs(); render(); if (fichaAbierta()) renderFicha(); return; }
       if ((x = e.target.closest('[data-open-cal]'))) { e.preventDefault(); if ($('calendario').hidden) toggleCal(); else $('calendario').scrollIntoView({ behavior: 'smooth' }); return; }
       if ((x = e.target.closest('[data-legal]'))) { e.preventDefault(); abrirLegal(x.getAttribute('data-legal')); return; }
       if ((x = e.target.closest('[data-close-legal]'))) { $('legal').close(); return; }
@@ -1061,11 +1095,10 @@
       if ((x = e.target.closest('[data-open]'))) abrirFicha(x.getAttribute('data-open'));
     });
 
-    $('fichaClose').addEventListener('click', cerrarFicha);
-    $('ficha').addEventListener('cancel', function (e) { e.preventDefault(); cerrarFicha(); });
+    $('ficha').addEventListener('toggle', function (e) { if (e.target.classList && e.target.classList.contains('pdp-more')) F.anaOpen = e.target.open; }, true);
     $('ficha').addEventListener('click', function (e) {
-      if (e.target === this) { cerrarFicha(); return; }
       var x;
+      if ((x = e.target.closest('#fichaClose'))) { cerrarFicha(); return; }
       if ((x = e.target.closest('[data-talle]'))) { F.talle = x.getAttribute('data-talle'); renderFicha(); return; }
       if ((x = e.target.closest('[data-img]'))) { F.img = +x.getAttribute('data-img'); renderFicha(); return; }
       if ((x = e.target.closest('[data-anadia]'))) { F.dia = x.getAttribute('data-anadia'); renderFicha(); return; }
@@ -1085,6 +1118,7 @@
       guardarLocal(); renderFicha(); revisarAlertas();
     });
     window.addEventListener('hashchange', desdeHash);
+    window.addEventListener('popstate', desdeHash);
     eventosMenu();
     $('qchips').addEventListener('click', function (e) {
       var b = e.target.closest('[data-linea]'); if (!b) return;
@@ -1119,7 +1153,11 @@
     var b = $('alertBanner'); b.hidden = !hits.length;
     if (hits.length) b.innerHTML = '🔔 Bajó de tu precio objetivo: ' + hits.map(function (id) { return '<button class="btn-link" type="button" data-open="' + esc(id) + '">' + esc(BY_ID[id].nombre) + ' (' + $$(BY_ID[id].precio_min) + ')</button>'; }).join(', ');
   }
-  function desdeHash() { var m = /#p=([^&]+)/.exec(location.hash); if (m) abrirFicha(decodeURIComponent(m[1]), true); }
+  function desdeHash() {
+    var m = /#p=([^&]+)/.exec(location.hash);
+    if (m) { var id = decodeURIComponent(m[1]); if (!fichaAbierta() || F.id !== id) abrirFicha(id, true); }
+    else if (fichaAbierta()) cerrarFicha(true);
+  }
 
   /* =================================================================
      FUNCIONES TRAÍDAS DE "PROYECTO X" (radarflash-ar.github.io/radarflash)
@@ -1341,7 +1379,7 @@
     track('alta_alerta', { producto: id, tipo: tipo });
     enviarAlta(Object.assign({ accion: 'alta', tipo: 'producto', producto: id, nombre: p.nombre, urls: p.ofertas.map(function (o) { return o.url; }) }, store.alertas[id], c)).then(function (ok) {
       confirmar('Alerta activada', (tipo === 'menos' ? 'Te avisamos cuando cueste menos de ' + $$(obj) : 'Te avisamos cuando baje de ' + $$(p.precio_min)) + (ok ? ' por email' + (c.whatsapp ? ' y WhatsApp' : '') + '.' : '. Mientras tanto la ves en "Mis alertas" cada vez que entres.'));
-      if ($('ficha').open && F.id === id) renderFicha();
+      if (fichaAbierta() && F.id === id) renderFicha();
       render();
     });
   }
@@ -1372,7 +1410,7 @@
       if (e.target === this) { cerrarDlg(); return; }
       var x;
       if ((x = e.target.closest('[data-cerrar-dlg]'))) { cerrarDlg(); return; }
-      if ((x = e.target.closest('[data-quitar-alerta]'))) { delete store.alertas[x.getAttribute('data-quitar-alerta')]; guardarLocal(); contarAlertas(); revisarAlertas(); render(); if ($('ficha').open) renderFicha(); verMisAlertas(); return; }
+      if ((x = e.target.closest('[data-quitar-alerta]'))) { delete store.alertas[x.getAttribute('data-quitar-alerta')]; guardarLocal(); contarAlertas(); revisarAlertas(); render(); if (fichaAbierta()) renderFicha(); verMisAlertas(); return; }
       if ((x = e.target.closest('[data-quitar-aviso]'))) { var q = x.getAttribute('data-quitar-aviso'); store.avisos = (store.avisos || []).filter(function (a) { return a.id !== q; }); guardarLocal(); contarAlertas(); verMisAlertas(); return; }
       if ((x = e.target.closest('[data-ver-aviso]'))) {
         var a = (store.avisos || []).filter(function (y) { return y.id === x.getAttribute('data-ver-aviso'); })[0]; if (!a) return;
