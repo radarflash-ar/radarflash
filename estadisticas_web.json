@@ -1,0 +1,200 @@
+{
+ "actualizado": "2026-12-01 18:17",
+ "kpis": {
+  "activas": 160,
+  "off_prom": 47.4,
+  "max_off": 72.0,
+  "ahorro_prom": 59300,
+  "nuevas_24h": 160,
+  "bajas_24h": 0,
+  "agotadas_24h": 0,
+  "en_minimo": 0
+ },
+ "por_marca": [
+  {
+   "nombre": "Fila",
+   "cantidad": 6,
+   "off_prom": 54.0
+  },
+  {
+   "nombre": "Adidas",
+   "cantidad": 18,
+   "off_prom": 53.3
+  },
+  {
+   "nombre": "Otras",
+   "cantidad": 32,
+   "off_prom": 49.7
+  },
+  {
+   "nombre": "Nike",
+   "cantidad": 31,
+   "off_prom": 47.7
+  },
+  {
+   "nombre": "Puma",
+   "cantidad": 25,
+   "off_prom": 47.2
+  },
+  {
+   "nombre": "Reebok",
+   "cantidad": 3,
+   "off_prom": 43.0
+  },
+  {
+   "nombre": "Vans",
+   "cantidad": 42,
+   "off_prom": 42.7
+  },
+  {
+   "nombre": "Topper",
+   "cantidad": 2,
+   "off_prom": 41.0
+  },
+  {
+   "nombre": "Jordan",
+   "cantidad": 1,
+   "off_prom": 40.0
+  }
+ ],
+ "rangos": [
+  {
+   "rango": "35–39%",
+   "cantidad": 31
+  },
+  {
+   "rango": "40–49%",
+   "cantidad": 57
+  },
+  {
+   "rango": "50–59%",
+   "cantidad": 45
+  },
+  {
+   "rango": "60–69%",
+   "cantidad": 21
+  },
+  {
+   "rango": "70% o más",
+   "cantidad": 6
+  }
+ ],
+ "serie": [
+  {
+   "fecha": "2026-12-01",
+   "ofertas": 160,
+   "off_prom": 47.4
+  }
+ ],
+ "movimientos": [
+  {
+   "fecha": "2026-12-01 18:17",
+   "tipo": "nueva",
+   "producto": "Zapatillas Sin Género Magnet Estilo Casual De Topper Liso",
+   "marca": "Topper",
+   "off": 45,
+   "antes": null,
+   "ahora": 60000
+  },
+  {
+   "fecha": "2026-12-01 18:17",
+   "tipo": "nueva",
+   "producto": "Zapatilla Topper Stance 3",
+   "marca": "Topper",
+   "off": 37,
+   "antes": null,
+   "ahora": 65100
+  },
+  {
+   "fecha": "2026-12-01 18:17",
+   "tipo": "nueva",
+   "producto": "Mochila Porta Notebook Travel Resistente Urbana Premium Color Negro 16953 Diseño",
+   "marca": "Otras",
+   "off": 42,
+   "antes": null,
+   "ahora": 40300
+  },
+  {
+   "fecha": "2026-12-01 18:17",
+   "tipo": "nueva",
+   "producto": "Zapatillas Reebok Classic Leather Nylon Hombre En Oferta Negro/girs Liso 44 Ar",
+   "marca": "Reebok",
+   "off": 37,
+   "antes": null,
+   "ahora": 126500
+  },
+  {
+   "fecha": "2026-12-01 18:17",
+   "tipo": "nueva",
+   "producto": "Zapatillas 47 Street Orbit Mujer Gris Liso 37 Ar",
+   "marca": "Otras",
+   "off": 41,
+   "antes": null,
+   "ahora": 73400
+  },
+  {
+   "fecha": "2026-12-01 18:17",
+   "tipo": "nueva",
+   "producto": "Zapatillas Reebok Moda Bb 4000 Ii Hombre Crema Crema 44 Ar",
+   "marca": "Reebok",
+   "off": 52,
+   "antes": null,
+   "ahora": 110400
+  },
+  {
+   "fecha": "2026-12-01 18:17",
+   "tipo": "nueva",
+   "producto": "Zapatillas Reebok Moda Bb 4000 Ii Hombre Crema Crema 45 Ar",
+   "marca": "Reebok",
+   "off": 40,
+   "antes": null,
+   "ahora": 138000
+  },
+  {
+   "fecha": "2026-12-01 18:17",
+   "tipo": "nueva",
+   "producto": "Botines Nike Mercurial Vapor 16 Academy Fq8449-301",
+   "marca": "Nike",
+   "off": 51,
+   "antes": null,
+   "ahora": 112900
+  },
+  {
+   "fecha": "2026-12-01 18:17",
+   "tipo": "nueva",
+   "producto": "Botines Nike Tiempo Legend 10 Academy Dv4337-401",
+   "marca": "Nike",
+   "off": 53,
+   "antes": null,
+   "ahora": 103500
+  },
+  {
+   "fecha": "2026-12-01 18:17",
+   "tipo": "nueva",
+   "producto": "Zapatillas Para Hombre Nike Downshifter 13 Negro Fd6454-001",
+   "marca": "Nike",
+   "off": 40,
+   "antes": null,
+   "ahora": 103500
+  },
+  {
+   "fecha": "2026-12-01 18:17",
+   "tipo": "nueva",
+   "producto": "Zapatillas Para Mujer Nike Run Swift 3 Negro Dr2698-002",
+   "marca": "Nike",
+   "off": 40,
+   "antes": null,
+   "ahora": 124200
+  },
+  {
+   "fecha": "2026-12-01 18:17",
+   "tipo": "nueva",
+   "producto": "Botines Nike Tiempo Legend 10 Club Pasto Natural Dv4344-800",
+   "marca": "Nike",
+   "off": 51,
+   "antes": null,
+   "ahora": 67800
+  }
+ ],
+ "top_bajadas_semana": []
+}
