@@ -2,16 +2,6 @@
  {
   "fecha": "2026-12-01 22:10",
   "tipo": "nueva",
-  "producto": "CAMPERA ADIDAS PERFORMANCE ADI365 HOMBRE",
-  "marca": "Adidas",
-  "origen": "Dash Deportes",
-  "off": 70,
-  "antes": null,
-  "ahora": 51700
- },
- {
-  "fecha": "2026-12-01 22:10",
-  "tipo": "nueva",
   "producto": "BUZO ADIDAS PERFORMANCE ADI365 MUJER",
   "marca": "Adidas",
   "origen": "Dash Deportes",
@@ -2997,6 +2987,16 @@
   "origen": "Dash Deportes",
   "off": 59,
   "antes": 85100,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-01 22:40",
+  "tipo": "agotada",
+  "producto": "Puma 400497-01 Hombre - Liso - Estándar",
+  "marca": "Puma",
+  "origen": "On Sports (Mercado Libre)",
+  "off": 32,
+  "antes": 109300,
   "ahora": null
  }
 ]

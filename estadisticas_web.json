@@ -1,13 +1,13 @@
 {
- "actualizado": "2026-12-01 22:10",
+ "actualizado": "2026-12-01 22:40",
  "kpis": {
-  "activas": 535,
+  "activas": 534,
   "off_prom": 35.5,
   "max_off": 72.0,
   "ahorro_prom": 37800,
-  "nuevas_24h": 292,
+  "nuevas_24h": 291,
   "bajas_24h": 0,
-  "agotadas_24h": 5,
+  "agotadas_24h": 6,
   "en_minimo": 0
  },
  "por_marca": [
@@ -73,13 +73,18 @@
   },
   {
    "nombre": "Puma",
-   "cantidad": 52,
+   "cantidad": 51,
    "off_prom": 32.8
   },
   {
    "nombre": "New Balance",
    "cantidad": 5,
    "off_prom": 31.2
+  },
+  {
+   "nombre": "Otras",
+   "cantidad": 86,
+   "off_prom": 30.3
   },
   {
    "nombre": "Reebok",
@@ -97,11 +102,6 @@
    "off_prom": 28.0
   },
   {
-   "nombre": "Otras",
-   "cantidad": 135,
-   "off_prom": 27.5
-  },
-  {
    "nombre": "O'Neill",
    "cantidad": 7,
    "off_prom": 26.4
@@ -115,6 +115,11 @@
    "nombre": "Kappa",
    "cantidad": 1,
    "off_prom": 25.0
+  },
+  {
+   "nombre": "Kevingston",
+   "cantidad": 49,
+   "off_prom": 22.6
   },
   {
    "nombre": "Converse",
@@ -158,7 +163,7 @@
   },
   {
    "rango": "30–39%",
-   "cantidad": 123
+   "cantidad": 122
   },
   {
    "rango": "40–49%",
@@ -180,11 +185,20 @@
  "serie": [
   {
    "fecha": "2026-12-01",
-   "ofertas": 535,
+   "ofertas": 534,
    "off_prom": 35.5
   }
  ],
  "movimientos": [
+  {
+   "fecha": "2026-12-01 22:40",
+   "tipo": "agotada",
+   "producto": "Puma 400497-01 Hombre - Liso - Estándar",
+   "marca": "Puma",
+   "off": 32,
+   "antes": 109300,
+   "ahora": null
+  },
   {
    "fecha": "2026-12-01 22:10",
    "tipo": "agotada",
@@ -279,15 +293,6 @@
    "fecha": "2026-12-01 22:10",
    "tipo": "nueva",
    "producto": "Cap Hombre Kevingston Sparkle Bordada Vancouver Beige Beige Unico",
-   "marca": "Otras",
-   "off": 13,
-   "antes": null,
-   "ahora": 35300
-  },
-  {
-   "fecha": "2026-12-01 22:10",
-   "tipo": "nueva",
-   "producto": "Cap Hombre Kevingston Sparkle Bordada Ireland Verde",
    "marca": "Otras",
    "off": 13,
    "antes": null,
