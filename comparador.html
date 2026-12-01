@@ -478,13 +478,18 @@
   var DIAS_C = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
   var DIAS_L = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
   // fecha (Date) opcional: sin fecha = hoy
+  // Una promo de "Mercado Libre" vale para todas las tiendas oficiales dentro de Mercado Libre
+  function promoEnTienda(lista, tienda) {
+    if (!lista || !lista.length || lista.indexOf('*') !== -1 || lista.indexOf(tienda) !== -1) return true;
+    return lista.indexOf('Mercado Libre') !== -1 && / \(Mercado Libre\)$/.test(tienda || '');
+  }
   function promoAplica(pr, tienda, fecha) {
     fecha = fecha || new Date();
     var h = isoDe(fecha), dia = fecha.getDay();
     if (pr.desde && h < pr.desde) return false;
     if (pr.hasta && h > pr.hasta) return false;
     if (pr.dias && pr.dias.length && pr.dias.indexOf(dia) === -1) return false;
-    if (pr.tiendas && pr.tiendas.indexOf('*') === -1 && pr.tiendas.indexOf(tienda) === -1) return false;
+    if (!promoEnTienda(pr.tiendas, tienda)) return false;
     return !S.medios.length || S.medios.indexOf(pr.entidad) !== -1;
   }
   // Devuelve el mejor ahorro y la mejor opción de cuotas para una oferta

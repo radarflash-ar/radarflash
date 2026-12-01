@@ -242,6 +242,11 @@ def detectar():
         base = re.sub(r"\s*\(mercado libre\)|\s+ar$", "", norm(t["tienda"])).strip()
         if base:
             alias.append((t["tienda"], r"\b" + re.escape(base) + r"\b"))
+        for extra in t.get("alias", []):     # otros nombres con que los bancos nombran a la tienda
+            alias.append((t["tienda"], r"\b" + re.escape(norm(extra)) + r"\b"))
+    # Una promo de Mercado Libre se guarda como "Mercado Libre" y la web la aplica a todas sus tiendas oficiales
+    if any(t.get("tipo") == "mercadolibre" for t in tiendas):
+        alias.append(("Mercado Libre", r"\bmercado ?libre\b"))
     fuentes = [{"url": t["promos_url"], "tienda": t["tienda"], "entidad": ""} for t in tiendas if t.get("promos_url")]
     fuentes += [{"url": u, "tienda": n, "entidad": ""} for n, u in PROMOS_TIENDAS_EXTRA.items()
                 if not any(f["tienda"] == n for f in fuentes)]
