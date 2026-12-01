@@ -1,0 +1,84 @@
+{
+  "_instrucciones": "Cargá acá las promos VIGENTES copiándolas de la página oficial de cada banco o billetera. dias: 0=domingo ... 6=sábado ([] = todos). tiendas: nombres como aparecen en el scraper, o ['*'] para todas. tipo: descuento (en el momento), reintegro (te devuelven después) o cuotas (sin interés). Borrá estas promos de EJEMPLO antes de publicar.",
+  "promos": [
+    {
+      "id": "ej-banco-martes",
+      "entidad": "Banco Ejemplo",
+      "medio": "Tarjeta de crédito",
+      "tipo": "reintegro",
+      "porcentaje": 20,
+      "tope": 15000,
+      "dias": [
+        2
+      ],
+      "tiendas": [
+        "*"
+      ],
+      "desde": "2026-11-01",
+      "hasta": "2026-12-31",
+      "condiciones": "Solo martes. Tope de reintegro por mes y por cliente; se acredita en el resumen.",
+      "fuente": "",
+      "verificado": "",
+      "ejemplo": true
+    },
+    {
+      "id": "ej-billetera-jueves",
+      "entidad": "Billetera Ejemplo",
+      "medio": "Pago con QR",
+      "tipo": "descuento",
+      "porcentaje": 10,
+      "tope": 8000,
+      "dias": [
+        4
+      ],
+      "tiendas": [
+        "Moov",
+        "Dash Deportes"
+      ],
+      "desde": "2026-11-01",
+      "hasta": "2026-12-31",
+      "condiciones": "Solo jueves. Descuento en el momento, tope por transacción.",
+      "fuente": "",
+      "verificado": "",
+      "ejemplo": true
+    },
+    {
+      "id": "ej-tarjeta-sabado",
+      "entidad": "Tarjeta Ejemplo",
+      "medio": "Tarjeta de crédito",
+      "tipo": "descuento",
+      "porcentaje": 25,
+      "tope": 25000,
+      "dias": [
+        6
+      ],
+      "tiendas": [
+        "Nike AR",
+        "Puma AR"
+      ],
+      "desde": "2026-11-01",
+      "hasta": "2026-12-31",
+      "condiciones": "Solo sábados en tiendas adheridas.",
+      "fuente": "",
+      "verificado": "",
+      "ejemplo": true
+    },
+    {
+      "id": "ej-cuotas-6",
+      "entidad": "Banco Ejemplo",
+      "medio": "Tarjeta de crédito",
+      "tipo": "cuotas",
+      "cuotas": 6,
+      "dias": [],
+      "tiendas": [
+        "*"
+      ],
+      "desde": "2026-11-01",
+      "hasta": "2026-12-31",
+      "condiciones": "6 cuotas sin interés. CFT 0 % según la tienda.",
+      "fuente": "",
+      "verificado": "",
+      "ejemplo": true
+    }
+  ]
+}

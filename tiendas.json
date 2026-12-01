@@ -1,0 +1,786 @@
+{
+ "_instrucciones": "Lista de tiendas que recorre el scraper. activa=false la saltea. url_verificada=false: probala con 'python scraper_ofertas.py --probar-tiendas' y corregí la URL de la sección sale si no trae ofertas. promos_url: página de promociones bancarias de la tienda (la usa vigilar_promos.py).",
+ "tiendas": [
+  {
+   "tienda": "Nike AR",
+   "url": "https://www.nike.com.ar/oportunidades",
+   "tipo": "web",
+   "rubro": "marca",
+   "activa": true,
+   "url_verificada": true,
+   "afiliado": {
+    "estado": "si",
+    "red": "Soicos · Indoleads · BlueAff · Sale Gains",
+    "comision": "5 % (Soicos)",
+    "cookie": "30 días (Soicos) / 1 día (Indoleads)",
+    "fuente": "https://affi.io/m/nike"
+   },
+   "promos_url": "",
+   "nota": ""
+  },
+  {
+   "tienda": "Puma AR",
+   "url": "https://ar.puma.com/outlet.html",
+   "tipo": "web",
+   "rubro": "marca",
+   "activa": true,
+   "url_verificada": true,
+   "afiliado": {
+    "estado": "si",
+    "red": "Soicos",
+    "comision": "2,8 % a 6,3 %",
+    "cookie": "30 días",
+    "fuente": "https://affi.io/m/puma"
+   },
+   "promos_url": "",
+   "nota": ""
+  },
+  {
+   "tienda": "Adidas AR",
+   "url": "https://www.adidas.com.ar/zapatillas-outlet",
+   "tipo": "web",
+   "rubro": "marca",
+   "activa": true,
+   "url_verificada": true,
+   "afiliado": {
+    "estado": "si",
+    "red": "Sale Gains · Shopper.com",
+    "comision": "5–10 % (Shopper.com)",
+    "cookie": "30 días",
+    "fuente": "https://affi.io/m/adidas"
+   },
+   "promos_url": "",
+   "nota": ""
+  },
+  {
+   "tienda": "Lacoste AR",
+   "url": "https://www.lacoste.com/ar/lacoste/sale/",
+   "tipo": "web",
+   "rubro": "marca",
+   "activa": true,
+   "url_verificada": true,
+   "afiliado": {
+    "estado": "si",
+    "red": "Soicos",
+    "comision": "a confirmar",
+    "cookie": "a confirmar",
+    "fuente": "https://affi.io/m/lacoste"
+   },
+   "promos_url": "",
+   "nota": ""
+  },
+  {
+   "tienda": "Stock Center",
+   "url": "https://www.stockcenter.com.ar/sale",
+   "tipo": "web",
+   "rubro": "multimarca deportiva",
+   "activa": true,
+   "url_verificada": false,
+   "afiliado": {
+    "estado": "si",
+    "red": "Indoleads",
+    "comision": "7,35 %",
+    "cookie": "30 días",
+    "fuente": "https://affi.io/m/stock-center"
+   },
+   "promos_url": "",
+   "nota": ""
+  },
+  {
+   "tienda": "Champion AR",
+   "url": "",
+   "tipo": "web",
+   "rubro": "urbana",
+   "activa": true,
+   "url_verificada": false,
+   "afiliado": {
+    "estado": "si",
+    "red": "Affluxo",
+    "comision": "a confirmar",
+    "cookie": "a confirmar",
+    "fuente": "https://affi.io/m/champion-ar"
+   },
+   "promos_url": "",
+   "nota": "Falta la URL de su sección sale"
+  },
+  {
+   "tienda": "Devre",
+   "url": "",
+   "tipo": "web",
+   "rubro": "urbana",
+   "activa": true,
+   "url_verificada": false,
+   "afiliado": {
+    "estado": "si",
+    "red": "Sale Gains · Affluxo",
+    "comision": "a confirmar",
+    "cookie": "30 días",
+    "fuente": "https://affi.io/m/devre"
+   },
+   "promos_url": "",
+   "nota": "Falta la URL de su sección sale"
+  },
+  {
+   "tienda": "Fotter",
+   "url": "",
+   "tipo": "web",
+   "rubro": "urbana",
+   "activa": true,
+   "url_verificada": false,
+   "afiliado": {
+    "estado": "posible",
+    "red": "a confirmar (figura en directorios)",
+    "comision": "a confirmar",
+    "cookie": "30 días",
+    "fuente": "https://affi.io/m/fotter-ar"
+   },
+   "promos_url": "",
+   "nota": "Falta la URL de su sección sale"
+  },
+  {
+   "tienda": "Moov",
+   "url": "https://www.moov.com.ar/sale",
+   "tipo": "web",
+   "rubro": "multimarca deportiva",
+   "activa": true,
+   "url_verificada": true,
+   "afiliado": {
+    "estado": "no_encontrado",
+    "red": "",
+    "comision": "",
+    "cookie": "",
+    "fuente": "",
+    "nota_af": "Monetizable vía su tienda oficial en Mercado Libre"
+   },
+   "promos_url": "https://www.moov.com.ar/metodos-de-pago.html",
+   "nota": ""
+  },
+  {
+   "tienda": "Dash Deportes",
+   "url": "https://www.dashdeportes.com.ar/calzado/zapatillas",
+   "tipo": "web",
+   "rubro": "multimarca deportiva",
+   "activa": true,
+   "url_verificada": true,
+   "afiliado": {
+    "estado": "no_encontrado",
+    "red": "",
+    "comision": "",
+    "cookie": "",
+    "fuente": ""
+   },
+   "promos_url": "",
+   "nota": ""
+  },
+  {
+   "tienda": "Dexter",
+   "url": "https://www.dexter.com.ar/sale",
+   "tipo": "web",
+   "rubro": "multimarca deportiva",
+   "activa": true,
+   "url_verificada": false,
+   "afiliado": {
+    "estado": "no_encontrado",
+    "red": "",
+    "comision": "",
+    "cookie": "",
+    "fuente": ""
+   },
+   "promos_url": "",
+   "nota": ""
+  },
+  {
+   "tienda": "Digital Sport",
+   "url": "https://www.digitalsport.com.ar/sale",
+   "tipo": "web",
+   "rubro": "multimarca deportiva",
+   "activa": true,
+   "url_verificada": false,
+   "afiliado": {
+    "estado": "no_encontrado",
+    "red": "",
+    "comision": "",
+    "cookie": "",
+    "fuente": ""
+   },
+   "promos_url": "https://www.digitalsport.com.ar/sport78/promociones-bancarias/",
+   "nota": ""
+  },
+  {
+   "tienda": "Sporting",
+   "url": "https://www.sporting.com.ar/outlet",
+   "tipo": "web",
+   "rubro": "multimarca deportiva",
+   "activa": true,
+   "url_verificada": false,
+   "afiliado": {
+    "estado": "no_encontrado",
+    "red": "",
+    "comision": "",
+    "cookie": "",
+    "fuente": ""
+   },
+   "promos_url": "",
+   "nota": ""
+  },
+  {
+   "tienda": "Solo Deportes",
+   "url": "https://www.solodeportes.com.ar/ofertas",
+   "tipo": "web",
+   "rubro": "multimarca deportiva",
+   "activa": true,
+   "url_verificada": false,
+   "afiliado": {
+    "estado": "no_encontrado",
+    "red": "",
+    "comision": "",
+    "cookie": "",
+    "fuente": ""
+   },
+   "promos_url": "",
+   "nota": ""
+  },
+  {
+   "tienda": "Open Sports",
+   "url": "https://www.opensports.com.ar/sale",
+   "tipo": "web",
+   "rubro": "multimarca deportiva",
+   "activa": true,
+   "url_verificada": false,
+   "afiliado": {
+    "estado": "no_encontrado",
+    "red": "",
+    "comision": "",
+    "cookie": "",
+    "fuente": ""
+   },
+   "promos_url": "",
+   "nota": ""
+  },
+  {
+   "tienda": "Vaypol",
+   "url": "https://www.vaypol.com.ar/sale",
+   "tipo": "web",
+   "rubro": "multimarca deportiva",
+   "activa": true,
+   "url_verificada": false,
+   "afiliado": {
+    "estado": "no_encontrado",
+    "red": "",
+    "comision": "",
+    "cookie": "",
+    "fuente": ""
+   },
+   "promos_url": "",
+   "nota": ""
+  },
+  {
+   "tienda": "Cero 26",
+   "url": "https://www.cero26.com.ar/sale",
+   "tipo": "web",
+   "rubro": "multimarca deportiva",
+   "activa": true,
+   "url_verificada": true,
+   "afiliado": {
+    "estado": "no_encontrado",
+    "red": "",
+    "comision": "",
+    "cookie": "",
+    "fuente": ""
+   },
+   "promos_url": "",
+   "nota": ""
+  },
+  {
+   "tienda": "Tripstore",
+   "url": "https://www.tripstore.com.ar/hombre/zapatillas/urbanas.html",
+   "tipo": "web",
+   "rubro": "urbana",
+   "activa": true,
+   "url_verificada": true,
+   "afiliado": {
+    "estado": "no_encontrado",
+    "red": "",
+    "comision": "",
+    "cookie": "",
+    "fuente": ""
+   },
+   "promos_url": "",
+   "nota": ""
+  },
+  {
+   "tienda": "Grid",
+   "url": "https://www.grid.com.ar/sale",
+   "tipo": "web",
+   "rubro": "urbana",
+   "activa": true,
+   "url_verificada": false,
+   "afiliado": {
+    "estado": "no_encontrado",
+    "red": "",
+    "comision": "",
+    "cookie": "",
+    "fuente": ""
+   },
+   "promos_url": "",
+   "nota": ""
+  },
+  {
+   "tienda": "Aurelius",
+   "url": "https://www.aurelius.com.ar/",
+   "tipo": "web",
+   "rubro": "urbana",
+   "activa": true,
+   "url_verificada": true,
+   "afiliado": {
+    "estado": "no_encontrado",
+    "red": "",
+    "comision": "",
+    "cookie": "",
+    "fuente": ""
+   },
+   "promos_url": "",
+   "nota": "Sección 'Oportunidades únicas' en la home"
+  },
+  {
+   "tienda": "IN Store",
+   "url": "https://www.instoreweb.com.ar/",
+   "tipo": "web",
+   "rubro": "urbana",
+   "activa": true,
+   "url_verificada": true,
+   "afiliado": {
+    "estado": "no_encontrado",
+    "red": "",
+    "comision": "",
+    "cookie": "",
+    "fuente": ""
+   },
+   "promos_url": "",
+   "nota": ""
+  },
+  {
+   "tienda": "Fuencarral",
+   "url": "",
+   "tipo": "web",
+   "rubro": "urbana",
+   "activa": true,
+   "url_verificada": false,
+   "afiliado": {
+    "estado": "no_encontrado",
+    "red": "",
+    "comision": "",
+    "cookie": "",
+    "fuente": ""
+   },
+   "promos_url": "",
+   "nota": "Confirmar la dirección exacta de la tienda online"
+  },
+  {
+   "tienda": "Fila AR",
+   "url": "https://www.fila.com.ar/outlet",
+   "tipo": "web",
+   "rubro": "marca",
+   "activa": true,
+   "url_verificada": false,
+   "afiliado": {
+    "estado": "no_encontrado",
+    "red": "",
+    "comision": "",
+    "cookie": "",
+    "fuente": ""
+   },
+   "promos_url": "",
+   "nota": "Tiene outlet online oficial; Fila está en tu lista de marcas excluidas"
+  },
+  {
+   "tienda": "New Balance AR",
+   "url": "https://www.newbalance.com.ar/sale",
+   "tipo": "web",
+   "rubro": "marca",
+   "activa": true,
+   "url_verificada": false,
+   "afiliado": {
+    "estado": "no_encontrado",
+    "red": "",
+    "comision": "",
+    "cookie": "",
+    "fuente": ""
+   },
+   "promos_url": "",
+   "nota": ""
+  },
+  {
+   "tienda": "Under Armour AR",
+   "url": "https://www.underarmour.com.ar/sale",
+   "tipo": "web",
+   "rubro": "marca",
+   "activa": true,
+   "url_verificada": false,
+   "afiliado": {
+    "estado": "no_encontrado",
+    "red": "",
+    "comision": "",
+    "cookie": "",
+    "fuente": "",
+    "nota_af": "Hay programa en Chile (Soicos), no en Argentina"
+   },
+   "promos_url": "",
+   "nota": ""
+  },
+  {
+   "tienda": "Reebok AR",
+   "url": "https://www.reebok.com.ar/sale",
+   "tipo": "web",
+   "rubro": "marca",
+   "activa": true,
+   "url_verificada": false,
+   "afiliado": {
+    "estado": "no_encontrado",
+    "red": "",
+    "comision": "",
+    "cookie": "",
+    "fuente": ""
+   },
+   "promos_url": "",
+   "nota": ""
+  },
+  {
+   "tienda": "Asics AR",
+   "url": "https://www.asics.com.ar/sale",
+   "tipo": "web",
+   "rubro": "marca",
+   "activa": true,
+   "url_verificada": false,
+   "afiliado": {
+    "estado": "no_encontrado",
+    "red": "",
+    "comision": "",
+    "cookie": "",
+    "fuente": ""
+   },
+   "promos_url": "",
+   "nota": ""
+  },
+  {
+   "tienda": "Vans AR",
+   "url": "https://www.vans.com.ar/sale",
+   "tipo": "web",
+   "rubro": "marca",
+   "activa": true,
+   "url_verificada": false,
+   "afiliado": {
+    "estado": "no_encontrado",
+    "red": "",
+    "comision": "",
+    "cookie": "",
+    "fuente": ""
+   },
+   "promos_url": "",
+   "nota": ""
+  },
+  {
+   "tienda": "Converse AR",
+   "url": "https://www.converse.com.ar/sale",
+   "tipo": "web",
+   "rubro": "marca",
+   "activa": true,
+   "url_verificada": false,
+   "afiliado": {
+    "estado": "no_encontrado",
+    "red": "",
+    "comision": "",
+    "cookie": "",
+    "fuente": ""
+   },
+   "promos_url": "",
+   "nota": ""
+  },
+  {
+   "tienda": "Le Coq Sportif AR",
+   "url": "https://www.lecoqsportif.com.ar/sale",
+   "tipo": "web",
+   "rubro": "marca",
+   "activa": true,
+   "url_verificada": false,
+   "afiliado": {
+    "estado": "no_encontrado",
+    "red": "",
+    "comision": "",
+    "cookie": "",
+    "fuente": ""
+   },
+   "promos_url": "",
+   "nota": ""
+  },
+  {
+   "tienda": "Montagne",
+   "url": "https://www.montagne.com.ar/sale",
+   "tipo": "web",
+   "rubro": "marca",
+   "activa": true,
+   "url_verificada": false,
+   "afiliado": {
+    "estado": "no_encontrado",
+    "red": "",
+    "comision": "",
+    "cookie": "",
+    "fuente": ""
+   },
+   "promos_url": "",
+   "nota": ""
+  },
+  {
+   "tienda": "Moov (Mercado Libre)",
+   "url": "https://www.mercadolibre.com.ar/tienda/moov",
+   "tipo": "mercadolibre",
+   "rubro": "tienda oficial en Mercado Libre",
+   "activa": true,
+   "url_verificada": true,
+   "afiliado": {
+    "estado": "si",
+    "via": "mercadolibre",
+    "red": "Mercado Libre Afiliados",
+    "comision": "hasta 15 % según categoría",
+    "cookie": "24 h",
+    "fuente": "https://www.mercadolibre.com.ar/l/afiliados"
+   },
+   "promos_url": "",
+   "nota": ""
+  },
+  {
+   "tienda": "Stock Center (Mercado Libre)",
+   "url": "https://www.mercadolibre.com.ar/tienda/stock-center",
+   "tipo": "mercadolibre",
+   "rubro": "tienda oficial en Mercado Libre",
+   "activa": true,
+   "url_verificada": true,
+   "afiliado": {
+    "estado": "si",
+    "via": "mercadolibre",
+    "red": "Mercado Libre Afiliados",
+    "comision": "hasta 15 % según categoría",
+    "cookie": "24 h",
+    "fuente": "https://www.mercadolibre.com.ar/l/afiliados"
+   },
+   "promos_url": "",
+   "nota": ""
+  },
+  {
+   "tienda": "Nike (Mercado Libre)",
+   "url": "https://www.mercadolibre.com.ar/tienda/nike",
+   "tipo": "mercadolibre",
+   "rubro": "tienda oficial en Mercado Libre",
+   "activa": true,
+   "url_verificada": true,
+   "afiliado": {
+    "estado": "si",
+    "via": "mercadolibre",
+    "red": "Mercado Libre Afiliados",
+    "comision": "hasta 15 % según categoría",
+    "cookie": "24 h",
+    "fuente": "https://www.mercadolibre.com.ar/l/afiliados"
+   },
+   "promos_url": "",
+   "nota": ""
+  },
+  {
+   "tienda": "Open Sports (Mercado Libre)",
+   "url": "https://www.mercadolibre.com.ar/tienda/open-sports",
+   "tipo": "mercadolibre",
+   "rubro": "tienda oficial en Mercado Libre",
+   "activa": true,
+   "url_verificada": true,
+   "afiliado": {
+    "estado": "si",
+    "via": "mercadolibre",
+    "red": "Mercado Libre Afiliados",
+    "comision": "hasta 15 % según categoría",
+    "cookie": "24 h",
+    "fuente": "https://www.mercadolibre.com.ar/l/afiliados"
+   },
+   "promos_url": "",
+   "nota": ""
+  },
+  {
+   "tienda": "Sportline (Mercado Libre)",
+   "url": "https://www.mercadolibre.com.ar/tienda/sportline",
+   "tipo": "mercadolibre",
+   "rubro": "tienda oficial en Mercado Libre",
+   "activa": true,
+   "url_verificada": true,
+   "afiliado": {
+    "estado": "si",
+    "via": "mercadolibre",
+    "red": "Mercado Libre Afiliados",
+    "comision": "hasta 15 % según categoría",
+    "cookie": "24 h",
+    "fuente": "https://www.mercadolibre.com.ar/l/afiliados"
+   },
+   "promos_url": "",
+   "nota": ""
+  },
+  {
+   "tienda": "On Sports (Mercado Libre)",
+   "url": "https://www.mercadolibre.com.ar/tienda/on-sports",
+   "tipo": "mercadolibre",
+   "rubro": "tienda oficial en Mercado Libre",
+   "activa": true,
+   "url_verificada": true,
+   "afiliado": {
+    "estado": "si",
+    "via": "mercadolibre",
+    "red": "Mercado Libre Afiliados",
+    "comision": "hasta 15 % según categoría",
+    "cookie": "24 h",
+    "fuente": "https://www.mercadolibre.com.ar/l/afiliados"
+   },
+   "promos_url": "",
+   "nota": ""
+  },
+  {
+   "tienda": "Punto Deportivo (Mercado Libre)",
+   "url": "https://www.mercadolibre.com.ar/tienda/punto-deportivo",
+   "tipo": "mercadolibre",
+   "rubro": "tienda oficial en Mercado Libre",
+   "activa": true,
+   "url_verificada": true,
+   "afiliado": {
+    "estado": "si",
+    "via": "mercadolibre",
+    "red": "Mercado Libre Afiliados",
+    "comision": "hasta 15 % según categoría",
+    "cookie": "24 h",
+    "fuente": "https://www.mercadolibre.com.ar/l/afiliados"
+   },
+   "promos_url": "",
+   "nota": ""
+  },
+  {
+   "tienda": "The Trekking Store (Mercado Libre)",
+   "url": "https://www.mercadolibre.com.ar/tienda/the-trekking-store",
+   "tipo": "mercadolibre",
+   "rubro": "tienda oficial en Mercado Libre",
+   "activa": true,
+   "url_verificada": true,
+   "afiliado": {
+    "estado": "si",
+    "via": "mercadolibre",
+    "red": "Mercado Libre Afiliados",
+    "comision": "hasta 15 % según categoría",
+    "cookie": "24 h",
+    "fuente": "https://www.mercadolibre.com.ar/l/afiliados"
+   },
+   "promos_url": "",
+   "nota": ""
+  },
+  {
+   "tienda": "Bompie (Mercado Libre)",
+   "url": "https://www.mercadolibre.com.ar/tienda/bompie",
+   "tipo": "mercadolibre",
+   "rubro": "tienda oficial en Mercado Libre",
+   "activa": true,
+   "url_verificada": true,
+   "afiliado": {
+    "estado": "si",
+    "via": "mercadolibre",
+    "red": "Mercado Libre Afiliados",
+    "comision": "hasta 15 % según categoría",
+    "cookie": "24 h",
+    "fuente": "https://www.mercadolibre.com.ar/l/afiliados"
+   },
+   "promos_url": "",
+   "nota": ""
+  },
+  {
+   "tienda": "Click Sport (Mercado Libre)",
+   "url": "https://www.mercadolibre.com.ar/tienda/click-sport",
+   "tipo": "mercadolibre",
+   "rubro": "tienda oficial en Mercado Libre",
+   "activa": true,
+   "url_verificada": true,
+   "afiliado": {
+    "estado": "si",
+    "via": "mercadolibre",
+    "red": "Mercado Libre Afiliados",
+    "comision": "hasta 15 % según categoría",
+    "cookie": "24 h",
+    "fuente": "https://www.mercadolibre.com.ar/l/afiliados"
+   },
+   "promos_url": "",
+   "nota": ""
+  },
+  {
+   "tienda": "Dygsport (Mercado Libre)",
+   "url": "https://www.mercadolibre.com.ar/tienda/dygsport",
+   "tipo": "mercadolibre",
+   "rubro": "tienda oficial en Mercado Libre",
+   "activa": true,
+   "url_verificada": true,
+   "afiliado": {
+    "estado": "si",
+    "via": "mercadolibre",
+    "red": "Mercado Libre Afiliados",
+    "comision": "hasta 15 % según categoría",
+    "cookie": "24 h",
+    "fuente": "https://www.mercadolibre.com.ar/l/afiliados"
+   },
+   "promos_url": "",
+   "nota": ""
+  },
+  {
+   "tienda": "EZAP (Mercado Libre)",
+   "url": "https://www.mercadolibre.com.ar/tienda/ezap",
+   "tipo": "mercadolibre",
+   "rubro": "tienda oficial en Mercado Libre",
+   "activa": true,
+   "url_verificada": true,
+   "afiliado": {
+    "estado": "si",
+    "via": "mercadolibre",
+    "red": "Mercado Libre Afiliados",
+    "comision": "hasta 15 % según categoría",
+    "cookie": "24 h",
+    "fuente": "https://www.mercadolibre.com.ar/l/afiliados"
+   },
+   "promos_url": "",
+   "nota": ""
+  },
+  {
+   "tienda": "R Sport (Mercado Libre)",
+   "url": "https://www.mercadolibre.com.ar/tienda/r-sport",
+   "tipo": "mercadolibre",
+   "rubro": "tienda oficial en Mercado Libre",
+   "activa": true,
+   "url_verificada": true,
+   "afiliado": {
+    "estado": "si",
+    "via": "mercadolibre",
+    "red": "Mercado Libre Afiliados",
+    "comision": "hasta 15 % según categoría",
+    "cookie": "24 h",
+    "fuente": "https://www.mercadolibre.com.ar/l/afiliados"
+   },
+   "promos_url": "",
+   "nota": ""
+  },
+  {
+   "tienda": "DTS Sport (Mercado Libre)",
+   "url": "https://www.mercadolibre.com.ar/tienda/dts-sport",
+   "tipo": "mercadolibre",
+   "rubro": "tienda oficial en Mercado Libre",
+   "activa": true,
+   "url_verificada": true,
+   "afiliado": {
+    "estado": "si",
+    "via": "mercadolibre",
+    "red": "Mercado Libre Afiliados",
+    "comision": "hasta 15 % según categoría",
+    "cookie": "24 h",
+    "fuente": "https://www.mercadolibre.com.ar/l/afiliados"
+   },
+   "promos_url": "",
+   "nota": ""
+  }
+ ]
+}

@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>RadarFlash · El precio real de tus zapatillas</title>
+<meta name="description" content="Compará ofertas de tiendas deportivas de Argentina, mirá el historial de precios y calculá cuánto te sale con tu banco." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --ink: #0d0d0d; --ink-2: #3a3a3a; --ink-3: #6b6b6b;
+    --paper: #f4f3ef; --card: #fff; --line: #e2e0da; --soft: #efeee9;
+    --lime: #d7ff3a; --hot: #ff3d2e; --ok: #178a45; --ok-bg: #e3f6e8;
+    --warn: #7a4b00; --warn-bg: #fff4d6; --spon: #5b3fd6; --spon-bg: #eeeafd;
+    --r: 14px; --sh: 0 1px 2px rgba(0,0,0,.05), 0 8px 24px -12px rgba(0,0,0,.18);
+    --f: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+    --fd: 'Outfit', 'Plus Jakarta Sans', system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; font-family: var(--f); color: var(--ink); background: var(--paper); line-height: 1.45; overflow-x: hidden; }
+  button, input, select { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  img { max-width: 100%; display: block; }
+  [hidden] { display: none !important; }
+  :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 16px; }
+  .num { font-variant-numeric: tabular-nums; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* ---------- Cabecera ---------- */
+  .top { background: var(--ink); color: #fff; position: sticky; top: 0; z-index: 30; }
+  .top .wrap { display: flex; align-items: center; gap: 12px; height: 60px; }
+  .logo { font-family: var(--fd); font-weight: 600; font-size: 20px; letter-spacing: -.02em; white-space: nowrap; }
+  .logo b { color: var(--lime); font-weight: 600; }
+  .search { flex: 1; position: relative; min-width: 0; }
+  .search input { width: 100%; height: 40px; border-radius: 999px; border: 0; padding: 0 14px 0 38px; background: #1f1f1f; color: #fff; outline-offset: 0; }
+  .search input::placeholder { color: #9a9a9a; }
+  .search svg { position: absolute; left: 13px; top: 11px; width: 18px; height: 18px; color: #9a9a9a; }
+  .live { font-size: 12px; color: #bdbdbd; white-space: nowrap; display: none; align-items: center; gap: 6px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; display: inline-block; }
+  @media (min-width: 720px) { .live { display: inline-flex; } }
+
+  /* ---------- Intro + medios de pago ---------- */
+  .intro { padding: 22px 0 6px; }
+  .intro h1 { font-family: var(--fd); font-weight: 600; font-size: clamp(28px, 6vw, 46px); line-height: 1.02; letter-spacing: -.03em; margin: 0 0 6px; text-transform: uppercase; }
+  .intro h1 em { font-style: normal; background: var(--lime); padding: 0 .15em; }
+  .intro p { margin: 0; color: var(--ink-2); max-width: 62ch; }
+  .pay { margin: 16px 0 4px; background: var(--card); border-radius: var(--r); box-shadow: var(--sh); padding: 14px; }
+  .pay-h { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+  .pay-h strong { font-size: 15px; }
+  .pay-h span { font-size: 12.5px; color: var(--ink-3); }
+  .chips { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip { flex: none; border: 1.5px solid var(--line); background: #fff; border-radius: 999px; padding: 7px 13px; font-size: 13.5px; font-weight: 500; white-space: nowrap; }
+  .chip[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .chip.lime[aria-pressed="true"] { background: var(--lime); color: var(--ink); border-color: var(--ink); }
+  .demo-note { font-size: 12px; color: var(--warn); background: var(--warn-bg); border-radius: 8px; padding: 6px 10px; margin-top: 10px; }
+
+  /* ---------- Filtros ---------- */
+  .bar { position: sticky; top: 60px; z-index: 20; background: var(--paper); padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .bar .wrap { display: flex; flex-direction: column; gap: 8px; }
+  .bar-row { display: flex; gap: 8px; align-items: center; }
+  .bar select { height: 36px; border-radius: 10px; border: 1.5px solid var(--line); background: #fff; padding: 0 10px; font-size: 13.5px; min-width: 0; }
+  .count { margin-left: auto; font-size: 13px; color: var(--ink-3); white-space: nowrap; }
+  @media (max-width: 520px) { .bar-row { flex-wrap: wrap; } .bar select { flex: 1 1 28%; } .count { order: -1; width: 100%; margin: 0; } }
+
+  /* ---------- Grilla de tarjetas ---------- */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; padding: 16px 0 40px; }
+  @media (max-width: 520px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
+  .card { background: var(--card); border-radius: var(--r); box-shadow: var(--sh); overflow: hidden; display: flex; flex-direction: column; min-width: 0; position: relative; }
+  .card.spon { outline: 2px solid var(--spon); }
+  .media { position: relative; aspect-ratio: 1 / 1; background: #fff; border: 0; padding: 0; width: 100%; }
+  .media img { width: 100%; height: 100%; object-fit: contain; padding: 8px; }
+  .tags { position: absolute; top: 8px; left: 8px; right: 8px; display: flex; gap: 5px; flex-wrap: wrap; }
+  .off { font-family: var(--fd); font-weight: 600; background: var(--lime); color: var(--ink); border-radius: 8px; padding: 4px 7px; font-size: 15px; box-shadow: inset 0 0 0 1.5px var(--ink); }
+  .sig { font-size: 10.5px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; border-radius: 6px; padding: 5px 7px; white-space: nowrap; }
+  .sig.minimo { background: var(--ok); color: #fff; }
+  .sig.precio_justo { background: var(--ink); color: #fff; }
+  .sig.suba_artificial { background: var(--warn-bg); color: var(--warn); box-shadow: inset 0 0 0 1px #f0d28a; }
+  .sig.caro, .sig.estable, .sig.sin_datos { display: none; }
+  .spon-tag { position: absolute; bottom: 8px; left: 8px; font-size: 10.5px; font-weight: 600; background: var(--spon-bg); color: var(--spon); border-radius: 6px; padding: 4px 7px; }
+  .body { padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+  .meta { font-size: 11px; color: var(--ink-3); text-transform: uppercase; letter-spacing: .06em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .name { font-size: 14px; font-weight: 600; margin: 0; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.6em; }
+  .prices { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+  .price { font-family: var(--fd); font-weight: 600; font-size: 22px; letter-spacing: -.01em; }
+  .was { font-size: 12.5px; color: var(--ink-3); text-decoration: line-through; }
+  .where { font-size: 12.5px; color: var(--ink-2); }
+  .where b { color: var(--ink); }
+  .bank { font-size: 12.5px; background: var(--ok-bg); color: #126b37; border-radius: 8px; padding: 6px 8px; line-height: 1.3; }
+  .bank b { font-variant-numeric: tabular-nums; }
+  .mini { height: 34px; margin-top: 2px; }
+  .mini svg { width: 100%; height: 100%; display: block; }
+  .cta { margin-top: auto; display: flex; gap: 6px; }
+  .btn { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 40px; border-radius: 10px; border: 0; font-weight: 600; font-size: 14px; text-decoration: none; }
+  .btn.go { background: var(--ink); color: #fff; }
+  .btn.go:hover { background: #2a2a2a; }
+  .btn.ghost { flex: none; width: 40px; background: var(--soft); color: var(--ink); }
+  .ad { background: repeating-linear-gradient(45deg, #fafaf7, #fafaf7 10px, #f2f1ec 10px, #f2f1ec 20px); border: 1px dashed #cfcdc5; border-radius: var(--r); display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 240px; color: var(--ink-3); font-size: 13px; text-align: center; padding: 16px; }
+  .ad small { font-size: 10.5px; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 6px; }
+  .empty { text-align: center; padding: 50px 16px; color: var(--ink-2); grid-column: 1 / -1; }
+  .sk { background: linear-gradient(90deg, #eee 25%, #f6f6f6 37%, #eee 63%); background-size: 400% 100%; animation: sk 1.3s ease infinite; border-radius: var(--r); min-height: 330px; }
+  @keyframes sk { 0% { background-position: 100% 50%; } 100% { background-position: 0 50%; } }
+
+  /* ---------- Detalle ---------- */
+  .ov { position: fixed; inset: 0; background: rgba(0,0,0,.55); z-index: 50; display: flex; align-items: flex-end; justify-content: center; opacity: 0; pointer-events: none; transition: opacity .2s; }
+  .ov.open { opacity: 1; pointer-events: auto; }
+  .sheet { background: var(--paper); width: 100%; max-width: 980px; max-height: 92vh; overflow: auto; border-radius: 18px 18px 0 0; transform: translateY(20px); transition: transform .25s; }
+  .ov.open .sheet { transform: none; }
+  @media (min-width: 820px) { .ov { align-items: center; } .sheet { border-radius: 18px; max-height: 88vh; } }
+  .sh-head { position: sticky; top: 0; background: var(--paper); display: flex; align-items: center; gap: 10px; padding: 14px 16px; border-bottom: 1px solid var(--line); z-index: 2; }
+  .sh-head h2 { font-size: 16px; margin: 0; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .x { width: 38px; height: 38px; border-radius: 50%; border: 0; background: var(--ink); color: #fff; display: grid; place-items: center; flex: none; }
+  .x svg { width: 18px; height: 18px; }
+  .sh-body { padding: 16px; display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 820px) { .sh-body { grid-template-columns: 300px minmax(0, 1fr); } }
+  .panel { background: #fff; border-radius: var(--r); box-shadow: var(--sh); padding: 14px; min-width: 0; }
+  .panel h3 { font-size: 14px; margin: 0 0 10px; }
+  .d-img { aspect-ratio: 1/1; object-fit: contain; width: 100%; }
+  @media (max-width: 819px) { .d-img { aspect-ratio: auto; height: 170px; } }
+  .verdict { display: flex; gap: 10px; align-items: flex-start; border-radius: 12px; padding: 10px 12px; font-size: 13.5px; margin-bottom: 12px; }
+  .verdict b { display: block; font-size: 14.5px; }
+  .verdict.minimo { background: var(--ok-bg); color: #0f5a2e; }
+  .verdict.precio_justo, .verdict.estable { background: var(--soft); color: var(--ink-2); }
+  .verdict.caro { background: #ffe9e6; color: #9b1c12; }
+  .verdict.suba_artificial { background: var(--warn-bg); color: var(--warn); }
+  .verdict.sin_datos { background: var(--soft); color: var(--ink-3); }
+  .kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px; }
+  .kpi { background: var(--soft); border-radius: 10px; padding: 8px 10px; }
+  .kpi span { display: block; font-size: 11px; color: var(--ink-3); text-transform: uppercase; letter-spacing: .05em; }
+  .kpi strong { font-size: 15px; font-variant-numeric: tabular-nums; }
+  .rng { display: flex; gap: 6px; margin-bottom: 6px; }
+  .rng .chip { padding: 4px 10px; font-size: 12.5px; }
+  .chart { position: relative; touch-action: pan-y; }
+  .chart svg { width: 100%; height: 220px; display: block; }
+  .tip { position: absolute; top: 4px; pointer-events: none; background: var(--ink); color: #fff; border-radius: 8px; padding: 7px 9px; font-size: 12px; white-space: nowrap; transform: translateX(-50%); opacity: 0; transition: opacity .12s; z-index: 1; }
+  .tip.on { opacity: 1; }
+  .tip b { font-variant-numeric: tabular-nums; }
+  .legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 12px; color: var(--ink-2); margin-top: 6px; }
+  .legend i { display: inline-block; width: 16px; height: 0; border-top: 3px solid; vertical-align: middle; margin-right: 5px; }
+  table.cmp { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  .cmp th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--ink-3); font-weight: 500; padding: 0 6px 8px 0; }
+  .cmp td { padding: 10px 6px 10px 0; border-top: 1px solid var(--line); vertical-align: top; }
+  .cmp tr.best td { background: #fbffe9; }
+  .cmp .st { font-weight: 600; }
+  .cmp .pf { font-family: var(--fd); font-weight: 600; font-size: 17px; white-space: nowrap; }
+  .cmp .sub { display: block; font-size: 11.5px; color: var(--ink-3); font-weight: 400; font-family: var(--f); white-space: normal; }
+  .cmp .btn { height: 36px; font-size: 13px; padding: 0 12px; white-space: nowrap; }
+  .best-pill { display: inline-block; font-size: 10px; font-weight: 600; text-transform: uppercase; background: var(--lime); border-radius: 5px; padding: 2px 5px; margin-left: 4px; vertical-align: 2px; }
+  .cuotas { font-size: 12.5px; color: var(--ink-2); background: var(--soft); border-radius: 10px; padding: 10px; margin-top: 10px; }
+  .cuotas label { display: inline-flex; align-items: center; gap: 6px; }
+  .cuotas input { width: 64px; height: 30px; border-radius: 8px; border: 1.5px solid var(--line); padding: 0 6px; text-align: right; }
+  .fine { font-size: 11.5px; color: var(--ink-3); margin: 8px 0 0; }
+  .wk-tip { font-size: 12.5px; background: #fbffe9; color: var(--ink); border: 1px solid #e3f29b; border-radius: 8px; padding: 6px 8px; line-height: 1.3; }
+  .wk-tip b { font-variant-numeric: tabular-nums; }
+  .week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; align-items: stretch; }
+  .wd { border: 1.5px solid var(--line); border-radius: 10px; padding: 8px 4px; text-align: center; background: #fff; display: flex; flex-direction: column; gap: 4px; min-height: 118px; justify-content: flex-end; }
+  .wd .bar { background: var(--soft); border-radius: 6px; width: 70%; margin: 0 auto; min-height: 6px; }
+  .wd.best { border-color: var(--ink); background: #fbffe9; }
+  .wd.best .bar { background: var(--lime); box-shadow: inset 0 0 0 1px var(--ink); }
+  .wd.today { box-shadow: inset 0 -3px 0 var(--ink); }
+  .wd .short { display: none; }
+  .wd small { font-size: 11px; color: var(--ink-3); text-transform: uppercase; letter-spacing: .04em; }
+  .wd strong { font-size: 12.5px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .wd em { font-style: normal; font-size: 10.5px; color: #126b37; line-height: 1.2; min-height: 2.4em; overflow: hidden; }
+  @media (max-width: 520px) { .week { gap: 4px; } .wd strong { font-size: 10.5px; letter-spacing: -.02em; } .wd .full { display: none; } .wd .short { display: inline; } .wd em { font-size: 9px; } .wd { padding: 6px 1px; } }
+  .wk-cta { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 10px; }
+  .wk-cta .btn { flex: none; padding: 0 14px; }
+  .bell-h { background: transparent; border: 1.5px solid #3a3a3a; color: #fff; border-radius: 999px; height: 40px; padding: 0 12px; display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; flex: none; }
+  .bell-h b { background: var(--lime); color: var(--ink); border-radius: 999px; min-width: 20px; height: 20px; display: inline-grid; place-items: center; font-size: 11.5px; padding: 0 5px; }
+  .bell-h .t { display: none; }
+  @media (min-width: 720px) { .bell-h .t { display: inline; } }
+  .btn.bell { flex: none; width: 40px; background: var(--lime); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+  .btn.bell.on { background: var(--ink); color: var(--lime); }
+  @media (max-width: 520px) { .btn.ghost.hist { display: none; } }
+  .notify { display: flex; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: wrap; background: var(--ink); color: #fff; border-radius: 12px; padding: 12px 14px; margin-bottom: 12px; }
+  .notify p { margin: 0; font-size: 13.5px; color: #d6d6d6; }
+  .notify p b { color: #fff; display: block; font-size: 15px; }
+  .notify .btn { flex: none; width: auto; padding: 0 16px; background: var(--lime); color: var(--ink); }
+  .sheet.sm { max-width: 520px; }
+  .amf { padding: 16px; display: grid; gap: 12px; }
+  .am-prod { display: flex; gap: 10px; align-items: center; background: #fff; border-radius: 12px; padding: 8px; box-shadow: var(--sh); }
+  .am-prod img { width: 56px; height: 56px; object-fit: contain; flex: none; }
+  .am-prod b { font-size: 14px; display: block; line-height: 1.25; }
+  .am-prod span { font-size: 13px; color: var(--ink-2); }
+  .amf fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 6px; }
+  .amf legend, .amf .lbl { font-size: 13px; font-weight: 600; margin-bottom: 4px; padding: 0; }
+  .opt { display: flex; align-items: center; gap: 8px; background: #fff; border: 1.5px solid var(--line); border-radius: 10px; padding: 9px 10px; font-size: 14px; flex-wrap: wrap; }
+  .opt:has(input:checked) { border-color: var(--ink); }
+  .opt input[type=radio] { accent-color: var(--ink); width: 18px; height: 18px; margin: 0; }
+  .opt input[type=number] { width: 120px; height: 34px; border-radius: 8px; border: 1.5px solid var(--line); padding: 0 8px; font-size: 16px; }
+  .fld { display: grid; gap: 4px; }
+  .fld input, .fld select { height: 44px; border-radius: 10px; border: 1.5px solid var(--line); background: #fff; padding: 0 12px; font-size: 16px; width: 100%; }
+  .fld input:focus, .fld select:focus { border-color: var(--ink); outline: none; box-shadow: 0 0 0 3px rgba(13,13,13,.12); }
+  .fld small { font-size: 12px; color: var(--ink-3); }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  @media (min-width: 480px) { .two { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .chk { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; color: var(--ink-2); line-height: 1.4; }
+  .chk input { width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--ink); flex: none; }
+  .chk a { color: var(--ink); }
+  .who { font-size: 13.5px; background: var(--soft); border-radius: 10px; padding: 10px 12px; display: flex; justify-content: space-between; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .who button { all: unset; cursor: pointer; text-decoration: underline; font-size: 13px; }
+  .err { color: #b42318; font-size: 13px; margin: 0; min-height: 1em; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+  .amf .btn.go { height: 48px; font-size: 15px; }
+  .done { padding: 28px 18px; text-align: center; }
+  .done .ico { width: 56px; height: 56px; border-radius: 50%; background: var(--lime); display: grid; place-items: center; margin: 0 auto 10px; box-shadow: inset 0 0 0 2px var(--ink); font-size: 26px; }
+  .done h3 { margin: 0 0 6px; font-size: 18px; }
+  .done p { margin: 0 0 14px; color: var(--ink-2); font-size: 14px; }
+  .mylist { list-style: none; margin: 0; padding: 0 16px 16px; }
+  .mylist li { display: flex; gap: 10px; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 13.5px; }
+  .mylist li span { min-width: 0; }
+  .mylist li small { display: block; color: var(--ink-3); }
+  .mylist button { border: 1.5px solid var(--line); background: #fff; border-radius: 8px; padding: 5px 10px; font-size: 12.5px; flex: none; }
+  .alert-bar { background: var(--lime); color: var(--ink); border-bottom: 1.5px solid var(--ink); font-size: 14px; }
+  .alert-bar .wrap { display: flex; gap: 10px; align-items: center; padding-top: 10px; padding-bottom: 10px; flex-wrap: wrap; }
+  .alert-bar button { border: 0; background: var(--ink); color: #fff; border-radius: 8px; padding: 6px 10px; font-weight: 600; font-size: 13px; }
+  .alert-bar .x2 { background: transparent; color: var(--ink); margin-left: auto; }
+  footer { border-top: 1px solid var(--line); padding: 22px 0 40px; font-size: 12.5px; color: var(--ink-3); }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+.cupon{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;padding:7px 10px;border:1.5px dashed var(--ink,#0d0d0d);border-radius:10px;font-size:13px}
+.cupon b{letter-spacing:.04em}
+.cupon-copy{all:unset;cursor:pointer;font-weight:700;font-size:12px;padding:4px 10px;border-radius:999px;background:var(--ink,#0d0d0d);color:#fff;white-space:nowrap}
+.cupon-copy:focus-visible{outline:2px solid #d7ff3a;outline-offset:2px}
+.am-bancos{border:0;padding:0;margin:4px 0 0}
+.am-bancos legend{font-weight:700;font-size:14px;margin-bottom:4px;padding:0}
+.am-bancos .chips{display:flex;flex-wrap:wrap;gap:6px}
+.am-bancos .chip{font-size:13px;padding:6px 12px;min-height:36px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="logo">Radar<b>Flash</b></div>
+    <label class="search"><span class="sr">Buscar</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Buscá un modelo: Air Max, Campus, Pegasus…" autocomplete="off" />
+    </label>
+    <span class="live"><span class="dot"></span><span id="upd">Actualizando…</span></span>
+    <button type="button" class="bell-h" id="myAlerts" aria-label="Mis alertas">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 20a1.9 1.9 0 0 0 3.4 0"/></svg>
+      <span class="t">Mis alertas</span><b id="myCount">0</b></button>
+  </div>
+</header>
+<div class="alert-bar" id="alertBar" hidden><div class="wrap" id="alertBarIn"></div></div>
+
+<section class="wrap intro">
+  <h1>El precio <em>real</em> de tus zapatillas</h1>
+  <p>Comparamos las liquidaciones de las tiendas deportivas del país, te mostramos si el descuento es de verdad y cuánto te sale con tu banco.</p>
+  <div class="notify" style="margin-top:14px"><p><b>Avisos de ofertas y de promos de tu banco</b>Elegí tu banco, marca y talle: te avisamos por email y WhatsApp el día que tu banco tenga promo o aparezca una oferta para vos. Gratis.</p><button type="button" class="btn" id="ctaGeneral">Quiero avisos</button></div>
+  <div class="pay" aria-labelledby="payT">
+    <div class="pay-h"><strong id="payT">¿Con qué pagás?</strong><span>Elegí tus bancos o billeteras y calculamos tu precio final</span></div>
+    <div class="chips" id="payChips" role="group" aria-label="Medios de pago"></div>
+    <div class="demo-note" id="demoNote" hidden></div>
+  </div>
+</section>
+
+<div class="bar">
+  <div class="wrap">
+    <div class="chips" id="catChips" role="group" aria-label="Categoría"></div>
+    <div class="bar-row">
+      <select id="fStore" aria-label="Tienda"><option value="">Todas las tiendas</option></select>
+      <select id="fOff" aria-label="Descuento mínimo">
+        <option value="30">30%+ OFF</option><option value="40">40%+ OFF</option><option value="50">50%+ OFF</option><option value="60">60%+ OFF</option>
+      </select>
+      <select id="fSort" aria-label="Ordenar">
+        <option value="ahorro">Mayor ahorro</option>
+        <option value="final">Menor precio final</option>
+        <option value="senal">Mejor momento</option>
+        <option value="off">Mayor % OFF</option>
+      </select>
+      <span class="count num" id="count"></span>
+    </div>
+    <div class="chips" role="group" aria-label="Filtros rápidos">
+      <button type="button" class="chip lime" id="fMin" aria-pressed="false">✓ Solo precios mínimos</button>
+      <button type="button" class="chip" id="fMulti" aria-pressed="false">En 2+ tiendas</button>
+      <button type="button" class="chip" id="fBank" aria-pressed="false">Con promo de mi banco</button>
+      <button type="button" class="chip" id="fWeek" aria-pressed="false">Más barato otro día</button>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="grid" id="grid" aria-live="polite">
+    <div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Precios relevados automáticamente de las tiendas oficiales; pueden cambiar entre una revisión y otra. La compra se hace en la tienda: algunos enlaces son de afiliado y nos pagan una comisión, sin costo extra para vos. Los destacados pagos se marcan como «Patrocinado». Las promociones bancarias están sujetas a las condiciones, topes y vigencia de cada entidad. Esto no es asesoramiento financiero.</p>
+  </div>
+</footer>
+
+<div class="ov" id="ov" aria-hidden="true">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="dTitle">
+    <div class="sh-head">
+      <h2 id="dTitle"></h2>
+      <button type="button" class="x" id="dClose" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+    </div>
+    <div class="sh-body" id="dBody"></div>
+  </div>
+</div>
+
+<div class="ov" id="am" aria-hidden="true">
+  <div class="sheet sm" role="dialog" aria-modal="true" aria-labelledby="amTitle">
+    <div class="sh-head">
+      <h2 id="amTitle">Avisame cuando baje</h2>
+      <button type="button" class="x" id="amClose" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+    </div>
+    <form class="amf" id="amForm" novalidate>
+      <div class="am-prod" id="amProd"></div>
+      <div class="two" id="amPref" hidden>
+        <div class="fld"><label class="lbl" for="amMarca">Marca</label><select id="amMarca"></select></div>
+        <div class="fld"><label class="lbl" for="amCat">Qué buscás</label><select id="amCat"></select></div>
+        <div class="fld"><label class="lbl" for="amTalleG">Tu talle (opcional)</label><input id="amTalleG" type="text" inputmode="decimal" placeholder="Ej.: 42 o M"></div>
+        <div class="fld"><label class="lbl" for="amOffG">Descuento mínimo</label><select id="amOffG"><option value="30">30% o más</option><option value="40" selected>40% o más</option><option value="50">50% o más</option></select></div>
+      </div>
+      <fieldset id="amTipos">
+        <legend>¿Cuándo te avisamos?</legend>
+        <label class="opt"><input type="radio" name="amTipo" value="baja" checked> Cuando baje de precio</label>
+        <label class="opt"><input type="radio" name="amTipo" value="objetivo"> Cuando cueste menos de $ <input type="number" id="amObj" inputmode="numeric" min="1000" step="1000" aria-label="Precio objetivo"></label>
+        <label class="opt" id="amDiaOpt" hidden><input type="radio" name="amTipo" value="dia_banco"> <span id="amDiaTxt"></span></label>
+      </fieldset>
+      <div class="fld" id="amTalleFld"><label class="lbl" for="amTalle">Tu talle (opcional: te avisamos solo si hay)</label><select id="amTalle"></select></div>
+      <fieldset class="am-bancos" id="amBancos">
+        <legend>¿Con qué bancos o billeteras pagás?</legend>
+        <p class="fine" style="margin:0 0 8px">Elegí todos los que tengas: así calculamos tu precio final y te avisamos los días que tengan promo.</p>
+        <div class="chips" id="amBankChips" role="group" aria-label="Tus bancos y billeteras"></div>
+        <label class="chk" style="margin-top:10px"><input type="checkbox" id="amAvBanco" checked><span>Avisame por email y WhatsApp los días que mi banco tenga promos en las tiendas de RadarFlash</span></label>
+      </fieldset>
+      <div class="who" id="amWho" hidden><span id="amWhoTxt"></span><button type="button" id="amChange">Cambiar datos</button></div>
+      <div id="amData">
+        <div class="two">
+          <div class="fld"><label class="lbl" for="amEmail">Email</label><input id="amEmail" type="email" autocomplete="email" placeholder="tu@email.com" required></div>
+          <div class="fld"><label class="lbl" for="amTel">WhatsApp</label><input id="amTel" type="tel" autocomplete="tel-national" inputmode="tel" placeholder="341 555 1234" required><small>Código de área sin 0 y número sin 15</small></div>
+        </div>
+        <input class="hp" id="amHp" type="text" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div style="display:grid;gap:10px;margin-top:12px">
+          <label class="chk"><input type="checkbox" id="amOk"><span>Acepto que RadarFlash guarde mi email y mi WhatsApp para avisarme de los productos que sigo, según la <a id="amPriv" href="privacidad.html" target="_blank" rel="noopener">política de privacidad</a>. Me puedo dar de baja cuando quiera.</span></label>
+          <label class="chk"><input type="checkbox" id="amMkt"><span>Opcional: también quiero recibir ofertas personalizadas de comercios aliados, enviadas por RadarFlash. Mis datos no se comparten con los comercios.</span></label>
+        </div>
+      </div>
+      <p class="err" id="amErr" role="alert"></p>
+      <button type="submit" class="btn go" id="amSend">Activar alerta</button>
+      <p class="fine" style="margin:0">Te llega un aviso por email y WhatsApp el día que se cumpla. La primera vez te pedimos confirmar el email.</p>
+    </form>
+    <div class="done" id="amDone" hidden></div>
+    <ul class="mylist" id="amList" hidden></ul>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ============================================================
+     CONFIGURACIÓN
+     ============================================================ */
+  var CONFIG = {
+    DATA_URL: 'comparador.json',          // lo genera armar_comparador.py
+    PROMOS_URL: 'promos_bancarias.json',  // lo cargás a mano con las promos vigentes
+    AD_EVERY: 8,                          // un espacio publicitario cada N tarjetas (0 = sin anuncios)
+    TASA_MENSUAL: 2.5,                    // % mensual para estimar el valor actual de las cuotas (editable por el usuario)
+    TRACK_URL: '',                        // endpoint propio para registrar clics (la URL de tu Apps Script). Vacío = solo GA4/dataLayer
+    GA4_ID: '',                           // tu ID de Google Analytics 4, ej. 'G-XXXXXXX'. Vacío = sin GA4
+    UTM: { source: 'radarflash', medium: 'comparador', campaign: 'ofertas' },
+    CANAL_URL: '',
+    // Backend de alertas (Google Apps Script, ver alertas_backend.gs). Vacío = modo demostración
+    ALERTAS_URL: '',
+    TELEFONO_OBLIGATORIO: true,
+    PRIVACIDAD_URL: 'privacidad.html',                        // link a tu canal de WhatsApp o Telegram de avisos (vacío = no se muestra)
+    // Plantillas de afiliado por tienda: {url} = link del producto codificado. null = link directo + UTM
+    AFILIADOS: {
+      'Moov': null, 'Dash Deportes': null, 'Nike AR': null, 'Puma AR': null, 'Adidas AR': null, 'Cero 26': null,
+      'Stock Center': null
+      // Ejemplo: 'Stock Center': 'https://LINK-DE-INDOLEADS?url={url}'
+    },
+    // Las tiendas oficiales de Mercado Libre usan todas el mismo programa (Mercado Libre Afiliados)
+    AFILIADO_MERCADOLIBRE: null   // ej.: 'https://TU-LINK-DE-AFILIADO-ML?url={url}'
+  };
+
+  var ARS = new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'ARS', maximumFractionDigits: 0 });
+  function money(n) { return ARS.format(Math.round(n || 0)).replace(/ /g, ' '); }
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function norm(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+  function store(k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem(k) || 'null'); localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } }
+
+  /* ============================================================
+     MEDICIÓN: todo evento va a window.dataLayer (Google Tag Manager / GA4)
+     y, si configurás TRACK_URL, a tu propio endpoint.
+     ============================================================ */
+  window.dataLayer = window.dataLayer || [];
+  function track(event, data) {
+    var payload = Object.assign({ event: event, ts: Date.now(), path: location.pathname }, data || {});
+    window.dataLayer.push(payload);
+    if (CONFIG.TRACK_URL && navigator.sendBeacon) {
+      try { navigator.sendBeacon(CONFIG.TRACK_URL, new Blob([JSON.stringify(Object.assign({ accion: 'evento' }, payload))], { type: 'text/plain' })); } catch (e) {}
+    }
+  }
+
+  /* GA4: se carga solo si pusiste CONFIG.GA4_ID */
+  if (CONFIG.GA4_ID) {
+    window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+    var g = document.createElement('script'); g.async = true;
+    g.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(CONFIG.GA4_ID);
+    document.head.appendChild(g);
+    window.gtag('js', new Date()); window.gtag('config', CONFIG.GA4_ID, { anonymize_ip: true });
+  }
+
+  /**
+   * Clic saliente: GA4 (evento click_out) + dataLayer + log propio (sendBeacon a TRACK_URL).
+   * No usa datos personales: sirve para mostrarle a las marcas cuántos clics les mandás.
+   */
+  function trackOutbound(a) {
+    var pid = a.getAttribute('data-out'), p = S.byId[pid] || {}, tienda = a.getAttribute('data-store');
+    var of = (p.ofertas || []).filter(function (o) { return o.tienda === tienda; })[0] || {};
+    var c = of.precio ? calcular(of) : {};
+    var w = p._week && p._week.mejor;
+    var ev = {
+      store: tienda, brand: p.marca || '', category: p.categoria || '', product_id: pid, product_name: (p.nombre || '').slice(0, 90),
+      price: of.precio || +a.getAttribute('data-price') || 0, list_price: of.lista || 0, off: of.off || 0,
+      final_price: c.final || of.precio || 0,
+      has_bank_promo: !!(c.ahorro), bank: c.ahorro ? c.ahorro.promo.entidad : '',
+      promo_day: (w && w.calc && w.calc.ahorro) ? DIAS_L[(w.fecha instanceof Date ? w.fecha : new Date(String(w.fecha).slice(0, 10) + 'T12:00:00')).getDay()] : (c.ahorro ? DIAS_L[new Date().getDay()] : ''),
+      has_coupon: !!cuponDe(tienda), is_sponsored: !!p.patrocinado,
+      position: a.getAttribute('data-pos'), user_banks: S.medios.join('|'),
+      destination_url: a.href
+    };
+    if (window.gtag) { try { window.gtag('event', 'click_out', Object.assign({ transport_type: 'beacon' }, ev)); } catch (e) {} }
+    track('click_out', ev);   // dataLayer + TRACK_URL
+  }
+
+  /* ============================================================
+     ESTADO
+     ============================================================ */
+  var S = {
+    all: [], byId: {}, promos: [], demo: false,
+    cat: 'Todo', medios: store('rf_medios') || [],
+    minOnly: false, multi: false, bankOnly: false, weekOnly: false, range: 60, openId: null
+  };
+  var SIGNAL = {
+    minimo:          { tag: 'Precio mínimo', title: 'Es el precio más bajo de los últimos 60 días', rank: 0 },
+    precio_justo:    { tag: 'Precio justo', title: 'Está por debajo del promedio de los últimos 60 días', rank: 1 },
+    estable:         { tag: '', title: 'El precio no cambió en los últimos 60 días', rank: 2 },
+    sin_datos:       { tag: '', title: 'Lo seguimos hace pocos días: todavía no hay historial suficiente', rank: 3 },
+    caro:            { tag: '', title: 'Está por encima del promedio de los últimos 60 días: si podés, esperá', rank: 4 },
+    suba_artificial: { tag: 'Ojo: lista inflada', title: 'El precio de lista subió hace poco: el % OFF puede estar exagerado', rank: 5 }
+  };
+  var COLORS = ['#0d0d0d', '#2a78d6', '#eb6834'];
+  window.PH = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect width="200" height="200" fill="#f4f3ef"/><path d="M38 124c24 0 40-24 56-24s20 12 44 16c8 1.6 12 6.4 12 11.2v4.8H38z" fill="#c9c7bf"/></svg>');
+  var DASH = ['', '6 4', '2 3'];
+
+  /* ============================================================
+     PROMOS BANCARIAS
+     Una promo aplica si: está vigente hoy, el día de la semana coincide,
+     la tienda está adherida y (si el usuario eligió medios) es de su entidad.
+     ============================================================ */
+  function isoDe(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  function hoyISO() { return isoDe(new Date()); }
+  function enDias(k) { var d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + k); return d; }
+  var DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+  var DIAS_C = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
+  var DIAS_L = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+  // fecha (Date) opcional: sin fecha = hoy
+  function promoAplica(pr, tienda, fecha) {
+    fecha = fecha || new Date();
+    var h = isoDe(fecha), dia = fecha.getDay();
+    if (pr.desde && h < pr.desde) return false;
+    if (pr.hasta && h > pr.hasta) return false;
+    if (pr.dias && pr.dias.length && pr.dias.indexOf(dia) === -1) return false;
+    if (pr.tiendas && pr.tiendas.indexOf('*') === -1 && pr.tiendas.indexOf(tienda) === -1) return false;
+    return !S.medios.length || S.medios.indexOf(pr.entidad) !== -1;
+  }
+  // Devuelve el mejor ahorro y la mejor opción de cuotas para una oferta
+  function calcular(of, fecha) {
+    var res = { precio: of.precio, final: of.precio, ahorro: null, cuotas: null };
+    S.promos.forEach(function (pr) {
+      if (!promoAplica(pr, of.tienda, fecha)) return;
+      if (pr.tipo === 'descuento' || pr.tipo === 'reintegro') {
+        var b = of.precio * (pr.porcentaje || 0) / 100;
+        if (pr.tope) b = Math.min(b, pr.tope);
+        if (!res.ahorro || b > res.ahorro.monto) res.ahorro = { promo: pr, monto: Math.round(b) };
+      } else if (pr.tipo === 'cuotas' && pr.cuotas > 1) {
+        if (!res.cuotas || pr.cuotas > res.cuotas.n) res.cuotas = { promo: pr, n: pr.cuotas, cuota: Math.round(of.precio / pr.cuotas) };
+      }
+    });
+    if (res.ahorro) res.final = of.precio - res.ahorro.monto;
+    return res;
+  }
+  /* Precio final de los próximos 7 días (hoy incluido) con las promos de cada día.
+     Ojo: asume que el precio de la tienda se mantiene; lo que cambia es la promo. */
+  function semana(p) {
+    var out = [];
+    for (var k = 0; k < 7; k++) {
+      var f = enDias(k), b = null;
+      p.ofertas.forEach(function (o) { var c = calcular(o, f); if (!b || c.final < b.calc.final) b = { of: o, calc: c }; });
+      out.push({ k: k, fecha: f, of: b.of, calc: b.calc });
+    }
+    var hoy = out[0].calc.final, min = out.reduce(function (m, d) { return d.calc.final < m.calc.final ? d : m; }, out[0]);
+    return { dias: out, hoy: hoy, mejor: min, ahorro: hoy - min.calc.final };
+  }
+  // Lista corta de las entidades con promo en esa tienda esta semana (ej.: "Galicia (vie 20%), Naranja X (lun 20%)")
+  function bancosDeTienda(tienda) {
+    var h = hoyISO(), vistos = {};
+    S.promos.forEach(function (p) {
+      if (p.hasta && h > p.hasta) return;
+      if (p.tiendas && p.tiendas.indexOf('*') === -1 && p.tiendas.indexOf(tienda) === -1) return;
+      var dias = p.dias && p.dias.length ? p.dias.map(function (d) { return DIAS_C[d].toLowerCase(); }).join('/') : 'todos los días';
+      var ben = p.porcentaje ? p.porcentaje + '%' : (p.cuotas ? p.cuotas + ' cuotas' : '');
+      var k = p.entidad + ' (' + dias + ' ' + ben + ')';
+      vistos[k] = 1;
+    });
+    return Object.keys(vistos).slice(0, 5).map(esc).join(', ');
+  }
+  function diaTexto(k, f) { return k === 0 ? 'hoy' : k === 1 ? 'mañana' : 'el ' + DIAS[f.getDay()]; }
+
+  // Valor HOY de pagar en N cuotas fijas, descontando con una tasa mensual (estimación)
+  function valorActualCuotas(precio, n, tasaPct) {
+    var i = tasaPct / 100, c = precio / n, v = 0;
+    for (var k = 1; k <= n; k++) v += c / Math.pow(1 + i, k);
+    return Math.round(v);
+  }
+  function promoTexto(a) {
+    var pr = a.promo;
+    return (pr.tipo === 'reintegro' ? 'Reintegro ' : '') + pr.porcentaje + '% con ' + esc(pr.entidad) +
+      (pr.tope ? ' (tope ' + money(pr.tope) + ')' : '');
+  }
+
+  /* ============================================================
+     PREPARACIÓN DE DATOS
+     ============================================================ */
+  function prepare(p) {
+    p.ofertas = (p.ofertas || []).filter(function (o) { return o.precio > 0; });
+    p.n = norm(p.nombre + ' ' + p.marca + ' ' + p.categoria);
+    p.stats = p.stats || {};
+    p.senal = p.stats.senal || 'sin_datos';
+    return p;
+  }
+  function best(p) {
+    // Mejor oferta según TU precio final (con tus promos), no según el precio de lista
+    var b = null;
+    p.ofertas.forEach(function (o) {
+      var c = calcular(o);
+      if (!b || c.final < b.calc.final) b = { of: o, calc: c };
+    });
+    return b;
+  }
+  /* ============================================================
+     LINKS SALIENTES: afiliado > tracking_params > link directo, siempre con UTM
+     Datos comerciales por tienda: tiendas_comercial.csv → comparador.json → S.meta
+     ============================================================ */
+  function metaTienda(tienda) {
+    var m = Object.assign({}, (S.meta || {})[tienda] || {});
+    if (CONFIG.AFILIADOS[tienda]) m.tracking_template = CONFIG.AFILIADOS[tienda];            // CONFIG manda sobre el CSV
+    if (!m.tracking_template && / \(Mercado Libre\)$/.test(tienda) && CONFIG.AFILIADO_MERCADOLIBRE) m.tracking_template = CONFIG.AFILIADO_MERCADOLIBRE;
+    return m;
+  }
+  function vigente(hasta) { return !hasta || hoyISO() <= hasta; }
+  function slug(t) { return norm(t).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60); }
+
+  // Agrega parámetros sin pisar los que ya tiene la URL (ni los del afiliado) y respetando el #
+  function addParams(url, params) {
+    try {
+      var u = new URL(url);
+      Object.keys(params).forEach(function (k) {
+        if (params[k] !== '' && params[k] != null && !u.searchParams.has(k)) u.searchParams.set(k, params[k]);
+      });
+      return u.toString();
+    } catch (e) {   // URL rara: armado manual
+      var hash = '', i = url.indexOf('#');
+      if (i > -1) { hash = url.slice(i); url = url.slice(0, i); }
+      var q = Object.keys(params).filter(function (k) { return params[k] !== '' && params[k] != null && url.indexOf(k + '=') === -1; })
+        .map(function (k) { return encodeURIComponent(k) + '=' + encodeURIComponent(params[k]); }).join('&');
+      return q ? url + (url.indexOf('?') === -1 ? '?' : (/[?&]$/.test(url) ? '' : '&')) + q + hash : url + hash;
+    }
+  }
+  function paramsDeTexto(t) {   // 'aff=123&sub=rf' → {aff:'123', sub:'rf'}
+    var o = {};
+    String(t || '').replace(/^[?&]/, '').split('&').forEach(function (kv) {
+      if (!kv) return; var i = kv.indexOf('=');
+      o[decodeURIComponent(i < 0 ? kv : kv.slice(0, i))] = i < 0 ? '' : decodeURIComponent(kv.slice(i + 1));
+    });
+    return o;
+  }
+
+  /**
+   * buildOutboundUrl(oferta, ctx) → URL final del botón "Ir a la tienda".
+   *  1) Las UTM van SIEMPRE en el link de la tienda (destino), no en el del afiliado.
+   *  2) Si la tienda tiene tracking_template (red de afiliados) se envuelve el destino:
+   *       {url} = destino codificado · {url_raw} = destino sin codificar · {sub} = id de clic para conciliar
+   *  3) Si no, y tiene tracking_params (ej. ?ref=radarflash de un convenio directo), se agregan al destino.
+   *  4) Si no hay nada, link directo + UTM.
+   */
+  function buildOutboundUrl(of, ctx) {
+    ctx = ctx || {};
+    var m = metaTienda(of.tienda);
+    var url = String(of.url || m.base_url || '');
+    if (!/^https?:\/\//i.test(url)) return '#';
+    var utm = {
+      utm_source: CONFIG.UTM.source,
+      utm_medium: ctx.patrocinado ? 'patrocinado' : CONFIG.UTM.medium,
+      utm_campaign: m.utm_campaign || CONFIG.UTM.campaign,
+      utm_content: [slug(ctx.id || ''), ctx.pos || ''].filter(Boolean).join('__')
+    };
+    var destino = addParams(url, utm);
+    if (m.tracking_template && /\{url(_raw)?\}/.test(m.tracking_template)) {
+      return m.tracking_template
+        .replace('{url_raw}', destino)
+        .replace('{url}', encodeURIComponent(destino))
+        .replace('{sub}', encodeURIComponent(ctx.clickId || ''));
+    }
+    if (m.tracking_params) destino = addParams(destino, paramsDeTexto(m.tracking_params));
+    return destino;
+  }
+  function cuponDe(tienda) {
+    var m = metaTienda(tienda);
+    return m.coupon_code && vigente(m.coupon_vence) ? { code: m.coupon_code, texto: m.coupon_texto || '', vence: m.coupon_vence || '' } : null;
+  }
+  function cuponHTML(tienda, pid) {
+    var c = cuponDe(tienda);
+    if (!c) return '';
+    return '<div class="cupon"><span>Cupón <b>' + esc(c.code) + '</b>' + (c.texto ? ' · ' + esc(c.texto) : '') + '</span>' +
+      '<button type="button" class="cupon-copy" data-copy="' + esc(c.code) + '" data-store="' + esc(tienda) + '" data-pid="' + esc(pid) + '">Copiar</button></div>';
+  }
+  function linkOut(p, of, pos, clase, texto) {
+    return '<a class="' + clase + '" href="' + esc(buildOutboundUrl(of, { id: p.id, pos: pos, patrocinado: p.patrocinado, clickId: 'rf-' + slug(p.id).slice(0, 40) + '-' + pos })) + '" target="_blank" rel="sponsored noopener"' +
+      ' data-out="' + esc(p.id) + '" data-store="' + esc(of.tienda) + '" data-pos="' + esc(pos) + '" data-price="' + (of.precio || 0) + '">' + texto + '</a>';
+  }
+
+  /* ============================================================
+     RENDER: tarjetas
+     ============================================================ */
+  function sparkMini(p, of) {
+    var h = (p.historial || {})[of.tienda] || [];
+    if (h.length < 3) return '';
+    var v = h.slice(-30).map(function (x) { return x[1]; });
+    var mn = Math.min.apply(null, v), mx = Math.max.apply(null, v);
+    if (mx === mn) return '';
+    var w = 120, hh = 30;
+    var d = v.map(function (y, i) { return (i ? 'L' : 'M') + (i * w / (v.length - 1)).toFixed(1) + ' ' + (3 + (hh - 6) * (1 - (y - mn) / (mx - mn))).toFixed(1); }).join(' ');
+    return '<div class="mini" aria-hidden="true"><svg viewBox="0 0 ' + w + ' ' + hh + '" preserveAspectRatio="none"><path d="' + d + '" fill="none" stroke="' + (p.senal === 'minimo' ? '#178a45' : '#0d0d0d') + '" stroke-width="2" vector-effect="non-scaling-stroke"/></svg></div>';
+  }
+  function cardHTML(p) {
+    var b = p._best, of = b.of, c = b.calc;
+    var sig = SIGNAL[p.senal] || SIGNAL.sin_datos;
+    var others = p.ofertas.length - 1;
+    var bank = c.ahorro
+      ? '<div class="bank">Con ' + esc(c.ahorro.promo.entidad) + ': <b>' + money(c.final) + '</b>' + (c.ahorro.promo.tipo === 'reintegro' ? ' (con reintegro)' : '') + '</div>'
+      : (c.cuotas ? '<div class="bank">' + c.cuotas.n + ' cuotas sin interés de <b>' + money(c.cuotas.cuota) + '</b></div>' : '');
+    var w = p._week;
+    if (w && w.ahorro >= 1000 && w.mejor.calc.ahorro) {
+      bank += '<div class="wk-tip">' + capital(diaTexto(w.mejor.k, w.mejor.fecha)) + ' con ' + esc(w.mejor.calc.ahorro.promo.entidad) +
+        ': <b>' + money(w.mejor.calc.final) + '</b> (te ahorrás ' + money(w.ahorro) + ' más)</div>';
+    }
+    return '<article class="card' + (p.patrocinado ? ' spon' : '') + '" data-id="' + esc(p.id) + '">' +
+      '<button type="button" class="media" data-open="' + esc(p.id) + '" aria-label="Ver comparativa de ' + esc(p.nombre) + '">' +
+        '<img src="' + esc(p.imagen) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src=PH">' +
+        '<span class="tags"><span class="off num">-' + of.off + '%</span>' + (sig.tag ? '<span class="sig ' + p.senal + '" title="' + esc(sig.title) + '">' + sig.tag + '</span>' : '') + '</span>' +
+        (p.patrocinado ? '<span class="spon-tag">Patrocinado</span>' : '') +
+      '</button>' +
+      '<div class="body">' +
+        '<div class="meta">' + esc(p.marca) + ' · ' + esc(p.categoria) + ' · ' + esc(p.genero) + '</div>' +
+        '<h3 class="name">' + esc(p.nombre) + '</h3>' +
+        '<div class="prices"><span class="price num">' + money(of.precio) + '</span>' + (of.lista > of.precio ? '<span class="was num">' + money(of.lista) + '</span>' : '') + '</div>' +
+        '<div class="where">en <b>' + esc(of.tienda) + '</b>' + (others > 0 ? ' · <button type="button" data-open="' + esc(p.id) + '" style="all:unset;cursor:pointer;text-decoration:underline">+' + others + (others === 1 ? ' tienda' : ' tiendas') + '</button>' : '') + '</div>' +
+        bank + cuponHTML(of.tienda, p.id) + sparkMini(p, of) +
+        '<div class="cta">' +
+          linkOut(p, of, 'card', 'btn go', 'Ir a la tienda') +
+          '<button type="button" class="btn bell' + (tieneAlerta(p.id) ? ' on' : '') + '" data-alerta="' + esc(p.id) + '" aria-label="' + (tieneAlerta(p.id) ? 'Ya tenés alerta para ' : 'Avisame cuando baje ') + esc(p.nombre) + '">' + BELL + '</button>' +
+          '<button type="button" class="btn ghost hist" data-open="' + esc(p.id) + '" aria-label="Ver historial y comparativa">' +
+            '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 17l5-5 4 4 8-8"/><path d="M15 8h5v5"/></svg></button>' +
+        '</div>' +
+      '</div></article>';
+  }
+  function capital(t) { return t.charAt(0).toUpperCase() + t.slice(1); }
+  function adHTML(i) {
+    return '<aside class="ad" data-ad-slot="feed-' + i + '" aria-label="Publicidad"><small>Publicidad</small>Espacio para anuncio<br>(AdSense o venta directa)</aside>';
+  }
+
+  function filtered() {
+    var q = norm($('q').value.trim()), st = $('fStore').value, minOff = +$('fOff').value;
+    var out = S.all.filter(function (p) {
+      p._best = best(p);
+      if (!p._best) return false;
+      p._week = semana(p);
+      if (S.cat !== 'Todo' && p.categoria !== S.cat && p.genero !== S.cat) return false;
+      if (q && q.split(/\s+/).some(function (w) { return p.n.indexOf(w) === -1; })) return false;
+      if (st && !p.ofertas.some(function (o) { return o.tienda === st; })) return false;
+      if (!p.ofertas.some(function (o) { return o.off >= minOff; })) return false;
+      if (S.minOnly && p.senal !== 'minimo') return false;
+      if (S.multi && p.ofertas.length < 2) return false;
+      if (S.bankOnly && !p._best.calc.ahorro && !p._best.calc.cuotas) return false;
+      if (S.weekOnly && !(p._week.ahorro >= 1000)) return false;
+      return true;
+    });
+    var sort = $('fSort').value;
+    out.sort(function (a, b) {
+      var A = a._best, B = b._best;
+      if (sort === 'final') return A.calc.final - B.calc.final;
+      if (sort === 'off') return B.of.off - A.of.off;
+      if (sort === 'senal') return (SIGNAL[a.senal].rank - SIGNAL[b.senal].rank) || (B.of.off - A.of.off);
+      return ((B.of.lista - B.calc.final) - (A.of.lista - A.calc.final));
+    });
+    // Patrocinados: como mucho 1 cada 6 tarjetas, siempre etiquetados, nunca tapan los filtros del usuario
+    var spon = out.filter(function (p) { return p.patrocinado; }), org = out.filter(function (p) { return !p.patrocinado; });
+    var mixed = [];
+    org.forEach(function (p, i) { if (i % 6 === 0 && spon.length) mixed.push(spon.shift()); mixed.push(p); });
+    return mixed.concat(spon);
+  }
+  function render() {
+    var list = filtered(), html = [];
+    list.forEach(function (p, i) {
+      html.push(cardHTML(p));
+      if (CONFIG.AD_EVERY && (i + 1) % CONFIG.AD_EVERY === 0 && i < list.length - 1) html.push(adHTML(i));
+    });
+    $('grid').innerHTML = html.join('') || '<div class="empty"><strong>No hay ofertas con esos filtros.</strong><br>Probá bajar el % OFF o sacar algún filtro.</div>';
+    $('count').textContent = list.length + (list.length === 1 ? ' oferta' : ' ofertas');
+  }
+
+  /* ============================================================
+     GRÁFICO DE PRECIOS (SVG propio, sin librerías)
+     Una línea por tienda, mínimo y promedio del período, tooltip con
+     el precio de cada tienda en ese día (mouse y dedo).
+     ============================================================ */
+  function chartData(p, days) {
+    var desde = new Date(); desde.setDate(desde.getDate() - days);
+    var d0 = desde.toISOString().slice(0, 10);
+    var tiendas = p.ofertas.map(function (o) { return o.tienda; }).filter(function (t) { return (p.historial || {})[t]; }).slice(0, 3);
+    var fechas = {};
+    tiendas.forEach(function (t) { p.historial[t].forEach(function (x) { if (x[0] >= d0) fechas[x[0]] = 1; }); });
+    var F = Object.keys(fechas).sort();
+    var series = tiendas.map(function (t) {
+      var map = {}; p.historial[t].forEach(function (x) { map[x[0]] = x[1]; });
+      var last = null, prev = p.historial[t].filter(function (x) { return x[0] < d0; }).pop();
+      if (prev) last = prev[1];
+      return { tienda: t, vals: F.map(function (f) { if (map[f] != null) last = map[f]; return last; }) };
+    });
+    return { F: F, series: series };
+  }
+  function chartSVG(cd, w) {
+    var W = Math.max(300, Math.round(w || 600)), H = 220, L = 58, R = 10, T = 14, B = 26;
+    var all = []; cd.series.forEach(function (s) { s.vals.forEach(function (v) { if (v != null) all.push(v); }); });
+    if (cd.F.length < 2 || !all.length) return null;
+    var mn = Math.min.apply(null, all), mx = Math.max.apply(null, all), avg = all.reduce(function (a, b) { return a + b; }, 0) / all.length;
+    var pad = (mx - mn) * 0.15 || mx * 0.05; var y0 = mn - pad, y1 = mx + pad;
+    function X(i) { return L + i * (W - L - R) / (cd.F.length - 1); }
+    function Y(v) { return T + (H - T - B) * (1 - (v - y0) / (y1 - y0)); }
+    var g = '';
+    [0, 0.5, 1].forEach(function (k) {
+      var v = y0 + (y1 - y0) * k, y = Y(v).toFixed(1);
+      g += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y + '" y2="' + y + '" stroke="#e8e6e0"/>' +
+        '<text x="' + (L - 8) + '" y="' + (+y + 4) + '" text-anchor="end" font-size="11" fill="#898781">' + money(v).replace('$ ', '$') + '</text>';
+    });
+    [0, cd.F.length - 1].forEach(function (i) {
+      var f = cd.F[i].split('-');
+      g += '<text x="' + X(i) + '" y="' + (H - 6) + '" text-anchor="' + (i ? 'end' : 'start') + '" font-size="11" fill="#898781">' + f[2] + '/' + f[1] + '</text>';
+    });
+    g += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(mn) + '" y2="' + Y(mn) + '" stroke="#178a45" stroke-dasharray="4 4"/>' +
+         '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(avg) + '" y2="' + Y(avg) + '" stroke="#b4b2a9" stroke-dasharray="1 4" stroke-linecap="round" stroke-width="2"/>';
+    cd.series.forEach(function (s, k) {
+      var d = '', started = false;
+      s.vals.forEach(function (v, i) {
+        if (v == null) return;
+        d += (started ? ' H' + X(i).toFixed(1) + ' V' + Y(v).toFixed(1) : 'M' + X(i).toFixed(1) + ' ' + Y(v).toFixed(1));
+        started = true;
+      });
+      g += '<path d="' + d + '" fill="none" stroke="' + COLORS[k] + '" stroke-width="2.5" stroke-dasharray="' + DASH[k] + '" stroke-linejoin="round"/>';
+      var li = s.vals.length - 1;
+      if (s.vals[li] != null) g += '<circle cx="' + X(li) + '" cy="' + Y(s.vals[li]) + '" r="4.5" fill="' + (k ? COLORS[k] : '#d7ff3a') + '" stroke="#0d0d0d" stroke-width="1.5"/>';
+    });
+    g += '<line id="cx" x1="0" x2="0" y1="' + T + '" y2="' + (H - B) + '" stroke="#0d0d0d" stroke-width="1" opacity="0"/>';
+    return { svg: '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Evolución del precio: mínimo ' + money(mn) + ', máximo ' + money(mx) + '">' + g + '</svg>',
+             X: X, W: W, L: L, R: R, mn: mn, mx: mx, avg: avg };
+  }
+  function mountChart(p) {
+    var box = $('chartBox'); if (!box) return;
+    var cd = chartData(p, S.range), ch = chartSVG(cd, box.clientWidth);
+    if (!ch) { box.innerHTML = '<p class="fine">Todavía no hay historial suficiente para este producto. Se completa solo con cada revisión.</p>'; return; }
+    box.innerHTML = ch.svg + '<div class="tip" id="tip"></div>';
+    $('cMin').textContent = money(ch.mn); $('cAvg').textContent = money(Math.round(ch.avg / 100) * 100); $('cMax').textContent = money(ch.mx);
+    var svg = box.querySelector('svg'), tip = $('tip'), cx = $('cx');
+    function at(e) {
+      var r = svg.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * ch.W;
+      var i = Math.round((x - ch.L) / (ch.W - ch.L - ch.R) * (cd.F.length - 1));
+      i = Math.max(0, Math.min(cd.F.length - 1, i));
+      var f = cd.F[i].split('-');
+      cx.setAttribute('x1', ch.X(i)); cx.setAttribute('x2', ch.X(i)); cx.setAttribute('opacity', '.4');
+      tip.innerHTML = '<div>' + f[2] + '/' + f[1] + '</div>' + cd.series.map(function (s) { return s.vals[i] != null ? esc(s.tienda) + ': <b>' + money(s.vals[i]) + '</b>' : ''; }).filter(Boolean).join('<br>');
+      var px = ch.X(i) / ch.W * r.width;
+      tip.style.left = Math.max(70, Math.min(r.width - 70, px)) + 'px';
+      tip.classList.add('on');
+    }
+    svg.addEventListener('pointermove', at);
+    svg.addEventListener('pointerdown', at);
+    svg.addEventListener('pointerleave', function () { tip.classList.remove('on'); cx.setAttribute('opacity', '0'); });
+  }
+
+  /* ============================================================
+     DETALLE: veredicto + gráfico + comparativa por tienda + cuotas
+     ============================================================ */
+  function detailHTML(p) {
+    var sig = SIGNAL[p.senal] || SIGNAL.sin_datos;
+    var rows = p.ofertas.map(function (o) { return { of: o, calc: calcular(o) }; })
+      .sort(function (a, b) { return a.calc.final - b.calc.final; });
+    var bestFinal = rows[0].calc.final;
+    var legend = chartData(p, 365).series.map(function (s, k) {
+      return '<span><i style="border-color:' + COLORS[k] + ';border-top-style:' + (k === 0 ? 'solid' : k === 1 ? 'dashed' : 'dotted') + '"></i>' + esc(s.tienda) + '</span>';
+    }).join('') + '<span><i style="border-color:#178a45;border-top-style:dashed"></i>Mínimo</span><span><i style="border-color:#b4b2a9;border-top-style:dotted"></i>Promedio</span>';
+    var cuo = rows.filter(function (r) { return r.calc.cuotas; })[0];
+    return '' +
+      '<div class="panel"><img class="d-img" src="' + esc(p.imagen) + '" alt="' + esc(p.nombre) + '" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src=PH">' +
+        '<p class="fine">' + esc(p.marca) + ' · ' + esc(p.categoria) + ' · ' + esc(p.genero) + (p.patrocinado ? ' · <b style="color:var(--spon)">Patrocinado</b>' : '') + '</p></div>' +
+      '<div style="display:grid;gap:14px;min-width:0">' +
+        '<div class="panel">' +
+          '<div class="verdict ' + p.senal + '"><div><b>' + ({ minimo: '✓ Buen momento para comprar', precio_justo: 'Precio razonable', estable: 'Precio estable', caro: 'Si podés, esperá', suba_artificial: '⚠ Ojo con el % OFF', sin_datos: 'Historial en construcción' }[p.senal]) + '</b>' + esc(sig.title) + '.</div></div>' +
+          (tieneAlerta(p.id)
+            ? '<div class="notify"><p><b>✓ Tenés una alerta activa</b>Te avisamos por email y WhatsApp cuando se cumpla.</p><button type="button" class="btn" data-alerta="' + esc(p.id) + '">Editar</button></div>'
+            : '<div class="notify"><p><b>¿Todavía no?</b>Te avisamos por email y WhatsApp el día que baje.</p><button type="button" class="btn" data-alerta="' + esc(p.id) + '">' + BELL + ' Avisame cuando baje</button></div>') +
+          '<div class="kpis"><div class="kpi"><span>Mínimo</span><strong id="cMin">—</strong></div><div class="kpi"><span>Promedio</span><strong id="cAvg">—</strong></div><div class="kpi"><span>Máximo</span><strong id="cMax">—</strong></div></div>' +
+          '<div class="rng" role="group" aria-label="Período">' + [30, 60, 90].map(function (d) { return '<button type="button" class="chip" data-range="' + d + '" aria-pressed="' + (S.range === d) + '">' + d + ' días</button>'; }).join('') + '</div>' +
+          '<div class="chart" id="chartBox"></div><div class="legend">' + legend + '</div>' +
+        '</div>' +
+        weekHTML(p) +
+        '<div class="panel"><h3>Dónde comprarlo' + (S.medios.length ? ' con tus medios de pago' : '') + '</h3>' +
+          '<table class="cmp"><thead><tr><th>Tienda</th><th>Tu precio</th><th></th></tr></thead><tbody>' +
+          rows.map(function (r, i) {
+            var o = r.of, c = r.calc;
+            var sub = c.ahorro ? promoTexto(c.ahorro) + (c.ahorro.promo.tipo === 'reintegro' ? ' · pagás ' + money(o.precio) + ' y te devuelven ' + money(c.ahorro.monto) : '') : (o.lista > o.precio ? 'Lista ' + money(o.lista) + ' · -' + o.off + '%' : '');
+            if (c.cuotas) sub += (sub ? ' · ' : '') + c.cuotas.n + ' cuotas sin interés de ' + money(c.cuotas.cuota);
+            var bk = bancosDeTienda(o.tienda);
+            if (bk) sub += '<br>Bancos con promo en ' + esc(o.tienda) + ': ' + bk;
+            return '<tr class="' + (c.final === bestFinal ? 'best' : '') + '"><td class="st">' + esc(o.tienda) + (c.final === bestFinal && rows.length > 1 ? '<span class="best-pill">Más barato</span>' : '') +
+              (o.talles && o.talles.length ? '<span class="sub">Talles: ' + o.talles.slice(0, 8).map(esc).join(', ') + (o.talles.length > 8 ? '…' : '') + '</span>' : '') + '</td>' +
+              '<td class="pf num">' + money(c.final) + '<span class="sub">' + sub + '</span></td>' +
+              '<td>' + linkOut(p, o, 'detalle-' + i, 'btn go', 'Ir') + '</td></tr>';
+          }).join('') + '</tbody></table>' +
+          (cuo ? '<div class="cuotas"><label>¿Cuánto valen hoy ' + cuo.calc.cuotas.n + ' cuotas de ' + money(cuo.calc.cuotas.cuota) + '? Inflación mensual estimada <input id="tasa" type="number" min="0" max="20" step="0.1" value="' + CONFIG.TASA_MENSUAL + '">%</label>' +
+            '<div style="margin-top:6px">Equivale a pagar hoy <b id="vac" class="num"></b> en lugar de ' + money(cuo.of.precio) + '. <span class="fine">Es una estimación para comparar con el pago de contado, no una oferta.</span></div></div>' : '') +
+          '<p class="fine">Precios relevados de las tiendas oficiales. Promos bancarias sujetas a condiciones, topes y vigencia de cada entidad; verificalas antes de pagar.</p>' +
+        '</div>' +
+      '</div>';
+  }
+  function weekHTML(p) {
+    var w = semana(p);
+    var max = Math.max.apply(null, w.dias.map(function (d) { return d.calc.final; }));
+    var min = w.mejor.calc.final, span = Math.max(1, max - min);
+    var titulo = w.ahorro >= 1000
+      ? 'Conviene esperar: ' + diaTexto(w.mejor.k, w.mejor.fecha) + ' te sale ' + money(w.ahorro) + ' menos'
+      : 'Esta semana no hay un día más barato que hoy';
+    var alerta = (store('rf_avisos') || []).some(function (a) { return a.id === p.id; });
+    return '<div class="panel"><h3>¿Qué día te conviene comprarlo?' + (S.medios.length ? ' (con tus medios de pago)' : '') + '</h3>' +
+      '<p style="margin:-4px 0 10px;font-size:13.5px"><b>' + esc(titulo) + '</b></p>' +
+      '<div class="week" role="list">' + w.dias.map(function (d) {
+        var h = 30 + Math.round((d.calc.final - min) / span * 50);
+        var promo = d.calc.ahorro ? esc(d.calc.ahorro.promo.entidad) + ' ' + d.calc.ahorro.promo.porcentaje + '%' : '';
+        return '<div class="wd' + (d.calc.final === min && w.ahorro >= 1000 ? ' best' : '') + (d.k === 0 ? ' today' : '') + '" role="listitem" aria-label="' +
+          DIAS[d.fecha.getDay()] + ': ' + money(d.calc.final) + '">' +
+          '<em>' + promo + '</em><div class="bar" style="height:' + h + 'px"></div>' +
+          '<strong><span class="full">' + money(d.calc.final).replace('$ ', '$') + '</span><span class="short">$' + Math.round(d.calc.final / 1000) + 'k</span></strong><small>' + (d.k === 0 ? 'Hoy' : DIAS_C[d.fecha.getDay()]) + '</small></div>';
+      }).join('') + '</div>' +
+      (w.ahorro >= 1000 ? '<div class="wk-cta"><button type="button" class="btn ' + (alerta ? 'ghost' : 'go') + '" data-alerta="' + esc(p.id) + '" data-tipo="dia_banco" data-k="' + w.mejor.k + '" style="width:auto">' +
+        (alerta ? '✓ Te avisamos ese día' : 'Avisame ' + diaTexto(w.mejor.k, w.mejor.fecha)) + '</button>' +
+        (CONFIG.CANAL_URL ? '<a class="btn ghost" style="width:auto;padding:0 12px" href="' + esc(CONFIG.CANAL_URL) + '" target="_blank" rel="noopener">Canal de avisos</a>' : '') + '</div>' : '') +
+      '<p class="fine">Calculado con el precio de hoy en la tienda y las promos vigentes de cada día. Si la tienda cambia el precio, el cálculo cambia. Verificá topes y condiciones del banco antes de pagar.</p></div>';
+  }
+  /* Avisos guardados en este navegador: el día elegido, al entrar, se muestra la barra lima.
+     El envío por WhatsApp/Telegram lo hace avisos_bancarios.py (canal de difusión). */
+  function guardarAviso(id, k) {
+    var p = S.byId[id]; if (!p) return;
+    var w = semana(p), d = w.dias[k];
+    var av = (store('rf_avisos') || []).filter(function (a) { return a.id !== id; });
+    av.push({ id: id, fecha: isoDe(d.fecha), precio: d.calc.final, entidad: d.calc.ahorro ? d.calc.ahorro.promo.entidad : '' });
+    store('rf_avisos', av);
+    track('alerta_dia', { product_id: id, dia: isoDe(d.fecha), entidad: d.calc.ahorro ? d.calc.ahorro.promo.entidad : '' });
+  }
+  function renderAvisos() {
+    var hoy = hoyISO();
+    var av = (store('rf_avisos') || []).filter(function (a) { return a.fecha >= hoy && S.byId[a.id]; });
+    store('rf_avisos', av);
+    var deHoy = av.filter(function (a) { return a.fecha === hoy; });
+    if (!deHoy.length) { $('alertBar').hidden = true; return; }
+    $('alertBarIn').innerHTML = '<span><b>Hoy es el día:</b> ' + deHoy.map(function (a) {
+      return esc(S.byId[a.id].nombre) + (a.entidad ? ' con ' + esc(a.entidad) : '') + ' a ' + money(a.precio);
+    }).join(' · ') + '</span><button type="button" data-open="' + esc(deHoy[0].id) + '">Ver</button><button type="button" class="x2" id="alertClose" aria-label="Cerrar aviso">✕</button>';
+    $('alertBar').hidden = false;
+    $('alertClose').onclick = function () { $('alertBar').hidden = true; };
+  }
+
+  /* ============================================================
+     ALERTAS CON REGISTRO (email + WhatsApp)
+     El navegador guarda: rf_user (datos del usuario y consentimientos)
+     y rf_alertas (lista para "Mis alertas"). El backend guarda todo y
+     manda los avisos automáticos (alertas_backend.gs).
+     ============================================================ */
+  var BELL = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 20a1.9 1.9 0 0 0 3.4 0"/></svg>';
+  var AM = { id: null, k: 0, lastFocus: null, bancos: [] };
+  function misAlertas() { return store('rf_alertas') || []; }
+  function tieneAlerta(id) { return misAlertas().some(function (a) { return a.id === id; }); }
+  function contarAlertas() { $('myCount').textContent = misAlertas().length; }
+  // Teléfono argentino → +549 + área + número (10 dígitos). Devuelve '' si no es válido.
+  function telAR(v) {
+    var d = String(v || '').replace(/\D/g, '');
+    if (d.indexOf('54') === 0 && d.length > 11) d = d.slice(2);
+    if (d.charAt(0) === '9' && d.length === 11) d = d.slice(1);
+    if (d.charAt(0) === '0') d = d.slice(1);
+    if (d.length === 12) {                      // 15 después del código de área (2, 3 o 4 dígitos)
+      for (var a = 2; a <= 4; a++) if (d.substr(a, 2) === '15') { d = d.slice(0, a) + d.slice(a + 2); break; }
+    }
+    return d.length === 10 ? '+549' + d : '';
+  }
+  function emailOk(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(v || '').trim()); }
+
+  /* Bancos y billeteras que el usuario puede elegir al registrarse */
+  var BANCOS_LISTA = ['Galicia', 'Santander', 'BBVA', 'Macro', 'Banco Nación', 'Banco Provincia', 'Banco Ciudad', 'ICBC',
+    'Patagonia', 'Supervielle', 'Credicoop', 'Hipotecario', 'Comafi', 'Banco Santa Fe', 'Banco Entre Ríos', 'Bancor',
+    'Naranja X', 'Mercado Pago', 'MODO', 'Ualá', 'Personal Pay', 'Brubank', 'American Express'];
+  function listaBancos() {
+    var l = BANCOS_LISTA.slice();
+    S.promos.forEach(function (p) { if (!p.ejemplo && l.indexOf(p.entidad) === -1) l.push(p.entidad); });
+    return l;
+  }
+  function renderBancosForm() {
+    $('amBankChips').innerHTML = listaBancos().map(function (b) {
+      return '<button type="button" class="chip" data-ambank="' + esc(b) + '" aria-pressed="' + (AM.bancos.indexOf(b) !== -1) + '">' + esc(b) + '</button>';
+    }).join('');
+  }
+  function prepararBancos() {
+    var u = store('rf_user') || {};
+    AM.bancos = (u.bancos && u.bancos.length ? u.bancos : S.medios).slice();
+    $('amAvBanco').checked = u.aviso_banco !== false;
+    renderBancosForm();
+  }
+  $('amBankChips').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-ambank]'); if (!b) return;
+    var n = b.getAttribute('data-ambank'), i = AM.bancos.indexOf(n);
+    if (i === -1) AM.bancos.push(n); else AM.bancos.splice(i, 1);
+    b.setAttribute('aria-pressed', i === -1);
+    $('amErr').textContent = '';
+  });
+  function guardarBancos(email, tel) {   // recuerda los bancos y los usa también para calcular precios en la web
+    var u = store('rf_user') || {};
+    store('rf_user', Object.assign(u, { email: email, tel: tel, telLocal: $('amTel').value.trim(), consent: true, mkt: $('amMkt').checked,
+      bancos: AM.bancos.slice(), aviso_banco: $('amAvBanco').checked && AM.bancos.length > 0 }));
+    if (AM.bancos.length) { S.medios = AM.bancos.slice(); store('rf_medios', S.medios); renderPay(); }
+  }
+
+  function abrirGeneral() {
+    AM.id = null; AM.lastFocus = document.activeElement;
+    $('amTitle').textContent = 'Avisos de ofertas para vos';
+    $('amProd').hidden = true; $('amTipos').hidden = true; $('amTalleFld').hidden = true; $('amPref').hidden = false;
+    var marcas = [], cats = [];
+    S.all.forEach(function (p) { if (marcas.indexOf(p.marca) === -1 && p.marca !== 'Otras') marcas.push(p.marca); if (cats.indexOf(p.categoria) === -1 && p.categoria !== 'Otros') cats.push(p.categoria); });
+    $('amMarca').innerHTML = '<option value="">Todas las marcas</option>' + marcas.sort().map(function (m) { return '<option>' + esc(m) + '</option>'; }).join('');
+    $('amCat').innerHTML = '<option value="">Todo</option>' + cats.sort().map(function (c) { return '<option>' + esc(c) + '</option>'; }).join('');
+    prepararDatos(); prepararBancos();
+    $('amSend').textContent = 'Quiero los avisos';
+    abrirModal(false);
+    track('alerta_abrir', { tipo: 'general' });
+  }
+  function prepararDatos() {
+    var u = store('rf_user');
+    var conocido = !!(u && u.email && u.consent);
+    $('amWho').hidden = !conocido; $('amData').hidden = conocido;
+    if (u) { $('amEmail').value = u.email || ''; $('amTel').value = u.telLocal || ''; $('amMkt').checked = !!u.mkt; $('amOk').checked = !!u.consent; }
+    if (conocido) $('amWhoTxt').textContent = 'Te avisamos a ' + u.email + (u.tel ? ' y al WhatsApp ' + u.telLocal : '');
+    $('amPriv').href = CONFIG.PRIVACIDAD_URL;
+    return conocido;
+  }
+  function abrirModal(conocido) {
+    $('amErr').textContent = ''; $('amForm').hidden = false; $('amDone').hidden = true; $('amList').hidden = true;
+    $('amSend').disabled = false;
+    $('am').classList.add('open'); $('am').setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    setTimeout(function () { ($('amData').hidden ? $('amSend') : $('amEmail')).focus(); }, 60);
+  }
+  function abrirAlerta(id, tipo, k) {
+    var p = S.byId[id]; if (!p) return;
+    $('amProd').hidden = false; $('amTipos').hidden = false; $('amPref').hidden = true;
+    AM.id = id; AM.k = k || 0; AM.lastFocus = document.activeElement;
+    var b = best(p), w = semana(p), prev = misAlertas().filter(function (a) { return a.id === id; })[0];
+    $('amTitle').textContent = prev ? 'Editar tu alerta' : 'Avisame cuando baje';
+    $('amProd').innerHTML = '<img src="' + esc(p.imagen) + '" alt="" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src=PH"><div><b>' + esc(p.nombre) + '</b><span>Hoy ' + money(b.of.precio) + ' en ' + esc(b.of.tienda) + '</span></div>';
+    $('amObj').value = prev && prev.objetivo ? prev.objetivo : Math.max(1000, Math.round(b.of.precio * 0.9 / 1000) * 1000 - 1);
+    var hayDia = w.ahorro >= 1000 && w.mejor.calc.ahorro;
+    $('amDiaOpt').hidden = !hayDia;
+    if (hayDia) {
+      if (tipo === 'dia_banco') AM.k = w.mejor.k;
+      $('amDiaTxt').textContent = capital(diaTexto(w.mejor.k, w.mejor.fecha)) + ' con ' + w.mejor.calc.ahorro.promo.entidad + ' (' + money(w.mejor.calc.final) + ')';
+    }
+    var t = prev ? prev.tipo : tipo;
+    if (t === 'dia_banco' && !hayDia) t = 'baja';
+    Array.prototype.forEach.call(document.querySelectorAll('input[name=amTipo]'), function (r) { r.checked = r.value === t; });
+    var talles = [];
+    p.ofertas.forEach(function (o) { (o.talles || []).forEach(function (x) { if (talles.indexOf(x) === -1) talles.push(x); }); });
+    $('amTalleFld').hidden = !talles.length;
+    $('amTalle').innerHTML = '<option value="">Cualquier talle</option>' + talles.map(function (x) { return '<option' + (prev && prev.talle === x ? ' selected' : '') + '>' + esc(x) + '</option>'; }).join('');
+    var conocido = prepararDatos(); prepararBancos();
+    $('amSend').textContent = prev ? 'Guardar cambios' : 'Activar alerta';
+    abrirModal(conocido);
+    track('alerta_abrir', { product_id: id, tipo: t, registrado: conocido });
+  }
+  function cerrarAlerta() {
+    $('am').classList.remove('open'); $('am').setAttribute('aria-hidden', 'true');
+    if (!S.openId) document.body.style.overflow = '';
+    if (AM.lastFocus && AM.lastFocus.focus) AM.lastFocus.focus();
+  }
+  $('amClose').addEventListener('click', cerrarAlerta);
+  $('amChange').addEventListener('click', function () { $('amWho').hidden = true; $('amData').hidden = false; $('amEmail').focus(); });
+  ['amEmail', 'amTel', 'amOk', 'amObj'].forEach(function (id) { $(id).addEventListener('input', function () { $('amErr').textContent = ''; }); });
+  $('amObj').addEventListener('focus', function () { document.querySelector('input[name=amTipo][value=objetivo]').checked = true; });
+
+  function enviarAlta(payload) {
+    if (!CONFIG.ALERTAS_URL) return Promise.resolve({ ok: true, demo: true });
+    // text/plain evita el "preflight" de CORS con Google Apps Script
+    return fetch(CONFIG.ALERTAS_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) })
+      .then(function (r) { return r.json(); });
+  }
+  $('amForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var p = AM.id ? S.byId[AM.id] : null;
+    if ($('amHp').value) return;                                   // bot
+    var tipo = !p ? 'general' : ((document.querySelector('input[name=amTipo]:checked') || {}).value || 'baja');
+    var email = $('amEmail').value.trim().toLowerCase(), tel = telAR($('amTel').value), obj = Math.round(+$('amObj').value || 0);
+    var err = '';
+    if (!emailOk(email)) err = 'Revisá el email.';
+    else if (CONFIG.TELEFONO_OBLIGATORIO && !tel) err = 'Revisá el WhatsApp: código de área sin 0 y número sin 15 (ej.: 341 555 1234).';
+    else if ($('amTel').value.trim() && !tel) err = 'Ese WhatsApp no parece válido (ej.: 341 555 1234).';
+    else if (!$('amOk').checked) err = 'Para avisarte necesitamos que aceptes guardar tus datos.';
+    else if (tipo === 'objetivo' && !(obj > 0)) err = 'Poné el precio al que querés que te avisemos.';
+    else if ($('amAvBanco').checked && !AM.bancos.length && !p) err = 'Elegí al menos un banco o billetera para avisarte de sus promos (o destildá esa opción).';
+    if (err) {
+      $('amErr').textContent = err;
+      if ($('amData').hidden) { $('amWho').hidden = true; $('amData').hidden = false; }
+      return;
+    }
+    if (!p) return enviarGeneral(email, tel);
+    var b = best(p), w = semana(p), dia = tipo === 'dia_banco' ? w.mejor : null;
+    var payload = {
+      accion: 'alta', email: email, telefono: tel, consentimiento: true, marketing: $('amMkt').checked,
+      medios: AM.bancos.slice(), aviso_banco: $('amAvBanco').checked && AM.bancos.length > 0,
+      tipo: tipo, objetivo: tipo === 'objetivo' ? obj : null, talle: $('amTalle').value || '',
+      dia: dia ? isoDe(dia.fecha) : '', entidad: dia && dia.calc.ahorro ? dia.calc.ahorro.promo.entidad : '',
+      producto: { id: p.id, nombre: p.nombre, marca: p.marca, tienda: b.of.tienda, url: b.of.url, precio: b.of.precio, imagen: p.imagen },
+      origen: location.href.split('#')[0]
+    };
+    $('amSend').disabled = true; $('amSend').textContent = 'Guardando…';
+    enviarAlta(payload).then(function (res) {
+      if (!res || !res.ok) throw new Error((res && res.error) || 'error');
+      guardarBancos(email, tel);
+      var list = misAlertas().filter(function (a) { return a.id !== p.id; });
+      list.push({ id: p.id, nombre: p.nombre, tipo: tipo, objetivo: payload.objetivo, talle: payload.talle, dia: payload.dia, precio: b.of.precio, alta: hoyISO() });
+      store('rf_alertas', list);
+      if (dia) guardarAviso(p.id, dia.k);
+      contarAlertas(); render();
+      if (S.openId === p.id) { $('dBody').innerHTML = detailHTML(p); mountChart(p); }
+      var que = tipo === 'objetivo' ? 'cuando cueste menos de ' + money(obj) : tipo === 'dia_banco' ? diaTexto(dia.k, dia.fecha) + ' con ' + payload.entidad : 'cuando baje de precio';
+      $('amForm').hidden = true; $('amDone').hidden = false;
+      $('amDone').innerHTML = '<div class="ico" aria-hidden="true">✓</div><h3>¡Listo! Te avisamos ' + esc(que) + '</h3>' +
+        '<p>' + (res.demo ? 'Modo demostración: la alerta quedó guardada solo en este navegador. Falta conectar el backend (ALERTAS_URL).'
+          : (res.requiere_confirmacion ? 'Te mandamos un email a <b>' + esc(email) + '</b>: tocá el enlace para confirmar y activar tus avisos.' : 'Te llega por email' + (tel ? ' y WhatsApp' : '') + '.')) + '</p>' +
+        '<button type="button" class="btn go" style="width:auto;padding:0 18px" id="amOkBtn">Seguir viendo ofertas</button>';
+      $('amOkBtn').onclick = cerrarAlerta; $('amOkBtn').focus();
+      track('alerta_creada', { product_id: p.id, tipo: tipo, con_whatsapp: !!tel, marketing: payload.marketing, demo: !!res.demo });
+    }).catch(function () {
+      $('amSend').disabled = false; $('amSend').textContent = 'Activar alerta';
+      $('amErr').textContent = 'No pudimos guardar la alerta. Probá de nuevo en un rato.';
+    });
+  });
+
+  function enviarGeneral(email, tel) {
+    var pref = { marca: $('amMarca').value, categoria: $('amCat').value, talle: $('amTalleG').value.trim(), off_min: +$('amOffG').value };
+    var payload = { accion: 'alta', email: email, telefono: tel, consentimiento: true, marketing: $('amMkt').checked,
+                    medios: AM.bancos.slice(), aviso_banco: $('amAvBanco').checked && AM.bancos.length > 0,
+                    tipo: 'general', preferencias: pref, origen: location.href.split('#')[0] };
+    $('amSend').disabled = true; $('amSend').textContent = 'Guardando…';
+    enviarAlta(payload).then(function (res) {
+      if (!res || !res.ok) throw new Error('error');
+      guardarBancos(email, tel);
+      var nombre = 'Ofertas ' + (pref.categoria || 'de todo') + (pref.marca ? ' ' + pref.marca : '') + (pref.talle ? ' talle ' + pref.talle : '');
+      var list = misAlertas().filter(function (a) { return a.id !== 'general'; });
+      list.push({ id: 'general', nombre: nombre, tipo: 'general', talle: pref.talle, precio: 0, off: pref.off_min, alta: hoyISO() });
+      store('rf_alertas', list); contarAlertas();
+      $('amForm').hidden = true; $('amDone').hidden = false;
+      $('amDone').innerHTML = '<div class="ico" aria-hidden="true">✓</div><h3>¡Listo! Te mandamos las ofertas con ' + pref.off_min + '% OFF o más' +
+        (payload.aviso_banco ? ' y las promos de ' + esc(AM.bancos.slice(0, 3).join(', ')) + (AM.bancos.length > 3 ? ' y más' : '') : '') + '</h3>' +
+        '<p>' + (res.demo ? 'Modo demostración: falta conectar el backend (ALERTAS_URL).' : (res.requiere_confirmacion ? 'Confirmá tu email con el enlace que te mandamos a <b>' + esc(email) + '</b>.' : 'Te llegan por email' + (tel ? ' y WhatsApp' : '') + ', como mucho una vez por día.')) + '</p>' +
+        '<button type="button" class="btn go" style="width:auto;padding:0 18px" id="amOkBtn">Seguir viendo ofertas</button>';
+      $('amOkBtn').onclick = cerrarAlerta; $('amOkBtn').focus();
+      track('alerta_creada', { tipo: 'general', bancos: AM.bancos.join('|'), aviso_banco: payload.aviso_banco, marca: pref.marca, categoria: pref.categoria, con_whatsapp: !!tel, marketing: payload.marketing, demo: !!res.demo });
+    }).catch(function () {
+      $('amSend').disabled = false; $('amSend').textContent = 'Quiero los avisos';
+      $('amErr').textContent = 'No pudimos guardar tus avisos. Probá de nuevo en un rato.';
+    });
+  }
+  $('ctaGeneral').addEventListener('click', abrirGeneral);
+
+  function verMisAlertas() {
+    var list = misAlertas();
+    AM.lastFocus = document.activeElement;
+    $('amTitle').textContent = 'Mis alertas';
+    $('amForm').hidden = true; $('amDone').hidden = true; $('amList').hidden = false;
+    var u = store('rf_user');
+    $('amList').innerHTML = (list.length ? list.map(function (a) {
+      var que = a.tipo === 'general' ? a.off + '% OFF o más' : a.tipo === 'objetivo' ? 'Menos de ' + money(a.objetivo) : a.tipo === 'dia_banco' ? 'Día con promo (' + a.dia.split('-').reverse().slice(0, 2).join('/') + ')' : 'Cuando baje';
+      return '<li><span><b>' + esc(a.nombre) + '</b><small>' + que + (a.talle ? ' · talle ' + esc(a.talle) : '') + (a.precio ? ' · estaba a ' + money(a.precio) : '') + '</small></span>' +
+        '<button type="button" data-quitar="' + esc(a.id) + '">Quitar</button></li>';
+    }).join('') : '<li><span>Todavía no tenés alertas. Tocá la campana de cualquier producto.</span></li>') +
+      (u && u.email ? '<li><span><small>Avisos a ' + esc(u.email) + (u.telLocal ? ' · WhatsApp ' + esc(u.telLocal) : '') + '. Para darte de baja de todo, usá el enlace al pie de cualquier email nuestro.</small></span></li>' : '');
+    $('am').classList.add('open'); $('am').setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    $('amClose').focus();
+  }
+  function quitarAlerta(id) {
+    var u = store('rf_user');
+    store('rf_alertas', misAlertas().filter(function (a) { return a.id !== id; }));
+    if (CONFIG.ALERTAS_URL && u && u.email) {
+      fetch(CONFIG.ALERTAS_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ accion: 'quitar', email: u.email, producto_id: id }) }).catch(function () {});
+    }
+    track('alerta_quitada', { product_id: id });
+    contarAlertas(); render(); verMisAlertas();
+  }
+  $('myAlerts').addEventListener('click', verMisAlertas);
+
+  function openDetail(id, origin) {
+    var p = S.byId[id]; if (!p) return;
+    S.openId = id;
+    $('dTitle').textContent = p.nombre;
+    $('dBody').innerHTML = detailHTML(p);
+    mountChart(p);
+    var cuo = $('tasa');
+    if (cuo) {
+      var upd = function () {
+        var r = p.ofertas.map(function (o) { return { of: o, calc: calcular(o) }; }).filter(function (r) { return r.calc.cuotas; })[0];
+        $('vac').textContent = money(valorActualCuotas(r.of.precio, r.calc.cuotas.n, Math.max(0, +cuo.value || 0)));
+      };
+      cuo.addEventListener('input', upd); upd();
+    }
+    $('ov').classList.add('open'); $('ov').setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    $('dClose').focus();
+    track('view_item', { product_id: id, marca: p.marca, senal: p.senal, tiendas: p.ofertas.length, origen: origin || 'card', patrocinado: !!p.patrocinado });
+  }
+  function closeDetail() {
+    $('ov').classList.remove('open'); $('ov').setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = ''; S.openId = null;
+  }
+
+  /* ============================================================
+     MEDIOS DE PAGO (chips) y filtros
+     ============================================================ */
+  function renderPay() {
+    var ents = [];
+    S.promos.forEach(function (pr) { if (ents.indexOf(pr.entidad) === -1) ents.push(pr.entidad); });
+    S.medios = S.medios.filter(function (m) { return ents.indexOf(m) !== -1; });
+    $('payChips').innerHTML = '<button type="button" class="chip" data-pay="" aria-pressed="' + !S.medios.length + '">Mostrame todas las promos</button>' +
+      ents.map(function (e) { return '<button type="button" class="chip" data-pay="' + esc(e) + '" aria-pressed="' + (S.medios.indexOf(e) !== -1) + '">' + esc(e) + '</button>'; }).join('');
+    var demo = S.promos.some(function (p) { return p.ejemplo; });
+    $('demoNote').hidden = !demo && !S.demo && !S.boceto;
+    $('demoNote').textContent = S.boceto
+      ? (window.RF_NOTA || 'Boceto con datos incrustados.')
+      : S.demo
+      ? 'Vista de demostración con datos de ejemplo: no se encontró comparador.json. Las promos también son de ejemplo.'
+      : 'Las promos bancarias cargadas son de EJEMPLO. Reemplazalas en promos_bancarias.json por las vigentes antes de publicar.';
+  }
+  function renderCats() {
+    var cats = ['Todo', 'Hombre', 'Mujer', 'Niños'];
+    S.all.forEach(function (p) { if (cats.indexOf(p.categoria) === -1 && p.categoria !== 'Otros') cats.push(p.categoria); });
+    $('catChips').innerHTML = cats.map(function (c) { return '<button type="button" class="chip" data-cat="' + esc(c) + '" aria-pressed="' + (S.cat === c) + '">' + esc(c) + '</button>'; }).join('');
+    var stores = [];
+    S.all.forEach(function (p) { p.ofertas.forEach(function (o) { if (stores.indexOf(o.tienda) === -1) stores.push(o.tienda); }); });
+    $('fStore').innerHTML = '<option value="">Todas las tiendas</option>' + stores.sort().map(function (s) { return '<option>' + esc(s) + '</option>'; }).join('');
+  }
+  function toggle(btn, key) { S[key] = !S[key]; btn.setAttribute('aria-pressed', S[key]); render(); track('filter', { filtro: key, valor: S[key] }); }
+
+  document.addEventListener('click', function (e) {
+    var t = e.target, b;
+    if ((b = t.closest('[data-out]'))) { trackOutbound(b); return; }   // el link abre la tienda normalmente (pestaña nueva)
+    if ((b = t.closest('[data-copy]'))) {
+      var code = b.getAttribute('data-copy');
+      try { navigator.clipboard.writeText(code).then(function () { b.textContent = '¡Copiado!'; }, function () { b.textContent = code; }); } catch (err) { b.textContent = code; }
+      track('coupon_copy', { store: b.getAttribute('data-store'), coupon_code: code, product_id: b.getAttribute('data-pid') });
+      return;
+    }
+    if ((b = t.closest('[data-alerta]'))) { abrirAlerta(b.getAttribute('data-alerta'), b.getAttribute('data-tipo') || 'baja', +(b.getAttribute('data-k') || 0)); return; }
+    if ((b = t.closest('[data-quitar]'))) { quitarAlerta(b.getAttribute('data-quitar')); return; }
+    if ((b = t.closest('[data-open]'))) { openDetail(b.getAttribute('data-open'), 'card'); return; }
+    if ((b = t.closest('[data-cat]'))) { S.cat = b.getAttribute('data-cat'); renderCats(); render(); track('filter', { filtro: 'categoria', valor: S.cat }); return; }
+    if ((b = t.closest('[data-pay]'))) {
+      var m = b.getAttribute('data-pay');
+      if (!m) S.medios = [];
+      else if (S.medios.indexOf(m) === -1) S.medios.push(m); else S.medios.splice(S.medios.indexOf(m), 1);
+      store('rf_medios', S.medios); renderPay(); render();
+      track('bank_select', { medios: S.medios.join('|') });
+      return;
+    }
+    if ((b = t.closest('[data-range]'))) { S.range = +b.getAttribute('data-range'); var p = S.byId[S.openId]; if (p) { $('dBody').innerHTML = detailHTML(p); mountChart(p); } return; }
+    if (t === $('ov')) closeDetail();
+    if (t === $('am')) cerrarAlerta();
+  });
+  $('dClose').addEventListener('click', closeDetail);
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    if ($('am').classList.contains('open')) cerrarAlerta(); else if (S.openId) closeDetail();
+  });
+  $('fMin').addEventListener('click', function () { toggle(this, 'minOnly'); });
+  $('fMulti').addEventListener('click', function () { toggle(this, 'multi'); });
+  $('fBank').addEventListener('click', function () { toggle(this, 'bankOnly'); });
+  $('fWeek').addEventListener('click', function () { toggle(this, 'weekOnly'); });
+  ['fStore', 'fOff', 'fSort'].forEach(function (id) { $(id).addEventListener('change', function () { render(); track('filter', { filtro: id, valor: this.value }); }); });
+  var qT;
+  $('q').addEventListener('input', function () {
+    clearTimeout(qT); render();
+    var v = this.value.trim();
+    qT = setTimeout(function () { if (v.length > 2) track('search', { q: v, resultados: $('grid').querySelectorAll('.card').length }); }, 900);
+  });
+  if ('IntersectionObserver' in window) {
+    var seen = {};
+    new MutationObserver(function () {
+      var io = new IntersectionObserver(function (en) {
+        en.forEach(function (x) { var s = x.target.getAttribute('data-ad-slot'); if (x.isIntersecting && !seen[s]) { seen[s] = 1; track('ad_impression', { slot: s }); } });
+      }, { threshold: 0.5 });
+      Array.prototype.forEach.call(document.querySelectorAll('[data-ad-slot]'), function (el) { io.observe(el); });
+    }).observe($('grid'), { childList: true });
+  }
+
+  /* ============================================================
+     DATOS DE DEMOSTRACIÓN (solo si falta comparador.json)
+     ============================================================ */
+  function demoData() {
+    function serie(base, cambios) {
+      var out = [], d = new Date(); d.setDate(d.getDate() - 75);
+      for (var i = 0; i <= 75; i++) {
+        var v = base; cambios.forEach(function (c) { if (i >= c[0]) v = c[1]; });
+        var f = new Date(d); f.setDate(d.getDate() + i);
+        if (i % 3 === 0 || i === 75) out.push([f.toISOString().slice(0, 10), v]);
+      }
+      return out;
+    }
+    var IMG = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect width="200" height="200" fill="#f4f3ef"/><path d="M30 130c30 0 50-30 70-30s25 15 55 20c10 2 15 8 15 14v6H30z" fill="#0d0d0d"/><path d="M30 140h140v8H30z" fill="#d7ff3a"/></svg>');
+    function prod(id, nombre, marca, cat, gen, ofs, senal, spon) {
+      var h = {}; ofs.forEach(function (o) { h[o[0]] = serie(o[3], o[4]); });
+      var all = []; Object.keys(h).forEach(function (k) { h[k].forEach(function (x) { all.push(x[1]); }); });
+      return { id: id, nombre: nombre, marca: marca, categoria: cat, genero: gen, imagen: IMG, patrocinado: !!spon,
+        ofertas: ofs.map(function (o) { return { tienda: o[0], precio: o[1], lista: o[2], off: Math.round((1 - o[1] / o[2]) * 100), url: 'https://example.com/' + id, talles: ['39', '40', '41', '42', '43'] }; }),
+        historial: h, stats: { senal: senal, min60: Math.min.apply(null, all), max60: Math.max.apply(null, all) } };
+    }
+    return [
+      prod('air-max-sc', 'Zapatillas Nike Air Max SC Hombre', 'Nike', 'Zapatillas', 'Hombre',
+        [['Moov', 89999, 159999, 159999, [[20, 129999], [50, 99999], [70, 89999]]], ['Dash Deportes', 94999, 159999, 159999, [[30, 119999], [65, 94999]]], ['Nike AR', 99999, 159999, 159999, [[60, 99999]]]], 'minimo'),
+      prod('campus-00s', 'Zapatillas Adidas Campus 00s Mujer', 'Adidas', 'Zapatillas', 'Mujer',
+        [['Moov', 104999, 179999, 159999, [[10, 179999], [40, 104999]]], ['Dash Deportes', 109999, 179999, 179999, [[45, 109999]]]], 'suba_artificial'),
+      prod('pegasus-41', 'Zapatillas Nike Pegasus 41 Hombre', 'Nike', 'Zapatillas', 'Hombre',
+        [['Nike AR', 139999, 229999, 229999, [[25, 159999], [55, 129999], [68, 139999]]]], 'precio_justo'),
+      prod('suede-xl', 'Zapatillas Puma Suede XL Unisex', 'Puma', 'Zapatillas', 'Unisex',
+        [['Puma AR', 79999, 139999, 139999, [[35, 79999]]], ['Moov', 84999, 139999, 139999, [[50, 84999]]]], 'minimo', true),
+      prod('remera-dri', 'Remera Nike Dri-FIT Hombre', 'Nike', 'Remeras', 'Hombre',
+        [['Dash Deportes', 24999, 44999, 44999, [[30, 29999], [60, 24999]]]], 'minimo'),
+      prod('buzo-ess', 'Buzo Adidas Essentials Mujer', 'Adidas', 'Buzos', 'Mujer',
+        [['Moov', 54999, 89999, 89999, [[40, 49999], [66, 54999]]]], 'caro')
+    ];
+  }
+  var DEMO_PROMOS = [
+    { entidad: 'Banco Ejemplo', tipo: 'reintegro', porcentaje: 20, tope: 15000, dias: [2], tiendas: ['*'], ejemplo: true },
+    { entidad: 'Billetera Ejemplo', tipo: 'descuento', porcentaje: 10, tope: 8000, dias: [4], tiendas: ['Moov', 'Dash Deportes'], ejemplo: true },
+    { entidad: 'Tarjeta Ejemplo', tipo: 'descuento', porcentaje: 25, tope: 25000, dias: [6], tiendas: ['Nike AR', 'Puma AR'], ejemplo: true },
+    { entidad: 'Banco Ejemplo', tipo: 'cuotas', cuotas: 6, dias: [], tiendas: ['*'], ejemplo: true }
+  ];
+
+  /* ============================================================
+     CARGA
+     ============================================================ */
+  function getJSON(url) {
+    if (location.protocol === 'file:' || !window.fetch) return Promise.reject(new Error('file'));
+    return fetch(url + '?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
+  }
+  function boot(data, promos) {
+    S.meta = data.tiendas || {};
+    S.all = (data.productos || []).map(prepare).filter(function (p) { return p.ofertas.length; });
+    S.byId = {}; S.all.forEach(function (p) { S.byId[p.id] = p; });
+    S.promos = promos;
+    $('upd').textContent = data.actualizado ? 'Actualizado ' + data.actualizado.slice(11, 16) + ' h' : 'Datos de ejemplo';
+    renderPay(); renderCats(); render(); renderAvisos(); contarAlertas();
+    if (S.openId && S.byId[S.openId]) openDetail(S.openId, 'reload');
+  }
+  function load() {
+    if (window.RF_DATA) {   // boceto / página publicada con los datos incrustados
+      S.demo = false; S.boceto = true;
+      boot(window.RF_DATA, window.RF_PROMOS || DEMO_PROMOS);
+      return;
+    }
+    var pP = getJSON(CONFIG.PROMOS_URL).then(function (d) { return (d && d.promos) || []; }).catch(function () { return DEMO_PROMOS; });
+    getJSON(CONFIG.DATA_URL)
+      .then(function (d) { S.demo = false; return pP.then(function (pr) { boot(d, pr); }); })
+      .catch(function () { S.demo = true; return pP.then(function (pr) { boot({ productos: demoData() }, pr); }); });
+  }
+  load();
+  if (!window.RF_DATA) setInterval(function () { if (document.visibilityState === 'visible' && !S.openId && location.protocol !== 'file:') load(); }, 10 * 60 * 1000);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+name: Buscar ofertas y publicar la web
+
+on:
+  schedule:
+    - cron: "7 * * * *"        # cada hora, en el minuto 7
+  workflow_dispatch:            # botón "Run workflow" para correrlo a mano
+  push:
+    branches: [main]
+    paths: ["comparador.html", "privacidad.html", "promos_bancarias.json", "tiendas.json", "tiendas_comercial.csv"]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: radarflash
+  cancel-in-progress: false
+
+jobs:
+  buscar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Instalar dependencias
+        run: |
+          pip install -r requirements.txt
+          python -m playwright install --with-deps chromium
+
+      - name: Buscar ofertas (solo en las corridas programadas o manuales)
+        if: github.event_name != 'push'
+        continue-on-error: true
+        run: python scraper_ofertas.py
+
+      - name: Guardar datos en el repositorio
+        if: github.event_name != 'push'
+        run: |
+          git config user.name "radarflash-bot"
+          git config user.email "radarflash-bot@users.noreply.github.com"
+          git add -A -- '*.json'
+          git diff --cached --quiet || git commit -m "Ofertas actualizadas $(date -u +'%Y-%m-%d %H:%M') UTC"
+          git pull --rebase --autostash && git push
+
+      - name: Armar la web
+        run: |
+          mkdir -p _site
+          cp comparador.html _site/index.html
+          cp privacidad.html _site/ 2>/dev/null || true
+          for f in comparador.json promos_bancarias.json estadisticas_web.json; do [ -f "$f" ] && cp "$f" _site/; done
+          touch _site/.nojekyll
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  publicar:
+    needs: buscar
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4

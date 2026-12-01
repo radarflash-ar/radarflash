@@ -1,0 +1,958 @@
+import asyncio, json, os, re, sys
+from datetime import datetime
+from urllib.parse import urljoin, urlparse, quote
+from playwright.async_api import async_playwright
+import pandas as pd
+from historial_precios import actualizar_historial
+
+DESCUENTO_MINIMO = 35
+DESCUENTO_MAXIMO = 75
+MARGEN_GANANCIA = 1.15
+ARCHIVO_ESTADO = "estado_stock.json"
+
+# --- Detalle de producto (galería + talles) -------------------------------
+# Las fotos extra y los talles casi nunca están en el listado del outlet:
+# hay que entrar a la página de cada producto. Esto se hace en una 2ª pasada.
+REVISAR_DETALLE = True          # False = no entra a cada producto (más rápido, sin galería ni talles)
+MAX_DETALLES_POR_CORRIDA = 150  # tope de productos a revisar por pasada (prioriza mayor % OFF)
+CONCURRENCIA_DETALLE = 4        # pestañas en paralelo para la 2ª pasada
+MAX_IMAGENES = 10               # fotos máximas por producto
+TAMANIO_VTEX = "800-auto"       # tamaño pedido a las imágenes VTEX (ancho-alto)
+
+# Incluir "Origen" en ofertas_web.json (lo usa el modo interno de la web).
+# Ponelo en False para que el JSON público no revele la tienda fuente.
+INCLUIR_ORIGEN_EN_WEB = True
+
+URLS_OBJETIVO = [
+    # --- Tiendas propias (sitio de la tienda) ---
+    {"tienda": "Moov", "url": "https://www.moov.com.ar/sale"},
+    {"tienda": "Dash Deportes", "url": "https://www.dashdeportes.com.ar/black-friday-2026?map=productClusterNames&order=OrderByReleaseDateDESC"},
+    {"tienda": "Adidas AR", "url": "https://www.adidas.com.ar/zapatillas-outlet"},
+    {"tienda": "Nike AR", "url": "https://www.nike.com.ar/oportunidades"},
+    {"tienda": "Puma AR", "url": "https://ar.puma.com/outlet.html"},
+    {"tienda": "Cero 26", "url": "https://www.cero26.com.ar/sale"},
+    {"tienda": "Stock Center", "url": "https://www.stockcenter.com.ar/sale"},          # verificar que /sale sea la sección de ofertas
+    # Candidatas con programa de afiliados: confirmá la URL de su sección sale y descomentalas
+    # {"tienda": "Fotter", "url": "https://www.fotter.com.ar/sale"},
+    # {"tienda": "Champion AR", "url": "https://URL-DE-CHAMPION-ARGENTINA/sale"},
+    # {"tienda": "Devre", "url": "https://URL-DE-DEVRE/sale"},
+
+    # --- Tiendas oficiales en Mercado Libre (comisión vía Mercado Libre Afiliados) ---
+    {"tienda": "Moov (Mercado Libre)", "url": "https://www.mercadolibre.com.ar/tienda/moov", "tipo": "mercadolibre"},
+    {"tienda": "Stock Center (Mercado Libre)", "url": "https://www.mercadolibre.com.ar/tienda/stock-center", "tipo": "mercadolibre"},
+    {"tienda": "Open Sports (Mercado Libre)", "url": "https://www.mercadolibre.com.ar/tienda/open-sports", "tipo": "mercadolibre"},
+    {"tienda": "Sportline (Mercado Libre)", "url": "https://www.mercadolibre.com.ar/tienda/sportline", "tipo": "mercadolibre"},
+    {"tienda": "On Sports (Mercado Libre)", "url": "https://www.mercadolibre.com.ar/tienda/on-sports", "tipo": "mercadolibre"},
+    {"tienda": "Punto Deportivo (Mercado Libre)", "url": "https://www.mercadolibre.com.ar/tienda/punto-deportivo", "tipo": "mercadolibre"},
+    {"tienda": "The Trekking Store (Mercado Libre)", "url": "https://www.mercadolibre.com.ar/tienda/the-trekking-store", "tipo": "mercadolibre"},
+]
+
+# Programas de afiliados encontrados (30/11/2026). Se copia a comparador.json para la web.
+# Confirmá comisión y condiciones al registrarte: pueden cambiar.
+AFILIADOS_TIENDAS = {
+    "Stock Center": {"programa": "Indoleads", "comision": "7,35 %", "cookie": "30 días"},
+    "Nike AR": {"programa": "Indoleads (CPA)", "comision": "a confirmar", "cookie": "1 día"},
+    "Adidas AR": {"programa": "Shopper.com / FlexOffers", "comision": "5–10 %", "cookie": "30 días"},
+    "Fotter": {"programa": "a confirmar (figura en directorios de afiliados)", "comision": "a confirmar", "cookie": "30 días"},
+    "Champion AR": {"programa": "Affluxo", "comision": "a confirmar", "cookie": "a confirmar"},
+    "Devre": {"programa": "Sale Gains / Affluxo", "comision": "a confirmar", "cookie": "30 días"},
+    "*(Mercado Libre)": {"programa": "Mercado Libre Afiliados", "comision": "hasta 15 % según categoría", "cookie": "24 h"},
+}
+
+# La lista de tiendas vive en tiendas.json (más fácil de editar). Si existe, reemplaza la lista de arriba.
+ARCHIVO_TIENDAS = "tiendas.json"
+PROBAR_TIENDAS = False
+
+
+def cargar_tiendas():
+    try:
+        with open(ARCHIVO_TIENDAS, encoding="utf-8") as f:
+            data = json.load(f)
+    except (OSError, ValueError):
+        return
+    todas = data.get("tiendas", [])
+    activas = [t for t in todas if t.get("activa", True) and t.get("url")]
+    if activas:
+        URLS_OBJETIVO[:] = [{"tienda": t["tienda"], "url": t["url"], "tipo": t.get("tipo", "web")} for t in activas]
+    for t in todas:
+        af = t.get("afiliado") or {}
+        if af.get("estado") in ("si", "posible"):
+            AFILIADOS_TIENDAS[t["tienda"]] = {"programa": af.get("red", ""), "comision": af.get("comision", ""),
+                                              "cookie": af.get("cookie", ""), "fuente": af.get("fuente", "")}
+
+
+cargar_tiendas()
+
+def limpiar_precio(texto):
+    if not texto:
+        return 0.0
+    limpio = re.sub(r"[^\d,\.]", "", texto)
+    if "," in limpio and "." in limpio:
+        limpio = limpio.replace(".", "").replace(",", ".")
+    elif "." in limpio and len(limpio.split(".")[-1]) == 3:
+        limpio = limpio.replace(".", "")
+    elif "," in limpio:
+        limpio = limpio.replace(",", ".")
+    try:
+        return float(limpio)
+    except ValueError:
+        return 0.0
+
+def titulo_valido(titulo):
+    if not titulo:
+        return False
+    limpio = re.sub(r"\s+", " ", titulo).strip()
+    if len(limpio) < 12:
+        return False
+    malos = [
+        "ultima unidad", "última unidad", "envio gratis", "envío gratis",
+        "sin interes", "sin interés", "cuotas", "ver mas", "ver más",
+        "comprar", "outlet", "sale", "black friday", "precio sin impuestos",
+        "agregar al carrito"
+    ]
+    baja = limpio.lower()
+    if any(baja == m or baja.startswith(m + " ") or m in baja for m in malos):
+        return False
+    return True
+
+def extraer_precios_sin_cuotas(texto_card):
+    lineas_validas = []
+    palabras_excluir = [
+        "cuota", "cuotas", "sin interés", "sin interes", "c/u", "x $", "x$",
+        "envío", "envio", "reintegro", "hasta ", "en 3", "en 6", "en 12",
+        "impuestos nacionales", "sin impuestos", "ahorrás", "ahorras"
+    ]
+    for linea in texto_card.splitlines():
+        l_low = linea.lower().strip()
+        if not l_low or any(p in l_low for p in palabras_excluir):
+            continue
+        linea_sin_cuotas = re.sub(
+            r"\b\d{1,2}\s*(?:x|cuotas?)\s*(?:de\s*)?\$\s*[\d\.]+(?:,\d{2})?",
+            "",
+            linea,
+            flags=re.IGNORECASE
+        )
+        lineas_validas.append(linea_sin_cuotas)
+    texto_limpio = "\n".join(lineas_validas)
+    montos = re.findall(r"\$\s*[\d\.]+(?:,\d{2})?", texto_limpio)
+    # Filtramos montos muy chicos que suelen ser restos de cuotas o impuestos
+    return [limpiar_precio(m) for m in montos if limpiar_precio(m) >= 22000]
+
+def cargar_estado_anterior():
+    if os.path.exists(ARCHIVO_ESTADO):
+        try:
+            with open(ARCHIVO_ESTADO, "r", encoding="utf-8") as f:
+                return json.load(f)
+        except Exception:
+            return {}
+    return {}
+
+
+# ==========================================================================
+#  IMÁGENES: validación, normalización y deduplicado
+# ==========================================================================
+PALABRAS_IMG_RUIDO = re.compile(
+    r"(logo|icon|icono|sprite|favicon|banner|placeholder|loading|loader|spinner|badge|"
+    r"flag|bandera|payment|tarjeta|medios-de-pago|whatsapp|facebook|instagram|"
+    r"tiktok|youtube|arrow|flecha|star|rating|size-?guide|guia-de-talles|blank|pixel|1x1)",
+    re.IGNORECASE,
+)
+
+def normalizar_img(url, base=""):
+    """Devuelve la URL absoluta y 'limpia' de una imagen, o '' si no sirve."""
+    if not url:
+        return ""
+    url = url.strip().split(" ")[0]           # por si viene un trozo de srcset
+    if url.startswith("data:") or url.startswith("blob:"):
+        return ""
+    if url.startswith("//"):
+        url = "https:" + url
+    if base:
+        url = urljoin(base, url)
+    if not url.startswith("http"):
+        return ""
+    ruta = urlparse(url).path.lower()
+    if ruta.endswith((".svg", ".gif", ".ico")):
+        return ""
+    if PALABRAS_IMG_RUIDO.search(ruta):
+        return ""
+    # VTEX: pedimos un tamaño de galería consistente (y sirve para deduplicar)
+    if "/arquivos/ids/" in url:
+        url = re.sub(r"/arquivos/ids/(\d+)(?:-\d+-(?:\d+|auto))?(?=[/?]|$)",
+                     r"/arquivos/ids/\1-" + TAMANIO_VTEX, url)
+        url = re.sub(r"[?&](width|height|aspect)=[^&]*", "", url).replace("?&", "?").rstrip("?&")
+    return url
+
+def clave_img(url):
+    """Clave para detectar la misma foto en distintos tamaños."""
+    p = urlparse(url)
+    ruta = p.path
+    m = re.search(r"/arquivos/ids/(\d+)", ruta)          # VTEX
+    if m:
+        return "vtex:" + m.group(1)
+    if "images.puma.com" in p.netloc:                      # Cloudinary de Puma: ignora transformaciones
+        m = re.search(r"/global/(.+)$", ruta)
+        if m:
+            return "puma:" + m.group(1)
+    if "demandware.static" in ruta or "/dw/image/" in ruta:  # Salesforce (Moov): sin query de tamaño
+        return "sfcc:" + re.sub(r"^.*?/(on/demandware\.static/.+)$", r"\1", ruta)
+    return p.netloc + ruta
+
+def deduplicar_imagenes(urls, base=""):
+    vistas, salida = set(), []
+    for u in urls:
+        n = normalizar_img(u, base)
+        if not n:
+            continue
+        k = clave_img(n)
+        if k in vistas:
+            continue
+        vistas.add(k)
+        salida.append(n)
+        if len(salida) >= MAX_IMAGENES:
+            break
+    return salida
+
+
+# ==========================================================================
+#  TALLES: normalización
+# ==========================================================================
+TALLES_LETRA = {"XXS", "XS", "S", "M", "L", "XL", "XXL", "XXXL", "2XL", "3XL", "U", "UNICO", "ÚNICO", "TU", "S/M", "M/L", "L/XL"}
+
+def normalizar_talle(texto):
+    """'Talle 40' -> '40', ' m ' -> 'M', 'US 9.5' -> 'US 9.5'. Devuelve '' si no parece un talle."""
+    if texto is None:
+        return ""
+    t = re.sub(r"\s+", " ", str(texto)).strip()
+    t = re.sub(r"^(talle|talla|size|tamanho|tam\.?)\s*[:\-]?\s*", "", t, flags=re.IGNORECASE)
+    t = re.sub(r"\s*(\(.*?\)|-?\s*sin stock|-?\s*agotado|-?\s*no disponible)\s*$", "", t, flags=re.IGNORECASE)
+    t = t.replace(",", ".").strip()
+    if not t or len(t) > 12:
+        return ""
+    up = t.upper()
+    if up in TALLES_LETRA:
+        return "Único" if up in ("U", "UNICO", "ÚNICO", "TU") else up
+    if re.fullmatch(r"(US|UK|EU|AR|BR)?\s?\d{1,2}(\.5)?(\s?(US|UK|EU|AR|BR))?", up):
+        return up.replace("AR", "").strip() if up.startswith("AR") or up.endswith("AR") else up
+    if re.fullmatch(r"\d{1,2}\s?[-/]\s?\d{1,2}", up):          # 35-38, 39/42 (medias)
+        return up.replace(" ", "")
+    return ""
+
+def armar_talles(lista):
+    """lista: [(talle, disponible:bool)] en orden de página -> dict con los 3 campos."""
+    todos, visto = [], {}
+    for talle, disp in lista:
+        t = normalizar_talle(talle)
+        if not t:
+            continue
+        if t in visto:
+            # si el mismo talle aparece disponible en algún lado, gana "disponible"
+            todos[visto[t]]["disponible"] = todos[visto[t]]["disponible"] or bool(disp)
+            continue
+        visto[t] = len(todos)
+        todos.append({"talle": t, "disponible": bool(disp)})
+    return {
+        "talles_todos": todos,
+        "talles_disponibles": [x["talle"] for x in todos if x["disponible"]],
+        "talles_agotados": [x["talle"] for x in todos if not x["disponible"]],
+    }
+
+def talles_vacios(fuente="sin_datos"):
+    return {"talles_todos": [], "talles_disponibles": [], "talles_agotados": [], "talles_fuente": fuente}
+
+
+# ==========================================================================
+#  DETALLE POR PLATAFORMA
+# ==========================================================================
+async def detalle_vtex(context, url):
+    """Nike AR, Dash y otras VTEX: la API pública del catálogo trae TODOS los
+    SKUs (talles) con su stock, así que los agotados son explícitos."""
+    p = urlparse(url)
+    m = re.search(r"/([^/]+)/p/?$", p.path)
+    if not m:
+        return None
+    api = f"{p.scheme}://{p.netloc}/api/catalog_system/pub/products/search/{quote(m.group(1))}/p"
+    r = await context.request.get(api, timeout=25000, headers={"Accept": "application/json"})
+    if not r.ok:
+        return None
+    data = await r.json()
+    if not data:
+        return None
+    prod = data[0]
+    imgs, lista = [], []
+    for it in prod.get("items", []):
+        for im in it.get("images", []):
+            imgs.append(im.get("imageUrl", ""))
+        # nombre del talle: variación declarada (Talle / Tamaño / Size) o fin del nombre del SKU
+        talle = ""
+        for var in it.get("variations", []) or []:
+            nombre = var if isinstance(var, str) else var.get("name", "")
+            val = it.get(nombre)
+            if isinstance(val, list) and val:
+                talle = val[0]
+                if re.search(r"talle|talla|size|tama", nombre, re.IGNORECASE):
+                    break
+        if not talle:
+            talle = (it.get("name") or "").split(" ")[-1]
+        disp = False
+        for s in it.get("sellers", []):
+            co = s.get("commertialOffer", {}) or {}
+            if (co.get("AvailableQuantity") or 0) > 0 or co.get("IsAvailable"):
+                disp = True
+                break
+        lista.append((talle, disp))
+    res = armar_talles(lista)
+    res["talles_fuente"] = "vtex_api" if res["talles_todos"] else "sin_datos"
+    res["imagenes"] = deduplicar_imagenes(imgs, url)
+    return res
+
+async def detalle_adidas(context, url):
+    """adidas.com.ar: API de disponibilidad por artículo (si no la bloquea el antibot)."""
+    m = re.search(r"/([A-Z0-9]{6})\.html", url)
+    if not m:
+        return None
+    art = m.group(1)
+    base = "https://www.adidas.com.ar"
+    res = talles_vacios()
+    imgs = []
+    r = await context.request.get(f"{base}/api/products/{art}", timeout=20000)
+    if r.ok:
+        d = await r.json()
+        for v in d.get("view_list", []) or []:
+            if (v.get("type") or "").lower() not in ("video",):
+                imgs.append(v.get("image_url", ""))
+    r = await context.request.get(f"{base}/api/products/{art}/availability", timeout=20000)
+    if r.ok:
+        d = await r.json()
+        lista = [(v.get("size"), (v.get("availability_status") or "").upper() == "IN_STOCK" or (v.get("availability") or 0) > 0)
+                 for v in d.get("variation_list", []) or []]
+        if lista:
+            res = armar_talles(lista)
+            res["talles_fuente"] = "adidas_api"
+    if not imgs and res["talles_fuente"] == "sin_datos":
+        return None
+    res["imagenes"] = deduplicar_imagenes(imgs, url)
+    return res
+
+# JS que corre DENTRO de la página del producto (fallback genérico: Moov, Puma, Cero 26…)
+JS_DETALLE = r"""
+() => {
+  const out = { jsonld_imgs: [], jsonld_offers: [], og: '', gal: [], sizes: [] };
+  // 1) JSON-LD Product
+  const prods = [];
+  const visit = (o) => {
+    if (!o || typeof o !== 'object') return;
+    if (Array.isArray(o)) { o.forEach(visit); return; }
+    const t = [].concat(o['@type'] || []);
+    if (t.some(x => /Product|ProductGroup/i.test(x))) prods.push(o);
+    if (o['@graph']) visit(o['@graph']);
+    if (o.hasVariant) visit(o.hasVariant);
+  };
+  document.querySelectorAll('script[type="application/ld+json"]').forEach(s => { try { visit(JSON.parse(s.textContent)); } catch (e) {} });
+  prods.forEach(p => {
+    [].concat(p.image || []).forEach(i => out.jsonld_imgs.push(typeof i === 'string' ? i : (i && (i.url || i.contentUrl)) || ''));
+    [].concat(p.offers || []).forEach(of => {
+      [].concat(of.offers || of).forEach(o => {
+        if (!o || !o.availability) return;
+        out.jsonld_offers.push({ size: o.size || o.name || p.size || o.sku || '', avail: String(o.availability) });
+      });
+    });
+    if (p.size && p.offers) {
+      const o = [].concat(p.offers)[0];
+      if (o && o.availability) out.jsonld_offers.push({ size: p.size, avail: String(o.availability) });
+    }
+  });
+  const og = document.querySelector('meta[property="og:image"]');
+  out.og = og ? og.content : '';
+
+  // 2) Galería: imágenes del área de producto, sin recomendados/header/footer
+  const fuera = '[class*="related" i],[class*="recommend" i],[class*="similar" i],[class*="shelf" i],[class*="upsell" i],[class*="crosssell" i],[class*="cross-sell" i],[class*="you-may" i],[class*="also" i],[id*="recommend" i],header,footer,nav,[class*="header" i],[class*="footer" i],[class*="minicart" i],[class*="mini-cart" i]';
+  const cont = '[class*="gallery" i],[class*="carousel" i],[class*="slider" i],[class*="swiper" i],[class*="product-image" i],[class*="productImage" i],[class*="primary-images" i],[class*="pdp" i],[class*="zoom" i],[data-testid*="image" i]';
+  const seen = new Set();
+  document.querySelectorAll(`:is(${cont}) img, :is(${cont}) source`).forEach(el => {
+    if (el.closest(fuera)) return;
+    let src = el.currentSrc || el.getAttribute('src') || el.getAttribute('data-src') || el.getAttribute('data-zoom-image') || el.getAttribute('data-lazy') || '';
+    const ss = el.getAttribute('srcset') || el.getAttribute('data-srcset');
+    if (ss) {   // el candidato más grande del srcset
+      const c = ss.split(',').map(x => x.trim().split(/\s+/)).map(([u, w]) => [u, parseFloat(w) || 1]).sort((a, b) => b[1] - a[1]);
+      if (c.length) src = c[0][0];
+    }
+    if (!src || seen.has(src)) return;
+    seen.add(src);
+    const w = el.naturalWidth || parseInt(el.getAttribute('width')) || 0;
+    const h = el.naturalHeight || parseInt(el.getAttribute('height')) || 0;
+    out.gal.push({ src, w, h });
+  });
+
+  // 3) Talles: botones / ítems / opciones de selects de talle (no tablas de guía)
+  const sel = [
+    '[class*="size" i] button', '[class*="size" i] li', '[class*="size" i] a',
+    '[class*="talle" i] button', '[class*="talle" i] li', '[class*="talle" i] a',
+    '[class*="sku-selector" i] [class*="item" i]', '[class*="skuSelector" i] [class*="item" i]',
+    '[data-attr="size"] [data-attr-value]', '[data-attr-value]', '[data-testid*="size" i]',
+    'select[name*="talle" i] option', 'select[id*="talle" i] option', 'select[name*="size" i] option',
+    'select[id*="size" i] option', 'select[class*="size" i] option'
+  ].join(',');
+  const noEsGrilla = '[class*="guide" i],[class*="guia" i],table,[class*="chart" i],[class*="recommend" i],[class*="related" i],header,footer,nav';
+  const malo = /unavailable|unselectable|not-?selectable|disabled|out-?of-?stock|outofstock|sin-?stock|agotad|crossed|strike|not-?available|nostock|no-stock|soldout|sold-out|is-empty/i;
+  document.querySelectorAll(sel).forEach(el => {
+    if (el.closest(noEsGrilla)) return;
+    if (el.tagName !== 'OPTION' && !el.getClientRects().length) return;      // oculto
+    const txt = (el.getAttribute('data-attr-value') || el.getAttribute('data-value') || el.getAttribute('aria-label') || el.textContent || '').trim();
+    if (!txt || txt.length > 24) return;
+    if (el.tagName === 'OPTION' && (!el.value || /eleg|selec|choose/i.test(txt))) return;
+    let off = el.disabled === true || el.getAttribute('aria-disabled') === 'true' || el.hasAttribute('disabled');
+    let n = el;
+    for (let i = 0; i < 3 && n && !off; i++, n = n.parentElement) {
+      if (malo.test(n.className && n.className.baseVal !== undefined ? n.className.baseVal : (n.className || ''))) off = true;
+    }
+    if (!off && el.tagName !== 'OPTION') {
+      const d = getComputedStyle(el).textDecorationLine || '';
+      if (d.includes('line-through')) off = true;
+      const inner = el.querySelector('s,del,strike');
+      if (inner) off = true;
+    }
+    if (/sin stock|agotad|no disponible/i.test(el.getAttribute('aria-label') || '') ) off = true;
+    out.sizes.push({ txt, off });
+  });
+  return out;
+}
+"""
+
+async def detalle_dom(context, url, img_card=""):
+    page = await context.new_page()
+    try:
+        # no cargamos fuentes ni videos: más rápido
+        await page.route("**/*", lambda r: r.abort() if r.request.resource_type in ("font", "media") else r.continue_())
+        await page.goto(url, timeout=40000, wait_until="domcontentloaded")
+        await page.wait_for_timeout(3500)
+        await page.mouse.wheel(0, 600)            # dispara imágenes "lazy"
+        await page.wait_for_timeout(1200)
+        d = await page.evaluate(JS_DETALLE)
+    finally:
+        await page.close()
+
+    # Imágenes: JSON-LD (orden oficial) + og + galería (descarta miniaturas < 200 px)
+    gal = [g["src"] for g in d.get("gal", []) if not (0 < (g.get("w") or 0) < 200 and 0 < (g.get("h") or 0) < 200)]
+    candidatas = list(d.get("jsonld_imgs", [])) + [d.get("og", "")] + gal
+    # Seguridad: si el código del producto (ej. PU410189-06 en Moov, 406164 en Puma)
+    # aparece en las URLs de las fotos, nos quedamos solo con esas (evita fotos de otros productos)
+    m = re.search(r"/([A-Za-z0-9][A-Za-z0-9\-_]{4,})\.html", url)
+    if m:
+        cod = m.group(1).lower()
+        propias = [u for u in candidatas if u and cod in u.lower()]
+        if propias:
+            candidatas = propias
+    imgs = deduplicar_imagenes(candidatas, url)
+
+    # Talles: 1) JSON-LD por talle con availability (explícito)
+    of = [o for o in d.get("jsonld_offers", []) if normalizar_talle(o.get("size"))]
+    if len(of) >= 2:
+        res = armar_talles([(o["size"], "InStock" in o["avail"] or "LimitedAvailability" in o["avail"]) for o in of])
+        res["talles_fuente"] = "jsonld"
+    else:
+        lista = [(s["txt"], not s["off"]) for s in d.get("sizes", [])]
+        res = armar_talles(lista)
+        if res["talles_agotados"]:
+            res["talles_fuente"] = "dom_grilla"            # la página marca los agotados
+        elif res["talles_todos"]:
+            # La tienda solo lista lo disponible: NO inventamos agotados
+            res["talles_fuente"] = "dom_solo_disponibles"
+            res["talles_agotados"] = []
+        else:
+            res = talles_vacios()
+    res["imagenes"] = imgs
+    return res
+
+async def obtener_detalle(context, item):
+    url = item.get("URL_Compra") or ""
+    if not url.startswith("http"):
+        return None
+    host = urlparse(url).netloc
+    res = None
+    try:
+        if re.search(r"/p/?$", urlparse(url).path):                 # VTEX (Nike AR, Dash, …)
+            res = await detalle_vtex(context, url)
+        elif "adidas.com.ar" in host:
+            res = await detalle_adidas(context, url)
+    except Exception:
+        res = None
+    if res is None or (not res.get("imagenes") and res.get("talles_fuente") == "sin_datos"):
+        try:
+            res = await detalle_dom(context, url, item.get("Imagen", ""))
+        except Exception as e:
+            print(f"   (sin detalle) {item['Producto'][:40]}: {str(e)[:80]}")
+            return None
+    return res
+
+async def enriquecer_detalles(context, hallazgos, estado_anterior, ahora):
+    """2ª pasada: galería + talles para cada oferta (prioriza mayor % OFF)."""
+    orden = sorted(hallazgos, key=lambda x: -x["OFF"])
+    a_revisar = orden[:MAX_DETALLES_POR_CORRIDA]
+    sem = asyncio.Semaphore(CONCURRENCIA_DETALLE)
+    hechos = {"ok": 0, "fallo": 0}
+
+    async def una(item):
+        async with sem:
+            res = await obtener_detalle(context, item)
+            if res:
+                aplicar_detalle(item, res, ahora)
+                hechos["ok"] += 1
+            else:
+                hechos["fallo"] += 1
+
+    print(f"Revisando detalle (fotos y talles) de {len(a_revisar)} productos...")
+    await asyncio.gather(*(una(i) for i in a_revisar))
+
+    # Los que no se pudieron revisar esta vez conservan lo de la corrida anterior
+    for item in hallazgos:
+        if item.get("talles_revisado"):
+            continue
+        prev = estado_anterior.get(f"{item['Origen']}_{item['Producto']}")
+        if prev and prev.get("imagenes"):
+            for k in ("imagenes", "talles_todos", "talles_disponibles", "talles_agotados", "talles_fuente", "talles_revisado"):
+                if k in prev:
+                    item[k] = prev[k]
+            if item.get("talles_fuente") and item["talles_fuente"] != "sin_datos":
+                item["talles_fuente"] = item["talles_fuente"].replace("_anterior", "") + "_anterior"
+    print(f" -> detalle OK en {hechos['ok']} productos, sin datos en {hechos['fallo']}")
+
+def aplicar_detalle(item, res, ahora):
+    imgs = deduplicar_imagenes([item.get("Imagen", "")] + res.get("imagenes", []), item.get("URL_Compra", ""))
+    # si la galería trae fotos, usamos el orden de la galería (foto principal primero)
+    if res.get("imagenes"):
+        imgs = deduplicar_imagenes(res["imagenes"] + [item.get("Imagen", "")], item.get("URL_Compra", ""))
+    item["imagenes"] = imgs
+    if imgs:
+        item["Imagen"] = imgs[0]
+    for k in ("talles_todos", "talles_disponibles", "talles_agotados", "talles_fuente"):
+        item[k] = res.get(k, [] if k != "talles_fuente" else "sin_datos")
+    item["talles_revisado"] = ahora
+
+def completar_campos_detalle(item):
+    """Garantiza que todas las ofertas tengan los campos nuevos (aunque vacíos)."""
+    item.setdefault("imagenes", [item["Imagen"]] if item.get("Imagen") else [])
+    item.setdefault("talles_todos", [])
+    item.setdefault("talles_disponibles", [])
+    item.setdefault("talles_agotados", [])
+    item.setdefault("talles_fuente", "sin_datos")
+    item.setdefault("talles_revisado", "")
+    item["imagen"] = item.get("Imagen", "")      # alias en minúscula (compatibilidad)
+
+
+# Lector genérico: parte de cada imagen y sube hasta el bloque que tiene 2 precios con $.
+# Sirve para tiendas con diseños propios (Tiendanube, Shopify, VTEX viejo, Magento, etc.).
+JS_GENERICO = r"""
+() => {
+  const rx = /\$\s?\d{1,3}(?:[.\s]\d{3})+|\$\s?\d{4,}/g;
+  const vistos = new Set(), out = [];
+  for (const img of document.querySelectorAll('img')) {
+    let el = img, ok = null;
+    for (let k = 0; k < 7 && el && el !== document.body; k++) {
+      el = el.parentElement;
+      if (!el) break;
+      const t = el.innerText || '';
+      if (t.length > 900) break;
+      if ((t.match(rx) || []).length >= 2 && el.querySelector('a[href]')) { ok = el; break; }
+    }
+    if (!ok || vistos.has(ok)) continue;
+    vistos.add(ok);
+    const a = ok.querySelector('a[href]');
+    const h = ok.querySelector('h2,h3,h4,[class*="name"],[class*="title"],[class*="nombre"]');
+    out.push({
+      texto: ok.innerText,
+      titulo: (h ? h.innerText : (a.getAttribute('title') || img.getAttribute('alt') || '')).trim(),
+      href: a.href,
+      img: img.currentSrc || img.src || img.getAttribute('data-src') || ''
+    });
+  }
+  return out;
+}
+"""
+
+
+JS_MERCADOLIBRE = r"""
+() => {
+  const num = el => el ? parseInt((el.textContent || '').replace(/[^0-9]/g, ''), 10) || 0 : 0;
+  const cards = document.querySelectorAll('.poly-card, li.ui-search-layout__item, .ui-search-result__wrapper, .andes-carousel-snapped__slide');
+  const out = [];
+  cards.forEach(c => {
+    const t = c.querySelector('.poly-component__title, .ui-search-item__title, h2, h3, a[title]');
+    const a = c.querySelector('a.poly-component__title, a[href*="mercadolibre.com.ar"], a[href]');
+    const prev = c.querySelector('.andes-money-amount--previous .andes-money-amount__fraction, s .andes-money-amount__fraction');
+    const cur = c.querySelector('.poly-price__current .andes-money-amount__fraction, .andes-money-amount--cents-superscript .andes-money-amount__fraction, .ui-search-price__second-line .andes-money-amount__fraction');
+    const img = c.querySelector('img');
+    if (!t || !cur) return;
+    out.push({
+      titulo: (t.textContent || t.getAttribute('title') || '').trim(),
+      lista: num(prev), oferta: num(cur),
+      url: a ? a.href.split('#')[0] : '',
+      img: img ? (img.getAttribute('data-src') || img.currentSrc || img.src || '') : ''
+    });
+  });
+  return out;
+}
+"""
+
+
+async def raspar_mercadolibre(page, fuente, ahora, estado_anterior, estado_actual, hallazgos):
+    """Tiendas oficiales de Mercado Libre: lee precio actual y precio tachado de cada tarjeta."""
+    tienda, c = fuente["tienda"], 0
+    await page.goto(fuente["url"], timeout=55000, wait_until="domcontentloaded")
+    await page.wait_for_timeout(5000)
+    for _ in range(8):
+        await page.mouse.wheel(0, 1500)
+        await page.wait_for_timeout(1000)
+    vistos = set()
+    for r in await page.evaluate(JS_MERCADOLIBRE):
+        titulo = re.sub(r"\s+", " ", r["titulo"]).strip()[:80]
+        p_lista, p_of = r["lista"], r["oferta"]
+        if not titulo_valido(titulo) or titulo in vistos or not (p_lista > p_of > 0):
+            continue
+        vistos.add(titulo)
+        off = round((p_lista - p_of) / p_lista * 100)
+        if off < DESCUENTO_MINIMO or off > DESCUENTO_MAXIMO:
+            continue
+        clave = f"{tienda}_{titulo}"
+        est = "NUEVA" if clave not in estado_anterior else ("CAMBIO_PRECIO" if estado_anterior[clave]["Costo_Oferta"] != p_of else "ACTIVA")
+        p_cli = round(p_of * MARGEN_GANANCIA, -2)
+        item = {"Origen": tienda, "Producto": titulo, "Lista": p_lista, "Costo_Oferta": p_of, "OFF": off,
+                "Precio_Venta": p_cli, "Ganancia": p_cli - p_of, "Modalidad_Promo": "ENVIO_ESTANDAR",
+                "Imagen": r["img"], "URL_Compra": r["url"], "Estado": est, "Ultima_Revision": ahora}
+        hallazgos.append(item)
+        estado_actual[clave] = item
+        c += 1
+    return c
+
+
+async def raspar_dash_directo(page, tienda, ahora, estado_anterior, estado_actual, hallazgos):
+    c = 0
+    rutas_dash = [
+        "https://www.dashdeportes.com.ar/black-friday-2026?map=productClusterNames&order=OrderByReleaseDateDESC",
+        "https://www.dashdeportes.com.ar/calzado/zapatillas?order=OrderByBestDiscountDESC",
+        "https://www.dashdeportes.com.ar/indumentaria?order=OrderByBestDiscountDESC"
+    ]
+    for ruta in rutas_dash:
+        if c >= 45:
+            break
+        try:
+            await page.goto(ruta, timeout=45000, wait_until="domcontentloaded")
+            await page.wait_for_timeout(6500)
+            for _ in range(7):
+                await page.mouse.wheel(0, 1500)
+                await page.wait_for_timeout(1300)
+
+            # Solo contenedores individuales de producto VTEX para no mezclar precios de distintas tarjetas
+            bloques = await page.query_selector_all("article.vtex-product-summary-2-x-element, .vtex-product-summary-2-x-container, section.vtex-product-summary-2-x-container")
+            for b in bloques:
+                if c >= 45:
+                    break
+                try:
+                    txt = (await b.inner_text()).strip()
+                    if "$" not in txt or len(txt) < 15 or len(txt) > 650:
+                        continue
+
+                    nums = extraer_precios_sin_cuotas(txt)
+                    off_badge = 0
+                    m_pct = re.search(r"-\s*(\d{2})\s*%", txt)
+                    if m_pct:
+                        off_tag = int(m_pct.group(1))
+                        if DESCUENTO_MINIMO <= off_tag <= DESCUENTO_MAXIMO:
+                            off_badge = off_tag
+
+                    if len(nums) >= 2:
+                        # Ordenamos de mayor a menor; en VTEX el primero suele ser lista y el segundo oferta
+                        nums_ord = sorted(list(set(nums)), reverse=True)
+                        p_lista = nums_ord[0]
+                        p_of = nums_ord[1]
+                        calc_off = round(((p_lista - p_of) / p_lista) * 100)
+                        if not (DESCUENTO_MINIMO <= calc_off <= DESCUENTO_MAXIMO):
+                            continue
+                        # Si hay badge visible y difiere mucho del calculado (>4%), descartamos por lectura ambigua
+                        if off_badge > 0 and abs(calc_off - off_badge) > 4:
+                            continue
+                        off = off_badge if off_badge > 0 else calc_off
+                    elif len(nums) == 1 and off_badge > 0:
+                        p_of = nums[0]
+                        p_lista = round(p_of / (1 - off_badge / 100))
+                        off = off_badge
+                    else:
+                        continue
+
+                    # Extraer título desde el nodo específico de nombre en VTEX
+                    t_el = await b.query_selector(".vtex-product-summary-2-x-productBrand, .vtex-product-summary-2-x-nameContainer, h2, h3")
+                    nom = (await t_el.inner_text()).strip() if t_el else ""
+                    nom = re.sub(r"\s+", " ", nom).strip()
+                    if not titulo_valido(nom):
+                        lineas = [
+                            re.sub(r"\s+", " ", l).strip() for l in txt.splitlines()
+                            if titulo_valido(l) and "$" not in l and "%" not in l
+                        ]
+                        nom = lineas[0] if lineas else ""
+                    if not titulo_valido(nom):
+                        continue
+
+                    nom = nom[:80]
+                    clave = f"{tienda}_{nom}"
+                    if clave in estado_actual:
+                        continue
+
+                    href = await b.get_attribute("href") or ""
+                    if not href:
+                        l_el = await b.query_selector("a[href]")
+                        href = await l_el.get_attribute("href") if l_el else ""
+                    if href and href.startswith("/"):
+                        href = "https://www.dashdeportes.com.ar" + href
+
+                    i_el = await b.query_selector("img")
+                    img_url = (await i_el.get_attribute("src") or await i_el.get_attribute("data-src") or "") if i_el else ""
+
+                    p_cli = round(p_of * MARGEN_GANANCIA, -2)
+                    est = "NUEVA" if clave not in estado_anterior else ("CAMBIO_PRECIO" if estado_anterior[clave]["Costo_Oferta"] != p_of else "ACTIVA")
+                    item = {
+                        "Origen": tienda, "Producto": nom, "Lista": p_lista,
+                        "Costo_Oferta": p_of, "OFF": off, "Precio_Venta": p_cli,
+                        "Ganancia": p_cli - p_of, "Modalidad_Promo": "ENVIO_ESTANDAR",
+                        "Imagen": img_url, "URL_Compra": href, "Estado": est,
+                        "Ultima_Revision": ahora
+                    }
+                    hallazgos.append(item)
+                    estado_actual[clave] = item
+                    c += 1
+                except Exception:
+                    continue
+        except Exception:
+            continue
+    return c
+
+async def correr_buscador():
+    estado_anterior = cargar_estado_anterior()
+    hallazgos, estado_actual = [], {}
+    ahora = datetime.now().strftime("%Y-%m-%d %H:%M")
+    print(f"Iniciando rastreo ({ahora})...")
+    async with async_playwright() as p:
+        browser = await p.chromium.launch(
+            headless=True,
+            args=["--disable-blink-features=AutomationControlled", "--no-sandbox"]
+        )
+        context = await browser.new_context(
+            user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
+            viewport={"width": 1366, "height": 768},
+            locale="es-AR"
+        )
+        await context.add_init_script("Object.defineProperty(navigator, 'webdriver', {get: () => undefined})")
+        page = await context.new_page()
+
+        selectores_cards = ", ".join([
+            ".product-tile", ".product", ".tile-body",
+            ".product-item", ".gl-product-card", ".glass-product-card",
+            "[data-auto-id='glass-hockeycard-link']", "[data-testid='product-card']",
+            ".vtex-product-summary-2-x-container",
+            "[class*='product-summary']", "[class*='ProductCard']", "article"
+        ])
+
+        conteo = {}
+        for fuente in URLS_OBJETIVO:
+            tienda = fuente["tienda"]
+            print(f"Analizando {tienda}...")
+            c = 0
+            try:
+                if tienda == "Dash Deportes":
+                    c = await raspar_dash_directo(page, tienda, ahora, estado_anterior, estado_actual, hallazgos)
+                    print(f" -> {c} ofertas reales en {tienda}")
+                    conteo[tienda] = c
+                    continue
+                if fuente.get("tipo") == "mercadolibre":
+                    c = await raspar_mercadolibre(page, fuente, ahora, estado_anterior, estado_actual, hallazgos)
+                    print(f" -> {c} ofertas reales en {tienda}")
+                    conteo[tienda] = c
+                    continue
+
+                await page.goto(fuente["url"], timeout=55000, wait_until="domcontentloaded")
+                await page.wait_for_timeout(6000)
+                for _ in range(5):
+                    await page.mouse.wheel(0, 1300)
+                    await page.wait_for_timeout(1200)
+
+                cards = await page.query_selector_all(selectores_cards)
+                for card in cards:
+                    try:
+                        texto_card = await card.inner_text()
+                        nums = extraer_precios_sin_cuotas(texto_card)
+                        if len(nums) < 2:
+                            continue
+
+                        nums_ord = sorted(list(set(nums)), reverse=True)
+                        p_lista, p_of = nums_ord[0], nums_ord[1]
+                        if not (p_lista > p_of > 0):
+                            continue
+
+                        off = round(((p_lista - p_of) / p_lista) * 100)
+                        if off < DESCUENTO_MINIMO or off > DESCUENTO_MAXIMO:
+                            continue
+
+                        t_el = await card.query_selector(".pdp-link a, .link, .product-name, .gl-product-card__name, [data-auto-id='product-card-title'], .vtex-product-summary-2-x-productBrand, [class*='productBrand'], h2, h3, a[title]")
+                        titulo = (await t_el.inner_text()).strip() if t_el else ""
+                        if not titulo_valido(titulo):
+                            lineas = [l.strip() for l in texto_card.splitlines() if titulo_valido(l) and "$" not in l and "%" not in l]
+                            titulo = lineas[0] if lineas else ""
+                        if not titulo_valido(titulo):
+                            continue
+
+                        l_el = await card.query_selector("a[href]")
+                        href = await l_el.get_attribute("href") if l_el else ""
+                        if not href:
+                            href = await card.get_attribute("href") or ""
+                        if href and href.startswith("/"):
+                            href = "/".join(fuente["url"].split("/")[:3]) + href
+
+                        i_el = await card.query_selector("img")
+                        img_url = (await i_el.get_attribute("src") or await i_el.get_attribute("data-src") or "") if i_el else ""
+
+                        p_cli = round(p_of * MARGEN_GANANCIA, -2)
+                        nom = re.sub(r"\s+", " ", titulo.splitlines()[0]).strip()[:80]
+                        clave = f"{tienda}_{nom}"
+                        if clave in estado_actual:
+                            continue
+
+                        modalidad = "REVISAR_RETIRO_SUCURSAL" if tienda == "Moov" else "ENVIO_ESTANDAR"
+                        est = "NUEVA" if clave not in estado_anterior else ("CAMBIO_PRECIO" if estado_anterior[clave]["Costo_Oferta"] != p_of else "ACTIVA")
+                        item = {
+                            "Origen": tienda, "Producto": nom, "Lista": p_lista,
+                            "Costo_Oferta": p_of, "OFF": off, "Precio_Venta": p_cli,
+                            "Ganancia": p_cli - p_of, "Modalidad_Promo": modalidad,
+                            "Imagen": img_url, "URL_Compra": href, "Estado": est,
+                            "Ultima_Revision": ahora
+                        }
+                        hallazgos.append(item)
+                        estado_actual[clave] = item
+                        c += 1
+                    except Exception:
+                        continue
+                if c == 0:   # plan B: lector genérico
+                    for g in await page.evaluate(JS_GENERICO):
+                        nums = extraer_precios_sin_cuotas(g["texto"])
+                        if len(nums) < 2:
+                            continue
+                        nums_ord = sorted(set(nums), reverse=True)
+                        p_lista, p_of = nums_ord[0], nums_ord[1]
+                        off = round((p_lista - p_of) / p_lista * 100) if p_lista else 0
+                        if not (p_lista > p_of > 0) or off < DESCUENTO_MINIMO or off > DESCUENTO_MAXIMO:
+                            continue
+                        titulo = g["titulo"]
+                        if not titulo_valido(titulo):
+                            lineas = [l.strip() for l in g["texto"].splitlines() if titulo_valido(l) and "$" not in l and "%" not in l]
+                            titulo = lineas[0] if lineas else ""
+                        if not titulo_valido(titulo):
+                            continue
+                        nom = re.sub(r"\s+", " ", titulo.splitlines()[0]).strip()[:80]
+                        clave = f"{tienda}_{nom}"
+                        if clave in estado_actual:
+                            continue
+                        p_cli = round(p_of * MARGEN_GANANCIA, -2)
+                        est = "NUEVA" if clave not in estado_anterior else ("CAMBIO_PRECIO" if estado_anterior[clave]["Costo_Oferta"] != p_of else "ACTIVA")
+                        item = {"Origen": tienda, "Producto": nom, "Lista": p_lista, "Costo_Oferta": p_of, "OFF": off,
+                                "Precio_Venta": p_cli, "Ganancia": p_cli - p_of, "Modalidad_Promo": "ENVIO_ESTANDAR",
+                                "Imagen": g["img"], "URL_Compra": g["href"], "Estado": est, "Ultima_Revision": ahora}
+                        hallazgos.append(item)
+                        estado_actual[clave] = item
+                        c += 1
+                print(f" -> {c} ofertas reales en {tienda}")
+                conteo[tienda] = c
+            except Exception as e:
+                print(f" Error en {tienda}: {e}")
+                conteo[tienda] = f"error: {str(e)[:120]}"
+
+        if PROBAR_TIENDAS:   # diagnóstico: no toca estado, historial ni archivos de la web
+            await browser.close()
+            with open("diagnostico_tiendas.csv", "w", encoding="utf-8") as f:
+                f.write("tienda;url;ofertas_encontradas;que_hacer\n")
+                for fu in URLS_OBJETIVO:
+                    v = conteo.get(fu["tienda"], "sin datos")
+                    hacer = ("OK" if isinstance(v, int) and v > 0 else
+                             "Revisar la URL de la sección sale o los selectores" if isinstance(v, int) else
+                             "La página no cargó: revisar URL o bloqueo")
+                    f.write(f'{fu["tienda"]};{fu["url"]};{v};{hacer}\n')
+            ok = sum(1 for v in conteo.values() if isinstance(v, int) and v > 0)
+            print(f"\nDiagnóstico: {ok} de {len(URLS_OBJETIVO)} tiendas trajeron ofertas → diagnostico_tiendas.csv")
+            return
+
+        # ---- 2ª pasada: galería de fotos + talles disponibles / agotados ----
+        if REVISAR_DETALLE and hallazgos:
+            await enriquecer_detalles(context, hallazgos, estado_anterior, ahora)
+        await browser.close()
+
+    for item in hallazgos:
+        completar_campos_detalle(item)
+
+    # Historial de precios, movimientos y estadisticas_web.json (antes de pisar el estado)
+    try:
+        movs = actualizar_historial(hallazgos, estado_anterior, ahora, MARGEN_GANANCIA)
+        bajas = sum(1 for m in movs if m["tipo"] == "baja")
+        print(f"Historial: {len(movs)} movimientos ({bajas} bajas de precio) · estadisticas_web.json actualizado")
+    except Exception as e:
+        print(f" Aviso: no se pudo actualizar el historial: {e}")
+
+    with open(ARCHIVO_ESTADO, "w", encoding="utf-8") as f:
+        json.dump(estado_actual, f, indent=2, ensure_ascii=False)
+
+    if hallazgos:
+        df = pd.DataFrame(hallazgos).sort_values(by=["OFF", "Ganancia"], ascending=[False, False])
+
+        # Excel interno: las listas se guardan como texto legible
+        df_x = df.copy()
+        for col in ("imagenes", "talles_disponibles", "talles_agotados"):
+            df_x[col] = df_x[col].apply(lambda v: " | ".join(v) if isinstance(v, list) else v)
+        df_x["talles_todos"] = df_x["talles_todos"].apply(
+            lambda v: ", ".join(f"{t['talle']}{'' if t['disponible'] else ' (agotado)'}" for t in v) if isinstance(v, list) else v)
+        df_x["cant_fotos"] = df["imagenes"].apply(lambda v: len(v) if isinstance(v, list) else 0)
+        df_x.to_excel("ofertas_interno.xlsx", index=False)
+
+        # JSON público para la web (sin costo ni ganancia)
+        cols_web = ["Origen", "Producto", "Lista", "OFF", "Precio_Venta", "Modalidad_Promo", "Imagen", "imagen",
+                    "imagenes", "talles_disponibles", "talles_agotados", "talles_todos", "talles_fuente",
+                    "Estado", "Ultima_Revision", "historial", "min_60d", "dias_historial", "semaforo"]
+        cols_web = [c for c in cols_web if c in df.columns]
+        if not INCLUIR_ORIGEN_EN_WEB:
+            cols_web.remove("Origen")
+        df[cols_web].to_json("ofertas_web.json", orient="records", indent=2, force_ascii=False)
+
+        con_fotos = int((df["imagenes"].apply(len) > 1).sum())
+        con_talles = int((df["talles_todos"].apply(len) > 0).sum())
+        con_agot = int((df["talles_agotados"].apply(len) > 0).sum())
+        print(f"LISTO: {len(df)} ofertas reales guardadas en ofertas_interno.xlsx y ofertas_web.json")
+        print(f"       {con_fotos} con galería (2+ fotos) · {con_talles} con talles · {con_agot} con talles agotados marcados")
+    else:
+        print("Sin ofertas reales en esta pasada.")
+
+    # Comparador: agrupa el mismo modelo entre tiendas → comparador.json
+    try:
+        import armar_comparador
+        armar_comparador.main()
+    except Exception as e:
+        print(f" Aviso: no se pudo armar comparador.json: {e}")
+
+
+async def probar_detalle(url):
+    """Prueba rápida: python scraper_ofertas.py --detalle URL_DEL_PRODUCTO"""
+    async with async_playwright() as p:
+        browser = await p.chromium.launch(headless=True, args=["--disable-blink-features=AutomationControlled", "--no-sandbox"])
+        context = await browser.new_context(
+            user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
+            viewport={"width": 1366, "height": 768}, locale="es-AR")
+        res = await obtener_detalle(context, {"URL_Compra": url, "Producto": url, "Imagen": ""})
+        await browser.close()
+    print(json.dumps(res, indent=2, ensure_ascii=False))
+
+if __name__ == "__main__":
+    if len(sys.argv) >= 3 and sys.argv[1] == "--detalle":
+        asyncio.run(probar_detalle(sys.argv[2]))
+    else:
+        if "--sin-detalle" in sys.argv:
+            REVISAR_DETALLE = False
+        if "--probar-tiendas" in sys.argv:   # prueba rápida de todas las tiendas, sin tocar datos
+            PROBAR_TIENDAS, REVISAR_DETALLE = True, False
+        if "--solo" in sys.argv:             # ej.: --solo "Digital Sport"
+            nombre = sys.argv[sys.argv.index("--solo") + 1].lower()
+            URLS_OBJETIVO[:] = [u for u in URLS_OBJETIVO if nombre in u["tienda"].lower()]
+        asyncio.run(correr_buscador())

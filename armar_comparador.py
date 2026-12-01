@@ -1,0 +1,292 @@
+"""
+armar_comparador.py — Arma comparador.json (lo que lee comparador.html).
+
+Junta lo que ya genera el scraper:
+  - estado_stock.json      → ofertas actuales (precio REAL de la tienda = Costo_Oferta)
+  - historial_precios.json → historial por tienda (historial_precios.py)
+y agrupa el MISMO modelo vendido en varias tiendas en un solo producto.
+
+Uso (después de cada corrida del scraper, o al final de correr_buscador):
+  python armar_comparador.py
+"""
+import json
+import re
+import unicodedata
+from datetime import datetime, timedelta
+
+from historial_precios import detectar_marca, _leer, _guardar
+
+ARCHIVO_ESTADO = "estado_stock.json"
+ARCHIVO_HISTORIAL = "historial_precios.json"
+ARCHIVO_SALIDA = "comparador.json"
+ARCHIVO_PATROCINADOS = "patrocinados.json"   # lista de nombres/ids pagados (opcional)
+ARCHIVO_COMERCIAL = "tiendas_comercial.csv"   # afiliados, cupones y patrocinios por tienda (lo editás vos)
+CAMPOS_COMERCIALES = ["tienda", "base_url", "tracking_template", "tracking_params", "coupon_code", "coupon_texto",
+                      "coupon_vence", "is_sponsored", "sponsor_desde", "sponsor_vence", "sponsor_cupos", "utm_campaign", "notas"]
+PATROCINADOS_POR_TIENDA = 3   # cuántos productos destaca una tienda patrocinada (los de mayor descuento)
+DIAS_VENTANA = 60
+MIN_OFF = 30
+
+# Mismas reglas de exclusión que la web de RadarFlash (index.html)
+MARCAS_EXCLUIDAS = ["Topper", "Fila", "Umbro", "Penalty", "Jaguar", "Atomik", "Olympikus", "361", "Reef", "Havaianas"]
+PALABRAS_EXCLUIDAS = ["mochila", "bolso", "riñonera", "medias", "gorra", "botella", "vaso", "pelota", "guantes",
+                      "canillera", "llavero", "ojotas", "chinelas"]
+# Modelos que son zapatillas aunque el nombre no diga "zapatillas"
+RE_MODELO_ZAPATILLA = re.compile(r"\b(air ?max|air force|dunk|pegasus|vomero|zoom|revolution|killshot|jordan|samba|gazelle|"
+                                 r"campus|forum|superstar|stan smith|ultraboost|galaxy|suede|rs-?x|cali|caven|court|"
+                                 r"runner|gel-|nitro|deviate|velocity|cortez|blazer|p-6000|vl court|grand court|shox|metcon|total 90|tiempo|phantom|mercurial|predator)\b", re.I)
+
+# Palabras que no ayudan a reconocer el modelo entre tiendas
+RUIDO = {"zapatillas", "zapatilla", "botines", "botin", "remera", "camiseta", "buzo", "campera", "short",
+         "pantalon", "calza", "de", "para", "con", "en", "el", "la", "los", "las", "y", "sportswear",
+         "running", "training", "urbanas", "originals", "unisex"}
+GENEROS = [("nino", "Niños"), ("nina", "Niños"), ("ninos", "Niños"), ("junior", "Niños"), ("juvenil", "Niños"),
+           ("juveniles", "Niños"), ("kids", "Niños"), ("infantil", "Niños"),
+           ("mujer", "Mujer"), ("dama", "Mujer"), ("hombre", "Hombre"), ("unisex", "Unisex")]
+CATEGORIAS = [("botin", "Botines"), ("zapatill", "Zapatillas"), ("ojota", "Ojotas"), ("remera", "Remeras"),
+              ("camiseta", "Remeras"), ("buzo", "Buzos"), ("campera", "Camperas"), ("short", "Shorts"),
+              ("pantalon", "Pantalones"), ("calza", "Calzas")]
+
+
+def norm(s):
+    s = unicodedata.normalize("NFD", str(s or "").lower())
+    s = "".join(c for c in s if unicodedata.category(c) != "Mn")
+    return re.sub(r"[^a-z0-9 ]+", " ", s)
+
+
+def detectar(lista, n, defecto):
+    for clave, valor in lista:
+        if re.search(r"\b" + clave, n):
+            return valor
+    return defecto
+
+
+def clave_modelo(nombre, marca, genero):
+    """Misma marca + mismo género + mismas palabras de modelo = mismo producto."""
+    toks = [t for t in norm(nombre).split() if t not in RUIDO and t not in norm(marca).split()
+            and not any(t == g for g, _ in GENEROS) and t != "hombre"]
+    return f"{norm(marca)}|{genero}|{' '.join(sorted(set(toks)))}"
+
+
+# ---------- limpieza final (nombres, fotos, ofertas repetidas de la misma tienda) ----------
+RE_NOMBRE_BASURA = re.compile(r"^(precio reducido|talles con stock|mujer - moda|hombre - moda|nuevo|sale|oferta)", re.I)
+RE_IMG_MALA = re.compile(r"(\.svg($|\?)|/brands?/|-brand\.|/labels/|cucarda|whatsapp\.net|logo)", re.I)
+
+
+def nombre_desde_url(url, minimo=3):
+    """'.../zapatillas-puma-mayze-lth-moda-mujer-9611496/p' → 'Zapatillas Puma Mayze Lth Moda Mujer'"""
+    from urllib.parse import urlparse
+    partes = [x for x in urlparse(url).path.split("/") if x and x not in ("p", "prod", "sale", "producto", "pd")]
+    if not partes:
+        return ""
+    slug = re.sub(r"\.html?$", "", partes[-1] if len(partes[-1]) > 12 else max(partes, key=len))
+    pal = [w for w in re.split(r"[-_]+", slug) if w and not re.search(r"\d{4,}", w) and not re.fullmatch(r"[a-z]{0,3}\d+[a-z0-9]*", w.lower())]
+    return " ".join(w.capitalize() for w in pal) if len(pal) >= minimo else ""
+
+
+def nombre_generico(nombre, marca):
+    toks = [t for t in norm(nombre).split() if t not in RUIDO and t not in norm(marca).split()
+            and not any(t == g for g, _ in GENEROS) and t not in ("moda", "nike", "mujer")]
+    return bool(RE_NOMBRE_BASURA.search(nombre.strip())) or len(toks) < 1 or norm(nombre).strip() in ("nike sportswear", "nike")
+
+
+def arreglar_imagen(img, url):
+    from urllib.parse import urlparse
+    if not img or RE_IMG_MALA.search(img):
+        return ""
+    if img.startswith("//"):
+        return "https:" + img
+    if img.startswith("/"):
+        u = urlparse(url)
+        return f"{u.scheme}://{u.netloc}{img}" if u.netloc else ""
+    return img
+
+
+TIENDA_MARCA = {"Nike AR": "Nike", "Puma AR": "Puma", "Adidas AR": "Adidas", "New Balance AR": "New Balance",
+                "Vans AR": "Vans", "Under Armour AR": "Under Armour", "Le Coq Sportif AR": "Le Coq Sportif",
+                "Reebok AR": "Reebok", "Asics AR": "Asics", "Converse AR": "Converse", "Lacoste AR": "Lacoste",
+                "Montagne": "Montagne", "Nike (Mercado Libre)": "Nike"}
+
+
+def limpiar_productos(productos):
+    """Un producto = una cosa concreta. Si la misma tienda aparece 2 veces con links distintos,
+    son productos distintos (ej. buzo y short 'Messi'): se separan con el nombre de su link."""
+    out = []
+    for p in productos:
+        ofertas = [o for o in p["ofertas"] if o.get("url", "").startswith("http") and
+                   not re.search(r"whatsapp|facebook|twitter|instagram", o["url"])]
+        if not ofertas:
+            continue
+        por_tienda = {}
+        for o in ofertas:
+            por_tienda.setdefault(o["tienda"], []).append(o)
+        tok_nombre = set(norm(p["nombre"]).split())
+        principal, sueltas = [], []
+        for t, lst in por_tienda.items():
+            lst.sort(key=lambda o: -len(tok_nombre & set(norm(o["url"]).split())))
+            principal.append(lst[0])
+            sueltas += lst[1:]
+        grupos = [(p["nombre"], principal)] + [("", [o]) for o in sueltas]
+        for i, (nombre, ofs) in enumerate(grupos):
+            ofs.sort(key=lambda o: o["precio"])
+            q = dict(p)
+            q["ofertas"] = ofs
+            if not nombre or nombre_generico(nombre, p["marca"]):
+                desde_url = nombre_desde_url(ofs[0]["url"])
+                if desde_url:
+                    nombre = desde_url
+                elif nombre and not RE_NOMBRE_BASURA.search(nombre):
+                    extra = nombre_desde_url(ofs[0]["url"], minimo=1)
+                    nombre = f"{nombre} {extra}".strip() if extra and norm(extra) not in norm(nombre) else nombre
+                elif not nombre_generico(nombre_desde_url(ofs[0]["url"], minimo=2) or "x", "") and nombre_desde_url(ofs[0]["url"], minimo=2):
+                    nombre = nombre_desde_url(ofs[0]["url"], minimo=2)
+                else:
+                    marca_txt = p["marca"] if p["marca"] != "Otras" else TIENDA_MARCA.get(ofs[0]["tienda"], "")
+                    cat = detectar(CATEGORIAS, norm(ofs[0]["url"]), p["categoria"])
+                    gen = detectar(GENEROS, norm(ofs[0]["url"]), p["genero"])
+                    nombre = " ".join(x for x in (cat if cat != "Otros" else "Producto", marca_txt, gen) if x)
+            q["nombre"] = nombre
+            n = norm(nombre)
+            if i > 0:   # producto separado: recalcular datos propios
+                q["id"] = (p["id"] + "-" + str(i))[:90]
+                q["categoria"] = detectar(CATEGORIAS, n, p["categoria"])
+                q["historial"] = {ofs[0]["tienda"]: [[ofs[0].get("actualizado", "")[:10], ofs[0]["precio"]]]}
+                q["stats"] = {**p["stats"], "min60": ofs[0]["precio"], "max60": ofs[0]["precio"], "prom60": ofs[0]["precio"]}
+            else:
+                q["historial"] = {t: v for t, v in p["historial"].items() if t in {o["tienda"] for o in ofs}}
+            if q["marca"] == "Otras":
+                q["marca"] = TIENDA_MARCA.get(ofs[0]["tienda"], "Otras")
+            if q["marca"] == "Otras":
+                m = detectar_marca(nombre + " " + ofs[0]["url"].replace("-", " "))
+                if m != "Otras":
+                    q["marca"] = m
+            if any(norm(q["marca"]).strip() == norm(m).strip() for m in MARCAS_EXCLUIDAS):
+                continue
+            q["imagen"] = arreglar_imagen(p.get("imagen", "") if i == 0 else "", ofs[0]["url"])
+            out.append(q)
+    out.sort(key=lambda p: (-len(p["ofertas"]), -p["ofertas"][0]["off"]))
+    return out
+
+
+def leer_comercial():
+    """tiendas_comercial.csv (separado por ; o ,) → {tienda: {campo: valor}}. Filas vacías se ignoran."""
+    import csv, os
+    if not os.path.exists(ARCHIVO_COMERCIAL):
+        return {}
+    with open(ARCHIVO_COMERCIAL, encoding="utf-8-sig") as f:
+        muestra = f.read(2048); f.seek(0)
+        sep = ";" if muestra.count(";") >= muestra.count(",") else ","
+        out = {}
+        for fila in csv.DictReader(f, delimiter=sep):
+            t = (fila.get("tienda") or "").strip()
+            if not t:
+                continue
+            d = {k: (fila.get(k) or "").strip() for k in CAMPOS_COMERCIALES if k != "tienda" and (fila.get(k) or "").strip()}
+            if "is_sponsored" in d:
+                d["is_sponsored"] = d["is_sponsored"].lower() in ("1", "si", "sí", "true", "x", "yes")
+            d.pop("notas", None)
+            out[t] = d
+        return out
+
+
+def patrocinio_vigente(c, hoy_iso):
+    return bool(c.get("is_sponsored")) and (not c.get("sponsor_desde") or c["sponsor_desde"] <= hoy_iso) \
+        and (not c.get("sponsor_vence") or hoy_iso <= c["sponsor_vence"])
+
+
+def stats_serie(puntos_por_tienda, hoy):
+    desde = (hoy - timedelta(days=DIAS_VENTANA)).strftime("%Y-%m-%d")
+    vals = [p for serie in puntos_por_tienda.values() for f, p in serie if f >= desde]
+    if not vals:
+        return None
+    return {"min60": min(vals), "max60": max(vals), "prom60": round(sum(vals) / len(vals), -2)}
+
+
+def main():
+    hoy = datetime.now()
+    estado = _leer(ARCHIVO_ESTADO, {})
+    hist = _leer(ARCHIVO_HISTORIAL, {"productos": {}}).get("productos", {})
+    patrocinados = {norm(x) for x in _leer(ARCHIVO_PATROCINADOS, [])}
+
+    grupos = {}
+    for clave_estado, it in estado.items():
+        if float(it.get("OFF") or 0) < MIN_OFF:
+            continue
+        nombre = it["Producto"]
+        n = norm(nombre)
+        if any(re.search(r"\b" + norm(w), n) for w in PALABRAS_EXCLUIDAS) or \
+           any(re.search(r"\b" + norm(m) + r"\b", n) for m in MARCAS_EXCLUIDAS):
+            continue
+        marca = detectar_marca(nombre)
+        if marca == "Otras":   # las tiendas oficiales no siempre repiten la marca en el nombre
+            marca = {"Nike AR": "Nike", "Puma AR": "Puma", "Adidas AR": "Adidas"}.get(it["Origen"], marca)
+        genero = detectar(GENEROS, n, "Hombre" if "hombre" in n else "Unisex")
+        g = grupos.setdefault(clave_modelo(nombre, marca, genero), {
+            "nombre": nombre, "marca": marca, "genero": genero,
+            "categoria": detectar(CATEGORIAS, n, "Zapatillas" if RE_MODELO_ZAPATILLA.search(nombre) else "Otros"),
+            "imagen": "", "ofertas": [], "historial": {}})
+        imgs = it.get("imagenes") or []
+        g["imagen"] = g["imagen"] or (imgs[0] if imgs else it.get("Imagen", ""))
+        precio = int(round(float(it["Costo_Oferta"])))
+        g["ofertas"].append({
+            "tienda": it["Origen"], "precio": precio, "lista": int(round(float(it.get("Lista") or 0))),
+            "off": int(round(float(it.get("OFF") or 0))), "url": it.get("URL_Compra", ""),
+            "talles": it.get("talles_disponibles") or [], "actualizado": it.get("Ultima_Revision", "")})
+        reg = hist.get(clave_estado)
+        if reg:
+            g["historial"][it["Origen"]] = [[p[0][:10], int(round(p[1]))] for p in reg["puntos"]]
+            g.setdefault("_listas", []).extend(p[2] for p in reg["puntos"] if p[2])
+
+    productos = []
+    for k, g in grupos.items():
+        g["ofertas"].sort(key=lambda o: o["precio"])
+        mejor = g["ofertas"][0]
+        listas = g.pop("_listas", [])
+        st = stats_serie(g["historial"], hoy) or {"min60": mejor["precio"], "max60": mejor["precio"], "prom60": mejor["precio"]}
+        dias = max((len(s) for s in g["historial"].values()), default=0)
+        if dias < 7:
+            senal = "sin_datos"
+        elif listas and mejor["lista"] > min(listas) * 1.10:
+            senal = "suba_artificial"      # el precio de lista subió antes del "descuento"
+        elif st["max60"] - st["min60"] < 1:
+            senal = "estable"              # nunca cambió en la ventana
+        elif mejor["precio"] <= st["min60"]:
+            senal = "minimo"
+        elif mejor["precio"] <= st["prom60"]:
+            senal = "precio_justo"
+        else:
+            senal = "caro"
+        productos.append({
+            "id": re.sub(r"[^a-z0-9]+", "-", norm(k))[:80].strip("-"),
+            **{c: g[c] for c in ("nombre", "marca", "genero", "categoria", "imagen")},
+            "ofertas": g["ofertas"], "historial": g["historial"],
+            "stats": {**st, "senal": senal, "dias": dias},
+            "patrocinado": norm(g["nombre"]) in patrocinados})
+
+    productos = limpiar_productos(productos)
+    try:   # programas de afiliados por tienda (definidos en el scraper)
+        from scraper_ofertas import AFILIADOS_TIENDAS
+    except Exception:
+        AFILIADOS_TIENDAS = {}
+    tiendas = sorted({o["tienda"] for p in productos for o in p["ofertas"]})
+    comercial = leer_comercial()
+    hoy_iso = hoy.strftime("%Y-%m-%d")
+    meta = {}
+    for t in tiendas:
+        base = AFILIADOS_TIENDAS.get(t) or (AFILIADOS_TIENDAS.get("*(Mercado Libre)") if "(Mercado Libre)" in t else None)
+        c = comercial.get(t, {})
+        meta[t] = {**(base or {}), **c} if (base or c) else None
+    # Tiendas patrocinadas: se destacan sus N productos con más descuento (la web los muestra con la etiqueta "Patrocinado")
+    for t, c in comercial.items():
+        if patrocinio_vigente(c, hoy_iso):
+            cupos = int(c.get("sponsor_cupos") or PATROCINADOS_POR_TIENDA)
+            suyos = sorted([p for p in productos if p["ofertas"][0]["tienda"] == t], key=lambda p: -p["ofertas"][0]["off"])
+            for p in suyos[:cupos]:
+                p["patrocinado"] = True
+    _guardar(ARCHIVO_SALIDA, {"actualizado": hoy.strftime("%Y-%m-%d %H:%M"), "tiendas": meta, "productos": productos})
+    multi = sum(1 for p in productos if len(p["ofertas"]) > 1)
+    print(f"comparador.json: {len(productos)} productos ({multi} en 2 o más tiendas)")
+
+
+if __name__ == "__main__":
+    main()
