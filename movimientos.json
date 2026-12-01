@@ -1598,5 +1598,625 @@
   "off": 45,
   "antes": null,
   "ahora": 60000
+ },
+ {
+  "fecha": "2026-12-01 21:05",
+  "tipo": "nueva",
+  "producto": "ZAPATILLAS PUMA SCEND PRO 2 MUJER",
+  "marca": "Puma",
+  "origen": "Dash Deportes",
+  "off": 70,
+  "antes": null,
+  "ahora": 37900
+ },
+ {
+  "fecha": "2026-12-01 21:05",
+  "tipo": "nueva",
+  "producto": "ZAPATILLAS TOPPER MAP KIDS NIÑOS",
+  "marca": "Topper",
+  "origen": "Dash Deportes",
+  "off": 65,
+  "antes": null,
+  "ahora": 69000
+ },
+ {
+  "fecha": "2026-12-01 21:05",
+  "tipo": "nueva",
+  "producto": "ZAPATILLAS PUMA CELL THRILL HOMBRE",
+  "marca": "Puma",
+  "origen": "Dash Deportes",
+  "off": 65,
+  "antes": null,
+  "ahora": 48300
+ },
+ {
+  "fecha": "2026-12-01 21:05",
+  "tipo": "nueva",
+  "producto": "ZAPATILLAS NIKE QUEST 6 MUJER",
+  "marca": "Nike",
+  "origen": "Dash Deportes",
+  "off": 65,
+  "antes": null,
+  "ahora": 72400
+ },
+ {
+  "fecha": "2026-12-01 21:05",
+  "tipo": "nueva",
+  "producto": "ZAPATILLAS ON RUNNING CLOUDRUNNER 3 HOMBRE",
+  "marca": "On Running",
+  "origen": "Dash Deportes",
+  "off": 65,
+  "antes": null,
+  "ahora": 112700
+ },
+ {
+  "fecha": "2026-12-01 21:05",
+  "tipo": "nueva",
+  "producto": "ZAPATILLAS NEW BALANCE 204L UNISEX",
+  "marca": "New Balance",
+  "origen": "Dash Deportes",
+  "off": 65,
+  "antes": null,
+  "ahora": 69000
+ },
+ {
+  "fecha": "2026-12-01 21:05",
+  "tipo": "nueva",
+  "producto": "ZAPATILLAS TOPPER TIE BREAK III",
+  "marca": "Topper",
+  "origen": "Dash Deportes",
+  "off": 65,
+  "antes": null,
+  "ahora": 34500
+ },
+ {
+  "fecha": "2026-12-01 21:05",
+  "tipo": "nueva",
+  "producto": "Zapatillas Nike Sportswear V2K RUN MUJER",
+  "marca": "Nike",
+  "origen": "Dash Deportes",
+  "off": 64,
+  "antes": null,
+  "ahora": 115000
+ },
+ {
+  "fecha": "2026-12-01 21:05",
+  "tipo": "baja",
+  "producto": "ZAPATILLAS FILA LUGANO 7.0 DE NIÑO",
+  "marca": "Fila",
+  "origen": "Dash Deportes",
+  "off": 60,
+  "antes": 34500,
+  "ahora": 27600
+ },
+ {
+  "fecha": "2026-12-01 21:05",
+  "tipo": "nueva",
+  "producto": "ZAPATILLAS ADIDAS SPORTSWEAR STREETTALK NIÑOS",
+  "marca": "Adidas",
+  "origen": "Dash Deportes",
+  "off": 60,
+  "antes": null,
+  "ahora": 39100
+ },
+ {
+  "fecha": "2026-12-01 21:05",
+  "tipo": "nueva",
+  "producto": "ZAPATILLAS PUMA COURT CLASSIC CLEAN HOMBRE",
+  "marca": "Puma",
+  "origen": "Dash Deportes",
+  "off": 60,
+  "antes": null,
+  "ahora": 43700
+ },
+ {
+  "fecha": "2026-12-01 21:05",
+  "tipo": "nueva",
+  "producto": "ZAPATILLAS ADIDAS PERFORMANCE RESPONSE 2 MUJER",
+  "marca": "Adidas",
+  "origen": "Dash Deportes",
+  "off": 60,
+  "antes": null,
+  "ahora": 64400
+ },
+ {
+  "fecha": "2026-12-01 21:05",
+  "tipo": "baja",
+  "producto": "ZAPATILLAS NIKE PROMINA MUJER",
+  "marca": "Nike",
+  "origen": "Dash Deportes",
+  "off": 60,
+  "antes": 86200,
+  "ahora": 69000
+ },
+ {
+  "fecha": "2026-12-01 21:05",
+  "tipo": "nueva",
+  "producto": "ZAPATILLAS NIKE SPORTSWEAR PACIFIC MUJER",
+  "marca": "Nike",
+  "origen": "Dash Deportes",
+  "off": 60,
+  "antes": null,
+  "ahora": 73600
+ },
+ {
+  "fecha": "2026-12-01 21:05",
+  "tipo": "nueva",
+  "producto": "Zapatillas Adidas Sportswear ZERO V1 MUJER",
+  "marca": "Adidas",
+  "origen": "Dash Deportes",
+  "off": 60,
+  "antes": null,
+  "ahora": 78200
+ },
+ {
+  "fecha": "2026-12-01 21:05",
+  "tipo": "nueva",
+  "producto": "ZAPATILLAS NIKE SPORTSWEAR AIR ZOOM UPTURN SC HOMBRE",
+  "marca": "Nike",
+  "origen": "Dash Deportes",
+  "off": 60,
+  "antes": null,
+  "ahora": 101200
+ },
+ {
+  "fecha": "2026-12-01 21:05",
+  "tipo": "nueva",
+  "producto": "ZAPATILLAS ADIDAS PERFORMANCE SUPERNOVA RISE 3 HOMBRE",
+  "marca": "Adidas",
+  "origen": "Dash Deportes",
+  "off": 60,
+  "antes": null,
+  "ahora": 115000
+ },
+ {
+  "fecha": "2026-12-01 21:05",
+  "tipo": "nueva",
+  "producto": "ZAPATILLAS ON RUNNING CLOUDRUNNER 3 MUJER",
+  "marca": "On Running",
+  "origen": "Dash Deportes",
+  "off": 60,
+  "antes": null,
+  "ahora": 128800
+ },
+ {
+  "fecha": "2026-12-01 21:05",
+  "tipo": "nueva",
+  "producto": "ZAPATILLAS NIKE AIR ZOOM PEGASUS 41 MUJER",
+  "marca": "Nike",
+  "origen": "Dash Deportes",
+  "off": 60,
+  "antes": null,
+  "ahora": 128800
+ },
+ {
+  "fecha": "2026-12-01 21:05",
+  "tipo": "nueva",
+  "producto": "ZAPATILLAS ADIDAS PERFORMANCE ADIZERO BOSTON 13 MUJER",
+  "marca": "Adidas",
+  "origen": "Dash Deportes",
+  "off": 60,
+  "antes": null,
+  "ahora": 138000
+ },
+ {
+  "fecha": "2026-12-01 21:05",
+  "tipo": "nueva",
+  "producto": "ZAPATILLAS NIKE STRUCTURE 26 HOMBRE",
+  "marca": "Nike",
+  "origen": "Dash Deportes",
+  "off": 60,
+  "antes": null,
+  "ahora": 138000
+ },
+ {
+  "fecha": "2026-12-01 21:05",
+  "tipo": "nueva",
+  "producto": "ZAPATILLAS ON RUNNING CLOUDMONSTER 3 HOMBRE",
+  "marca": "On Running",
+  "origen": "Dash Deportes",
+  "off": 60,
+  "antes": null,
+  "ahora": 156400
+ },
+ {
+  "fecha": "2026-12-01 21:05",
+  "tipo": "nueva",
+  "producto": "ZAPATILLAS NIKE PEGASUS TURBO 4 MUJER",
+  "marca": "Nike",
+  "origen": "Dash Deportes",
+  "off": 60,
+  "antes": null,
+  "ahora": 165600
+ },
+ {
+  "fecha": "2026-12-01 21:05",
+  "tipo": "nueva",
+  "producto": "ZAPATILLAS NIKE PEGASUS TURBO HOMBRE",
+  "marca": "Nike",
+  "origen": "Dash Deportes",
+  "off": 60,
+  "antes": null,
+  "ahora": 165600
+ },
+ {
+  "fecha": "2026-12-01 21:05",
+  "tipo": "nueva",
+  "producto": "ZAPATILLAS ASICS GEL-HYPERSONIC 5 MUJER",
+  "marca": "Asics",
+  "origen": "Dash Deportes",
+  "off": 60,
+  "antes": null,
+  "ahora": 64400
+ },
+ {
+  "fecha": "2026-12-01 21:05",
+  "tipo": "nueva",
+  "producto": "ZAPATILLAS ASICS GEL-SHOGUN 7 HOMBRE",
+  "marca": "Asics",
+  "origen": "Dash Deportes",
+  "off": 60,
+  "antes": null,
+  "ahora": 55200
+ },
+ {
+  "fecha": "2026-12-01 21:05",
+  "tipo": "nueva",
+  "producto": "ZAPATILLAS FILA COMET 2 MUJER",
+  "marca": "Fila",
+  "origen": "Dash Deportes",
+  "off": 60,
+  "antes": null,
+  "ahora": 46000
+ },
+ {
+  "fecha": "2026-12-01 21:05",
+  "tipo": "nueva",
+  "producto": "ZAPATILLAS FILA COMET 2 HOMBRE",
+  "marca": "Fila",
+  "origen": "Dash Deportes",
+  "off": 60,
+  "antes": null,
+  "ahora": 46000
+ },
+ {
+  "fecha": "2026-12-01 21:05",
+  "tipo": "nueva",
+  "producto": "ZAPATILLAS TOPPER DRIVE 2 MUJER",
+  "marca": "Topper",
+  "origen": "Dash Deportes",
+  "off": 60,
+  "antes": null,
+  "ahora": 41400
+ },
+ {
+  "fecha": "2026-12-01 21:05",
+  "tipo": "nueva",
+  "producto": "ZAPATILLAS NEW BALANCE 530 UNISEX",
+  "marca": "New Balance",
+  "origen": "Dash Deportes",
+  "off": 59,
+  "antes": null,
+  "ahora": 85100
+ },
+ {
+  "fecha": "2026-12-01 21:05",
+  "tipo": "nueva",
+  "producto": "Zapatillas Vans W Mary Jane",
+  "marca": "Vans",
+  "origen": "Vans AR",
+  "off": 39,
+  "antes": null,
+  "ahora": 125300
+ },
+ {
+  "fecha": "2026-12-01 21:05",
+  "tipo": "agotada",
+  "producto": "ZAPATILLAS NIKE VOMERO 18 HOMBRE",
+  "marca": "Nike",
+  "origen": "Dash Deportes",
+  "off": 70,
+  "antes": 113800,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-01 21:05",
+  "tipo": "agotada",
+  "producto": "ZAPATILLAS NIKE COURT VI MUJER",
+  "marca": "Nike",
+  "origen": "Dash Deportes",
+  "off": 65,
+  "antes": 64400,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-01 21:05",
+  "tipo": "agotada",
+  "producto": "ZAPATILLAS ADIDAS GRAND COURT BASE 2",
+  "marca": "Adidas",
+  "origen": "Dash Deportes",
+  "off": 60,
+  "antes": 46000,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-01 21:05",
+  "tipo": "agotada",
+  "producto": "ZAPATILLAS PUMA SHUFFLE ADP UNISEX",
+  "marca": "Puma",
+  "origen": "Dash Deportes",
+  "off": 60,
+  "antes": 46000,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-01 21:05",
+  "tipo": "agotada",
+  "producto": "ZAPATILLAS FILA ORIGINAL FITNESS BOLD MUJER",
+  "marca": "Fila",
+  "origen": "Dash Deportes",
+  "off": 50,
+  "antes": 35600,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-01 21:05",
+  "tipo": "agotada",
+  "producto": "Zapatillas FILA DAILY MUJER",
+  "marca": "Fila",
+  "origen": "Dash Deportes",
+  "off": 50,
+  "antes": 40200,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-01 21:05",
+  "tipo": "agotada",
+  "producto": "ZAPATILLAS PUMA CLUB II ERA UNISEX",
+  "marca": "Puma",
+  "origen": "Dash Deportes",
+  "off": 50,
+  "antes": 51700,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-01 21:05",
+  "tipo": "agotada",
+  "producto": "ZAPATILLAS PUMA REBOUND V6 LOW ADP HOMBRE",
+  "marca": "Puma",
+  "origen": "Dash Deportes",
+  "off": 50,
+  "antes": 63200,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-01 21:05",
+  "tipo": "agotada",
+  "producto": "ZAPATILLAS PUMA RBD BREAK LOW HOMBRE",
+  "marca": "Puma",
+  "origen": "Dash Deportes",
+  "off": 50,
+  "antes": 74700,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-01 21:05",
+  "tipo": "agotada",
+  "producto": "ZAPATILLAS ADIDAS SPORTSWEAR ASPYRE 3 STRIPES HOMBRE",
+  "marca": "Adidas",
+  "origen": "Dash Deportes",
+  "off": 50,
+  "antes": 86200,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-01 21:05",
+  "tipo": "agotada",
+  "producto": "ZAPATILLAS ADIDAS SPORTSWEAR BAREEDA HOMBRE",
+  "marca": "Adidas",
+  "origen": "Dash Deportes",
+  "off": 50,
+  "antes": 86200,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-01 21:05",
+  "tipo": "agotada",
+  "producto": "ZAPATILLAS NIKE SPORTSWEAR UPLIFT SC UNISEX",
+  "marca": "Nike",
+  "origen": "Dash Deportes",
+  "off": 50,
+  "antes": 92000,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-01 21:05",
+  "tipo": "agotada",
+  "producto": "ZAPATILLAS NIKE FLEX TRAIN HOMBRE",
+  "marca": "Nike",
+  "origen": "Dash Deportes",
+  "off": 50,
+  "antes": 97700,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-01 21:05",
+  "tipo": "agotada",
+  "producto": "ZAPATILLAS NIKE RUN SWIFT 3 MUJER",
+  "marca": "Nike",
+  "origen": "Dash Deportes",
+  "off": 50,
+  "antes": 103500,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-01 21:05",
+  "tipo": "agotada",
+  "producto": "ZAPATILLAS PUMA COURT LALLY ADP MUJER",
+  "marca": "Puma",
+  "origen": "Dash Deportes",
+  "off": 49,
+  "antes": 55200,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-01 21:05",
+  "tipo": "agotada",
+  "producto": "Zapatillas Nike FLEX EXPERIENCE 12 MUJER",
+  "marca": "Nike",
+  "origen": "Dash Deportes",
+  "off": 48,
+  "antes": 92000,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-01 21:05",
+  "tipo": "agotada",
+  "producto": "ZAPATILLAS PUMA R78 LIGHTWIND ADP HOMBRE",
+  "marca": "Puma",
+  "origen": "Dash Deportes",
+  "off": 45,
+  "antes": 69000,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-01 21:05",
+  "tipo": "agotada",
+  "producto": "ZAPATILLAS NIKE FREE 2025 HOMBRE",
+  "marca": "Nike",
+  "origen": "Dash Deportes",
+  "off": 45,
+  "antes": 138000,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-01 21:05",
+  "tipo": "agotada",
+  "producto": "ZAPATILLAS PUMA CARINA MIA MUJER",
+  "marca": "Puma",
+  "origen": "Dash Deportes",
+  "off": 44,
+  "antes": 80500,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-01 21:05",
+  "tipo": "agotada",
+  "producto": "ZAPATILLAS PUMA CARINA MIA SD MUJER",
+  "marca": "Puma",
+  "origen": "Dash Deportes",
+  "off": 44,
+  "antes": 80500,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-01 21:05",
+  "tipo": "agotada",
+  "producto": "ZAPATILLAS PUMA CARINA MIA OG ADP MUJER",
+  "marca": "Puma",
+  "origen": "Dash Deportes",
+  "off": 42,
+  "antes": 80500,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-01 21:05",
+  "tipo": "agotada",
+  "producto": "ZAPATILLAS PUMA CARINA 3.0 LUXE MUJER",
+  "marca": "Puma",
+  "origen": "Dash Deportes",
+  "off": 42,
+  "antes": 80500,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-01 21:05",
+  "tipo": "agotada",
+  "producto": "ZAPATILLAS NIKE SPORTSWEAR BIG LOW LUX HOMBRE",
+  "marca": "Nike",
+  "origen": "Dash Deportes",
+  "off": 41,
+  "antes": 115000,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-01 21:05",
+  "tipo": "agotada",
+  "producto": "ZAPATILLAS NIKE SPORTSWEAR PR BIG HOMBRE",
+  "marca": "Nike",
+  "origen": "Dash Deportes",
+  "off": 41,
+  "antes": 115000,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-01 21:05",
+  "tipo": "agotada",
+  "producto": "ZAPATILLAS NIKE STREET FLARE HOMBRE",
+  "marca": "Nike",
+  "origen": "Dash Deportes",
+  "off": 41,
+  "antes": 184000,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-01 21:05",
+  "tipo": "agotada",
+  "producto": "Zapatillas PUMA FLYER LITE 3 ADP HOMBRE",
+  "marca": "Puma",
+  "origen": "Dash Deportes",
+  "off": 40,
+  "antes": 62100,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-01 21:05",
+  "tipo": "agotada",
+  "producto": "ZAPATILLAS PUMA REBOUND BREAK LOW MUJER",
+  "marca": "Puma",
+  "origen": "Dash Deportes",
+  "off": 40,
+  "antes": 89700,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-01 21:05",
+  "tipo": "agotada",
+  "producto": "ZAPATILLAS ADIDAS QUESTAR 3 MUJER",
+  "marca": "Adidas",
+  "origen": "Dash Deportes",
+  "off": 40,
+  "antes": 103500,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-01 21:05",
+  "tipo": "agotada",
+  "producto": "Gorra Vans Sidestripe Unstructured Trucker",
+  "marca": "Vans",
+  "origen": "Vans AR",
+  "off": 36,
+  "antes": 40200,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-01 21:05",
+  "tipo": "agotada",
+  "producto": "Chaleco Vans MTE Hillgate Vest",
+  "marca": "Vans",
+  "origen": "Vans AR",
+  "off": 39,
+  "antes": 148400,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-01 21:05",
+  "tipo": "agotada",
+  "producto": "Campera Vans Skate Waffle Jacket",
+  "marca": "Vans",
+  "origen": "Vans AR",
+  "off": 48,
+  "antes": 148400,
+  "ahora": null
  }
 ]

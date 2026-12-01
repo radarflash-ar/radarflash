@@ -1,40 +1,60 @@
 {
- "actualizado": "2026-12-01 18:17",
+ "actualizado": "2026-12-01 21:05",
  "kpis": {
-  "activas": 160,
-  "off_prom": 47.4,
+  "activas": 158,
+  "off_prom": 49.9,
   "max_off": 72.0,
-  "ahorro_prom": 59300,
-  "nuevas_24h": 160,
-  "bajas_24h": 0,
-  "agotadas_24h": 0,
+  "ahorro_prom": 68100,
+  "nuevas_24h": 189,
+  "bajas_24h": 2,
+  "agotadas_24h": 31,
   "en_minimo": 0
  },
  "por_marca": [
   {
+   "nombre": "New Balance",
+   "cantidad": 2,
+   "off_prom": 62.0
+  },
+  {
+   "nombre": "On Running",
+   "cantidad": 3,
+   "off_prom": 61.7
+  },
+  {
+   "nombre": "Asics",
+   "cantidad": 2,
+   "off_prom": 60.0
+  },
+  {
    "nombre": "Fila",
    "cantidad": 6,
-   "off_prom": 54.0
+   "off_prom": 59.0
   },
   {
    "nombre": "Adidas",
-   "cantidad": 18,
-   "off_prom": 53.3
+   "cantidad": 19,
+   "off_prom": 55.7
+  },
+  {
+   "nombre": "Topper",
+   "cantidad": 5,
+   "off_prom": 54.4
+  },
+  {
+   "nombre": "Puma",
+   "cantidad": 16,
+   "off_prom": 51.2
+  },
+  {
+   "nombre": "Nike",
+   "cantidad": 29,
+   "off_prom": 50.9
   },
   {
    "nombre": "Otras",
    "cantidad": 32,
    "off_prom": 49.7
-  },
-  {
-   "nombre": "Nike",
-   "cantidad": 31,
-   "off_prom": 47.7
-  },
-  {
-   "nombre": "Puma",
-   "cantidad": 25,
-   "off_prom": 47.2
   },
   {
    "nombre": "Reebok",
@@ -43,13 +63,8 @@
   },
   {
    "nombre": "Vans",
-   "cantidad": 42,
-   "off_prom": 42.7
-  },
-  {
-   "nombre": "Topper",
-   "cantidad": 2,
-   "off_prom": 41.0
+   "cantidad": 40,
+   "off_prom": 42.8
   },
   {
    "nombre": "Jordan",
@@ -60,19 +75,19 @@
  "rangos": [
   {
    "rango": "35–39%",
-   "cantidad": 31
+   "cantidad": 30
   },
   {
    "rango": "40–49%",
-   "cantidad": 57
+   "cantidad": 42
   },
   {
    "rango": "50–59%",
-   "cantidad": 45
+   "cantidad": 34
   },
   {
    "rango": "60–69%",
-   "cantidad": 21
+   "cantidad": 46
   },
   {
    "rango": "70% o más",
@@ -82,119 +97,210 @@
  "serie": [
   {
    "fecha": "2026-12-01",
-   "ofertas": 160,
-   "off_prom": 47.4
+   "ofertas": 158,
+   "off_prom": 49.9
   }
  ],
  "movimientos": [
   {
-   "fecha": "2026-12-01 18:17",
-   "tipo": "nueva",
-   "producto": "Zapatillas Sin Género Magnet Estilo Casual De Topper Liso",
-   "marca": "Topper",
-   "off": 45,
-   "antes": null,
-   "ahora": 60000
+   "fecha": "2026-12-01 21:05",
+   "tipo": "agotada",
+   "producto": "Campera Vans Skate Waffle Jacket",
+   "marca": "Vans",
+   "off": 48,
+   "antes": 148400,
+   "ahora": null
   },
   {
-   "fecha": "2026-12-01 18:17",
-   "tipo": "nueva",
-   "producto": "Zapatilla Topper Stance 3",
-   "marca": "Topper",
-   "off": 37,
-   "antes": null,
-   "ahora": 65100
+   "fecha": "2026-12-01 21:05",
+   "tipo": "agotada",
+   "producto": "Chaleco Vans MTE Hillgate Vest",
+   "marca": "Vans",
+   "off": 39,
+   "antes": 148400,
+   "ahora": null
   },
   {
-   "fecha": "2026-12-01 18:17",
-   "tipo": "nueva",
-   "producto": "Mochila Porta Notebook Travel Resistente Urbana Premium Color Negro 16953 Diseño",
-   "marca": "Otras",
-   "off": 42,
-   "antes": null,
-   "ahora": 40300
+   "fecha": "2026-12-01 21:05",
+   "tipo": "agotada",
+   "producto": "Gorra Vans Sidestripe Unstructured Trucker",
+   "marca": "Vans",
+   "off": 36,
+   "antes": 40200,
+   "ahora": null
   },
   {
-   "fecha": "2026-12-01 18:17",
-   "tipo": "nueva",
-   "producto": "Zapatillas Reebok Classic Leather Nylon Hombre En Oferta Negro/girs Liso 44 Ar",
-   "marca": "Reebok",
-   "off": 37,
-   "antes": null,
-   "ahora": 126500
+   "fecha": "2026-12-01 21:05",
+   "tipo": "agotada",
+   "producto": "ZAPATILLAS ADIDAS QUESTAR 3 MUJER",
+   "marca": "Adidas",
+   "off": 40,
+   "antes": 103500,
+   "ahora": null
   },
   {
-   "fecha": "2026-12-01 18:17",
-   "tipo": "nueva",
-   "producto": "Zapatillas 47 Street Orbit Mujer Gris Liso 37 Ar",
-   "marca": "Otras",
+   "fecha": "2026-12-01 21:05",
+   "tipo": "agotada",
+   "producto": "ZAPATILLAS PUMA REBOUND BREAK LOW MUJER",
+   "marca": "Puma",
+   "off": 40,
+   "antes": 89700,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-01 21:05",
+   "tipo": "agotada",
+   "producto": "Zapatillas PUMA FLYER LITE 3 ADP HOMBRE",
+   "marca": "Puma",
+   "off": 40,
+   "antes": 62100,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-01 21:05",
+   "tipo": "agotada",
+   "producto": "ZAPATILLAS NIKE STREET FLARE HOMBRE",
+   "marca": "Nike",
    "off": 41,
-   "antes": null,
-   "ahora": 73400
+   "antes": 184000,
+   "ahora": null
   },
   {
-   "fecha": "2026-12-01 18:17",
-   "tipo": "nueva",
-   "producto": "Zapatillas Reebok Moda Bb 4000 Ii Hombre Crema Crema 44 Ar",
-   "marca": "Reebok",
-   "off": 52,
-   "antes": null,
-   "ahora": 110400
-  },
-  {
-   "fecha": "2026-12-01 18:17",
-   "tipo": "nueva",
-   "producto": "Zapatillas Reebok Moda Bb 4000 Ii Hombre Crema Crema 45 Ar",
-   "marca": "Reebok",
-   "off": 40,
-   "antes": null,
-   "ahora": 138000
-  },
-  {
-   "fecha": "2026-12-01 18:17",
-   "tipo": "nueva",
-   "producto": "Botines Nike Mercurial Vapor 16 Academy Fq8449-301",
+   "fecha": "2026-12-01 21:05",
+   "tipo": "agotada",
+   "producto": "ZAPATILLAS NIKE SPORTSWEAR PR BIG HOMBRE",
    "marca": "Nike",
-   "off": 51,
-   "antes": null,
-   "ahora": 112900
+   "off": 41,
+   "antes": 115000,
+   "ahora": null
   },
   {
-   "fecha": "2026-12-01 18:17",
-   "tipo": "nueva",
-   "producto": "Botines Nike Tiempo Legend 10 Academy Dv4337-401",
+   "fecha": "2026-12-01 21:05",
+   "tipo": "agotada",
+   "producto": "ZAPATILLAS NIKE SPORTSWEAR BIG LOW LUX HOMBRE",
    "marca": "Nike",
-   "off": 53,
-   "antes": null,
-   "ahora": 103500
+   "off": 41,
+   "antes": 115000,
+   "ahora": null
   },
   {
-   "fecha": "2026-12-01 18:17",
-   "tipo": "nueva",
-   "producto": "Zapatillas Para Hombre Nike Downshifter 13 Negro Fd6454-001",
-   "marca": "Nike",
-   "off": 40,
-   "antes": null,
-   "ahora": 103500
+   "fecha": "2026-12-01 21:05",
+   "tipo": "agotada",
+   "producto": "ZAPATILLAS PUMA CARINA 3.0 LUXE MUJER",
+   "marca": "Puma",
+   "off": 42,
+   "antes": 80500,
+   "ahora": null
   },
   {
-   "fecha": "2026-12-01 18:17",
-   "tipo": "nueva",
-   "producto": "Zapatillas Para Mujer Nike Run Swift 3 Negro Dr2698-002",
-   "marca": "Nike",
-   "off": 40,
-   "antes": null,
-   "ahora": 124200
+   "fecha": "2026-12-01 21:05",
+   "tipo": "agotada",
+   "producto": "ZAPATILLAS PUMA CARINA MIA OG ADP MUJER",
+   "marca": "Puma",
+   "off": 42,
+   "antes": 80500,
+   "ahora": null
   },
   {
-   "fecha": "2026-12-01 18:17",
-   "tipo": "nueva",
-   "producto": "Botines Nike Tiempo Legend 10 Club Pasto Natural Dv4344-800",
+   "fecha": "2026-12-01 21:05",
+   "tipo": "agotada",
+   "producto": "ZAPATILLAS PUMA CARINA MIA SD MUJER",
+   "marca": "Puma",
+   "off": 44,
+   "antes": 80500,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-01 21:05",
+   "tipo": "agotada",
+   "producto": "ZAPATILLAS PUMA CARINA MIA MUJER",
+   "marca": "Puma",
+   "off": 44,
+   "antes": 80500,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-01 21:05",
+   "tipo": "agotada",
+   "producto": "ZAPATILLAS NIKE FREE 2025 HOMBRE",
    "marca": "Nike",
-   "off": 51,
-   "antes": null,
-   "ahora": 67800
+   "off": 45,
+   "antes": 138000,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-01 21:05",
+   "tipo": "agotada",
+   "producto": "ZAPATILLAS PUMA R78 LIGHTWIND ADP HOMBRE",
+   "marca": "Puma",
+   "off": 45,
+   "antes": 69000,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-01 21:05",
+   "tipo": "agotada",
+   "producto": "Zapatillas Nike FLEX EXPERIENCE 12 MUJER",
+   "marca": "Nike",
+   "off": 48,
+   "antes": 92000,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-01 21:05",
+   "tipo": "agotada",
+   "producto": "ZAPATILLAS PUMA COURT LALLY ADP MUJER",
+   "marca": "Puma",
+   "off": 49,
+   "antes": 55200,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-01 21:05",
+   "tipo": "agotada",
+   "producto": "ZAPATILLAS NIKE RUN SWIFT 3 MUJER",
+   "marca": "Nike",
+   "off": 50,
+   "antes": 103500,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-01 21:05",
+   "tipo": "agotada",
+   "producto": "ZAPATILLAS NIKE FLEX TRAIN HOMBRE",
+   "marca": "Nike",
+   "off": 50,
+   "antes": 97700,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-01 21:05",
+   "tipo": "agotada",
+   "producto": "ZAPATILLAS NIKE SPORTSWEAR UPLIFT SC UNISEX",
+   "marca": "Nike",
+   "off": 50,
+   "antes": 92000,
+   "ahora": null
   }
  ],
- "top_bajadas_semana": []
+ "top_bajadas_semana": [
+  {
+   "fecha": "2026-12-01 21:05",
+   "tipo": "baja",
+   "producto": "ZAPATILLAS NIKE PROMINA MUJER",
+   "marca": "Nike",
+   "off": 60,
+   "antes": 86200,
+   "ahora": 69000
+  },
+  {
+   "fecha": "2026-12-01 21:05",
+   "tipo": "baja",
+   "producto": "ZAPATILLAS FILA LUGANO 7.0 DE NIÑO",
+   "marca": "Fila",
+   "off": 60,
+   "antes": 34500,
+   "ahora": 27600
+  }
+ ]
 }
