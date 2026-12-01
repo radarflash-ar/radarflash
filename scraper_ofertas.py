@@ -5,7 +5,7 @@ from playwright.async_api import async_playwright
 import pandas as pd
 from historial_precios import actualizar_historial
 
-DESCUENTO_MINIMO = 35
+DESCUENTO_MINIMO = 10   # se muestran todas las ofertas desde 10% OFF; la web filtra por % y por marca
 DESCUENTO_MAXIMO = 75
 MARGEN_GANANCIA = 1.15
 ARCHIVO_ESTADO = "estado_stock.json"
@@ -14,7 +14,7 @@ ARCHIVO_ESTADO = "estado_stock.json"
 # Las fotos extra y los talles casi nunca están en el listado del outlet:
 # hay que entrar a la página de cada producto. Esto se hace en una 2ª pasada.
 REVISAR_DETALLE = True          # False = no entra a cada producto (más rápido, sin galería ni talles)
-MAX_DETALLES_POR_CORRIDA = 150  # tope de productos a revisar por pasada (prioriza mayor % OFF)
+MAX_DETALLES_POR_CORRIDA = 250  # tope de productos a revisar por pasada (prioriza mayor % OFF)
 CONCURRENCIA_DETALLE = 4        # pestañas en paralelo para la 2ª pasada
 MAX_IMAGENES = 10               # fotos máximas por producto
 TAMANIO_VTEX = "800-auto"       # tamaño pedido a las imágenes VTEX (ancho-alto)
@@ -598,9 +598,9 @@ JS_MERCADOLIBRE = r"""
 async def raspar_mercadolibre(page, fuente, ahora, estado_anterior, estado_actual, hallazgos):
     """Tiendas oficiales de Mercado Libre: lee precio actual y precio tachado de cada tarjeta."""
     tienda, c = fuente["tienda"], 0
-    m = re.search(r"mercadolibre\.com\.ar/tienda/([\w-]+)", fuente["url"])
+    m = re.search(r"mercadolibre\.com\.ar/(?:tienda|pagina)/([\w-]+)", fuente["url"])
     urls = []
-    if m:   # listado de la tienda con filtro "35% OFF o más", ordenado por relevancia
+    if m:   # listado de la tienda con filtro de descuento mínimo, ordenado por relevancia
         urls.append(f"https://listado.mercadolibre.com.ar/_Tienda_{m.group(1)}_Discount_{DESCUENTO_MINIMO}-100_NoIndex_True")
     urls.append(fuente["url"])
     filas = []
@@ -647,7 +647,7 @@ async def raspar_dash_directo(page, tienda, ahora, estado_anterior, estado_actua
         "https://www.dashdeportes.com.ar/indumentaria?order=OrderByBestDiscountDESC"
     ]
     for ruta in rutas_dash:
-        if c >= 45:
+        if c >= 120:
             break
         try:
             await page.goto(ruta, timeout=45000, wait_until="domcontentloaded")
@@ -659,7 +659,7 @@ async def raspar_dash_directo(page, tienda, ahora, estado_anterior, estado_actua
             # Solo contenedores individuales de producto VTEX para no mezclar precios de distintas tarjetas
             bloques = await page.query_selector_all("article.vtex-product-summary-2-x-element, .vtex-product-summary-2-x-container, section.vtex-product-summary-2-x-container")
             for b in bloques:
-                if c >= 45:
+                if c >= 120:
                     break
                 try:
                     txt = (await b.inner_text()).strip()

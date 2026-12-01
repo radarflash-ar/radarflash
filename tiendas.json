@@ -900,6 +900,40 @@
    },
    "promos_url": "",
    "nota": "Agregada para sumar surf y moda urbana"
+  },
+  {
+   "tienda": "Kevingston (Mercado Libre)",
+   "url": "https://www.mercadolibre.com.ar/tienda/kevingston",
+   "tipo": "mercadolibre",
+   "rubro": "moda",
+   "activa": true,
+   "url_verificada": true,
+   "afiliado": {
+    "estado": "si",
+    "red": "Mercado Libre Afiliados",
+    "comision": "según categoría",
+    "cookie": "24 h",
+    "fuente": ""
+   },
+   "promos_url": "",
+   "nota": "Marca similar agregada (moda urbana / surf)"
+  },
+  {
+   "tienda": "Rusty (Mercado Libre)",
+   "url": "https://www.mercadolibre.com.ar/pagina/rusty",
+   "tipo": "mercadolibre",
+   "rubro": "surf",
+   "activa": true,
+   "url_verificada": true,
+   "afiliado": {
+    "estado": "si",
+    "red": "Mercado Libre Afiliados",
+    "comision": "según categoría",
+    "cookie": "24 h",
+    "fuente": ""
+   },
+   "promos_url": "",
+   "nota": "Marca similar agregada (moda urbana / surf)"
   }
  ]
 }

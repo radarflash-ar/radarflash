@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>RadarFlash · Ofertas de zapatillas y ropa en Argentina con 35% OFF o más</title>
-<meta name="description" content="Ofertas de zapatillas, ropa deportiva, surf y moda (Nike, Adidas, Billabong, Quiksilver, Levi's, Zara y más) con 35% OFF o más en tiendas de Argentina. Compará precios y calculá cuánto te sale con tu banco o billetera." />
+<title>RadarFlash · Ofertas de zapatillas y ropa en Argentina con 10% OFF o más</title>
+<meta name="description" content="Ofertas de zapatillas, ropa deportiva, surf y moda (Nike, Adidas, Billabong, Quiksilver, Levi's, Zara y más) con 10% OFF o más en tiendas de Argentina. Compará precios y calculá cuánto te sale con tu banco o billetera." />
 <link rel="canonical" href="https://radarflash-ar.github.io/radarflash/" />
 <meta name="theme-color" content="#0d0d0d" />
 <meta property="og:type" content="website" />
@@ -273,9 +273,10 @@
   <div class="wrap">
     <div class="chips" id="catChips" role="group" aria-label="Categoría"></div>
     <div class="bar-row">
+      <select id="fBrand" aria-label="Marca"><option value="">Todas las marcas</option></select>
       <select id="fStore" aria-label="Tienda"><option value="">Todas las tiendas</option></select>
       <select id="fOff" aria-label="Descuento mínimo">
-        <option value="30">30%+ OFF</option><option value="40">40%+ OFF</option><option value="50">50%+ OFF</option><option value="60">60%+ OFF</option>
+        <option value="10">Todos los % OFF</option><option value="20">20%+ OFF</option><option value="30">30%+ OFF</option><option value="40">40%+ OFF</option><option value="50">50%+ OFF</option><option value="60">60%+ OFF</option>
       </select>
       <select id="fSort" aria-label="Ordenar">
         <option value="ahorro">Mayor ahorro</option>
@@ -328,7 +329,7 @@
         <div class="fld"><label class="lbl" for="amMarca">Marca</label><select id="amMarca"></select></div>
         <div class="fld"><label class="lbl" for="amCat">Qué buscás</label><select id="amCat"></select></div>
         <div class="fld"><label class="lbl" for="amTalleG">Tu talle (opcional)</label><input id="amTalleG" type="text" inputmode="decimal" placeholder="Ej.: 42 o M"></div>
-        <div class="fld"><label class="lbl" for="amOffG">Descuento mínimo</label><select id="amOffG"><option value="30">30% o más</option><option value="40" selected>40% o más</option><option value="50">50% o más</option></select></div>
+        <div class="fld"><label class="lbl" for="amOffG">Descuento mínimo</label><select id="amOffG"><option value="10">10% o más</option><option value="20">20% o más</option><option value="30" selected>30% o más</option><option value="40">40% o más</option><option value="50">50% o más</option></select></div>
       </div>
       <fieldset id="amTipos">
         <legend>¿Cuándo te avisamos?</legend>
@@ -699,7 +700,7 @@
   }
 
   function filtered() {
-    var q = norm($('q').value.trim()), st = $('fStore').value, minOff = +$('fOff').value;
+    var q = norm($('q').value.trim()), st = $('fStore').value, mk = $('fBrand').value, minOff = +$('fOff').value;
     var out = S.all.filter(function (p) {
       p._best = best(p);
       if (!p._best) return false;
@@ -707,6 +708,7 @@
       if (S.cat !== 'Todo' && p.categoria !== S.cat && p.genero !== S.cat) return false;
       if (q && q.split(/\s+/).some(function (w) { return p.n.indexOf(w) === -1; })) return false;
       if (st && !p.ofertas.some(function (o) { return o.tienda === st; })) return false;
+      if (mk && p.marca !== mk) return false;
       if (!p.ofertas.some(function (o) { return o.off >= minOff; })) return false;
       if (S.minOnly && p.senal !== 'minimo') return false;
       if (S.multi && p.ofertas.length < 2) return false;
@@ -1189,7 +1191,13 @@
     $('catChips').innerHTML = cats.map(function (c) { return '<button type="button" class="chip" data-cat="' + esc(c) + '" aria-pressed="' + (S.cat === c) + '">' + esc(c) + '</button>'; }).join('');
     var stores = [];
     S.all.forEach(function (p) { p.ofertas.forEach(function (o) { if (stores.indexOf(o.tienda) === -1) stores.push(o.tienda); }); });
+    var stSel = $('fStore').value, mkSel = $('fBrand').value;
     $('fStore').innerHTML = '<option value="">Todas las tiendas</option>' + stores.sort().map(function (s) { return '<option>' + esc(s) + '</option>'; }).join('');
+    $('fStore').value = stSel;
+    var marcas = {};
+    S.all.forEach(function (p) { if (p.marca && p.marca !== 'Otras') marcas[p.marca] = (marcas[p.marca] || 0) + 1; });
+    $('fBrand').innerHTML = '<option value="">Todas las marcas</option>' + Object.keys(marcas).sort().map(function (m) { return '<option value="' + esc(m) + '">' + esc(m) + ' (' + marcas[m] + ')</option>'; }).join('');
+    $('fBrand').value = mkSel;
   }
   function toggle(btn, key) { S[key] = !S[key]; btn.setAttribute('aria-pressed', S[key]); render(); track('filter', { filtro: key, valor: S[key] }); }
 
@@ -1227,7 +1235,7 @@
   $('fMulti').addEventListener('click', function () { toggle(this, 'multi'); });
   $('fBank').addEventListener('click', function () { toggle(this, 'bankOnly'); });
   $('fWeek').addEventListener('click', function () { toggle(this, 'weekOnly'); });
-  ['fStore', 'fOff', 'fSort'].forEach(function (id) { $(id).addEventListener('change', function () { render(); track('filter', { filtro: id, valor: this.value }); }); });
+  ['fStore', 'fBrand', 'fOff', 'fSort'].forEach(function (id) { $(id).addEventListener('change', function () { render(); track('filter', { filtro: id, valor: this.value }); }); });
   var qT;
   $('q').addEventListener('input', function () {
     clearTimeout(qT); render();

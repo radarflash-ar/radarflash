@@ -28,9 +28,8 @@ DIAS_VENTANA = 60
 MIN_OFF = 30
 
 # Mismas reglas de exclusión que la web de RadarFlash (index.html)
-MARCAS_EXCLUIDAS = ["Topper", "Fila", "Umbro", "Penalty", "Jaguar", "Atomik", "Olympikus", "361", "Reef", "Havaianas"]
-PALABRAS_EXCLUIDAS = ["mochila", "bolso", "riñonera", "medias", "gorra", "botella", "vaso", "pelota", "guantes",
-                      "canillera", "llavero", "ojotas", "chinelas"]
+MARCAS_EXCLUIDAS = []   # ahora se muestran todas las marcas
+PALABRAS_EXCLUIDAS = ["botella", "vaso", "pelota", "canillera", "llavero"]
 # Modelos que son zapatillas aunque el nombre no diga "zapatillas"
 RE_MODELO_ZAPATILLA = re.compile(r"\b(air ?max|air force|dunk|pegasus|vomero|zoom|revolution|killshot|jordan|samba|gazelle|"
                                  r"campus|forum|superstar|stan smith|ultraboost|galaxy|suede|rs-?x|cali|caven|court|"
@@ -49,7 +48,9 @@ CATEGORIAS = [("botin", "Botines"), ("zapatill", "Zapatillas"), ("ojota", "Ojota
               ("boardshort", "Mallas"), ("malla", "Mallas"), ("traje de bano", "Mallas"), ("camisa", "Camisas"),
               ("chomba", "Chombas"), ("polo", "Chombas"), ("vestido", "Vestidos"), ("pollera", "Polleras"),
               ("sweater", "Sweaters"), ("cardigan", "Sweaters"), ("musculosa", "Musculosas"), ("hoodie", "Buzos"),
-              ("chaleco", "Camperas"), ("parka", "Camperas")]
+              ("chaleco", "Camperas"), ("parka", "Camperas"), ("chinela", "Ojotas"), ("sandalia", "Ojotas"),
+              ("mochila", "Accesorios"), ("bolso", "Accesorios"), ("rinonera", "Accesorios"), ("gorra", "Accesorios"),
+              ("gorro", "Accesorios"), ("guantes", "Accesorios"), ("cap ", "Accesorios"), ("medias", "Medias"), ("boxer", "Ropa interior")]
 
 
 def norm(s):

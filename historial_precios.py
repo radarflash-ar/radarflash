@@ -193,7 +193,7 @@ def generar_estadisticas(hallazgos, hist, movs, ahora, margen=1.15):
         return sorted(({"nombre": k, "cantidad": len(v), "off_prom": round(sum(v) / len(v), 1)}
                        for k, v in g.items()), key=lambda x: -x["off_prom"])
 
-    rangos = [("35–39%", 35, 40), ("40–49%", 40, 50), ("50–59%", 50, 60), ("60–69%", 60, 70), ("70% o más", 70, 101)]
+    rangos = [("10–19%", 10, 20), ("20–29%", 20, 30), ("30–39%", 30, 40), ("40–49%", 40, 50), ("50–59%", 50, 60), ("60–69%", 60, 70), ("70% o más", 70, 101)]
     recientes = [m for m in movs if str(m.get("fecha", "")) >= hace24]
     publicos = []
     for m in reversed(movs[-40:]):
