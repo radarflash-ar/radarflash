@@ -31,13 +31,21 @@ FMT = "%Y-%m-%d %H:%M"           # mismo formato que "ahora" en el scraper   # F
 
 MARCAS = ["New Balance", "Under Armour", "Jordan", "Nike", "Adidas", "Puma", "Asics", "Reebok",
           "Converse", "Vans", "Fila", "Topper", "Le Coq Sportif", "Salomon", "Mizuno", "Saucony",
-          "Hoka", "On Running", "Umbro", "Kappa", "Head", "Diadora", "Skechers", "Columbia"]
+          "Hoka", "On Running", "Umbro", "Kappa", "Head", "Diadora", "Skechers", "Columbia",
+          "Billabong", "Quiksilver", "Roxy", "O'Neill", "Element", "Volcom", "Rip Curl", "Hurley", "DC Shoes",
+          "Rusty", "Zara", "Levi's", "Wrangler", "Lacoste", "Tommy Hilfiger", "Champion", "Mitchell & Ness", "Crocs"]
+ALIAS_MARCAS = {"levis": "Levi's", "levi s": "Levi's", "oneill": "O'Neill", "o neill": "O'Neill", "dc": "DC Shoes",
+                "tommy": "Tommy Hilfiger", "ripcurl": "Rip Curl"}
 _RE_MARCAS = [(m, re.compile(r"\b" + re.escape(m) + r"\b", re.I)) for m in sorted(MARCAS, key=len, reverse=True)]
 
 
 def detectar_marca(nombre):
     for m, rx in _RE_MARCAS:
         if rx.search(nombre or ""):
+            return m
+    n = " " + re.sub(r"[^a-z0-9& ]+", " ", (nombre or "").lower()) + " "
+    for alias, m in ALIAS_MARCAS.items():
+        if " " + alias + " " in n:
             return m
     return "Otras"
 

@@ -45,7 +45,11 @@ GENEROS = [("nino", "Niños"), ("nina", "Niños"), ("ninos", "Niños"), ("junior
            ("mujer", "Mujer"), ("dama", "Mujer"), ("hombre", "Hombre"), ("unisex", "Unisex")]
 CATEGORIAS = [("botin", "Botines"), ("zapatill", "Zapatillas"), ("ojota", "Ojotas"), ("remera", "Remeras"),
               ("camiseta", "Remeras"), ("buzo", "Buzos"), ("campera", "Camperas"), ("short", "Shorts"),
-              ("pantalon", "Pantalones"), ("calza", "Calzas")]
+              ("pantalon", "Pantalones"), ("calza", "Calzas"), ("jean", "Jeans"), ("bermuda", "Bermudas"),
+              ("boardshort", "Mallas"), ("malla", "Mallas"), ("traje de bano", "Mallas"), ("camisa", "Camisas"),
+              ("chomba", "Chombas"), ("polo", "Chombas"), ("vestido", "Vestidos"), ("pollera", "Polleras"),
+              ("sweater", "Sweaters"), ("cardigan", "Sweaters"), ("musculosa", "Musculosas"), ("hoodie", "Buzos"),
+              ("chaleco", "Camperas"), ("parka", "Camperas")]
 
 
 def norm(s):
@@ -105,7 +109,8 @@ def arreglar_imagen(img, url):
 TIENDA_MARCA = {"Nike AR": "Nike", "Puma AR": "Puma", "Adidas AR": "Adidas", "New Balance AR": "New Balance",
                 "Vans AR": "Vans", "Under Armour AR": "Under Armour", "Le Coq Sportif AR": "Le Coq Sportif",
                 "Reebok AR": "Reebok", "Asics AR": "Asics", "Converse AR": "Converse", "Lacoste AR": "Lacoste",
-                "Montagne": "Montagne", "Nike (Mercado Libre)": "Nike"}
+                "Montagne": "Montagne", "Nike (Mercado Libre)": "Nike", "Billabong (Mercado Libre)": "Billabong",
+                "O'Neill (Mercado Libre)": "O'Neill", "Element (Mercado Libre)": "Element", "Zara AR": "Zara"}
 
 
 def limpiar_productos(productos):

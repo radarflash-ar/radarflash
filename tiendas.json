@@ -781,6 +781,125 @@
    },
    "promos_url": "",
    "nota": ""
+  },
+  {
+   "tienda": "Billabong (Mercado Libre)",
+   "url": "https://www.mercadolibre.com.ar/tienda/billabong",
+   "tipo": "mercadolibre",
+   "rubro": "surf",
+   "activa": true,
+   "url_verificada": false,
+   "afiliado": {
+    "estado": "si",
+    "red": "Mercado Libre Afiliados",
+    "comision": "hasta 15 % según categoría",
+    "cookie": "24 h",
+    "fuente": ""
+   },
+   "promos_url": "",
+   "nota": "Agregada para sumar surf y moda urbana"
+  },
+  {
+   "tienda": "O'Neill (Mercado Libre)",
+   "url": "https://www.mercadolibre.com.ar/tienda/oneill",
+   "tipo": "mercadolibre",
+   "rubro": "surf",
+   "activa": true,
+   "url_verificada": false,
+   "afiliado": {
+    "estado": "si",
+    "red": "Mercado Libre Afiliados",
+    "comision": "hasta 15 % según categoría",
+    "cookie": "24 h",
+    "fuente": ""
+   },
+   "promos_url": "",
+   "nota": "Agregada para sumar surf y moda urbana"
+  },
+  {
+   "tienda": "Element (Mercado Libre)",
+   "url": "https://www.mercadolibre.com.ar/tienda/element",
+   "tipo": "mercadolibre",
+   "rubro": "surf",
+   "activa": true,
+   "url_verificada": false,
+   "afiliado": {
+    "estado": "si",
+    "red": "Mercado Libre Afiliados",
+    "comision": "hasta 15 % según categoría",
+    "cookie": "24 h",
+    "fuente": ""
+   },
+   "promos_url": "",
+   "nota": "Agregada para sumar surf y moda urbana"
+  },
+  {
+   "tienda": "Fukuro · Quiksilver y Roxy (Mercado Libre)",
+   "url": "https://www.mercadolibre.com.ar/tienda/fukuro",
+   "tipo": "mercadolibre",
+   "rubro": "surf",
+   "activa": true,
+   "url_verificada": false,
+   "afiliado": {
+    "estado": "si",
+    "red": "Mercado Libre Afiliados",
+    "comision": "hasta 15 % según categoría",
+    "cookie": "24 h",
+    "fuente": ""
+   },
+   "promos_url": "",
+   "nota": "Agregada para sumar surf y moda urbana"
+  },
+  {
+   "tienda": "R A Store · Volcom (Mercado Libre)",
+   "url": "https://www.mercadolibre.com.ar/tienda/r-a-store",
+   "tipo": "mercadolibre",
+   "rubro": "surf",
+   "activa": true,
+   "url_verificada": false,
+   "afiliado": {
+    "estado": "si",
+    "red": "Mercado Libre Afiliados",
+    "comision": "hasta 15 % según categoría",
+    "cookie": "24 h",
+    "fuente": ""
+   },
+   "promos_url": "",
+   "nota": "Agregada para sumar surf y moda urbana"
+  },
+  {
+   "tienda": "G Campione · Levi's y Wrangler (Mercado Libre)",
+   "url": "https://www.mercadolibre.com.ar/tienda/gcampione",
+   "tipo": "mercadolibre",
+   "rubro": "moda",
+   "activa": true,
+   "url_verificada": false,
+   "afiliado": {
+    "estado": "si",
+    "red": "Mercado Libre Afiliados",
+    "comision": "hasta 15 % según categoría",
+    "cookie": "24 h",
+    "fuente": ""
+   },
+   "promos_url": "",
+   "nota": "Agregada para sumar surf y moda urbana"
+  },
+  {
+   "tienda": "Zara AR",
+   "url": "https://www.zara.com/ar/es/hombre-precios-especiales-l806.html",
+   "tipo": "web",
+   "rubro": "moda",
+   "activa": true,
+   "url_verificada": false,
+   "afiliado": {
+    "estado": "no_encontrado",
+    "red": "",
+    "comision": "",
+    "cookie": "",
+    "fuente": ""
+   },
+   "promos_url": "",
+   "nota": "Agregada para sumar surf y moda urbana"
   }
  ]
 }

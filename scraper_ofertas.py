@@ -598,13 +598,27 @@ JS_MERCADOLIBRE = r"""
 async def raspar_mercadolibre(page, fuente, ahora, estado_anterior, estado_actual, hallazgos):
     """Tiendas oficiales de Mercado Libre: lee precio actual y precio tachado de cada tarjeta."""
     tienda, c = fuente["tienda"], 0
-    await page.goto(fuente["url"], timeout=55000, wait_until="domcontentloaded")
-    await page.wait_for_timeout(5000)
-    for _ in range(8):
-        await page.mouse.wheel(0, 1500)
-        await page.wait_for_timeout(1000)
+    m = re.search(r"mercadolibre\.com\.ar/tienda/([\w-]+)", fuente["url"])
+    urls = []
+    if m:   # listado de la tienda con filtro "35% OFF o más", ordenado por relevancia
+        urls.append(f"https://listado.mercadolibre.com.ar/_Tienda_{m.group(1)}_Discount_{DESCUENTO_MINIMO}-100_NoIndex_True")
+    urls.append(fuente["url"])
+    filas = []
+    for u in urls:
+        try:
+            await page.goto(u, timeout=55000, wait_until="domcontentloaded")
+            await page.wait_for_timeout(5000)
+            for _ in range(8):
+                await page.mouse.wheel(0, 1500)
+                await page.wait_for_timeout(1000)
+            filas = await page.evaluate(JS_MERCADOLIBRE)
+        except Exception as e:
+            print(f"   ({u[:60]}… no cargó: {str(e)[:50]})")
+            filas = []
+        if filas:
+            break
     vistos = set()
-    for r in await page.evaluate(JS_MERCADOLIBRE):
+    for r in filas:
         titulo = re.sub(r"\s+", " ", r["titulo"]).strip()[:80]
         p_lista, p_of = r["lista"], r["oferta"]
         if not titulo_valido(titulo) or titulo in vistos or not (p_lista > p_of > 0):
