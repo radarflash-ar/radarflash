@@ -25,7 +25,7 @@
     ],
     "talles_fuente":"sin_datos",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -62,7 +62,7 @@
     ],
     "talles_fuente":"sin_datos",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -222,7 +222,7 @@
     ],
     "talles_fuente":"vtex_api",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -382,7 +382,7 @@
     ],
     "talles_fuente":"vtex_api",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -542,7 +542,7 @@
     ],
     "talles_fuente":"vtex_api",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -570,10 +570,10 @@
       "https:\/\/essential.vteximg.com.br\/arquivos\/ids\/2502290-800-auto\/968-0527_5.jpg?v=639077135844600000"
     ],
     "talles_disponibles":[
-      "34.5",
-      "35"
+      "34.5"
     ],
     "talles_agotados":[
+      "35",
       "36",
       "36.5",
       "37",
@@ -596,7 +596,7 @@
       },
       {
         "talle":"35",
-        "disponible":true
+        "disponible":false
       },
       {
         "talle":"36",
@@ -656,8 +656,8 @@
       }
     ],
     "talles_fuente":"vtex_api",
-    "Estado":"NUEVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Estado":"ACTIVA",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -751,8 +751,8 @@
       }
     ],
     "talles_fuente":"vtex_api",
-    "Estado":"NUEVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Estado":"ACTIVA",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -868,7 +868,7 @@
     ],
     "talles_fuente":"vtex_api",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -1007,8 +1007,8 @@
       }
     ],
     "talles_fuente":"vtex_api",
-    "Estado":"NUEVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Estado":"ACTIVA",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -1037,9 +1037,7 @@
       "https:\/\/essential.vteximg.com.br\/arquivos\/ids\/2487423-800-auto\/197-0075_6.jpg?v=639052226959800000"
     ],
     "talles_disponibles":[
-      "33",
-      "34",
-      "35"
+      "34"
     ],
     "talles_agotados":[
       "25",
@@ -1050,6 +1048,8 @@
       "30",
       "31",
       "32",
+      "33",
+      "35",
       "36",
       "37",
       "38",
@@ -1090,7 +1090,7 @@
       },
       {
         "talle":"33",
-        "disponible":true
+        "disponible":false
       },
       {
         "talle":"34",
@@ -1098,7 +1098,7 @@
       },
       {
         "talle":"35",
-        "disponible":true
+        "disponible":false
       },
       {
         "talle":"36",
@@ -1118,8 +1118,8 @@
       }
     ],
     "talles_fuente":"vtex_api",
-    "Estado":"NUEVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Estado":"ACTIVA",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -1249,8 +1249,8 @@
       }
     ],
     "talles_fuente":"vtex_api",
-    "Estado":"NUEVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Estado":"ACTIVA",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -1283,9 +1283,6 @@
       "https:\/\/essential.vteximg.com.br\/arquivos\/ids\/2752448-800-auto\/968-0645_4.jpg.jpg?v=639113429409830000"
     ],
     "talles_disponibles":[
-      "39.5",
-      "41",
-      "42",
       "43.5",
       "45"
     ],
@@ -1296,8 +1293,11 @@
       "37.5",
       "38",
       "39",
+      "39.5",
       "40",
+      "41",
       "41.5",
+      "42",
       "43",
       "44",
       "45.5",
@@ -1332,7 +1332,7 @@
       },
       {
         "talle":"39.5",
-        "disponible":true
+        "disponible":false
       },
       {
         "talle":"40",
@@ -1340,7 +1340,7 @@
       },
       {
         "talle":"41",
-        "disponible":true
+        "disponible":false
       },
       {
         "talle":"41.5",
@@ -1348,7 +1348,7 @@
       },
       {
         "talle":"42",
-        "disponible":true
+        "disponible":false
       },
       {
         "talle":"43",
@@ -1384,8 +1384,8 @@
       }
     ],
     "talles_fuente":"vtex_api",
-    "Estado":"NUEVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Estado":"ACTIVA",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -1469,8 +1469,8 @@
       }
     ],
     "talles_fuente":"vtex_api",
-    "Estado":"NUEVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Estado":"ACTIVA",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -1601,8 +1601,8 @@
       }
     ],
     "talles_fuente":"vtex_api",
-    "Estado":"NUEVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Estado":"ACTIVA",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -1734,7 +1734,7 @@
     ],
     "talles_fuente":"vtex_api",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -1777,7 +1777,7 @@
     ],
     "talles_fuente":"sin_datos",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -1816,7 +1816,7 @@
     ],
     "talles_fuente":"sin_datos",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -1855,7 +1855,7 @@
     ],
     "talles_fuente":"sin_datos",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -1894,7 +1894,7 @@
     ],
     "talles_fuente":"sin_datos",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -1928,7 +1928,7 @@
     ],
     "talles_fuente":"sin_datos",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -1967,7 +1967,7 @@
     ],
     "talles_fuente":"sin_datos",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -2006,7 +2006,7 @@
     ],
     "talles_fuente":"sin_datos",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -2045,7 +2045,7 @@
     ],
     "talles_fuente":"sin_datos",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -2079,7 +2079,7 @@
     ],
     "talles_fuente":"sin_datos",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -2214,8 +2214,8 @@
       }
     ],
     "talles_fuente":"vtex_api",
-    "Estado":"NUEVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Estado":"ACTIVA",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -2244,7 +2244,6 @@
       "https:\/\/essential.vteximg.com.br\/arquivos\/ids\/2522287-800-auto\/328-0825_6.jpg?v=639071148319930000"
     ],
     "talles_disponibles":[
-      "42",
       "43"
     ],
     "talles_agotados":[
@@ -2258,6 +2257,7 @@
       "40",
       "41",
       "41.5",
+      "42",
       "43.5",
       "44",
       "44.5",
@@ -2312,7 +2312,7 @@
       },
       {
         "talle":"42",
-        "disponible":true
+        "disponible":false
       },
       {
         "talle":"43",
@@ -2360,8 +2360,8 @@
       }
     ],
     "talles_fuente":"vtex_api",
-    "Estado":"NUEVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Estado":"ACTIVA",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -2455,8 +2455,8 @@
       }
     ],
     "talles_fuente":"vtex_api",
-    "Estado":"NUEVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Estado":"ACTIVA",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -2575,8 +2575,8 @@
       }
     ],
     "talles_fuente":"vtex_api",
-    "Estado":"NUEVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Estado":"ACTIVA",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -2712,7 +2712,7 @@
     ],
     "talles_fuente":"vtex_api",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -2856,8 +2856,8 @@
       }
     ],
     "talles_fuente":"vtex_api",
-    "Estado":"NUEVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Estado":"ACTIVA",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -2961,8 +2961,8 @@
       }
     ],
     "talles_fuente":"vtex_api",
-    "Estado":"NUEVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Estado":"ACTIVA",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -3097,8 +3097,8 @@
       }
     ],
     "talles_fuente":"vtex_api",
-    "Estado":"NUEVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Estado":"ACTIVA",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -3253,8 +3253,8 @@
       }
     ],
     "talles_fuente":"vtex_api",
-    "Estado":"NUEVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Estado":"ACTIVA",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -3283,7 +3283,6 @@
       "https:\/\/essential.vteximg.com.br\/arquivos\/ids\/2533970-800-auto\/328-0843_6.jpg?v=639074671144200000"
     ],
     "talles_disponibles":[
-      "43",
       "44"
     ],
     "talles_agotados":[
@@ -3298,6 +3297,7 @@
       "41",
       "41.5",
       "42",
+      "43",
       "43.5",
       "44.5",
       "45",
@@ -3355,7 +3355,7 @@
       },
       {
         "talle":"43",
-        "disponible":true
+        "disponible":false
       },
       {
         "talle":"43.5",
@@ -3399,8 +3399,8 @@
       }
     ],
     "talles_fuente":"vtex_api",
-    "Estado":"NUEVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Estado":"ACTIVA",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -3428,11 +3428,11 @@
       "https:\/\/essential.vteximg.com.br\/arquivos\/ids\/1594251-800-auto\/268-0569_5.jpg?v=638811015780330000"
     ],
     "talles_disponibles":[
-      "35.5",
       "38"
     ],
     "talles_agotados":[
       "34.5",
+      "35.5",
       "36",
       "36.5",
       "37.5",
@@ -3453,7 +3453,7 @@
       },
       {
         "talle":"35.5",
-        "disponible":true
+        "disponible":false
       },
       {
         "talle":"36",
@@ -3509,8 +3509,8 @@
       }
     ],
     "talles_fuente":"vtex_api",
-    "Estado":"NUEVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Estado":"ACTIVA",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -3645,8 +3645,8 @@
       }
     ],
     "talles_fuente":"vtex_api",
-    "Estado":"NUEVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Estado":"ACTIVA",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -3679,9 +3679,7 @@
       "https:\/\/essential.vteximg.com.br\/arquivos\/ids\/2576163-800-auto\/328-0857_5.jpg?v=639086811298900000"
     ],
     "talles_disponibles":[
-      "35.5",
-      "37.5",
-      "39"
+      "35.5"
     ],
     "talles_agotados":[
       "34",
@@ -3689,7 +3687,9 @@
       "35",
       "36.5",
       "37",
+      "37.5",
       "38",
+      "39",
       "39.5",
       "40",
       "41",
@@ -3729,7 +3729,7 @@
       },
       {
         "talle":"37.5",
-        "disponible":true
+        "disponible":false
       },
       {
         "talle":"38",
@@ -3737,7 +3737,7 @@
       },
       {
         "talle":"39",
-        "disponible":true
+        "disponible":false
       },
       {
         "talle":"39.5",
@@ -3785,8 +3785,8 @@
       }
     ],
     "talles_fuente":"vtex_api",
-    "Estado":"CAMBIO_PRECIO",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Estado":"ACTIVA",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -3926,7 +3926,7 @@
     ],
     "talles_fuente":"vtex_api",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -3944,106 +3944,23 @@
     "OFF":60,
     "Precio_Venta":64400.0,
     "Modalidad_Promo":"ENVIO_ESTANDAR",
-    "Imagen":"https:\/\/essential.vtexassets.com\/arquivos\/ids\/2696444-800-auto\/268-1238_1.jpg.jpg?v=639102275961670000",
-    "imagen":"https:\/\/essential.vtexassets.com\/arquivos\/ids\/2696444-800-auto\/268-1238_1.jpg.jpg?v=639102275961670000",
+    "Imagen":"https:\/\/dash.vtexassets.com\/arquivos\/ids\/2696444-800-auto?v=639102275961670000",
+    "imagen":"https:\/\/dash.vtexassets.com\/arquivos\/ids\/2696444-800-auto?v=639102275961670000",
     "imagenes":[
-      "https:\/\/essential.vtexassets.com\/arquivos\/ids\/2696444-800-auto\/268-1238_1.jpg.jpg?v=639102275961670000",
-      "https:\/\/essential.vtexassets.com\/arquivos\/ids\/2696445-800-auto?v=639102275973500000",
-      "https:\/\/essential.vtexassets.com\/arquivos\/ids\/2696446-800-auto?v=639102275981000000",
-      "https:\/\/essential.vtexassets.com\/arquivos\/ids\/2696447-800-auto?v=639102275987000000",
-      "https:\/\/essential.vtexassets.com\/arquivos\/ids\/2696448-800-auto?v=639102275999370000",
-      "https:\/\/essential.vtexassets.com\/arquivos\/ids\/2696449-800-auto?v=639102276013170000"
+      "https:\/\/dash.vtexassets.com\/arquivos\/ids\/2696444-800-auto?v=639102275961670000"
     ],
     "talles_disponibles":[
 
     ],
     "talles_agotados":[
-      "34",
-      "34.5",
-      "35.5",
-      "36",
-      "36.5",
-      "37.5",
-      "38",
-      "38.5",
-      "39",
-      "39.5",
-      "40",
-      "41",
-      "41.5",
-      "42",
-      "43",
-      "43.5"
+
     ],
     "talles_todos":[
-      {
-        "talle":"34",
-        "disponible":false
-      },
-      {
-        "talle":"34.5",
-        "disponible":false
-      },
-      {
-        "talle":"35.5",
-        "disponible":false
-      },
-      {
-        "talle":"36",
-        "disponible":false
-      },
-      {
-        "talle":"36.5",
-        "disponible":false
-      },
-      {
-        "talle":"37.5",
-        "disponible":false
-      },
-      {
-        "talle":"38",
-        "disponible":false
-      },
-      {
-        "talle":"38.5",
-        "disponible":false
-      },
-      {
-        "talle":"39",
-        "disponible":false
-      },
-      {
-        "talle":"39.5",
-        "disponible":false
-      },
-      {
-        "talle":"40",
-        "disponible":false
-      },
-      {
-        "talle":"41",
-        "disponible":false
-      },
-      {
-        "talle":"41.5",
-        "disponible":false
-      },
-      {
-        "talle":"42",
-        "disponible":false
-      },
-      {
-        "talle":"43",
-        "disponible":false
-      },
-      {
-        "talle":"43.5",
-        "disponible":false
-      }
+
     ],
-    "talles_fuente":"dom_grilla",
-    "Estado":"NUEVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "talles_fuente":"sin_datos",
+    "Estado":"ACTIVA",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -4174,7 +4091,7 @@
     ],
     "talles_fuente":"vtex_api",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -4369,8 +4286,8 @@
       }
     ],
     "talles_fuente":"vtex_api",
-    "Estado":"NUEVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Estado":"ACTIVA",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -4399,7 +4316,6 @@
       "https:\/\/essential.vteximg.com.br\/arquivos\/ids\/2538401-800-auto\/268-1135_6.jpg?v=639076200648500000"
     ],
     "talles_disponibles":[
-      "40",
       "45"
     ],
     "talles_agotados":[
@@ -4413,6 +4329,7 @@
       "38.5",
       "39",
       "39.5",
+      "40",
       "41",
       "41.5",
       "42",
@@ -4469,7 +4386,7 @@
       },
       {
         "talle":"40",
-        "disponible":true
+        "disponible":false
       },
       {
         "talle":"41",
@@ -4526,7 +4443,7 @@
     ],
     "talles_fuente":"vtex_api",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -4721,8 +4638,8 @@
       }
     ],
     "talles_fuente":"vtex_api",
-    "Estado":"NUEVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Estado":"ACTIVA",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -4835,8 +4752,8 @@
       }
     ],
     "talles_fuente":"vtex_api",
-    "Estado":"NUEVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Estado":"ACTIVA",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -4956,8 +4873,8 @@
       }
     ],
     "talles_fuente":"vtex_api",
-    "Estado":"NUEVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Estado":"ACTIVA",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -5022,7 +4939,7 @@
     ],
     "talles_fuente":"dom_grilla",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -5157,8 +5074,8 @@
       }
     ],
     "talles_fuente":"vtex_api",
-    "Estado":"NUEVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Estado":"ACTIVA",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -5374,7 +5291,7 @@
     ],
     "talles_fuente":"vtex_api",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -5448,8 +5365,8 @@
       }
     ],
     "talles_fuente":"vtex_api",
-    "Estado":"NUEVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Estado":"ACTIVA",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -5521,7 +5438,7 @@
     ],
     "talles_fuente":"dom_grilla",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -5661,8 +5578,8 @@
       }
     ],
     "talles_fuente":"vtex_api",
-    "Estado":"NUEVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Estado":"ACTIVA",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -5756,8 +5673,8 @@
       }
     ],
     "talles_fuente":"vtex_api",
-    "Estado":"CAMBIO_PRECIO",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Estado":"ACTIVA",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -5860,8 +5777,8 @@
       }
     ],
     "talles_fuente":"vtex_api",
-    "Estado":"NUEVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Estado":"ACTIVA",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -5907,7 +5824,7 @@
     ],
     "talles_fuente":"dom_solo_disponibles",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -5961,7 +5878,7 @@
     ],
     "talles_fuente":"vtex_api",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -6004,7 +5921,7 @@
     ],
     "talles_fuente":"sin_datos",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -6055,7 +5972,7 @@
     ],
     "talles_fuente":"dom_solo_disponibles",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -6089,7 +6006,7 @@
     ],
     "talles_fuente":"sin_datos",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -6132,7 +6049,7 @@
     ],
     "talles_fuente":"sin_datos",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -6166,7 +6083,7 @@
     ],
     "talles_fuente":"sin_datos",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -6200,7 +6117,7 @@
     ],
     "talles_fuente":"sin_datos",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -6234,7 +6151,7 @@
     ],
     "talles_fuente":"sin_datos",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -6268,7 +6185,7 @@
     ],
     "talles_fuente":"sin_datos",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -6324,7 +6241,7 @@
     ],
     "talles_fuente":"dom_solo_disponibles",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -6385,7 +6302,7 @@
     ],
     "talles_fuente":"dom_solo_disponibles",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -6422,7 +6339,7 @@
     ],
     "talles_fuente":"sin_datos",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -6465,7 +6382,7 @@
     ],
     "talles_fuente":"dom_solo_disponibles",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -6511,7 +6428,7 @@
     ],
     "talles_fuente":"dom_solo_disponibles",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -6579,7 +6496,7 @@
     ],
     "talles_fuente":"dom_solo_disponibles",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -6621,7 +6538,7 @@
     ],
     "talles_fuente":"dom_solo_disponibles",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -6660,7 +6577,7 @@
     ],
     "talles_fuente":"sin_datos",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -6699,7 +6616,7 @@
     ],
     "talles_fuente":"sin_datos",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -6736,7 +6653,7 @@
     ],
     "talles_fuente":"sin_datos",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -6789,7 +6706,7 @@
     ],
     "talles_fuente":"dom_solo_disponibles",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -6826,7 +6743,7 @@
     ],
     "talles_fuente":"sin_datos",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -6865,7 +6782,7 @@
     ],
     "talles_fuente":"sin_datos",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -6907,7 +6824,7 @@
     ],
     "talles_fuente":"dom_solo_disponibles",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -6949,7 +6866,7 @@
     ],
     "talles_fuente":"dom_solo_disponibles",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -6986,7 +6903,7 @@
     ],
     "talles_fuente":"sin_datos",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -7023,7 +6940,7 @@
     ],
     "talles_fuente":"sin_datos",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -7096,7 +7013,7 @@
     ],
     "talles_fuente":"dom_grilla",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -7133,7 +7050,7 @@
     ],
     "talles_fuente":"sin_datos",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -7173,7 +7090,7 @@
     ],
     "talles_fuente":"sin_datos",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -7210,7 +7127,7 @@
     ],
     "talles_fuente":"sin_datos",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -7249,7 +7166,7 @@
     ],
     "talles_fuente":"sin_datos",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -7321,7 +7238,7 @@
     ],
     "talles_fuente":"dom_grilla",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -7329,6 +7246,74 @@
       ]
     ],
     "min_60d":40200,
+    "dias_historial":0,
+    "semaforo":"sin_datos"
+  },
+  {
+    "Origen":"Element (Mercado Libre)",
+    "Producto":"Bermuda Element Niño Owen Mid Used Wald",
+    "Lista":49999.0,
+    "OFF":50,
+    "Precio_Venta":28700.0,
+    "Modalidad_Promo":"ENVIO_ESTANDAR",
+    "Imagen":"https:\/\/http2.mlstatic.com\/D_Q_NP_2X_866815-MLA86354652235_062025-AB.webp",
+    "imagen":"https:\/\/http2.mlstatic.com\/D_Q_NP_2X_866815-MLA86354652235_062025-AB.webp",
+    "imagenes":[
+      "https:\/\/http2.mlstatic.com\/D_Q_NP_2X_866815-MLA86354652235_062025-AB.webp"
+    ],
+    "talles_disponibles":[
+
+    ],
+    "talles_agotados":[
+
+    ],
+    "talles_todos":[
+
+    ],
+    "talles_fuente":"sin_datos",
+    "Estado":"NUEVA",
+    "Ultima_Revision":"2026-12-01 21:36",
+    "historial":[
+      [
+        "2026-12-01",
+        28700
+      ]
+    ],
+    "min_60d":28700,
+    "dias_historial":0,
+    "semaforo":"sin_datos"
+  },
+  {
+    "Origen":"Billabong (Mercado Libre)",
+    "Producto":"Remera Mujer Billabong Back 73 Over Tee",
+    "Lista":39999.0,
+    "OFF":50,
+    "Precio_Venta":23000.0,
+    "Modalidad_Promo":"ENVIO_ESTANDAR",
+    "Imagen":"https:\/\/http2.mlstatic.com\/D_Q_NP_2X_636581-MLA99827197299_112025-AB.webp",
+    "imagen":"https:\/\/http2.mlstatic.com\/D_Q_NP_2X_636581-MLA99827197299_112025-AB.webp",
+    "imagenes":[
+      "https:\/\/http2.mlstatic.com\/D_Q_NP_2X_636581-MLA99827197299_112025-AB.webp"
+    ],
+    "talles_disponibles":[
+
+    ],
+    "talles_agotados":[
+
+    ],
+    "talles_todos":[
+
+    ],
+    "talles_fuente":"sin_datos",
+    "Estado":"NUEVA",
+    "Ultima_Revision":"2026-12-01 21:36",
+    "historial":[
+      [
+        "2026-12-01",
+        23000
+      ]
+    ],
+    "min_60d":23000,
     "dias_historial":0,
     "semaforo":"sin_datos"
   },
@@ -7367,7 +7352,7 @@
     ],
     "talles_fuente":"dom_solo_disponibles",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -7413,7 +7398,7 @@
     ],
     "talles_fuente":"dom_solo_disponibles",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -7472,7 +7457,7 @@
     ],
     "talles_fuente":"vtex_api",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -7509,7 +7494,7 @@
     ],
     "talles_fuente":"sin_datos",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -7517,6 +7502,40 @@
       ]
     ],
     "min_60d":46000,
+    "dias_historial":0,
+    "semaforo":"sin_datos"
+  },
+  {
+    "Origen":"R A Store · Volcom (Mercado Libre)",
+    "Producto":"Zapatillas New Balance Lifestyle Bb650rse Hueso Ras",
+    "Lista":245789.0,
+    "OFF":45,
+    "Precio_Venta":155500.0,
+    "Modalidad_Promo":"ENVIO_ESTANDAR",
+    "Imagen":"https:\/\/http2.mlstatic.com\/D_Q_NP_2X_865447-MLA77577986200_072024-AB.webp",
+    "imagen":"https:\/\/http2.mlstatic.com\/D_Q_NP_2X_865447-MLA77577986200_072024-AB.webp",
+    "imagenes":[
+      "https:\/\/http2.mlstatic.com\/D_Q_NP_2X_865447-MLA77577986200_072024-AB.webp"
+    ],
+    "talles_disponibles":[
+
+    ],
+    "talles_agotados":[
+
+    ],
+    "talles_todos":[
+
+    ],
+    "talles_fuente":"sin_datos",
+    "Estado":"NUEVA",
+    "Ultima_Revision":"2026-12-01 21:36",
+    "historial":[
+      [
+        "2026-12-01",
+        155500
+      ]
+    ],
+    "min_60d":155500,
     "dias_historial":0,
     "semaforo":"sin_datos"
   },
@@ -7552,7 +7571,7 @@
     ],
     "talles_fuente":"sin_datos",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -7598,7 +7617,7 @@
     ],
     "talles_fuente":"dom_solo_disponibles",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -7606,6 +7625,40 @@
       ]
     ],
     "min_60d":113800,
+    "dias_historial":0,
+    "semaforo":"sin_datos"
+  },
+  {
+    "Origen":"R A Store · Volcom (Mercado Libre)",
+    "Producto":"Botin Kelme Futbol Hombre Legacy Fg Negro Ras",
+    "Lista":99949.0,
+    "OFF":45,
+    "Precio_Venta":63200.0,
+    "Modalidad_Promo":"ENVIO_ESTANDAR",
+    "Imagen":"https:\/\/http2.mlstatic.com\/D_Q_NP_2X_954688-MLA73073520104_112023-AB.webp",
+    "imagen":"https:\/\/http2.mlstatic.com\/D_Q_NP_2X_954688-MLA73073520104_112023-AB.webp",
+    "imagenes":[
+      "https:\/\/http2.mlstatic.com\/D_Q_NP_2X_954688-MLA73073520104_112023-AB.webp"
+    ],
+    "talles_disponibles":[
+
+    ],
+    "talles_agotados":[
+
+    ],
+    "talles_todos":[
+
+    ],
+    "talles_fuente":"sin_datos",
+    "Estado":"NUEVA",
+    "Ultima_Revision":"2026-12-01 21:36",
+    "historial":[
+      [
+        "2026-12-01",
+        63200
+      ]
+    ],
+    "min_60d":63200,
     "dias_historial":0,
     "semaforo":"sin_datos"
   },
@@ -7632,7 +7685,7 @@
     ],
     "talles_fuente":"sin_datos",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -7640,6 +7693,40 @@
       ]
     ],
     "min_60d":60000,
+    "dias_historial":0,
+    "semaforo":"sin_datos"
+  },
+  {
+    "Origen":"R A Store · Volcom (Mercado Libre)",
+    "Producto":"Botin Kelme Futbol Hombre Final Indoor Neg-pta-bco Ras",
+    "Lista":90659.0,
+    "OFF":45,
+    "Precio_Venta":57300.0,
+    "Modalidad_Promo":"ENVIO_ESTANDAR",
+    "Imagen":"https:\/\/http2.mlstatic.com\/D_Q_NP_2X_621570-MLA78589114207_082024-AB.webp",
+    "imagen":"https:\/\/http2.mlstatic.com\/D_Q_NP_2X_621570-MLA78589114207_082024-AB.webp",
+    "imagenes":[
+      "https:\/\/http2.mlstatic.com\/D_Q_NP_2X_621570-MLA78589114207_082024-AB.webp"
+    ],
+    "talles_disponibles":[
+
+    ],
+    "talles_agotados":[
+
+    ],
+    "talles_todos":[
+
+    ],
+    "talles_fuente":"sin_datos",
+    "Estado":"NUEVA",
+    "Ultima_Revision":"2026-12-01 21:36",
+    "historial":[
+      [
+        "2026-12-01",
+        57300
+      ]
+    ],
+    "min_60d":57300,
     "dias_historial":0,
     "semaforo":"sin_datos"
   },
@@ -7693,7 +7780,7 @@
     ],
     "talles_fuente":"dom_solo_disponibles",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -7736,7 +7823,7 @@
     ],
     "talles_fuente":"sin_datos",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -7775,7 +7862,7 @@
     ],
     "talles_fuente":"sin_datos",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -7821,7 +7908,7 @@
     ],
     "talles_fuente":"dom_solo_disponibles",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -7864,7 +7951,7 @@
     ],
     "talles_fuente":"sin_datos",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -7907,7 +7994,7 @@
     ],
     "talles_fuente":"sin_datos",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -7946,7 +8033,7 @@
     ],
     "talles_fuente":"sin_datos",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -7985,7 +8072,7 @@
     ],
     "talles_fuente":"sin_datos",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -8036,7 +8123,7 @@
     ],
     "talles_fuente":"dom_solo_disponibles",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -8044,6 +8131,40 @@
       ]
     ],
     "min_60d":79400,
+    "dias_historial":0,
+    "semaforo":"sin_datos"
+  },
+  {
+    "Origen":"Element (Mercado Libre)",
+    "Producto":"Buzo Element Hombre World Logo Zip Hood",
+    "Lista":114999.0,
+    "OFF":42,
+    "Precio_Venta":77000.0,
+    "Modalidad_Promo":"ENVIO_ESTANDAR",
+    "Imagen":"https:\/\/http2.mlstatic.com\/D_Q_NP_2X_706187-MLA86352372589_062025-AB.webp",
+    "imagen":"https:\/\/http2.mlstatic.com\/D_Q_NP_2X_706187-MLA86352372589_062025-AB.webp",
+    "imagenes":[
+      "https:\/\/http2.mlstatic.com\/D_Q_NP_2X_706187-MLA86352372589_062025-AB.webp"
+    ],
+    "talles_disponibles":[
+
+    ],
+    "talles_agotados":[
+
+    ],
+    "talles_todos":[
+
+    ],
+    "talles_fuente":"sin_datos",
+    "Estado":"NUEVA",
+    "Ultima_Revision":"2026-12-01 21:36",
+    "historial":[
+      [
+        "2026-12-01",
+        77000
+      ]
+    ],
+    "min_60d":77000,
     "dias_historial":0,
     "semaforo":"sin_datos"
   },
@@ -8079,7 +8200,7 @@
     ],
     "talles_fuente":"sin_datos",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -8116,7 +8237,7 @@
     ],
     "talles_fuente":"sin_datos",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -8150,7 +8271,7 @@
     ],
     "talles_fuente":"sin_datos",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -8187,7 +8308,7 @@
     ],
     "talles_fuente":"sin_datos",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -8223,7 +8344,7 @@
     ],
     "talles_fuente":"sin_datos",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -8257,7 +8378,7 @@
     ],
     "talles_fuente":"sin_datos",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -8308,7 +8429,7 @@
     ],
     "talles_fuente":"dom_solo_disponibles",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -8347,7 +8468,7 @@
     ],
     "talles_fuente":"sin_datos",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -8381,7 +8502,7 @@
     ],
     "talles_fuente":"sin_datos",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -8432,7 +8553,7 @@
     ],
     "talles_fuente":"dom_solo_disponibles",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -8475,7 +8596,7 @@
     ],
     "talles_fuente":"sin_datos",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -8514,7 +8635,7 @@
     ],
     "talles_fuente":"sin_datos",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -8522,6 +8643,74 @@
       ]
     ],
     "min_60d":310500,
+    "dias_historial":0,
+    "semaforo":"sin_datos"
+  },
+  {
+    "Origen":"Billabong (Mercado Libre)",
+    "Producto":"Traje De Surf Neoprene Billabong 302 Boys Absolute Bz Niño",
+    "Lista":299999.0,
+    "OFF":40,
+    "Precio_Venta":207000.0,
+    "Modalidad_Promo":"ENVIO_ESTANDAR",
+    "Imagen":"https:\/\/http2.mlstatic.com\/D_Q_NP_2X_858274-MLA50802177016_072022-AB.webp",
+    "imagen":"https:\/\/http2.mlstatic.com\/D_Q_NP_2X_858274-MLA50802177016_072022-AB.webp",
+    "imagenes":[
+      "https:\/\/http2.mlstatic.com\/D_Q_NP_2X_858274-MLA50802177016_072022-AB.webp"
+    ],
+    "talles_disponibles":[
+
+    ],
+    "talles_agotados":[
+
+    ],
+    "talles_todos":[
+
+    ],
+    "talles_fuente":"sin_datos",
+    "Estado":"NUEVA",
+    "Ultima_Revision":"2026-12-01 21:36",
+    "historial":[
+      [
+        "2026-12-01",
+        207000
+      ]
+    ],
+    "min_60d":207000,
+    "dias_historial":0,
+    "semaforo":"sin_datos"
+  },
+  {
+    "Origen":"Billabong (Mercado Libre)",
+    "Producto":"Neoprene Billabong Surf Capsule F\/print Mujer 1jwshgsclind",
+    "Lista":209999.0,
+    "OFF":40,
+    "Precio_Venta":144900.0,
+    "Modalidad_Promo":"ENVIO_ESTANDAR",
+    "Imagen":"https:\/\/http2.mlstatic.com\/D_Q_NP_2X_908450-MLA31586651289_072019-AB.webp",
+    "imagen":"https:\/\/http2.mlstatic.com\/D_Q_NP_2X_908450-MLA31586651289_072019-AB.webp",
+    "imagenes":[
+      "https:\/\/http2.mlstatic.com\/D_Q_NP_2X_908450-MLA31586651289_072019-AB.webp"
+    ],
+    "talles_disponibles":[
+
+    ],
+    "talles_agotados":[
+
+    ],
+    "talles_todos":[
+
+    ],
+    "talles_fuente":"sin_datos",
+    "Estado":"NUEVA",
+    "Ultima_Revision":"2026-12-01 21:36",
+    "historial":[
+      [
+        "2026-12-01",
+        144900
+      ]
+    ],
+    "min_60d":144900,
     "dias_historial":0,
     "semaforo":"sin_datos"
   },
@@ -8548,7 +8737,7 @@
     ],
     "talles_fuente":"sin_datos",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -8587,7 +8776,7 @@
     ],
     "talles_fuente":"sin_datos",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -8626,7 +8815,7 @@
     ],
     "talles_fuente":"sin_datos",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -8698,7 +8887,7 @@
     ],
     "talles_fuente":"dom_solo_disponibles",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -8745,7 +8934,7 @@
     ],
     "talles_fuente":"dom_solo_disponibles",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -8784,7 +8973,7 @@
     ],
     "talles_fuente":"sin_datos",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -8818,7 +9007,7 @@
     ],
     "talles_fuente":"sin_datos",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -8866,7 +9055,7 @@
     ],
     "talles_fuente":"dom_solo_disponibles",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -8903,7 +9092,7 @@
     ],
     "talles_fuente":"sin_datos",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -8937,7 +9126,7 @@
     ],
     "talles_fuente":"sin_datos",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -8998,7 +9187,7 @@
     ],
     "talles_fuente":"dom_solo_disponibles",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -9049,7 +9238,7 @@
     ],
     "talles_fuente":"dom_solo_disponibles",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -9095,7 +9284,7 @@
     ],
     "talles_fuente":"dom_solo_disponibles",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -9157,7 +9346,7 @@
     ],
     "talles_fuente":"dom_solo_disponibles",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -9165,6 +9354,142 @@
       ]
     ],
     "min_60d":79300,
+    "dias_historial":0,
+    "semaforo":"sin_datos"
+  },
+  {
+    "Origen":"Element (Mercado Libre)",
+    "Producto":"Buzo Con Cierre Element Hombre Soccer Game Zip Hood",
+    "Lista":104999.0,
+    "OFF":40,
+    "Precio_Venta":72400.0,
+    "Modalidad_Promo":"ENVIO_ESTANDAR",
+    "Imagen":"https:\/\/http2.mlstatic.com\/D_Q_NP_2X_750577-MLA86349853913_062025-AB.webp",
+    "imagen":"https:\/\/http2.mlstatic.com\/D_Q_NP_2X_750577-MLA86349853913_062025-AB.webp",
+    "imagenes":[
+      "https:\/\/http2.mlstatic.com\/D_Q_NP_2X_750577-MLA86349853913_062025-AB.webp"
+    ],
+    "talles_disponibles":[
+
+    ],
+    "talles_agotados":[
+
+    ],
+    "talles_todos":[
+
+    ],
+    "talles_fuente":"sin_datos",
+    "Estado":"NUEVA",
+    "Ultima_Revision":"2026-12-01 21:36",
+    "historial":[
+      [
+        "2026-12-01",
+        72400
+      ]
+    ],
+    "min_60d":72400,
+    "dias_historial":0,
+    "semaforo":"sin_datos"
+  },
+  {
+    "Origen":"Billabong (Mercado Libre)",
+    "Producto":"Remera Hombre Billabong Enter Over Negro Xl",
+    "Lista":49999.0,
+    "OFF":40,
+    "Precio_Venta":34500.0,
+    "Modalidad_Promo":"ENVIO_ESTANDAR",
+    "Imagen":"https:\/\/http2.mlstatic.com\/D_Q_NP_2X_782468-MLA107831959746_032026-AB.webp",
+    "imagen":"https:\/\/http2.mlstatic.com\/D_Q_NP_2X_782468-MLA107831959746_032026-AB.webp",
+    "imagenes":[
+      "https:\/\/http2.mlstatic.com\/D_Q_NP_2X_782468-MLA107831959746_032026-AB.webp"
+    ],
+    "talles_disponibles":[
+
+    ],
+    "talles_agotados":[
+
+    ],
+    "talles_todos":[
+
+    ],
+    "talles_fuente":"sin_datos",
+    "Estado":"NUEVA",
+    "Ultima_Revision":"2026-12-01 21:36",
+    "historial":[
+      [
+        "2026-12-01",
+        34500
+      ]
+    ],
+    "min_60d":34500,
+    "dias_historial":0,
+    "semaforo":"sin_datos"
+  },
+  {
+    "Origen":"Billabong (Mercado Libre)",
+    "Producto":"Musculosa Hombre Billabong Rose Arch Diamond Singlet",
+    "Lista":29999.0,
+    "OFF":40,
+    "Precio_Venta":20700.0,
+    "Modalidad_Promo":"ENVIO_ESTANDAR",
+    "Imagen":"https:\/\/http2.mlstatic.com\/D_Q_NP_2X_793397-MLA94006030802_102025-AB.webp",
+    "imagen":"https:\/\/http2.mlstatic.com\/D_Q_NP_2X_793397-MLA94006030802_102025-AB.webp",
+    "imagenes":[
+      "https:\/\/http2.mlstatic.com\/D_Q_NP_2X_793397-MLA94006030802_102025-AB.webp"
+    ],
+    "talles_disponibles":[
+
+    ],
+    "talles_agotados":[
+
+    ],
+    "talles_todos":[
+
+    ],
+    "talles_fuente":"sin_datos",
+    "Estado":"NUEVA",
+    "Ultima_Revision":"2026-12-01 21:36",
+    "historial":[
+      [
+        "2026-12-01",
+        20700
+      ]
+    ],
+    "min_60d":20700,
+    "dias_historial":0,
+    "semaforo":"sin_datos"
+  },
+  {
+    "Origen":"Element (Mercado Libre)",
+    "Producto":"Remera Element New Krammer Hombre",
+    "Lista":24999.0,
+    "OFF":40,
+    "Precio_Venta":17200.0,
+    "Modalidad_Promo":"ENVIO_ESTANDAR",
+    "Imagen":"https:\/\/http2.mlstatic.com\/D_Q_NP_2X_773997-MLA86354637763_062025-AB.webp",
+    "imagen":"https:\/\/http2.mlstatic.com\/D_Q_NP_2X_773997-MLA86354637763_062025-AB.webp",
+    "imagenes":[
+      "https:\/\/http2.mlstatic.com\/D_Q_NP_2X_773997-MLA86354637763_062025-AB.webp"
+    ],
+    "talles_disponibles":[
+
+    ],
+    "talles_agotados":[
+
+    ],
+    "talles_todos":[
+
+    ],
+    "talles_fuente":"sin_datos",
+    "Estado":"NUEVA",
+    "Ultima_Revision":"2026-12-01 21:36",
+    "historial":[
+      [
+        "2026-12-01",
+        17200
+      ]
+    ],
+    "min_60d":17200,
     "dias_historial":0,
     "semaforo":"sin_datos"
   },
@@ -9218,7 +9543,7 @@
     ],
     "talles_fuente":"dom_solo_disponibles",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -9268,8 +9593,8 @@
       }
     ],
     "talles_fuente":"dom_solo_disponibles",
-    "Estado":"NUEVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Estado":"ACTIVA",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -9308,7 +9633,7 @@
     ],
     "talles_fuente":"sin_datos",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -9347,7 +9672,7 @@
     ],
     "talles_fuente":"sin_datos",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -9381,7 +9706,7 @@
     ],
     "talles_fuente":"sin_datos",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -9432,7 +9757,7 @@
     ],
     "talles_fuente":"dom_solo_disponibles",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -9488,7 +9813,7 @@
     ],
     "talles_fuente":"dom_solo_disponibles",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -9531,7 +9856,7 @@
     ],
     "talles_fuente":"sin_datos",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -9574,7 +9899,7 @@
     ],
     "talles_fuente":"sin_datos",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -9623,9 +9948,9 @@
         "disponible":true
       }
     ],
-    "talles_fuente":"dom_solo_disponibles",
+    "talles_fuente":"dom_solo_disponibles_anterior",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -9668,7 +9993,7 @@
     ],
     "talles_fuente":"sin_datos",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -9712,9 +10037,9 @@
         "disponible":true
       }
     ],
-    "talles_fuente":"dom_solo_disponibles",
+    "talles_fuente":"dom_solo_disponibles_anterior",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -9758,9 +10083,9 @@
         "disponible":true
       }
     ],
-    "talles_fuente":"dom_solo_disponibles",
+    "talles_fuente":"dom_solo_disponibles_anterior",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -9817,7 +10142,7 @@
     ],
     "talles_fuente":"vtex_api",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -9835,8 +10160,8 @@
     "OFF":38,
     "Precio_Venta":28700.0,
     "Modalidad_Promo":"ENVIO_ESTANDAR",
-    "Imagen":"https:\/\/essential.vteximg.com.br\/arquivos\/ids\/3377513-800-auto\/116-0589_1.jpg.jpg?v=639301756782070000",
-    "imagen":"https:\/\/essential.vteximg.com.br\/arquivos\/ids\/3377513-800-auto\/116-0589_1.jpg.jpg?v=639301756782070000",
+    "Imagen":"https:\/\/dash.vtexassets.com\/arquivos\/ids\/3377513-500-auto?v=639301756782070000&width=500&height=auto&aspect=true",
+    "imagen":"https:\/\/dash.vtexassets.com\/arquivos\/ids\/3377513-500-auto?v=639301756782070000&width=500&height=auto&aspect=true",
     "imagenes":[
       "https:\/\/essential.vteximg.com.br\/arquivos\/ids\/3377513-800-auto\/116-0589_1.jpg.jpg?v=639301756782070000",
       "https:\/\/essential.vteximg.com.br\/arquivos\/ids\/3377514-800-auto\/116-0589_2.jpg.jpg?v=639301756787700000",
@@ -9872,9 +10197,9 @@
         "disponible":true
       }
     ],
-    "talles_fuente":"vtex_api",
+    "talles_fuente":"vtex_api_anterior",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -9923,9 +10248,9 @@
         "disponible":true
       }
     ],
-    "talles_fuente":"dom_solo_disponibles",
+    "talles_fuente":"dom_solo_disponibles_anterior",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -9984,9 +10309,9 @@
         "disponible":true
       }
     ],
-    "talles_fuente":"dom_solo_disponibles",
+    "talles_fuente":"dom_solo_disponibles_anterior",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -10020,7 +10345,7 @@
     ],
     "talles_fuente":"sin_datos",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -10054,7 +10379,7 @@
     ],
     "talles_fuente":"sin_datos",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -10088,7 +10413,7 @@
     ],
     "talles_fuente":"sin_datos",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -10122,7 +10447,7 @@
     ],
     "talles_fuente":"sin_datos",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -10140,8 +10465,8 @@
     "OFF":36,
     "Precio_Venta":51700.0,
     "Modalidad_Promo":"ENVIO_ESTANDAR",
-    "Imagen":"https:\/\/essential.vteximg.com.br\/arquivos\/ids\/3371766-800-auto\/308-0648_1.jpg.jpg?v=639294821281700000",
-    "imagen":"https:\/\/essential.vteximg.com.br\/arquivos\/ids\/3371766-800-auto\/308-0648_1.jpg.jpg?v=639294821281700000",
+    "Imagen":"https:\/\/dash.vtexassets.com\/arquivos\/ids\/3371766-500-auto?v=639294821281700000&width=500&height=auto&aspect=true",
+    "imagen":"https:\/\/dash.vtexassets.com\/arquivos\/ids\/3371766-500-auto?v=639294821281700000&width=500&height=auto&aspect=true",
     "imagenes":[
       "https:\/\/essential.vteximg.com.br\/arquivos\/ids\/3371766-800-auto\/308-0648_1.jpg.jpg?v=639294821281700000",
       "https:\/\/essential.vteximg.com.br\/arquivos\/ids\/3371767-800-auto\/308-0648_2.jpg.jpg?v=639294821294300000",
@@ -10169,9 +10494,9 @@
         "disponible":false
       }
     ],
-    "talles_fuente":"vtex_api",
+    "talles_fuente":"vtex_api_anterior",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -10205,7 +10530,41 @@
     ],
     "talles_fuente":"sin_datos",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
+    "historial":[
+      [
+        "2026-12-01",
+        40200
+      ]
+    ],
+    "min_60d":40200,
+    "dias_historial":0,
+    "semaforo":"sin_datos"
+  },
+  {
+    "Origen":"Vans AR",
+    "Producto":"Gorra Vans Sidestripe Unstructured Trucker",
+    "Lista":55000.0,
+    "OFF":36,
+    "Precio_Venta":40200.0,
+    "Modalidad_Promo":"ENVIO_ESTANDAR",
+    "Imagen":"https:\/\/mmgrim2.azureedge.net\/MediaFiles\/Grimoldi\/2026\/3\/11\/11609269_800.jpg",
+    "imagen":"https:\/\/mmgrim2.azureedge.net\/MediaFiles\/Grimoldi\/2026\/3\/11\/11609269_800.jpg",
+    "imagenes":[
+      "https:\/\/mmgrim2.azureedge.net\/MediaFiles\/Grimoldi\/2026\/3\/11\/11609269_800.jpg"
+    ],
+    "talles_disponibles":[
+
+    ],
+    "talles_agotados":[
+
+    ],
+    "talles_todos":[
+
+    ],
+    "talles_fuente":"sin_datos",
+    "Estado":"NUEVA",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -10254,9 +10613,9 @@
         "disponible":true
       }
     ],
-    "talles_fuente":"dom_solo_disponibles",
+    "talles_fuente":"dom_solo_disponibles_anterior",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -10290,7 +10649,7 @@
     ],
     "talles_fuente":"sin_datos",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -10324,7 +10683,7 @@
     ],
     "talles_fuente":"sin_datos",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -10358,7 +10717,7 @@
     ],
     "talles_fuente":"sin_datos",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -10392,7 +10751,7 @@
     ],
     "talles_fuente":"sin_datos",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -10426,7 +10785,7 @@
     ],
     "talles_fuente":"sin_datos",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -10460,7 +10819,7 @@
     ],
     "talles_fuente":"sin_datos",
     "Estado":"ACTIVA",
-    "Ultima_Revision":"2026-12-01 21:05",
+    "Ultima_Revision":"2026-12-01 21:36",
     "historial":[
       [
         "2026-12-01",
@@ -10468,6 +10827,108 @@
       ]
     ],
     "min_60d":56300,
+    "dias_historial":0,
+    "semaforo":"sin_datos"
+  },
+  {
+    "Origen":"R A Store · Volcom (Mercado Libre)",
+    "Producto":"Mochila Volcom Lifestyle Unisex Multi Print Verde-blanco Ras Diseño De La Tela E",
+    "Lista":54999.0,
+    "OFF":35,
+    "Precio_Venta":41100.0,
+    "Modalidad_Promo":"ENVIO_ESTANDAR",
+    "Imagen":"https:\/\/http2.mlstatic.com\/D_Q_NP_2X_992559-MLA99468175050_112025-AB.webp",
+    "imagen":"https:\/\/http2.mlstatic.com\/D_Q_NP_2X_992559-MLA99468175050_112025-AB.webp",
+    "imagenes":[
+      "https:\/\/http2.mlstatic.com\/D_Q_NP_2X_992559-MLA99468175050_112025-AB.webp"
+    ],
+    "talles_disponibles":[
+
+    ],
+    "talles_agotados":[
+
+    ],
+    "talles_todos":[
+
+    ],
+    "talles_fuente":"sin_datos",
+    "Estado":"NUEVA",
+    "Ultima_Revision":"2026-12-01 21:36",
+    "historial":[
+      [
+        "2026-12-01",
+        41100
+      ]
+    ],
+    "min_60d":41100,
+    "dias_historial":0,
+    "semaforo":"sin_datos"
+  },
+  {
+    "Origen":"O'Neill (Mercado Libre)",
+    "Producto":"Remera O'neill Mujer Mila Crudo S",
+    "Lista":50000.0,
+    "OFF":35,
+    "Precio_Venta":37400.0,
+    "Modalidad_Promo":"ENVIO_ESTANDAR",
+    "Imagen":"https:\/\/http2.mlstatic.com\/D_Q_NP_2X_791199-MLA107639575194_032026-AB.webp",
+    "imagen":"https:\/\/http2.mlstatic.com\/D_Q_NP_2X_791199-MLA107639575194_032026-AB.webp",
+    "imagenes":[
+      "https:\/\/http2.mlstatic.com\/D_Q_NP_2X_791199-MLA107639575194_032026-AB.webp"
+    ],
+    "talles_disponibles":[
+
+    ],
+    "talles_agotados":[
+
+    ],
+    "talles_todos":[
+
+    ],
+    "talles_fuente":"sin_datos",
+    "Estado":"NUEVA",
+    "Ultima_Revision":"2026-12-01 21:36",
+    "historial":[
+      [
+        "2026-12-01",
+        37400
+      ]
+    ],
+    "min_60d":37400,
+    "dias_historial":0,
+    "semaforo":"sin_datos"
+  },
+  {
+    "Origen":"R A Store · Volcom (Mercado Libre)",
+    "Producto":"Pin Crocs Jibbitz I Heart",
+    "Lista":11399.0,
+    "OFF":35,
+    "Precio_Venta":8500.0,
+    "Modalidad_Promo":"ENVIO_ESTANDAR",
+    "Imagen":"https:\/\/http2.mlstatic.com\/D_Q_NP_2X_667098-MLA99910277385_112025-AB.webp",
+    "imagen":"https:\/\/http2.mlstatic.com\/D_Q_NP_2X_667098-MLA99910277385_112025-AB.webp",
+    "imagenes":[
+      "https:\/\/http2.mlstatic.com\/D_Q_NP_2X_667098-MLA99910277385_112025-AB.webp"
+    ],
+    "talles_disponibles":[
+
+    ],
+    "talles_agotados":[
+
+    ],
+    "talles_todos":[
+
+    ],
+    "talles_fuente":"sin_datos",
+    "Estado":"NUEVA",
+    "Ultima_Revision":"2026-12-01 21:36",
+    "historial":[
+      [
+        "2026-12-01",
+        8500
+      ]
+    ],
+    "min_60d":8500,
     "dias_historial":0,
     "semaforo":"sin_datos"
   }

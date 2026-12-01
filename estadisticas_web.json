@@ -1,21 +1,16 @@
 {
- "actualizado": "2026-12-01 21:05",
+ "actualizado": "2026-12-01 21:36",
  "kpis": {
-  "activas": 158,
-  "off_prom": 49.9,
+  "activas": 174,
+  "off_prom": 49.1,
   "max_off": 72.0,
-  "ahorro_prom": 68100,
-  "nuevas_24h": 189,
+  "ahorro_prom": 64700,
+  "nuevas_24h": 204,
   "bajas_24h": 2,
   "agotadas_24h": 31,
   "en_minimo": 0
  },
  "por_marca": [
-  {
-   "nombre": "New Balance",
-   "cantidad": 2,
-   "off_prom": 62.0
-  },
   {
    "nombre": "On Running",
    "cantidad": 3,
@@ -30,6 +25,11 @@
    "nombre": "Fila",
    "cantidad": 6,
    "off_prom": 59.0
+  },
+  {
+   "nombre": "New Balance",
+   "cantidad": 3,
+   "off_prom": 56.3
   },
   {
    "nombre": "Adidas",
@@ -53,8 +53,8 @@
   },
   {
    "nombre": "Otras",
-   "cantidad": 32,
-   "off_prom": 49.7
+   "cantidad": 30,
+   "off_prom": 50.4
   },
   {
    "nombre": "Reebok",
@@ -62,28 +62,63 @@
    "off_prom": 43.0
   },
   {
+   "nombre": "Element",
+   "cantidad": 4,
+   "off_prom": 43.0
+  },
+  {
    "nombre": "Vans",
-   "cantidad": 40,
-   "off_prom": 42.8
+   "cantidad": 41,
+   "off_prom": 42.6
+  },
+  {
+   "nombre": "Crocs",
+   "cantidad": 2,
+   "off_prom": 42.5
+  },
+  {
+   "nombre": "Champion",
+   "cantidad": 1,
+   "off_prom": 42.0
+  },
+  {
+   "nombre": "Billabong",
+   "cantidad": 5,
+   "off_prom": 42.0
   },
   {
    "nombre": "Jordan",
    "cantidad": 1,
    "off_prom": 40.0
+  },
+  {
+   "nombre": "Hurley",
+   "cantidad": 2,
+   "off_prom": 38.0
+  },
+  {
+   "nombre": "O'Neill",
+   "cantidad": 1,
+   "off_prom": 35.0
+  },
+  {
+   "nombre": "Volcom",
+   "cantidad": 1,
+   "off_prom": 35.0
   }
  ],
  "rangos": [
   {
    "rango": "35–39%",
-   "cantidad": 30
+   "cantidad": 34
   },
   {
    "rango": "40–49%",
-   "cantidad": 42
+   "cantidad": 52
   },
   {
    "rango": "50–59%",
-   "cantidad": 34
+   "cantidad": 36
   },
   {
    "rango": "60–69%",
@@ -97,11 +132,119 @@
  "serie": [
   {
    "fecha": "2026-12-01",
-   "ofertas": 158,
-   "off_prom": 49.9
+   "ofertas": 174,
+   "off_prom": 49.1
   }
  ],
  "movimientos": [
+  {
+   "fecha": "2026-12-01 21:36",
+   "tipo": "nueva",
+   "producto": "Zapatillas New Balance Lifestyle Bb650rse Hueso Ras",
+   "marca": "New Balance",
+   "off": 45,
+   "antes": null,
+   "ahora": 155500
+  },
+  {
+   "fecha": "2026-12-01 21:36",
+   "tipo": "nueva",
+   "producto": "Botin Kelme Futbol Hombre Legacy Fg Negro Ras",
+   "marca": "Otras",
+   "off": 45,
+   "antes": null,
+   "ahora": 63200
+  },
+  {
+   "fecha": "2026-12-01 21:36",
+   "tipo": "nueva",
+   "producto": "Botin Kelme Futbol Hombre Final Indoor Neg-pta-bco Ras",
+   "marca": "Otras",
+   "off": 45,
+   "antes": null,
+   "ahora": 57300
+  },
+  {
+   "fecha": "2026-12-01 21:36",
+   "tipo": "nueva",
+   "producto": "Pin Crocs Jibbitz I Heart",
+   "marca": "Crocs",
+   "off": 35,
+   "antes": null,
+   "ahora": 8500
+  },
+  {
+   "fecha": "2026-12-01 21:36",
+   "tipo": "nueva",
+   "producto": "Mochila Volcom Lifestyle Unisex Multi Print Verde-blanco Ras Diseño De La Tela E",
+   "marca": "Volcom",
+   "off": 35,
+   "antes": null,
+   "ahora": 41100
+  },
+  {
+   "fecha": "2026-12-01 21:36",
+   "tipo": "nueva",
+   "producto": "Bermuda Element Niño Owen Mid Used Wald",
+   "marca": "Element",
+   "off": 50,
+   "antes": null,
+   "ahora": 28700
+  },
+  {
+   "fecha": "2026-12-01 21:36",
+   "tipo": "nueva",
+   "producto": "Buzo Element Hombre World Logo Zip Hood",
+   "marca": "Element",
+   "off": 42,
+   "antes": null,
+   "ahora": 77000
+  },
+  {
+   "fecha": "2026-12-01 21:36",
+   "tipo": "nueva",
+   "producto": "Remera Element New Krammer Hombre",
+   "marca": "Element",
+   "off": 40,
+   "antes": null,
+   "ahora": 17200
+  },
+  {
+   "fecha": "2026-12-01 21:36",
+   "tipo": "nueva",
+   "producto": "Buzo Con Cierre Element Hombre Soccer Game Zip Hood",
+   "marca": "Element",
+   "off": 40,
+   "antes": null,
+   "ahora": 72400
+  },
+  {
+   "fecha": "2026-12-01 21:36",
+   "tipo": "nueva",
+   "producto": "Remera O'neill Mujer Mila Crudo S",
+   "marca": "O'Neill",
+   "off": 35,
+   "antes": null,
+   "ahora": 37400
+  },
+  {
+   "fecha": "2026-12-01 21:36",
+   "tipo": "nueva",
+   "producto": "Traje De Surf Neoprene Billabong 302 Boys Absolute Bz Niño",
+   "marca": "Billabong",
+   "off": 40,
+   "antes": null,
+   "ahora": 207000
+  },
+  {
+   "fecha": "2026-12-01 21:36",
+   "tipo": "nueva",
+   "producto": "Neoprene Billabong Surf Capsule F/print Mujer 1jwshgsclind",
+   "marca": "Billabong",
+   "off": 40,
+   "antes": null,
+   "ahora": 144900
+  },
   {
    "fecha": "2026-12-01 21:05",
    "tipo": "agotada",
@@ -172,114 +315,6 @@
    "marca": "Nike",
    "off": 41,
    "antes": 115000,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-01 21:05",
-   "tipo": "agotada",
-   "producto": "ZAPATILLAS NIKE SPORTSWEAR BIG LOW LUX HOMBRE",
-   "marca": "Nike",
-   "off": 41,
-   "antes": 115000,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-01 21:05",
-   "tipo": "agotada",
-   "producto": "ZAPATILLAS PUMA CARINA 3.0 LUXE MUJER",
-   "marca": "Puma",
-   "off": 42,
-   "antes": 80500,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-01 21:05",
-   "tipo": "agotada",
-   "producto": "ZAPATILLAS PUMA CARINA MIA OG ADP MUJER",
-   "marca": "Puma",
-   "off": 42,
-   "antes": 80500,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-01 21:05",
-   "tipo": "agotada",
-   "producto": "ZAPATILLAS PUMA CARINA MIA SD MUJER",
-   "marca": "Puma",
-   "off": 44,
-   "antes": 80500,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-01 21:05",
-   "tipo": "agotada",
-   "producto": "ZAPATILLAS PUMA CARINA MIA MUJER",
-   "marca": "Puma",
-   "off": 44,
-   "antes": 80500,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-01 21:05",
-   "tipo": "agotada",
-   "producto": "ZAPATILLAS NIKE FREE 2025 HOMBRE",
-   "marca": "Nike",
-   "off": 45,
-   "antes": 138000,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-01 21:05",
-   "tipo": "agotada",
-   "producto": "ZAPATILLAS PUMA R78 LIGHTWIND ADP HOMBRE",
-   "marca": "Puma",
-   "off": 45,
-   "antes": 69000,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-01 21:05",
-   "tipo": "agotada",
-   "producto": "Zapatillas Nike FLEX EXPERIENCE 12 MUJER",
-   "marca": "Nike",
-   "off": 48,
-   "antes": 92000,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-01 21:05",
-   "tipo": "agotada",
-   "producto": "ZAPATILLAS PUMA COURT LALLY ADP MUJER",
-   "marca": "Puma",
-   "off": 49,
-   "antes": 55200,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-01 21:05",
-   "tipo": "agotada",
-   "producto": "ZAPATILLAS NIKE RUN SWIFT 3 MUJER",
-   "marca": "Nike",
-   "off": 50,
-   "antes": 103500,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-01 21:05",
-   "tipo": "agotada",
-   "producto": "ZAPATILLAS NIKE FLEX TRAIN HOMBRE",
-   "marca": "Nike",
-   "off": 50,
-   "antes": 97700,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-01 21:05",
-   "tipo": "agotada",
-   "producto": "ZAPATILLAS NIKE SPORTSWEAR UPLIFT SC UNISEX",
-   "marca": "Nike",
-   "off": 50,
-   "antes": 92000,
    "ahora": null
   }
  ],
