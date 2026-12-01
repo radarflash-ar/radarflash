@@ -1,0 +1,1474 @@
+/* =============================================================
+   RadarFlash · vitrina + comparador (JS sin dependencias;
+   Chart.js se carga solo al abrir un producto).
+   Lee: ofertas_web.json, promos_bancos.json, historial_precios.json
+   ============================================================= */
+(function () {
+  'use strict';
+
+  /* ---------- 1. CONFIGURACIÓN ---------- */
+  var CONFIG = {
+    DATA_URL: 'ofertas_web.json',
+    PROMOS_URL: 'promos_bancos.json',
+    HIST_URL: 'historial_precios.json',
+    CHART_JS: 'https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js',
+    STORAGE_KEY: 'radarflash_v3',
+    HERO_SLIDES: 6,
+    HERO_SEGUNDOS: 6,
+    AD_FILAS_INFEED: 4,       // escritorio: banner horizontal cada 4 filas de productos
+    AD_MOVIL_CADA: 6,         // móvil (< 992px): bloque adaptable cada 6 productos
+    AD_FILAS_2DO_LATERAL: 16, // con más de 16 filas se agrega un 2º espacio lateral
+    BP_MOVIL: 992,
+    ATIPICO_BAJO: 0.35,       // un precio < 35% de la mediana de su tienda se marca atípico
+    ATIPICO_ALTO: 3,          // un precio > 3 veces la mediana se marca atípico
+    ADS: { client: '', slots: { top: '', bottom: '', side: '', side2: '', infeed: '' } },
+    /* AVISOS POR EMAIL / WHATSAPP: un sitio estático no puede enviar mensajes solo.
+       Poné acá la URL de tu servicio (Google Apps Script, Formspree, Make, tu backend…) que reciba un POST con JSON.
+       Vacío = las alertas se guardan solo en el navegador del usuario. */
+    ALERTAS_URL: '',
+    TELEFONO_OBLIGATORIO: false,
+    TASA_MENSUAL: 2.5,        // inflación mensual estimada (%) para "¿cuánto valen hoy las cuotas?"
+    GA4_ID: '',               // ej. 'G-XXXXXXXXXX' (Google Analytics 4). Vacío = sin medición
+    TRACK_URL: '',            // opcional: endpoint propio para registrar clics salientes (sendBeacon)
+    BANCOS_LISTA: ['Galicia', 'Santander', 'BBVA', 'Macro', 'Banco Nación', 'Banco Provincia', 'Banco Ciudad', 'ICBC', 'Patagonia', 'Supervielle', 'Credicoop', 'Hipotecario', 'Comafi', 'Banco Santa Fe', 'Banco Entre Ríos', 'Bancor', 'Naranja X', 'Mercado Pago', 'MODO', 'Ualá', 'Personal Pay', 'Brubank', 'American Express']
+  };
+  var DIAS = [
+    { id: 'lunes', n: 'Lunes', c: 'Lun' }, { id: 'martes', n: 'Martes', c: 'Mar' }, { id: 'miercoles', n: 'Miércoles', c: 'Mié' },
+    { id: 'jueves', n: 'Jueves', c: 'Jue' }, { id: 'viernes', n: 'Viernes', c: 'Vie' }, { id: 'sabado', n: 'Sábado', c: 'Sáb' },
+    { id: 'domingo', n: 'Domingo', c: 'Dom' }
+  ];
+  var GENEROS = ['Hombre', 'Mujer', 'Unisex', 'Niños'];
+  var RUBROS = [
+    { id: 'calzado', n: 'Zapatillas y calzado' }, { id: 'indumentaria', n: 'Indumentaria' }, { id: 'accesorios', n: 'Accesorios' }
+  ];
+
+  /* ---------- 2. ESTADO ---------- */
+  var DATA = { productos: [], tiendas: {} }, PROMOS = { entidades: [], promos: [], financiacion: [] }, HIST = { series: {} };
+  var BY_ID = {};
+  var store = cargarLocal();
+  store.favs = store.favs || {}; store.alertas = store.alertas || {}; store.avisos = store.avisos || []; store.medios = store.medios || [];
+  var hoy = diaHoyAR();
+  var HOY_ISO = isoHoy();
+  var S = {
+    vista: 'home', titulo: 'Productos', q: '', cat: '', rubro: '', marca: '', talle: '', gen: '', tiendas: {}, multi: false, sale: false, extra: null,
+    sort: store.sort || 'ahorro', entidad: store.entidad != null ? store.entidad : '*', dia: hoy, soloFavs: false, linea: '', filtrosVisibles: true,
+    tienda: '', offMin: 0, soloMin: false, conPromo: false, otroDia: false, pmin: 0, pmax: 0
+  };
+
+  /* ---------- 3. UTILIDADES ---------- */
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function safeUrl(u) { return /^https?:\/\//i.test(u || '') ? u : ''; }
+  var fmt = new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'ARS', maximumFractionDigits: 0 });
+  function $$(n) { return fmt.format(Math.round(n || 0)); }
+  function pct(a) { return (a > 0 ? '+' : '') + a.toFixed(1).replace('.', ',') + '%'; }
+  function norm(s) { return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); }
+  function diaHoyAR() {
+    try { return norm(new Intl.DateTimeFormat('es-AR', { weekday: 'long', timeZone: 'America/Argentina/Buenos_Aires' }).format(new Date())); }
+    catch (e) { return DIAS[(new Date().getDay() + 6) % 7].id; }
+  }
+  function isoHoy() {
+    try { return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Argentina/Buenos_Aires' }).format(new Date()); }
+    catch (e) { return new Date().toISOString().slice(0, 10); }
+  }
+  function isoMenos(dias) { var d = new Date(HOY_ISO + 'T12:00:00'); d.setDate(d.getDate() - dias); return d.toISOString().slice(0, 10); }
+  function fechaCorta(iso) { var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || ''); return m ? m[3] + '/' + m[2] + (m[1] !== HOY_ISO.slice(0, 4) ? '/' + m[1].slice(2) : '') : iso; }
+  function fechaLinda(s) { var m = /^(\d{4})-(\d{2})-(\d{2})(?:\s+(\d{2}:\d{2}))?/.exec(s || ''); return m ? m[3] + '/' + m[2] + '/' + m[1] + (m[4] ? ' ' + m[4] : '') : (s || ''); }
+  function diaNombre(id) { var d = DIAS.filter(function (x) { return x.id === id; })[0]; return d ? d.n : id; }
+  function cargarLocal() { try { return JSON.parse(localStorage.getItem(CONFIG.STORAGE_KEY)) || {}; } catch (e) { return {}; } }
+  function guardarLocal() { store.entidad = S.entidad; store.sort = S.sort; store.medios = store.medios || []; try { localStorage.setItem(CONFIG.STORAGE_KEY, JSON.stringify(store)); } catch (e) { /* privado */ } }
+  function ordenTalle(a, b) {
+    var L = ['XXS', 'XS', 'S', 'M', 'L', 'XL', 'XXL', '2XL', 'XXXL', '3XL'], ia = L.indexOf(a), ib = L.indexOf(b);
+    if (ia > -1 && ib > -1) return ia - ib;
+    var na = parseFloat(String(a).replace(/[^\d.]/g, '')), nb = parseFloat(String(b).replace(/[^\d.]/g, ''));
+    if (!isNaN(na) && !isNaN(nb)) return na - nb;
+    return isNaN(na) ? 1 : -1;
+  }
+  function tiendaNombre(o) { return o.tienda_nombre || (DATA.tiendas[o.tienda] || {}).nombre || o.tienda; }
+  // Link saliente: url_afiliado si existe, si no la URL oficial del producto
+  function urlIr(o) { return safeUrl(o.url_afiliado) || safeUrl(o.url_salida) || safeUrl(o.url); }
+  function btnIr(o, clase, texto) {
+    var u = urlIr(o);
+    return u ? '<a class="btn ' + (clase || 'btn-go') + '" href="' + esc(u) + '" target="_blank" rel="sponsored nofollow noopener" data-out="' + esc(o.tienda) + '">' + (texto || 'Ir a la tienda') + ' ↗</a>' : '';
+  }
+  function claveUrl(u) {
+    try { var x = new URL(u); return x.origin + x.pathname + (/puma\.com$/.test(x.hostname) && x.searchParams.get('color') ? '?color=' + x.searchParams.get('color') : ''); }
+    catch (e) { return u; }
+  }
+
+  /* Línea o modelo para los chips rápidos (ej. "Campus", "Air Force", "Suede") */
+  var NO_LINEA = /^(zapatillas?|remeras?|camisetas?|botines|botas|ojotas|zuecos|sandalias|buzos?|camperas?|pantal[oó]n(es)?|shorts?|calzas?|conjuntos?|gorras?|mochilas?|medias|de|del|para|con|la|el|f[uú]tbol|running|moda|sportswear|originals|performance|hombre|mujer|unisex|ni[ñn][oa]s?|juveniles?|kids|infantil|entrenamiento|estampada|x|y)$/i;
+  var DOS_PALABRAS = /^(air|jordan|court|road|future|ultra|king|zoom|bad|manchester|ac|club)$/i;
+  function lineaDe(p) {
+    var marcas = norm(p.marca).split(/\s+/).concat(['nike', 'adidas', 'puma']).filter(function (x) { return x !== 'jordan'; });
+    var w = String(p.nombre || '').replace(/[™®'’]/g, '').split(/\s+/).filter(function (x) { return x && !NO_LINEA.test(x) && marcas.indexOf(norm(x)) === -1 && !/^\d+(\.\d+)?$/.test(x); });
+    if (!w.length) return '';
+    var l = DOS_PALABRAS.test(w[0]) && w[1] ? w[0] + ' ' + w[1] : w[0];
+    return l.charAt(0).toUpperCase() + l.slice(1).toLowerCase().replace(/\b(\w)/g, function (m, c, i) { return i ? c.toUpperCase() : c; });
+  }
+  // Variante / código de color que publica cada tienda en la URL del producto
+  function varianteDe(o) {
+    var u = o.url || '';
+    var m = u.match(/-([a-z]{2}\d{4}-\d{3})\/p/i) || u.match(/-([a-z0-9]{5,}-?[a-z0-9]*)\/p/i);
+    if (/nike\.com/.test(u) && m) return m[1].toUpperCase();
+    if (/puma\.com/.test(u)) { var pm = u.match(/\/(\d{6})\.html(?:\?color=(\w+))?/); if (pm) return pm[1] + (pm[2] ? '-' + pm[2] : ''); }
+    if (/moov\.com/.test(u)) { var mm = u.match(/\/([A-Z0-9-]{5,})\.html/); if (mm) return mm[1]; }
+    if (/cero26|dashdeportes/.test(u)) { var cm = u.match(/-([a-z0-9]{5,})\/p/i); if (cm) return cm[1].toUpperCase(); }
+    if (/digitalsport/.test(u)) { var dm = u.match(/-(\d{5,})\/?$/); if (dm) return dm[1]; }
+    return '';
+  }
+
+  /* ---------- 4. PROMOS BANCARIAS ---------- */
+  function vigente(p) { return !p.vigencia_hasta || p.vigencia_hasta >= HOY_ISO; }
+  function deTienda(p, t) { var x = p.tiendas || ['*']; return x.indexOf('*') > -1 || x.indexOf(t) > -1; }
+  function entidad(id) { return (PROMOS.entidades || []).filter(function (x) { return x.id === id; })[0]; }
+  function entNombre(id) { var e = entidad(id); return e ? e.nombre : id; }
+  function entidadesReales() { return (PROMOS.entidades || []).filter(function (e) { return e.id !== '*'; }); }
+  // "Todas las tarjetas" = los medios que el usuario marcó en "¿Con qué pagás?" (o todos si no marcó ninguno)
+  function entidadesParaTodas() { var m = store.medios || []; var l = entidadesReales(); return m.length ? l.filter(function (e) { return m.indexOf(e.id) > -1; }) : l; }
+  function esBancaria(id) { var e = entidad(id); return !!e && (e.tipo === 'banco' || e.tipo === 'tarjeta'); }
+  // compatibilidad con nombres viejos de campos
+  function pPct(p) { return p.pct_reintegro != null ? p.pct_reintegro : (p.porcentaje || 0); }
+  function pTope(p) { return p.tope_reintegro_ars !== undefined ? p.tope_reintegro_ars : (p.tope != null ? p.tope : null); }
+  function pCuotas(p) { return p.cuotas_sin_interes != null ? p.cuotas_sin_interes : (p.cuotas || 0); }
+  function pTexto(p) { return p.aclaracion || p.condiciones || ''; }
+  function promosBanco() { return (PROMOS.promos || []).filter(vigente); }
+  function financiacion(t) { return (PROMOS.financiacion || []).filter(function (f) { return vigente(f) && f.tienda === t; }); }
+  function promosTiendaPropias(t) { return (PROMOS.promos_tienda || []).filter(function (f) { return vigente(f) && f.tienda === t; }); }
+
+  function cuotasTienda(o, ent) {
+    var best = null;
+    financiacion(o.tienda).forEach(function (f) {
+      var n = pCuotas(f);
+      if (!n || o.precio < (f.minimo_compra || 0)) return;
+      var e = f.entidades || ['*'];
+      var ok = ent ? (e.indexOf(ent) > -1 || (e.indexOf('*') > -1 && esBancaria(ent))) : e.indexOf('*') > -1;
+      if (ok && (!best || n > best.n)) best = { n: n, fuente: f.fuente, de: 'tienda', item: f };
+    });
+    return best;
+  }
+  // Calcula reintegro = min(precio * pct / 100, tope) y precio neto para UNA entidad
+  function promoEntidad(o, prod, ent, dia) {
+    var precio = o.precio, mejor = null, cuotas = null, verif = true;
+    promosBanco().forEach(function (p) {
+      if (p.entidad !== ent || !deTienda(p, o.tienda)) return;
+      if (!(p.dias || []).some(function (d) { return norm(d) === dia; })) return;
+      var r = p.rubros || ['*']; if (r.indexOf('*') === -1 && r.indexOf(prod.rubro) === -1) return;
+      if (p.minimo_compra && precio < p.minimo_compra) return;
+      if (!p.verificado) verif = false;
+      var c = pCuotas(p);
+      if (c && (!cuotas || c > cuotas.n)) cuotas = { n: c, fuente: p.fuente, de: 'banco', item: p };
+      var pc = pPct(p);
+      if (pc > 0) {
+        var bruto = precio * pc / 100, tope = pTope(p);
+        var reint = tope != null ? Math.min(bruto, tope) : bruto;
+        if (!mejor || reint > mejor.reintegro) mejor = { promo: p, reintegro: reint, topeado: tope != null && bruto > tope };
+      }
+    });
+    var ct = cuotasTienda(o, ent);
+    if (ct && (!cuotas || ct.n > cuotas.n)) cuotas = ct;
+    return { entidad: ent, oferta: o, precio: precio, reintegro: mejor ? mejor.reintegro : 0, final: precio - (mejor ? mejor.reintegro : 0),
+      promo: mejor ? mejor.promo : null, topeado: mejor ? mejor.topeado : false, cuotas: cuotas, verificado: verif, aplica: !!(mejor || cuotas) };
+  }
+  // ent = '' (sin tarjeta) | '*' (la mejor de todas) | id
+  function promoOferta(o, prod, ent, dia) {
+    if (!ent) return { entidad: '', oferta: o, precio: o.precio, reintegro: 0, final: o.precio, cuotas: cuotasTienda(o, ''), aplica: false, verificado: true };
+    if (ent !== '*') return promoEntidad(o, prod, ent, dia);
+    var best = null;
+    entidadesParaTodas().forEach(function (e) {
+      var r = promoEntidad(o, prod, e.id, dia);
+      if (!best || r.final < best.final || (r.final === best.final && (r.cuotas ? r.cuotas.n : 0) > (best.cuotas ? best.cuotas.n : 0))) best = r;
+    });
+    return best || promoOferta(o, prod, '', dia);
+  }
+  function mejorDelProducto(prod, ofs, ent, dia) {
+    var best = null;
+    ofs.forEach(function (o) { var r = promoOferta(o, prod, ent, dia); if (!best || r.final < best.final) best = r; });
+    return best;
+  }
+  function textoPromo(r) {
+    if (!r || !r.aplica) return '';
+    var t = [];
+    if (r.promo) t.push(pPct(r.promo) + '% de reintegro' + (pTope(r.promo) != null ? ' (tope ' + $$(pTope(r.promo)) + (r.promo.tope_periodo === 'mensual' ? '/mes' : '') + ')' : ' sin tope'));
+    if (r.cuotas) t.push(r.cuotas.n + ' cuotas sin interés' + (r.cuotas.de === 'tienda' ? ' (de la tienda)' : ''));
+    return t.join(' + ');
+  }
+  function linkBases(url, txt) { var u = safeUrl(url); return u ? ' <a class="bases" href="' + esc(u) + '" target="_blank" rel="noopener">' + (txt || 'Bases') + ' ↗</a>' : ''; }
+  function diasTxt(d) { return !d || d.length >= 7 ? 'Todos los días' : d.map(function (x) { var k = DIAS.filter(function (y) { return y.id === norm(x); })[0]; return k ? k.c : x; }).join(' y '); }
+  function resumenPromo(p) {
+    var t = [];
+    if (pPct(p)) t.push(pPct(p) + '% ' + (p.tipo === 'descuento' ? 'de descuento' : 'de reintegro') + (pTope(p) != null ? ' (tope ' + $$(pTope(p)) + (p.tope_periodo === 'mensual' ? '/mes' : '') + ')' : ' sin tope'));
+    if (pCuotas(p)) t.push(pCuotas(p) + ' cuotas sin interés');
+    return t.join(' + ');
+  }
+  function htmlPromosTienda(t, o) {
+    var it = [];
+    promosBanco().filter(function (p) { return deTienda(p, t); }).forEach(function (p) {
+      var on = (S.entidad === p.entidad || S.entidad === '*') && (p.dias || []).some(function (d) { return norm(d) === S.dia; });
+      it.push('<li' + (on ? ' class="on"' : '') + ' title="' + esc(pTexto(p)) + '"><b>' + esc(diasTxt(p.dias)) + ' · ' + esc(entNombre(p.entidad)) + ':</b> ' + esc(resumenPromo(p)) +
+        (p.verificado ? '' : ' <em>(a confirmar)</em>') + linkBases(p.fuente) + '</li>');
+    });
+    financiacion(t).forEach(function (f) {
+      var ok = !f.minimo_compra || (o && o.precio >= f.minimo_compra);
+      it.push('<li' + (ok ? '' : ' class="off"') + '><b>Todos los días:</b> ' + esc(f.titulo) + (ok ? '' : ' <em>(no llega al mínimo)</em>') + linkBases(f.fuente) + '</li>');
+    });
+    promosTiendaPropias(t).forEach(function (f) { it.push('<li><b>Promo de la tienda:</b> ' + esc(f.titulo) + linkBases(f.fuente) + '</li>'); });
+    return it.length ? '<details class="store-promos"><summary>Promos y cuotas</summary><ul>' + it.join('') + '</ul></details>' : '';
+  }
+  function renderCalendario() {
+    var ts = Object.keys(DATA.tiendas);
+    var head = '<tr><th>Tienda</th>' + DIAS.map(function (d) { return '<th' + (d.id === S.dia ? ' class="sel"' : '') + '>' + d.c + (d.id === hoy ? ' <small>hoy</small>' : '') + '</th>'; }).join('') + '<th>Cuotas todos los días</th></tr>';
+    var rows = ts.map(function (t) {
+      var cel = DIAS.map(function (d) {
+        var ps = promosBanco().filter(function (p) { return deTienda(p, t) && (p.dias || []).some(function (x) { return norm(x) === d.id; }); });
+        return '<td' + (d.id === S.dia ? ' class="sel"' : '') + '>' + ps.map(function (p) {
+          return '<a class="cal-chip' + (p.entidad === S.entidad ? ' me' : '') + (p.verificado ? '' : ' dudosa') + '" href="' + esc(safeUrl(p.fuente)) + '" target="_blank" rel="noopener" title="' + esc(entNombre(p.entidad) + ': ' + resumenPromo(p) + '. ' + pTexto(p)) + '"><b>' + esc(entNombre(p.entidad)) + '</b>' +
+            (pPct(p) ? ' ' + pPct(p) + '%' : '') + (pCuotas(p) ? ' · ' + pCuotas(p) + ' csi' : '') + '</a>';
+        }).join('') + '</td>';
+      }).join('');
+      var fin = financiacion(t).filter(function (f) { return pCuotas(f); }).sort(function (a, b) { return pCuotas(a) - pCuotas(b); });
+      var ft = fin.length ? fin.map(function (f) {
+        var e = (f.entidades || ['*']), todas = e.indexOf('*') > -1, q = e.filter(function (x) { return x !== '*'; }).map(entNombre);
+        return '<a href="' + esc(safeUrl(f.fuente)) + '" target="_blank" rel="noopener">' + pCuotas(f) + ' csi ' + (todas ? 'todas' : esc(q.length > 2 ? 'bancos seleccionados' : q.join(', '))) + '</a>' + (f.minimo_compra ? ' <small>desde ' + $$(f.minimo_compra) + '</small>' : '');
+      }).join('<br>') : (financiacion(t)[0] ? '<a href="' + esc(safeUrl(financiacion(t)[0].fuente)) + '" target="_blank" rel="noopener">Ver en la tienda ↗</a>' : '—');
+      return '<tr><th>' + esc(DATA.tiendas[t].nombre) + '</th>' + cel + '<td>' + ft + '</td></tr>';
+    }).join('');
+    $('calendario').innerHTML = '<div class="cal-head"><h2>Promos bancarias por día</h2><p>csi = cuotas sin interés. Tocá cada promo para ver las bases oficiales. Relevado el ' + esc(fechaLinda(PROMOS.actualizado || '')) + '.</p></div><div class="cal-scroll"><table class="cal">' + head + rows + '</table></div>';
+  }
+
+  /* ---------- 5. HISTORIAL ---------- */
+  function mediana(a) { var s = a.slice().sort(function (x, y) { return x - y; }); var m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; }
+  // Devuelve por fecha: más barato, más caro y promedio entre tiendas (arrastrando el último precio conocido de cada tienda)
+  function historialProducto(p, desde, hasta) {
+    var series = [], atipicos = 0;
+    p.ofertas.forEach(function (o) {
+      var s = HIST.series[claveUrl(o.url)];
+      if (!s || !s.puntos || !s.puntos.length) return;
+      var med = mediana(s.puntos.map(function (x) { return x.precio; }));
+      var pts = s.puntos.filter(function (x) {
+        var malo = x.precio < med * CONFIG.ATIPICO_BAJO || x.precio > med * CONFIG.ATIPICO_ALTO;
+        if (malo && x.fecha >= desde && x.fecha <= hasta) atipicos++;
+        return !malo;
+      });
+      if (pts.length) series.push({ tienda: o.tienda, pts: pts });
+    });
+    var fechas = {};
+    series.forEach(function (s) { s.pts.forEach(function (x) { if (x.fecha <= hasta) fechas[x.fecha] = 1; }); });
+    var lista = Object.keys(fechas).sort();
+    var out = [];
+    lista.forEach(function (f) {
+      var vals = [];
+      series.forEach(function (s) {
+        var ult = null;
+        for (var i = 0; i < s.pts.length && s.pts[i].fecha <= f; i++) ult = s.pts[i];
+        if (ult) vals.push(ult.precio);
+      });
+      if (f >= desde && vals.length) out.push({ fecha: f, min: Math.min.apply(null, vals), max: Math.max.apply(null, vals), avg: vals.reduce(function (a, b) { return a + b; }, 0) / vals.length });
+    });
+    return { puntos: out, atipicos: atipicos, tiendas: series.length };
+  }
+  var chartLib = null, chartInst = null;
+  function cargarChart() {
+    if (window.Chart) return Promise.resolve(window.Chart);
+    if (chartLib) return chartLib;
+    chartLib = new Promise(function (ok, mal) {
+      var s = document.createElement('script'); s.src = CONFIG.CHART_JS; s.async = true;
+      s.onload = function () { ok(window.Chart); }; s.onerror = mal;
+      document.head.appendChild(s);
+    });
+    return chartLib;
+  }
+
+  /* ---------- 6. FILTROS ---------- */
+  function ofertasVisibles(p, talle) {
+    var t = talle === undefined ? S.talle : talle;
+    return p.ofertas.filter(function (o) {
+      if (S.tiendas[o.tienda] === false) return false;
+      if (S.tienda && o.tienda !== S.tienda) return false;
+      if (t && (o.talles_disponibles || []).indexOf(t) === -1) return false;
+      return true;
+    });
+  }
+  function esFutbol(p) { return p.categoria === 'Botines' || /camiseta|futbol|fútbol/i.test(p.nombre); }
+  var HIST_INICIO = '0000';
+  // Nuevo = apareció después del primer relevamiento y hace menos de 14 días, o la tienda lo marcó como nuevo en la última corrida
+  function esNuevo(p) { return (p._primera > HIST_INICIO && p._primera >= isoMenos(14)) || p.ofertas.some(function (o) { return o.estado === 'NUEVA'; }); }
+  function maxOff(p) { return Math.max.apply(null, ofertasVisibles(p).map(function (o) { return o.off || 0; }).concat([0])); }
+  function cumple(p, f) {
+    f = f || {};
+    if (f.cat && p.categoria !== f.cat) return false;
+    if (f.rubro && p.rubro !== f.rubro) return false;
+    if (f.marca && p.marca !== f.marca) return false;
+    if (f.gen && p.genero !== f.gen) return false;
+    if (f.futbol && !esFutbol(p)) return false;
+    if (f.max && p.precio_min > f.max) return false;
+    if (f.sale && !(maxOff(p) > 0)) return false;
+    if (f.nuevo && !esNuevo(p)) return false;
+    return true;
+  }
+  function ordenar(lista, orden) {
+    var k = {
+      precio: function (p) { return Math.min.apply(null, ofertasVisibles(p).map(function (o) { return o.precio; })); },
+      final: function (p) { var r = mejorDelProducto(p, ofertasVisibles(p), S.entidad || '*', S.dia); return r ? r.final : p.precio_min; },
+      off: function (p) { return -maxOff(p); },
+      tiendas: function (p) { return -ofertasVisibles(p).length * 1e9 + p.precio_min; },
+      nuevo: function (p) { return (esNuevo(p) ? 0 : 1e12) + p.precio_min; },
+      // Mayor ahorro: diferencia entre el precio de referencia más alto y tu precio final (con tu banco)
+      ahorro: function (p) { var v = ofertasVisibles(p), r = mejorDelProducto(p, v, S.entidad || '*', S.dia); var ref = Math.max.apply(null, v.map(function (o) { return Math.max(o.precio_lista || 0, o.precio); })); return -(ref - (r ? r.final : p.precio_min)); },
+      // Mejor momento: primero los que están en su mínimo, después precio justo… y entre iguales, mayor descuento
+      momento: function (p) { return ((p._senal && SENAL_ORDEN[p._senal.k]) || 3) * 1000 - maxOff(p); }
+    }[orden] || function (p) { return p.precio_min; };
+    lista.forEach(function (p) { p._k = k(p); });
+    return lista.sort(function (a, b) { return a._k - b._k || a.precio_min - b.precio_min; });
+  }
+  function filtrar() {
+    var q = norm(S.q).trim();
+    return ordenar(DATA.productos.filter(function (p) {
+      if (S.soloFavs && !store.favs[p.id]) return false;
+      if (!cumple(p, { cat: S.cat, rubro: S.rubro, marca: S.marca, gen: S.gen, sale: S.sale })) return false;
+      if (S.extra && !cumple(p, S.extra)) return false;
+      if (S.linea && p._linea !== S.linea) return false;
+      if (q && !q.split(/\s+/).every(function (w) { return p._busca.indexOf(w) > -1; })) return false;
+      var v = ofertasVisibles(p);
+      if (!v.length || (S.multi && v.length < 2)) return false;
+      if (S.offMin && maxOff(p) < S.offMin) return false;
+      if (S.pmin || S.pmax) { var pm = Math.min.apply(null, v.map(function (o) { return o.precio; })); if ((S.pmin && pm < S.pmin) || (S.pmax && pm > S.pmax)) return false; }
+      if (S.soloMin && !(p._senal && p._senal.esMin)) return false;
+      if (S.conPromo) { var r = mejorDelProducto(p, v, S.entidad || '*', S.dia); if (!r || !(r.reintegro > 0)) return false; }
+      if (S.otroDia && !otroDiaMejor(p, v)) return false;
+      return true;
+    }), S.sort);
+  }
+
+  /* ---------- 7. PUBLICIDAD ---------- */
+  var AD_MED = { top: '970×90 · móvil 320×100', bottom: '970×90 · móvil 320×100', side: '300×600', side2: '300×250 / 300×600', infeed: 'adaptable · 728×90 / móvil 300×250' };
+  function htmlAd(t, c) { return '<div class="ad ' + c + '" data-ad="' + t + '"></div>'; }
+  function montarAds(root) {
+    (root || document).querySelectorAll('.ad[data-ad]:not([data-done])').forEach(function (el) {
+      el.setAttribute('data-done', '1');
+      var t = el.getAttribute('data-ad'), slot = CONFIG.ADS.slots[t];
+      if (CONFIG.ADS.client && slot) {
+        el.classList.add('loaded');
+        el.innerHTML = '<ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="' + esc(CONFIG.ADS.client) + '" data-ad-slot="' + esc(slot) + '" data-ad-format="auto" data-full-width-responsive="true"></ins>';
+        try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) { /* bloqueador */ }
+      } else el.innerHTML = '<span class="ad-hint">Espacio publicitario · ' + esc(AD_MED[t] || '') + '</span>';
+    });
+  }
+
+  /* ---------- 8. CARD ---------- */
+  function imgTag(src, alt) {
+    var u = safeUrl(src);
+    return u ? '<img src="' + esc(u) + '" alt="' + esc(alt) + '" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement(\'span\'),{className:\'noimg\',textContent:\'Sin foto\'}))">' : '<span class="noimg">Sin foto</span>';
+  }
+  function mejorOferta(p) { var v = ofertasVisibles(p), m = v[0]; v.forEach(function (o) { if (o.precio < m.precio) m = o; }); return m; }
+  function htmlCard(p, i) {
+    var v = ofertasVisibles(p), m = mejorOferta(p), off = maxOff(p), fav = !!store.favs[p.id], al = !!store.alertas[p.id];
+    var talles = [];
+    v.forEach(function (o) { (o.talles_disponibles || []).forEach(function (t) { if (talles.indexOf(t) === -1) talles.push(t); }); });
+    talles.sort(ordenTalle);
+    var sub = [p.marca, p.categoria, p.genero].filter(Boolean).join(' · ');
+    // Insignias estilo Moov: SALE + % OFF (arriba a la izquierda)
+    var badge = off > 0 ? '<span class="cb cb-sale">SALE</span><span class="cb cb-off">' + off + '% OFF</span>' : (esNuevo(p) ? '<span class="cb cb-new">Nuevo</span>' : '');
+    var patro = (p.patrocinado || v.some(function (o) { return o.patrocinado; })) ? '<span class="cb cb-patro">Patrocinado</span>' : '';
+    // Chip estilo ComparaYa: cuántas tiendas (o cuál) — abajo de la foto
+    var chipT = v.length > 1 ? '<span class="tchip"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M4 9l1.5-5h13L20 9M4 9v11h16V9M4 9h16M9 20v-6h6v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>' + v.length + ' tiendas</span>'
+      : '<span class="tchip uno">' + esc(tiendaNombre(m)) + '</span>';
+    // Cuotas en verde (estilo Moov): el mejor plan sin interés de la tienda más barata
+    var ct = cuotasTienda(m, '');
+    var cuotasTxt = ct ? '<span class="cuotas-g">' + ct.n + ' cuotas sin interés de ' + $$(m.precio / ct.n) + '</span>' : '';
+    var promoT = promosTiendaPropias(m.tienda).length ? '<span class="mini-b promo">% Promo de la tienda</span>' : '';
+    var stock = talles.length ? '<span class="mini-b stock">Stock en ' + (talles.length > 1 ? 'talles ' + esc(talles[0]) + ' a ' + esc(talles[talles.length - 1]) : 'talle ' + esc(talles[0])) + '</span>' : '<span class="mini-b stock">En stock</span>';
+    // Líneas de banco (Proyecto X)
+    var lineas = '';
+    if (S.entidad) {
+      var r = mejorDelProducto(p, v, S.entidad, S.dia);
+      if (r && r.reintegro > 0) lineas += '<span class="netline">Con ' + esc(entNombre(r.entidad)) + ': <b>' + $$(r.final) + '</b> (con reintegro)</span>';
+      var od = otroDiaMejor(p, v);
+      if (od) lineas += '<span class="netline otro">El ' + od.d.n.toLowerCase() + ' con ' + esc(entNombre(od.r.entidad)) + ': <b>' + $$(od.r.final) + '</b> (te ahorrás ' + $$(od.ahorro) + ' más)</span>';
+    }
+    return '<article class="card" data-pid="' + esc(p.id) + '" style="animation-delay:' + Math.min(i || 0, 10) * 25 + 'ms">' +
+      '<button class="fav" type="button" data-fav="' + esc(p.id) + '" aria-pressed="' + fav + '" aria-label="Favorito: ' + esc(p.nombre) + '">' + (fav ? '♥' : '♡') + '</button>' +
+      '<button class="card-open" type="button" data-open="' + esc(p.id) + '" aria-label="Comparar precios de ' + esc(p.nombre) + '">' +
+        '<div class="thumb">' + imgTag(p.imagen, p.nombre) + '<span class="cb-row">' + badge + patro + '</span>' + chipT + '</div>' +
+        '<div class="card-body">' +
+          '<span class="sub top-sub">' + esc(sub) + '</span>' +
+          '<span class="name">' + esc(p.nombre) + '</span>' +
+          '<div class="price-row">' + (v.length > 1 ? '<span class="from">Desde</span>' : '') + '<span class="price">' + $$(m.precio) + '</span>' +
+            (m.precio_lista ? '<span class="list">' + $$(m.precio_lista) + '</span>' : '') + (m.off ? '<span class="offg">' + m.off + '% OFF</span>' : '') + sparkMini(p) + '</div>' +
+          cuotasTxt +
+          '<span class="minis">' + stock + promoT + '</span>' +
+          chipSenal(p) + lineas +
+          '<span class="cmp-link"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>' + (v.length > 1 ? 'Comparar precios en ' + v.length + ' tiendas' : 'Ver detalle e historial') + '</span>' +
+        '</div></button>' +
+      '<div class="card-foot">' + btnIr(m, 'btn-go btn-ir', 'Ir a ' + esc(tiendaNombre(m))) +
+        '<button class="ico-sq' + (al ? ' on' : '') + '" type="button" data-alerta="' + esc(p.id) + '" aria-label="' + (al ? 'Editar alerta de precio' : 'Avisame cuando baje') + ': ' + esc(p.nombre) + '" title="Avisame cuando baje">' +
+          '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15z M10 20a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></button>' +
+        '<button class="ico-sq" type="button" data-hist="' + esc(p.id) + '" aria-label="Historial de precios: ' + esc(p.nombre) + '" title="Historial de precios">' +
+          '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 17l5-5 4 3 7-7M15 8h5v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' +
+      '</div>' +
+    '</article>';
+  }
+
+  /* ---------- 9. HERO ---------- */
+  var hero = { i: 0, n: 0, t: null };
+  function renderHero() {
+    var top = ordenar(DATA.productos.filter(function (p) { return p.imagen && maxOff(p) > 0; }), 'off').slice(0, CONFIG.HERO_SLIDES);
+    hero.n = top.length;
+    $('heroTrack').innerHTML = top.map(function (p) {
+      var o = mejorOferta(p);
+      return '<article class="slide"><div><span class="kicker">SALE -' + o.off + '%</span><h2>' + esc(p.nombre) + '</h2>' +
+        '<div class="s-store">' + esc(p.marca) + ' · en ' + esc(tiendaNombre(o)) + (p.ofertas.length > 1 ? ' y ' + (p.ofertas.length - 1) + ' tienda(s) más' : '') + '</div>' +
+        '<div class="s-price"><b>' + $$(o.precio) + '</b>' + (o.precio_lista ? '<s>' + $$(o.precio_lista) + '</s>' : '') + '<span class="pct">' + o.off + '% OFF</span></div>' +
+        '<div class="s-actions"><button class="btn btn-go" type="button" data-open="' + esc(p.id) + '">Comparar precios</button>' + btnIr(o, '', 'Ir a ' + esc(tiendaNombre(o))) + '</div></div>' +
+        '<div class="s-img">' + imgTag(p.imagen, p.nombre) + '</div></article>';
+    }).join('');
+    $('heroDots').innerHTML = top.map(function (p, i) { return '<button type="button" aria-label="Oferta ' + (i + 1) + '" aria-selected="' + (i === 0) + '" data-dot="' + i + '"></button>'; }).join('');
+    irSlide(0); autoHero();
+  }
+  function irSlide(i) {
+    if (!hero.n) return;
+    hero.i = (i + hero.n) % hero.n;
+    $('heroTrack').style.transform = 'translateX(' + (-100 * hero.i) + '%)';
+    Array.prototype.forEach.call($('heroDots').children, function (d, k) { d.setAttribute('aria-selected', k === hero.i); });
+  }
+  function autoHero() {
+    clearInterval(hero.t);
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    hero.t = setInterval(function () { irSlide(hero.i + 1); }, CONFIG.HERO_SEGUNDOS * 1000);
+  }
+
+  /* ---------- 10. INICIO (vitrina) ---------- */
+  var SECCIONES = [
+    { id: 'sale', t: 'Ofertas destacadas / Sale', s: 'Los descuentos más grandes de hoy', f: { sale: true }, o: 'off' },
+    { id: 'nuevo', t: 'Nuevos ingresos', s: 'Lo último que detectamos en las tiendas', f: { nuevo: true }, o: 'nuevo' },
+    { tipo: 'marcas' },
+    { tipo: 'rubros' },
+    { id: 'zap', t: 'Zapatillas', s: 'De menor a mayor precio', f: { cat: 'Zapatillas' }, o: 'precio' },
+    { tipo: 'ad' },
+    { id: 'ind', t: 'Indumentaria', s: 'Remeras, buzos, camperas y pantalones', f: { rubro: 'indumentaria' }, o: 'off' },
+    { id: 'fut', t: 'Botines y fútbol', s: 'Botines y camisetas', f: { futbol: true }, o: 'precio' },
+    { id: 'acc', t: 'Accesorios', s: 'Gorras, mochilas y más', f: { rubro: 'accesorios' }, o: 'precio' },
+    { tipo: 'ad' },
+    { id: 'bajo', t: 'Menos de $50.000', s: 'Lo más barato que encontramos', f: { max: 50000 }, o: 'precio' }
+  ];
+  function filaHtml(sec) {
+    var l = DATA.productos.filter(function (p) { return ofertasVisibles(p).length && cumple(p, sec.f) && cumple(p, { cat: S.cat, rubro: S.rubro, marca: S.marca }); });
+    if (!l.length) return '';
+    l = ordenar(l, sec.o).slice(0, 15);
+    return '<section class="sec"><div class="sec-head"><h2>' + esc(sec.t) + '</h2><p>' + esc(sec.s) + '</p>' +
+      '<div class="sec-tools"><button class="arrow" type="button" data-rail="' + sec.id + '" data-dir="-1" aria-label="Anteriores">‹</button>' +
+      '<button class="see-all" type="button" data-sec="' + sec.id + '">Ver todas (' + DATA.productos.filter(function (p) { return cumple(p, sec.f); }).length + ')</button>' +
+      '<button class="arrow" type="button" data-rail="' + sec.id + '" data-dir="1" aria-label="Siguientes">›</button></div></div>' +
+      '<div class="rail" id="rail-' + sec.id + '">' + l.map(htmlCard).join('') + '</div></section>';
+  }
+  function renderHome() {
+    var html = '';
+    SECCIONES.forEach(function (sec) {
+      if (sec.tipo === 'ad') { html += htmlAd('infeed', 'ad-slot-infeed'); return; }
+      if (sec.tipo === 'marcas') {
+        var c = {}; DATA.productos.forEach(function (p) { if (p.marca) c[p.marca] = (c[p.marca] || 0) + 1; });
+        var ms = Object.keys(c).sort(function (a, b) { return c[b] - c[a]; }).slice(0, 12);
+        html += '<section class="sec"><div class="sec-head"><h2>Por marca</h2><p>Elegí tu marca y compará entre tiendas</p></div><div class="tiles">' +
+          ms.map(function (m) { return '<button class="tile" type="button" data-marca="' + esc(m) + '"><b>' + esc(m) + '</b><small>' + c[m] + ' productos</small></button>'; }).join('') + '</div></section>';
+        return;
+      }
+      if (sec.tipo === 'rubros') {
+        html += '<section class="sec"><div class="sec-head"><h2>Por categoría</h2></div><div class="cats3">' + RUBROS.map(function (r) {
+          var ps = DATA.productos.filter(function (p) { return p.rubro === r.id; });
+          var img = (ordenar(ps.filter(function (p) { return p.imagen; }), 'off')[0] || {}).imagen;
+          return '<button class="tile' + (img ? ' has-img' : '') + '" type="button" data-rubro="' + r.id + '">' + (img ? imgTag(img, '') : '') + '<b>' + esc(r.n) + '</b><small>' + ps.length + ' productos</small></button>';
+        }).join('') + '</div></section>';
+        return;
+      }
+      html += filaHtml(sec);
+    });
+    $('homeBody').innerHTML = html + htmlInfoHome();
+    montarAds($('homeBody'));
+  }
+
+  /* ---------- 11. LISTADO ---------- */
+  function renderChips(lista) {
+    var box = $('qchips'); if (!box) return;
+    var c = {};
+    lista.forEach(function (p) { if (p._linea) c[p._linea] = (c[p._linea] || 0) + 1; });
+    var ls = Object.keys(c).filter(function (k) { return c[k] > 1 || k === S.linea; }).sort(function (a, b) { return c[b] - c[a] || a.localeCompare(b); }).slice(0, 14);
+    if (S.linea && ls.indexOf(S.linea) === -1) ls.unshift(S.linea);
+    if (ls.length < 2 && !S.linea) { box.innerHTML = ''; box.hidden = true; return; }
+    box.hidden = false;
+    box.innerHTML = '<button type="button" class="qchip" data-linea="" aria-pressed="' + !S.linea + '">Todo</button>' + ls.map(function (k) {
+      return '<button type="button" class="qchip" data-linea="' + esc(k) + '" aria-pressed="' + (S.linea === k) + '">' + esc(k) + ' <small>' + (c[k] || 0) + '</small></button>';
+    }).join('');
+  }
+  function syncBtnFiltros() {
+    var b = $('btnFiltros'); if (!b) return;
+    var abierto = esMovil() ? $('filters').classList.contains('open') : S.filtrosVisibles;
+    b.setAttribute('aria-expanded', abierto);
+    $('btnFiltrosTxt').textContent = abierto ? 'Ocultar filtros' : (esMovil() ? 'Filtros' : 'Mostrar filtros');
+  }
+  function renderGrid() {
+    syncBtnFiltros();
+    var linea = S.linea; S.linea = ''; var sinLinea = filtrar(); S.linea = linea;
+    renderChips(sinLinea);
+    var l = linea ? sinLinea.filter(function (p) { return p._linea === linea; }) : sinLinea;
+    $('resTitle').textContent = (S.soloFavs ? 'Tus favoritos' : (S.q ? 'Resultados para “' + S.q + '”' : S.titulo)) + (S.linea ? ' · ' + S.linea : '');
+    $('resCount').textContent = l.length + (l.length === 1 ? ' resultado' : ' resultados') + (S.talle ? ' · talle ' + S.talle + ' disponible' : '');
+    if ($('crumbAct')) $('crumbAct').textContent = $('resTitle').textContent;
+    renderPromoBar(); syncSidebar(sinLinea);
+    if (!l.length) { $('grid').innerHTML = '<div class="empty">No hay productos con estos filtros.</div>'; return; }
+    var movil = esMovil(), cols = movil ? 1 : columnasGrid();
+    var cada = movil ? CONFIG.AD_MOVIL_CADA : cols * CONFIG.AD_FILAS_INFEED;
+    var h = '';
+    l.forEach(function (p, i) { h += htmlCard(p, i); if ((i + 1) % cada === 0 && i < l.length - 1) h += htmlAd('infeed', 'ad-slot-infeed'); });
+    $('grid').innerHTML = h; montarAds($('grid'));
+    var filas = Math.ceil(l.length / Math.max(1, columnasGrid()));
+    renderLateral(!movil && filas > CONFIG.AD_FILAS_2DO_LATERAL);
+    gridLayout = { movil: movil, cols: columnasGrid() };
+  }
+  var gridLayout = { movil: null, cols: 0 };
+  function esMovil() { return window.innerWidth < CONFIG.BP_MOVIL; }
+  function columnasGrid() {
+    var g = $('grid'); if (!g || !g.offsetParent) return 4;
+    var t = getComputedStyle(g).gridTemplateColumns; return t && t !== 'none' ? t.split(' ').filter(Boolean).length : 1;
+  }
+  // Columna lateral: 1 espacio sticky (300x600) o 2 tramos con su propio sticky cuando el catálogo es largo
+  function renderLateral(dos) {
+    var a = $('sideAds'); if (!a) return;
+    if (esMovil()) { a.innerHTML = ''; return; }
+    var actual = a.getAttribute('data-n');
+    if (actual === (dos ? '2' : '1')) return;
+    a.setAttribute('data-n', dos ? '2' : '1');
+    a.innerHTML = '<div class="side-seg">' + htmlAd('side', 'ad-slot-sidebar') + '</div>' + (dos ? '<div class="side-seg">' + htmlAd('side2', 'ad-slot-sidebar ad-slot-sidebar--2') + '</div>' : '');
+    montarAds(a);
+  }
+  function render() { if (S.vista === 'home') renderHome(); else renderGrid(); }
+  function irListado(o) {
+    o = o || {};
+    S.vista = 'list'; S.extra = o.extra || null; S.titulo = o.titulo || S.titulo || 'Productos'; S.linea = o.linea || '';
+    if (o.sort) { S.sort = o.sort; $('sort').value = o.sort; }
+    $('viewHome').hidden = true; $('viewList').hidden = false;
+    marcarMenu(); renderGrid();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  function irInicio() {
+    S.vista = 'home'; S.q = ''; $('q').value = ''; S.extra = null; S.soloFavs = false; S.cat = S.rubro = S.marca = S.gen = ''; sincGen();
+    $('btnFavs').setAttribute('aria-pressed', 'false');
+    syncToolbar();
+    $('viewList').hidden = true; $('viewHome').hidden = false;
+    marcarMenu(); renderHome(); window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  /* ---------- 12. FICHA DE PRODUCTO ---------- */
+  var F = { id: null, talle: '', img: 0, ent: '', dia: hoy, rango: 90, desde: '', hasta: '' };
+  function abrirFicha(id, sinHash) {
+    var p = BY_ID[id]; if (!p) return;
+    F = { id: id, talle: S.talle || '', img: 0, ent: S.entidad || '*', dia: S.dia, rango: 90, desde: '', hasta: '' };
+    renderFicha();
+    var d = $('ficha'); if (!d.open) { if (d.showModal) d.showModal(); else d.setAttribute('open', ''); }
+    d.scrollTop = 0;
+    if (!sinHash) history.replaceState(null, '', '#p=' + encodeURIComponent(id));
+    if (store.alertas[id]) { store.alertas[id].visto = p.precio_min; guardarLocal(); }
+  }
+  function cerrarFicha() {
+    var d = $('ficha'); if (d.open) { if (d.close) d.close(); else d.removeAttribute('open'); }
+    if (chartInst) { chartInst.destroy(); chartInst = null; }
+    history.replaceState(null, '', location.pathname + location.search);
+  }
+  function ofertasFicha(p) {
+    return p.ofertas.filter(function (o) { return S.tiendas[o.tienda] !== false; }).map(function (o) {
+      var conTalles = (o.talles_disponibles || []).length || (o.talles_agotados || []).length;
+      var disp = !F.talle || (o.talles_disponibles || []).indexOf(F.talle) > -1 || !conTalles;
+      return { o: o, disp: disp, sinDato: F.talle && !conTalles };
+    });
+  }
+  function renderFicha() {
+    var p = BY_ID[F.id]; if (!p) return;
+    var lista = ofertasFicha(p);
+    var disp = lista.filter(function (x) { return x.disp; }).map(function (x) { return x.o; });
+    var base = disp.length ? disp : lista.map(function (x) { return x.o; });
+    var barata = base.slice().sort(function (a, b) { return a.precio - b.precio; })[0];
+    var cara = p.ofertas.slice().sort(function (a, b) { return b.precio - a.precio; })[0];
+    var ref = null, refTxt = '';
+    if (p.ofertas.length > 1 && cara.precio > barata.precio) { ref = cara.precio; refTxt = 'frente al precio más alto encontrado (' + $$(cara.precio) + ' en ' + esc(tiendaNombre(cara)) + ')'; }
+    else if (barata.precio_lista) { ref = barata.precio_lista; refTxt = 'frente al precio de lista de la tienda (' + $$(barata.precio_lista) + ')'; }
+    var talles = [];
+    p.ofertas.forEach(function (o) { (o.talles_disponibles || []).concat(o.talles_agotados || []).forEach(function (t) { if (talles.indexOf(t) === -1) talles.push(t); }); });
+    talles.sort(ordenTalle);
+    var imgs = p.imagenes && p.imagenes.length ? p.imagenes : (p.imagen ? [p.imagen] : []);
+    var fav = !!store.favs[p.id], alerta = store.alertas[p.id];
+
+    // Cuotas destacadas: el mejor plan de la tienda más barata (o con la tarjeta elegida)
+    var cuo = null;
+    base.forEach(function (o) { var r = promoOferta(o, p, F.ent && F.ent !== '*' ? F.ent : '', hoy); if (r.cuotas && (!cuo || r.cuotas.n > cuo.n)) cuo = { n: r.cuotas.n, o: o, min: r.cuotas.item && r.cuotas.item.minimo_compra }; });
+    var variantes = p.ofertas.map(function (o) { var v = varianteDe(o); return v ? '<span class="var-chip"><b>' + esc(tiendaNombre(o)) + '</b> ' + esc(v) + '</span>' : ''; }).join('');
+    var top = '<div class="ficha-top"><div class="ficha-gal' + (imgs.length > 1 ? ' con-thumbs' : '') + '">' +
+      (imgs.length > 1 ? '<div class="thumbs" role="group" aria-label="Fotos y variantes">' + imgs.map(function (u, i) { return '<button type="button" data-img="' + i + '" aria-current="' + (i === F.img) + '" aria-label="Foto ' + (i + 1) + '">' + imgTag(u, '') + '</button>'; }).join('') + '</div>' : '') +
+      '<div class="main">' + imgTag(imgs[F.img], p.nombre) + '</div></div>' +
+      '<div class="ficha-info"><span class="brand">' + esc(p.marca) + (p._linea ? ' · ' + esc(p._linea) : '') + '</span>' +
+      '<h2 id="fichaTitle">' + esc(p.nombre) + '</h2>' +
+      '<p class="ficha-sub">' + esc([p.categoria, p.genero].filter(Boolean).join(' · ')) + ' · ' + p.ofertas.length + (p.ofertas.length > 1 ? ' tiendas' : ' tienda') + '</p>' +
+      (variantes ? '<div class="ttl">Variante / color (código en cada tienda)</div><div class="variantes">' + variantes + '</div>' : '') +
+      '<div class="best"><span class="lbl">Mejor precio actual' + (F.talle ? ' · talle ' + esc(F.talle) : '') + '</span>' +
+        '<div class="big"><b>' + $$(barata.precio) + '</b><span>en <strong>' + esc(tiendaNombre(barata)) + '</strong></span></div>' +
+        (ref ? '<span class="save">Ahorrás ' + $$(ref - barata.precio) + ' (' + Math.round((ref - barata.precio) / ref * 100) + '%) ' + refTxt + '</span>' : '<span class="meta">Una sola tienda con precio para comparar.</span>') +
+        (cuo ? '<span class="cuotas-dest">💳 Hasta <b>' + cuo.n + ' cuotas sin interés</b> de ' + $$(cuo.o.precio / cuo.n) + ' en ' + esc(tiendaNombre(cuo.o)) + (cuo.min ? ' (compra mínima ' + $$(cuo.min) + ')' : '') + '</span>' : '') +
+        '<div class="actions">' + btnIr(barata, 'btn-go', 'Ir a ' + esc(tiendaNombre(barata))) +
+          '<button class="btn btn-sm" type="button" data-fav="' + esc(p.id) + '" aria-pressed="' + fav + '">' + (fav ? '♥ Guardado' : '♡ Favorito') + '</button>' +
+          '<button class="btn btn-sm" type="button" data-alerta="' + esc(p.id) + '" aria-pressed="' + !!alerta + '">🔔 ' + (alerta ? (alerta.tipo === 'menos' ? 'Alerta debajo de ' + $$(alerta.objetivo) : 'Alerta activa') : 'Avisame cuando baje') + '</button></div>' +
+        chipSenal(p, true) +
+        (cuo ? htmlValorCuotas(cuo.o, cuo.n) : '') +
+        (htmlCupones(barata.tienda) ? '<div class="cupones"><span class="lbl">Cupón en ' + esc(tiendaNombre(barata)) + '</span>' + htmlCupones(barata.tienda) + '</div>' : '') +
+      '</div>' +
+      (talles.length ? '<div class="ttl">Talle</div><div class="sizes"><button class="size" type="button" data-talle="" aria-pressed="' + !F.talle + '">Todos</button>' +
+        talles.map(function (t) { return '<button class="size" type="button" data-talle="' + esc(t) + '" aria-pressed="' + (t === F.talle) + '">' + esc(t) + '</button>'; }).join('') + '</div>' : '<p class="meta">La tienda no informa talles: consultalos en su página.</p>') +
+      '</div></div>';
+
+    // Tabla por tienda (menor a mayor)
+    var filas = lista.slice().sort(function (a, b) { return (a.disp === b.disp ? 0 : a.disp ? -1 : 1) || a.o.precio - b.o.precio; });
+    var tabla = '<section class="ficha-sec"><h3>Precios por tienda</h3><p class="sub">Ordenados de menor a mayor. El botón te lleva a la página oficial del producto.</p>' +
+      (talles.length ? '<div class="tbl-tools"><label for="tblTalle">Filtrar por talle</label><select id="tblTalle"><option value="">Todos los talles</option>' + talles.map(function (t) { return '<option' + (t === F.talle ? ' selected' : '') + '>' + esc(t) + '</option>'; }).join('') + '</select>' +
+        (F.talle ? '<span class="meta">' + lista.filter(function (x) { return x.disp; }).length + ' de ' + lista.length + ' tiendas con talle ' + esc(F.talle) + ' (o sin dato de talles)</span>' : '') + '</div>' : '') +
+      '<div class="tbl-wrap"><table class="cmp">' +
+      '<tr><th>Tienda</th><th>Precio</th><th>Con ' + esc(F.ent ? (F.ent === '*' ? 'la mejor tarjeta' : entNombre(F.ent)) : 'tarjeta') + ' (' + diaNombre(F.dia).toLowerCase() + ')</th><th>Talles</th><th></th></tr>' +
+      filas.map(function (x, i) {
+        var o = x.o, r = promoOferta(o, p, F.ent, F.dia);
+        var net = F.ent && r.aplica ? '<span class="n">' + $$(r.final) + '</span><small>' + esc(textoPromo(r)) + (F.ent === '*' && r.entidad ? ' · ' + esc(entNombre(r.entidad)) : '') + (r.verificado ? '' : ' · a confirmar') + '</small>' : '<small>' + (F.ent ? 'Sin promo ese día' : 'Elegí una tarjeta') + (r.cuotas ? ' · ' + r.cuotas.n + ' cuotas s/int.' : '') + '</small>';
+        return '<tr class="' + (i === 0 && x.disp ? 'top1' : '') + (x.disp ? '' : ' dim') + '"><td><b>' + esc(tiendaNombre(o)) + '</b>' +
+          (o.precio_anterior && o.precio_anterior !== o.precio ? '<br><span class="pill ' + (o.precio_anterior > o.precio ? 'down">▼ antes ' : 'warn">▲ antes ') + $$(o.precio_anterior) + '</span>' : '') +
+          (o.nota ? '<br><span class="pill warn">' + esc(o.nota) + '</span>' : '') + htmlPromosTienda(o.tienda, o) + htmlCupones(o.tienda) + '</td>' +
+          '<td><span class="p">' + $$(o.precio) + '</span>' + (o.precio_lista ? '<small><s>' + $$(o.precio_lista) + '</s> · ' + o.off + '% OFF</small>' : '') + '</td>' +
+          '<td>' + net + '</td>' +
+          '<td>' + ((o.talles_disponibles || []).length ? '<span class="pill ok">' + esc(o.talles_disponibles.slice().sort(ordenTalle).join(', ')) + '</span>' : '<small>Ver en la tienda</small>') +
+            (F.talle && !x.disp ? '<br><span class="pill warn">Talle ' + esc(F.talle) + ' agotado</span>' : '') + (x.sinDato ? '<br><span class="pill warn">Talle sin confirmar</span>' : '') + '</td>' +
+          '<td>' + btnIr(o, i === 0 ? 'btn-go btn-sm' : 'btn-sm', 'Ir a la tienda') + '</td></tr>';
+      }).join('') + '</table></div></section>';
+
+    // Analizador de tarjetas
+    var ofsAna = base;
+    var r0 = mejorDelProducto(p, ofsAna, F.ent || '*', F.dia);
+    var semana = DIAS.map(function (d) { return { d: d, r: mejorDelProducto(p, ofsAna, F.ent || '*', d.id) }; });
+    var mejorDia = semana.slice().sort(function (a, b) { return a.r.final - b.r.final; })[0];
+    var hayDifDia = semana.some(function (x) { return x.r.final !== semana[0].r.final; });
+    // Cuotas que da la tienda a cualquier tarjeta bancaria (para no repetir esa fila en cada banco)
+    var csiGeneral = Math.max.apply(null, ofsAna.map(function (o) { var c = cuotasTienda(o, 'galicia'); return c && c.item && (c.item.entidades || []).indexOf('*') > -1 ? c.n : 0; }).concat([0]));
+    var todas = entidadesReales().map(function (e) {
+      // por entidad: lo más barato, o si iguala, la que tenga reintegro
+      var best = null;
+      ofsAna.forEach(function (o) { var r = promoOferta(o, p, e.id, hoy); if (!best || r.final < best.final || (r.final === best.final && r.reintegro > best.reintegro)) best = r; });
+      var conR = ofsAna.map(function (o) { return promoOferta(o, p, e.id, hoy); }).filter(function (r) { return r.reintegro > 0; }).sort(function (a, b) { return a.final - b.final; })[0];
+      return conR && conR.final > best.final ? conR : best;
+    });
+    var ranking = todas.filter(function (r) { return r.reintegro > 0 || (r.cuotas && r.cuotas.n > csiGeneral); })
+      .sort(function (a, b) { return a.final - b.final || (b.cuotas ? b.cuotas.n : 0) - (a.cuotas ? a.cuotas.n : 0); });
+    // Reintegro disponible aunque no gane al más barato
+    var conReint = ofsAna.map(function (o) { return promoOferta(o, p, F.ent || '*', F.dia); }).filter(function (r) { return r.reintegro > 0; }).sort(function (a, b) { return a.final - b.final; })[0];
+    var entLbl = !F.ent || F.ent === '*' ? 'la tarjeta que más conviene' : entNombre(F.ent);
+    var ana = '<section class="ficha-sec"><h3>¿Qué tarjeta y qué día conviene?</h3><p class="sub">Reintegro = mín(precio × % / 100, tope). Precio neto estimado = precio − reintegro. Orientativo: el tope puede consumirse con otras compras y cada entidad tiene sus condiciones.</p>' +
+      '<div class="ana-ctrl"><label>Banco / tarjeta<select id="anaEnt"><option value="*">Todas las tarjetas</option>' + entidadesReales().map(function (e) { return '<option value="' + esc(e.id) + '"' + (F.ent === e.id ? ' selected' : '') + '>' + esc(e.nombre) + '</option>'; }).join('') + '</select></label>' +
+      '<label>Día<select id="anaDia">' + DIAS.map(function (d) { return '<option value="' + d.id + '"' + (d.id === F.dia ? ' selected' : '') + '>' + (d.id === hoy ? 'Hoy (' + d.n.toLowerCase() + ')' : d.n) + '</option>'; }).join('') + '</select></label></div>' +
+      (r0 && r0.aplica && r0.reintegro > 0
+        ? '<div class="ana-res">Con <b>' + esc(entNombre(r0.entidad)) + '</b> el ' + diaNombre(F.dia).toLowerCase() + ' en <b>' + esc(tiendaNombre(r0.oferta)) + '</b>: pagás ' + $$(r0.precio) + ', te reintegran <b>' + $$(r0.reintegro) + '</b>' + (r0.topeado ? ' (llega al tope)' : '') +
+          ' → precio neto <b class="n">' + $$(r0.final) + '</b>' + (r0.cuotas ? ' · ' + r0.cuotas.n + ' cuotas sin interés' : '') + (r0.verificado ? '' : ' <em>(promo a confirmar)</em>') + linkBases(r0.promo && r0.promo.fuente) + '</div>'
+        : conReint
+          ? '<div class="ana-res none">Con <b>' + esc(entNombre(conReint.entidad)) + '</b> el ' + diaNombre(F.dia).toLowerCase() + ' en ' + esc(tiendaNombre(conReint.oferta)) + ' te reintegran ' + $$(conReint.reintegro) + ' → neto <b>' + $$(conReint.final) + '</b>, pero <b>' + esc(tiendaNombre(r0.oferta)) + '</b> sigue más barato sin promo: <b>' + $$(r0.final) + '</b>' + (r0.cuotas ? ' (' + r0.cuotas.n + ' cuotas sin interés)' : '') + '.' + linkBases(conReint.promo && conReint.promo.fuente) + '</div>'
+          : '<div class="ana-res none">El ' + diaNombre(F.dia).toLowerCase() + ' no hay reintegros cargados con ' + esc(entLbl) + ' en las tiendas de este producto' + (r0 && r0.cuotas ? '. Tenés ' + r0.cuotas.n + ' cuotas sin interés en ' + esc(tiendaNombre(r0.oferta)) : '') + '. Precio: ' + $$(barata.precio) + '.</div>') +
+      '<div class="ttl">Qué día conviene más con ' + esc(entLbl) + '</div><div class="week">' + semana.map(function (x) {
+        var b = hayDifDia && x.d.id === mejorDia.d.id;
+        var fs = semana.map(function (y) { return y.r.final; }), mn = Math.min.apply(null, fs), mx = Math.max.apply(null, fs);
+        var alto = mx === mn ? 60 : Math.round(30 + (x.r.final - mn) / (mx - mn) * 70);
+        return '<button type="button" class="wd' + (b ? ' best' : '') + (x.d.id === F.dia ? ' sel' : '') + '" data-anadia="' + x.d.id + '"><i class="wbar" style="height:' + alto + '%"></i><span>' + x.d.c + (x.d.id === hoy ? ' · hoy' : '') + '</span><b>' + $$(x.r.final) + '</b><small>' + (x.r.reintegro > 0 ? '−' + $$(x.r.reintegro) + (F.ent === '*' ? ' ' + esc(entNombre(x.r.entidad)) : '') : (x.r.cuotas ? x.r.cuotas.n + ' csi' : '')) + '</small></button>';
+      }).join('') + '</div>' +
+      (hayDifDia && mejorDia.r.final >= semana.filter(function (x) { return x.d.id === hoy; })[0].r.final ? '<p class="note ok">Esta semana no hay un día más barato que hoy.</p>' : '') +
+      (hayDifDia ? '<p class="note">Conviene el <b>' + mejorDia.d.n.toLowerCase() + '</b>: ' + $$(mejorDia.r.final) + ' en ' + esc(tiendaNombre(mejorDia.r.oferta)) + '.</p>' : '<p class="note">Con esta tarjeta el precio no cambia según el día (no hay reintegros cargados para estas tiendas).</p>') +
+      '<div class="ttl">Qué tarjeta conviene más hoy (' + diaNombre(hoy).toLowerCase() + ')</div>' +
+      (ranking.length ? '<table class="cards"><tr><th>Banco / tarjeta</th><th>Tienda</th><th>Reintegro</th><th>Neto</th><th>Cuotas</th></tr>' + ranking.map(function (r, i) {
+        return '<tr class="' + (i === 0 ? 'win' : '') + '"><td>' + esc(entNombre(r.entidad)) + (r.verificado ? '' : ' <em>(a confirmar)</em>') + '</td><td>' + esc(tiendaNombre(r.oferta)) + '</td><td>' + (r.reintegro ? $$(r.reintegro) : '—') + '</td><td>' + $$(r.final) + '</td><td>' + (r.cuotas ? r.cuotas.n + ' s/int.' : '—') + linkBases((r.promo || (r.cuotas && r.cuotas.item) || {}).fuente) + '</td></tr>';
+      }).join('') + '</table>' + (csiGeneral ? '<p class="note">Además, cualquier tarjeta bancaria tiene hasta ' + csiGeneral + ' cuotas sin interés de la tienda.</p>' : '')
+        : '<p class="meta">Hoy ninguna tarjeta tiene reintegro cargado en las tiendas de este producto' + (csiGeneral ? '; cualquier tarjeta bancaria tiene hasta ' + csiGeneral + ' cuotas sin interés de la tienda' : '') + '. Mirá arriba qué día conviene.</p>') +
+      '</section>';
+
+    // Historial
+    var hist = '<section class="ficha-sec" id="secHist"><h3>Historial de precios y cuándo conviene comprar</h3><p class="sub">Precio de cada tienda por día según nuestros relevamientos (sin promos bancarias).</p>' +
+      '<div class="ranges" id="ranges">' + [[30, '1 mes'], [90, '3 meses'], [180, '6 meses'], [365, '1 año']].map(function (r) { return '<button type="button" data-rango="' + r[0] + '" aria-pressed="' + (!F.desde && F.rango === r[0]) + '">' + r[1] + '</button>'; }).join('') +
+      '<label>Desde<input type="date" id="hDesde" value="' + esc(F.desde) + '" max="' + HOY_ISO + '"></label><label>Hasta<input type="date" id="hHasta" value="' + esc(F.hasta) + '" max="' + HOY_ISO + '"></label></div>' +
+      '<div id="histBody"></div>' +
+      '<div class="hist-cta"><span>¿Todavía no es el momento? Te avisamos por email o WhatsApp cuando baje.</span><button class="btn btn-go btn-sm" type="button" data-alerta="' + esc(p.id) + '">🔔 Avisame cuando baje</button></div></section>';
+
+    $('fichaBody').innerHTML = top + tabla + ana + hist;
+    renderHistorial(p, base);
+  }
+
+  function renderHistorial(p, ofsBase) {
+    var desde = F.desde || isoMenos(F.rango), hasta = F.hasta || HOY_ISO;
+    var h = historialProducto(p, desde, hasta), pts = h.puntos;
+    var box = $('histBody'); if (!box) return;
+    if (!pts.length) { box.innerHTML = '<div class="verdict info"><span class="ic">ℹ️</span><div>Todavía no hay historial de este producto en ese período. Se arma solo con cada corrida del scraper.</div></div>'; return; }
+    var mins = pts.map(function (x) { return x.min; }), maxs = pts.map(function (x) { return x.max; });
+    var minP = Math.min.apply(null, mins), maxP = Math.max.apply(null, maxs);
+    var prom = pts.reduce(function (a, x) { return a + x.avg; }, 0) / pts.length;
+    var hoyBarato = Math.min.apply(null, p.ofertas.map(function (o) { return o.precio; }));
+    var primero = pts[0].min, ultimo = pts[pts.length - 1].min;
+    var vari = primero ? (ultimo - primero) / primero * 100 : 0;
+    var neto = mejorDelProducto(p, ofsBase, F.ent || '*', hoy);
+    var netoHoy = neto ? neto.final : hoyBarato;
+
+    // Indicador "cuándo conviene comprar"
+    var v, cls, ic;
+    var conTarjeta = neto && neto.reintegro > 0 ? ' con ' + esc(entNombre(neto.entidad)) + ' (' + $$(netoHoy) + ' neto)' : ' (' + $$(netoHoy) + ')';
+    if (netoHoy <= minP * 1.01) { cls = 'good'; ic = '✅'; v = '<b>Buen momento para comprar.</b> Hoy' + conTarjeta + ' está en el mínimo registrado del período (' + $$(minP) + ').'; }
+    else if (netoHoy < prom * 0.97) { cls = 'good'; ic = '👍'; v = '<b>Buen precio.</b> Hoy' + conTarjeta + ' está ' + Math.round((1 - netoHoy / prom) * 100) + '% debajo del promedio del período (' + $$(prom) + ').'; }
+    else if (netoHoy <= prom * 1.03) { cls = 'mid'; ic = '➖'; v = '<b>Precio normal.</b> Hoy' + conTarjeta + ' está en línea con el promedio (' + $$(prom) + '). El mínimo registrado fue ' + $$(minP) + '.'; }
+    else { cls = 'bad'; ic = '⏳'; v = '<b>Conviene esperar.</b> Hoy' + conTarjeta + ' está ' + Math.round((netoHoy / prom - 1) * 100) + '% arriba del promedio (' + $$(prom) + ').'; }
+    var semana = DIAS.map(function (d) { return { d: d, r: mejorDelProducto(p, ofsBase, F.ent || '*', d.id) }; }).sort(function (a, b) { return a.r.final - b.r.final; });
+    if (semana[0].r.final < netoHoy) v += ' Con ' + esc(entNombre(semana[0].r.entidad)) + ' el <b>' + semana[0].d.n.toLowerCase() + '</b> quedaría en ' + $$(semana[0].r.final) + '.';
+    if (pts.length < 5) v += ' <br><small>Historial corto (' + pts.length + ' fecha' + (pts.length > 1 ? 's' : '') + '): el indicador gana precisión a medida que el scraper suma días.</small>';
+
+    box.innerHTML = '<div class="kpis">' +
+      '<div class="kpi"><span>Hoy, lo más barato</span><b>' + $$(hoyBarato) + '</b><small>' + esc(tiendaNombre(p.ofertas.slice().sort(function (a, b) { return a.precio - b.precio; })[0])) + '</small></div>' +
+      '<div class="kpi"><span>Mínimo del período</span><b>' + $$(minP) + '</b><small>' + fechaCorta(pts[mins.indexOf(minP)].fecha) + '</small></div>' +
+      '<div class="kpi"><span>Máximo del período</span><b>' + $$(maxP) + '</b><small>' + fechaCorta(pts[maxs.indexOf(maxP)].fecha) + '</small></div>' +
+      '<div class="kpi"><span>Variación %</span><b class="' + (vari > 0 ? 'up' : vari < 0 ? 'dn' : '') + '">' + pct(vari) + '</b><small>más barato, ' + fechaCorta(pts[0].fecha) + ' → ' + fechaCorta(pts[pts.length - 1].fecha) + '</small></div></div>' +
+      '<div class="chart-box"><canvas id="histChart" aria-label="Gráfico de historial de precios" role="img"></canvas></div>' +
+      (h.atipicos ? '<p class="note">Se excluyeron ' + h.atipicos + ' valor(es) atípico(s) (precios muy fuera de lo normal para esa tienda, probablemente errores de lectura).</p>' : '') +
+      '<div class="verdict ' + cls + '"><span class="ic">' + ic + '</span><div>' + v + '<br><small>El neto con tarjeta es orientativo: promos, topes y días dependen de cada entidad.</small></div></div>';
+
+    cargarChart().then(function (Chart) {
+      var cv = $('histChart'); if (!cv) return;
+      if (chartInst) chartInst.destroy();
+      Chart.defaults.font.family = 'Inter, system-ui, sans-serif'; Chart.defaults.color = '#6B7280';
+      var labels = pts.map(function (x) { return fechaCorta(x.fecha); });
+      chartInst = new Chart(cv, {
+        type: 'line',
+        data: { labels: labels, datasets: [
+          { label: 'Más barato', data: pts.map(function (x) { return x.min; }), borderColor: '#059669', backgroundColor: '#059669', borderWidth: 3, tension: .25, pointRadius: 4 },
+          { label: 'Más caro', data: pts.map(function (x) { return x.max; }), borderColor: '#C2410C', backgroundColor: '#C2410C', borderWidth: 2, tension: .25, pointRadius: 4 },
+          { label: 'Promedio', data: pts.map(function (x) { return Math.round(x.avg); }), borderColor: '#111315', backgroundColor: '#C8FF00', pointBorderColor: '#111315', borderDash: [6, 4], tension: .25, pointRadius: 3 }
+        ] },
+        options: { responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false },
+          plugins: { legend: { position: 'bottom' }, tooltip: { callbacks: { label: function (c) { return c.dataset.label + ': ' + $$(c.parsed.y); } } } },
+          scales: { x: { grid: { color: '#F1F2F4' } }, y: { grid: { color: '#E5E7EB' }, ticks: { callback: function (v) { return $$(v); } } } } }
+      });
+    }).catch(function () {
+      var cv = $('histChart'); if (cv) cv.parentNode.innerHTML = '<table class="cards"><tr><th>Fecha</th><th>Más barato</th><th>Más caro</th><th>Promedio</th></tr>' + pts.map(function (x) { return '<tr><td>' + fechaCorta(x.fecha) + '</td><td>' + $$(x.min) + '</td><td>' + $$(x.max) + '</td><td>' + $$(x.avg) + '</td></tr>'; }).join('') + '</table>';
+    });
+  }
+
+  /* ---------- 13. CONTROLES ---------- */
+  function opciones(sel, vals, actual, todos) {
+    sel.innerHTML = '<option value="">' + todos + '</option>' + vals.map(function (v) { var k = typeof v === 'string' ? v : v[0], n = typeof v === 'string' ? v : v[1]; return '<option value="' + esc(k) + '"' + (k === actual ? ' selected' : '') + '>' + esc(n) + '</option>'; }).join('');
+  }
+  function syncToolbar() {
+    $('tbCat').value = S.cat ? 'c:' + S.cat : (S.rubro ? 'r:' + S.rubro : '');
+    $('tbMarca').value = S.marca; $('tbTalle').value = S.talle;
+  }
+  function marcarMenu() {
+    var gen = S.gen || (S.extra && S.extra.gen) || '';
+    var rub = S.rubro || (S.cat ? (DATA.productos.filter(function (p) { return p.categoria === S.cat; })[0] || {}).rubro : '');
+    $('menu').querySelectorAll('.mi > .top').forEach(function (b) {
+      var k = b.getAttribute('data-k') || '';
+      var act = S.vista === 'home' ? k === 'home'
+        : (k === 'r:' + rub && !!rub && !gen) || (k === 'g:' + gen && !!gen) || (k === 'marcas' && !!S.marca) || (k === 'sale' && S.extra && S.extra.sale);
+      b.setAttribute('aria-current', !!act);
+    });
+  }
+
+  /* ---------- Menú con desplegables (hover en escritorio, toque en móvil) ---------- */
+  var MARCAS_PRINCIPALES = ['Nike', 'adidas', 'Puma', 'Topper', 'Reebok', 'Fila', 'New Balance', 'Under Armour', 'Asics', 'Vans', 'Converse', 'Head'];
+  var NOMBRE_RUBRO = { calzado: 'Calzado', indumentaria: 'Indumentaria', accesorios: 'Accesorios' };
+  function cumpleMenu(p, f) {
+    return (!f.rubro || p.rubro === f.rubro) && (!f.cat || p.categoria === f.cat) && (!f.gen || p.genero === f.gen) && (!f.marca || p.marca === f.marca);
+  }
+  function cuenta(f) { return DATA.productos.filter(function (p) { return cumpleMenu(p, f); }).length; }
+  function ddLink(txt, f, extraCls) {
+    var n = cuenta(f);
+    return '<li><button type="button" class="dd-link' + (extraCls || '') + (n ? '' : ' vacio') + '" data-f="' + esc(JSON.stringify(f)) + '"' + (n ? '' : ' title="Sin ofertas hoy"') + '>' + esc(txt) + ' <small>' + n + '</small></button></li>';
+  }
+  function agrupar(f, campo) {
+    var c = {};
+    DATA.productos.forEach(function (p) { if (cumpleMenu(p, f) && p[campo]) c[p[campo]] = (c[p[campo]] || 0) + 1; });
+    return Object.keys(c).sort(function (a, b) { return c[b] - c[a] || a.localeCompare(b); });
+  }
+  function colHtml(titulo, items) { return items ? '<div class="dd-col"><h4>' + esc(titulo) + '</h4><ul>' + items + '</ul></div>' : ''; }
+  function panelRubro(rub) {
+    var f = { rubro: rub };
+    var cats = agrupar(f, 'categoria').map(function (c) { return ddLink(c, { rubro: rub, cat: c }); }).join('');
+    var gens = GENEROS.filter(function (g) { return cuenta({ rubro: rub, gen: g }); }).map(function (g) { return ddLink(g, { rubro: rub, gen: g }); }).join('');
+    var marcas = agrupar(f, 'marca').slice(0, 10).map(function (m) { return ddLink(m, { rubro: rub, marca: m }); }).join('');
+    return colHtml('Categorías', cats) + colHtml('Por género', gens) + colHtml('Marcas', marcas) +
+      '<div class="dd-col dd-cta"><button type="button" class="btn btn-go" data-f="' + esc(JSON.stringify(f)) + '">Ver todo ' + esc(NOMBRE_RUBRO[rub]) + ' (' + cuenta(f) + ')</button></div>';
+  }
+  function panelGenero(g) {
+    var cols = ['calzado', 'indumentaria', 'accesorios'].map(function (rub) {
+      var cats = agrupar({ rubro: rub, gen: g }, 'categoria');
+      if (!cats.length) return '';
+      return colHtml(NOMBRE_RUBRO[rub], ddLink('Todo ' + NOMBRE_RUBRO[rub].toLowerCase(), { rubro: rub, gen: g }, ' dd-strong') + cats.map(function (c) { return ddLink(c, { cat: c, gen: g }); }).join(''));
+    }).join('');
+    var marcas = agrupar({ gen: g }, 'marca').slice(0, 10).map(function (m) { return ddLink(m, { gen: g, marca: m }); }).join('');
+    return cols + colHtml('Marcas', marcas) + '<div class="dd-col dd-cta"><button type="button" class="btn btn-go" data-f="' + esc(JSON.stringify({ gen: g })) + '">Ver todo ' + esc(g) + ' (' + cuenta({ gen: g }) + ')</button></div>';
+  }
+  function panelMarcas() {
+    var todas = agrupar({}, 'marca').sort(function (a, b) { return a.localeCompare(b, 'es', { sensitivity: 'base' }); });
+    var princ = MARCAS_PRINCIPALES.slice();
+    agrupar({}, 'marca').slice(0, 6).forEach(function (m) { if (princ.indexOf(m) === -1) princ.unshift(m); });
+    return '<div class="dd-col"><h4>Principales</h4><ul class="dd-main">' + princ.map(function (m) { return ddLink(m, { marca: m }); }).join('') + '</ul></div>' +
+      '<div class="dd-col dd-wide"><h4>Todas las marcas (A–Z)</h4><ul class="dd-brands">' + todas.map(function (m) { return ddLink(m, { marca: m }); }).join('') + '</ul></div>';
+  }
+  function montarMenu() {
+    var it = [
+      { k: 'home', t: 'Inicio' },
+      { k: 'r:calzado', t: 'Zapatillas', dd: panelRubro('calzado') },
+      { k: 'r:indumentaria', t: 'Indumentaria', dd: panelRubro('indumentaria') },
+      { k: 'r:accesorios', t: 'Accesorios', dd: panelRubro('accesorios') },
+      { k: 'g:Hombre', t: 'Hombre', dd: panelGenero('Hombre') },
+      { k: 'g:Mujer', t: 'Mujer', dd: panelGenero('Mujer') },
+      { k: 'g:Niños', t: 'Kids' },
+      { k: 'marcas', t: 'Marcas', dd: panelMarcas() },
+      { k: 'sale', t: 'Sale', cls: ' sale' }
+    ];
+    $('menu').innerHTML = it.map(function (x, i) {
+      var id = 'dd-' + i;
+      return '<div class="mi' + (x.dd ? ' has-dd' : '') + '">' +
+        '<button type="button" class="top' + (x.cls || '') + '" data-k="' + esc(x.k) + '"' + (x.dd ? ' aria-haspopup="true" aria-expanded="false" aria-controls="' + id + '"' : '') + '>' + esc(x.t) + (x.dd ? '<span class="caret" aria-hidden="true">▾</span>' : '') + '</button>' +
+        (x.dd ? '<div class="dd" id="' + id + '" role="region" aria-label="' + esc(x.t) + '"><div class="dd-in">' + x.dd + '</div></div>' : '') + '</div>';
+    }).join('');
+  }
+  var ddTimer = null;
+  function puedeHover() { return window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches && !esMovil(); }
+  function abrirDD(mi) {
+    clearTimeout(ddTimer);
+    $('menu').querySelectorAll('.mi.open').forEach(function (o) { if (o !== mi) cerrarDD(o); });
+    mi.classList.add('open'); mi.querySelector('.top').setAttribute('aria-expanded', 'true');
+  }
+  function cerrarDD(mi) { if (!mi) return; mi.classList.remove('open'); var b = mi.querySelector('.top'); if (b && b.hasAttribute('aria-expanded')) b.setAttribute('aria-expanded', 'false'); }
+  function cerrarTodos() { $('menu').querySelectorAll('.mi.open').forEach(cerrarDD); }
+  function eventosMenu() {
+    var m = $('menu');
+    m.addEventListener('mouseover', function (e) {
+      if (!puedeHover()) return;
+      var mi = e.target.closest('.mi.has-dd');
+      if (mi) abrirDD(mi); else { clearTimeout(ddTimer); ddTimer = setTimeout(cerrarTodos, 160); }
+    });
+    m.addEventListener('mouseleave', function () { if (!puedeHover()) return; clearTimeout(ddTimer); ddTimer = setTimeout(cerrarTodos, 160); });
+    m.addEventListener('click', function (e) {
+      var link = e.target.closest('[data-f]');
+      if (link) {
+        e.stopPropagation();
+        var f = JSON.parse(link.getAttribute('data-f'));
+        S.rubro = f.rubro || ''; S.cat = f.cat || ''; S.gen = f.gen || ''; S.marca = f.marca || ''; S.q = ''; $('q').value = '';
+        sincGen(); syncToolbar(); cerrarTodos();
+        irListado({ titulo: [f.cat || (f.rubro ? NOMBRE_RUBRO[f.rubro] : ''), f.gen, f.marca].filter(Boolean).join(' · ') || 'Productos' });
+        return;
+      }
+      var top = e.target.closest('.mi.has-dd > .top');
+      if (!top) { cerrarTodos(); return; }
+      var mi = top.parentNode;
+      // Táctil/móvil o "Marcas": el toque abre/cierra el desplegable (la navegación está en "Ver todo")
+      if (!puedeHover() || top.getAttribute('data-k') === 'marcas') {
+        e.stopPropagation();
+        if (mi.classList.contains('open')) cerrarDD(mi); else abrirDD(mi);
+        return;
+      }
+      cerrarTodos();   // escritorio: el clic en la categoría navega (lo maneja el listener general)
+    });
+    m.addEventListener('focusin', function (e) { var mi = e.target.closest('.mi.has-dd'); if (mi && puedeHover()) abrirDD(mi); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { var o = m.querySelector('.mi.open'); cerrarTodos(); if (o) o.querySelector('.top').focus(); } });
+    document.addEventListener('click', function (e) { if (!e.target.closest('#menu')) cerrarTodos(); });
+  }
+  function sincGen() { var g = $('fGen'); if (g) Array.prototype.forEach.call(g.children, function (c) { c.setAttribute('aria-pressed', c.getAttribute('data-v') === (S.gen || '')); }); }
+  function montarControles() {
+    var cats = {}, marcas = {}, talles = {}, gens = {};
+    DATA.productos.forEach(function (p) {
+      cats[p.categoria] = (cats[p.categoria] || 0) + 1; if (p.marca) marcas[p.marca] = (marcas[p.marca] || 0) + 1; if (p.genero) gens[p.genero] = 1;
+      p.ofertas.forEach(function (o) { (o.talles_disponibles || []).forEach(function (t) { talles[t] = 1; }); });
+    });
+    var catsOrd = Object.keys(cats).sort(function (a, b) { return cats[b] - cats[a]; });
+    var marcasOrd = Object.keys(marcas).sort(function (a, b) { return marcas[b] - marcas[a]; });
+    // Pastillas de acceso rápido
+    var maxPct = Math.max.apply(null, DATA.productos.map(maxOff));
+    $('quick').innerHTML = '<button type="button" data-q="sale">Hasta <b>' + maxPct + '% OFF</b></button><button type="button" data-q="nuevo">Nuevos ingresos ✨</button>' +
+      '<button type="button" data-q="multi">Comparables en 2+ tiendas</button><button type="button" data-q="bajo">Menos de $50.000</button><button type="button" data-open-cal>Promos bancarias por día 💳</button>';
+    // Menú
+    montarMenu();
+    // Toolbar
+    $('tbCat').innerHTML = '<option value="">Todas</option><optgroup label="Rubro">' + RUBROS.map(function (r) { return '<option value="r:' + r.id + '">' + esc(r.n) + '</option>'; }).join('') + '</optgroup><optgroup label="Categoría">' +
+      catsOrd.map(function (c) { return '<option value="c:' + esc(c) + '">' + esc(c) + ' (' + cats[c] + ')</option>'; }).join('') + '</optgroup>';
+    opciones($('tbMarca'), marcasOrd.map(function (m) { return [m, m + ' (' + marcas[m] + ')']; }), S.marca, 'Todas');
+    opciones($('tbTalle'), Object.keys(talles).sort(ordenTalle), S.talle, 'Todos');
+    $('selEntidad').innerHTML = '<option value="">Sin tarjeta</option><option value="*"' + (S.entidad === '*' ? ' selected' : '') + '>Todas las tarjetas (la que más conviene)</option>' +
+      entidadesReales().map(function (e) { return '<option value="' + esc(e.id) + '"' + (e.id === S.entidad ? ' selected' : '') + '>' + esc(e.nombre) + '</option>'; }).join('');
+    if (S.entidad && S.entidad !== '*' && !entidad(S.entidad)) S.entidad = '';
+    $('selDia').innerHTML = DIAS.map(function (d) { return '<option value="' + d.id + '"' + (d.id === S.dia ? ' selected' : '') + '>' + (d.id === hoy ? 'Hoy (' + d.n.toLowerCase() + ')' : d.n) + '</option>'; }).join('');
+    // Listado
+    $('fGen').innerHTML = ['<button class="chip" type="button" data-v="" aria-pressed="true">Todos</button>'].concat(GENEROS.filter(function (g) { return gens[g]; }).map(function (g) { return '<button class="chip" type="button" data-v="' + esc(g) + '" aria-pressed="false">' + esc(g) + '</button>'; })).join('');
+    $('fTiendas').innerHTML = Object.keys(DATA.tiendas).map(function (id) { return '<label class="check"><input type="checkbox" checked data-tienda="' + esc(id) + '" /> ' + esc(DATA.tiendas[id].nombre) + '</label>'; }).join('');
+    $('sort').value = S.sort;
+    marcarMenu(); notaPago();
+  }
+  function notaPago() {
+    var n = $('payNote');
+    if (!S.entidad) { n.textContent = 'Elegí tu banco o tarjeta (o "Todas") y el día: cada producto muestra el precio neto estimado con reintegro.'; return; }
+    var act = promosBanco().filter(function (p) { return (S.entidad === '*' || p.entidad === S.entidad) && (p.dias || []).some(function (d) { return norm(d) === S.dia; }); });
+    n.textContent = act.length ? diaNombre(S.dia) + ': ' + act.map(function (p) { return entNombre(p.entidad) + ' en ' + p.tiendas.map(function (t) { return t === '*' ? 'todas' : (DATA.tiendas[t] || {}).nombre || t; }).join(', ') + ' ' + resumenPromo(p); }).join(' · ') + '. Orientativo.'
+      : 'No hay reintegros cargados para ' + (S.entidad === '*' ? 'ninguna tarjeta' : entNombre(S.entidad)) + ' el ' + diaNombre(S.dia).toLowerCase() + '. Se muestran cuotas sin interés de cada tienda.';
+  }
+  function refrescar() { notaPago(); render(); if ($('ficha').open) { F.ent = S.entidad || '*'; F.dia = S.dia; renderFicha(); } if (!$('calendario').hidden) renderCalendario(); }
+
+  var LEGALES = {
+    como: ['Cómo funciona', '<p>Relevamos automáticamente precios, talles y stock de tiendas oficiales de Argentina y los agrupamos por modelo para que veas dónde está más barato. Al tocar "Ir a la tienda" vas a la página oficial del producto y comprás ahí.</p><p>El historial de precios se arma con cada relevamiento. El analizador de tarjetas calcula reintegro = mín(precio × % / 100, tope) con las promos que publican tiendas y bancos.</p>'],
+    tiendas: ['Tiendas que comparamos', ''],
+    aviso: ['Aviso legal', '<p>RadarFlash no vende productos, no tiene carrito y no cobra pagos. Somos un comparador: redirigimos a la tienda oficial, que es responsable del precio, stock, envío, cambios y garantía.</p><p>Los precios se relevan automáticamente y pueden cambiar sin aviso. El precio válido es el que figura en la tienda al comprar. Los cálculos con bancos y billeteras son orientativos.</p><p>Las marcas, logos y nombres comerciales pertenecen a sus respectivos dueños y se mencionan solo para identificar productos. No tenemos relación comercial con las marcas salvo que se indique.</p>'],
+    afiliados: ['Enlaces de afiliado', '<p>Algunos enlaces pueden ser de afiliado o llevar parámetros de seguimiento: si comprás a través de ellos podemos recibir una comisión, sin costo extra para vos. Eso no cambia el orden de los resultados, que siempre se ordenan por precio.</p>'],
+    privacidad: ['Privacidad', '<p>No pedimos registro para usar el comparador. Favoritos, alertas, tus medios de pago elegidos y la inflación estimada se guardan en este navegador (almacenamiento local).</p><p><b>Avisos por email y WhatsApp:</b> si los activás, guardamos tu email, tu WhatsApp (opcional), los productos o filtros que seguís y los bancos que elegiste, solo para enviarte esos avisos. Lo hacemos con tu consentimiento expreso (Ley 25.326 de Protección de Datos Personales). Las ofertas de comercios aliados se envían solo si marcaste esa casilla, y tus datos no se comparten con ellos. Podés pedir el acceso, la corrección o la baja de tus datos en cualquier momento respondiendo cualquier aviso.</p><p>Medimos clics hacia las tiendas para saber qué ofertas sirven (sin identificarte). Si se activan anuncios o Google Analytics, pueden usar cookies según su propia política.</p>']
+  };
+  function abrirLegal(k) {
+    var L = LEGALES[k]; if (!L) return;
+    var body = k === 'tiendas' ? '<ul>' + Object.keys(DATA.tiendas).map(function (t) { var x = DATA.tiendas[t]; return '<li>' + (safeUrl(x.web) ? '<a href="' + esc(x.web) + '" target="_blank" rel="noopener">' + esc(x.nombre) + '</a>' : esc(x.nombre)) + '</li>'; }).join('') + '</ul>' : L[1];
+    $('legalBody').innerHTML = '<div class="legal-in"><h2 id="legalTitle">' + esc(L[0]) + '</h2>' + body + '</div>';
+    $('legal').showModal ? $('legal').showModal() : $('legal').setAttribute('open', '');
+  }
+
+  function eventos() {
+    var t;
+    $('q').addEventListener('input', function (e) {
+      clearTimeout(t);
+      t = setTimeout(function () {
+        S.q = e.target.value.trim();
+        if (S.q) { if (S.vista !== 'list') irListado({ titulo: 'Resultados' }); else renderGrid(); }
+        else if (S.vista === 'list' && !S.extra && !S.cat && !S.rubro && !S.marca) irInicio(); else renderGrid();
+      }, 200);
+    });
+    $('searchForm').addEventListener('submit', function (e) { e.preventDefault(); S.q = $('q').value.trim(); irListado({ titulo: 'Resultados' }); });
+    $('tbCat').addEventListener('change', function (e) { var v = e.target.value; S.cat = v.indexOf('c:') === 0 ? v.slice(2) : ''; S.rubro = v.indexOf('r:') === 0 ? v.slice(2) : ''; irListado({ titulo: S.cat || (RUBROS.filter(function (r) { return r.id === S.rubro; })[0] || {}).n || 'Productos' }); });
+    $('tbMarca').addEventListener('change', function (e) { S.marca = e.target.value; irListado({ titulo: S.marca || 'Productos' }); });
+    $('tbTalle').addEventListener('change', function (e) { S.talle = e.target.value; render(); });
+    $('selEntidad').addEventListener('change', function (e) { S.entidad = e.target.value; guardarLocal(); refrescar(); });
+    $('selDia').addEventListener('change', function (e) { S.dia = e.target.value; refrescar(); });
+    $('sort').addEventListener('change', function (e) { S.sort = e.target.value; guardarLocal(); renderGrid(); });
+    $('btnHome').addEventListener('click', irInicio);
+    $('fMulti').addEventListener('change', function (e) { S.multi = e.target.checked; syncFiltrosX(); renderGrid(); });
+    $('fSale').addEventListener('change', function (e) { S.sale = e.target.checked; renderGrid(); });
+    $('fTiendas').addEventListener('change', function (e) { var id = e.target.getAttribute('data-tienda'); if (id) { S.tiendas[id] = e.target.checked; renderGrid(); } });
+    $('fGen').addEventListener('click', function (e) { var b = e.target.closest('.chip'); if (!b) return; S.gen = b.getAttribute('data-v'); Array.prototype.forEach.call(this.children, function (c) { c.setAttribute('aria-pressed', c === b); }); renderGrid(); });
+    $('btnReset').addEventListener('click', function () { S.q = S.cat = S.rubro = S.marca = S.talle = S.gen = ''; S.extra = null; S.multi = S.sale = false; S.tiendas = {}; S.tienda = ''; S.offMin = 0; S.soloMin = S.conPromo = S.otroDia = false; S.pmin = S.pmax = 0; syncFiltrosX(); $('q').value = ''; $('fMulti').checked = $('fSale').checked = false; montarControles(); syncToolbar(); renderGrid(); });
+    $('fToggle').addEventListener('click', function () { var o = $('filters').classList.toggle('open'); this.setAttribute('aria-expanded', o); });
+    $('btnFavs').addEventListener('click', function () { S.soloFavs = !S.soloFavs; this.setAttribute('aria-pressed', S.soloFavs); if (S.soloFavs) irListado({ titulo: 'Tus favoritos' }); else irInicio(); });
+    $('btnCal').addEventListener('click', toggleCal);
+    $('heroPrev').addEventListener('click', function () { irSlide(hero.i - 1); autoHero(); });
+    $('heroNext').addEventListener('click', function () { irSlide(hero.i + 1); autoHero(); });
+    $('heroDots').addEventListener('click', function (e) { var d = e.target.closest('[data-dot]'); if (d) { irSlide(+d.getAttribute('data-dot')); autoHero(); } });
+    var he = document.querySelector('.hero'); he.addEventListener('mouseenter', function () { clearInterval(hero.t); }); he.addEventListener('mouseleave', autoHero);
+
+    document.addEventListener('click', function (e) {
+      if (e.target.closest('a[data-out]')) return;
+      var x;
+      if ((x = e.target.closest('[data-alerta]'))) { abrirAlerta(x.getAttribute('data-alerta')); return; }
+      if ((x = e.target.closest('[data-hist]'))) { abrirFicha(x.getAttribute('data-hist')); setTimeout(function () { var h = $('secHist'); if (h) h.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 80); return; }
+      if ((x = e.target.closest('[data-copiar]'))) { var cod = x.getAttribute('data-copiar'); (navigator.clipboard ? navigator.clipboard.writeText(cod) : Promise.reject()).then(function () { x.textContent = '¡Copiado!'; }, function () { x.textContent = cod; }); return; }
+      if ((x = e.target.closest('[data-fav]'))) { var id = x.getAttribute('data-fav'); if (store.favs[id]) delete store.favs[id]; else store.favs[id] = 1; guardarLocal(); contarFavs(); render(); if ($('ficha').open) renderFicha(); return; }
+      if ((x = e.target.closest('[data-open-cal]'))) { e.preventDefault(); if ($('calendario').hidden) toggleCal(); else $('calendario').scrollIntoView({ behavior: 'smooth' }); return; }
+      if ((x = e.target.closest('[data-legal]'))) { e.preventDefault(); abrirLegal(x.getAttribute('data-legal')); return; }
+      if ((x = e.target.closest('[data-close-legal]'))) { $('legal').close(); return; }
+      if ((x = e.target.closest('[data-q]'))) {
+        var k = x.getAttribute('data-q'); S.cat = S.rubro = S.marca = ''; syncToolbar();
+        if (k === 'sale') irListado({ extra: { sale: true }, titulo: 'Sale', sort: 'off' });
+        if (k === 'nuevo') irListado({ extra: { nuevo: true }, titulo: 'Nuevos ingresos', sort: 'nuevo' });
+        if (k === 'bajo') irListado({ extra: { max: 50000 }, titulo: 'Menos de $50.000', sort: 'precio' });
+        if (k === 'multi') { S.multi = true; $('fMulti').checked = true; irListado({ titulo: 'Comparables en 2+ tiendas', sort: 'tiendas' }); }
+        return;
+      }
+      if ((x = e.target.closest('[data-k]'))) {
+        var v = x.getAttribute('data-k'); if (v === 'marcas') return; S.cat = S.rubro = S.marca = ''; S.gen = ''; sincGen();
+        if (v === 'marcas') return;
+        if (v === 'home') { irInicio(); return; }
+        if (v === 'sale') { syncToolbar(); irListado({ extra: { sale: true }, titulo: 'Sale', sort: 'off' }); return; }
+        if (v.indexOf('r:') === 0) S.rubro = v.slice(2);
+        if (v.indexOf('m:') === 0) S.marca = v.slice(2);
+        syncToolbar();
+        if (v.indexOf('g:') === 0) { S.gen = v.slice(2); sincGen(); irListado({ titulo: v.slice(2) }); return; }
+        irListado({ titulo: x.textContent.replace('▾', '').trim() });
+        return;
+      }
+      if ((x = e.target.closest('[data-marca]'))) { S.cat = S.rubro = ''; S.marca = x.getAttribute('data-marca'); syncToolbar(); irListado({ titulo: S.marca }); return; }
+      if ((x = e.target.closest('[data-rubro]'))) { S.cat = S.marca = ''; S.rubro = x.getAttribute('data-rubro'); syncToolbar(); irListado({ titulo: x.querySelector('b').textContent }); return; }
+      if ((x = e.target.closest('[data-sec]'))) { var sec = SECCIONES.filter(function (s) { return s.id === x.getAttribute('data-sec'); })[0]; irListado({ extra: sec.f, titulo: sec.t, sort: sec.o }); return; }
+      if ((x = e.target.closest('[data-rail]'))) { var r = $('rail-' + x.getAttribute('data-rail')); r.scrollBy({ left: +x.getAttribute('data-dir') * r.clientWidth * 0.9, behavior: 'smooth' }); return; }
+      if ((x = e.target.closest('[data-open]'))) abrirFicha(x.getAttribute('data-open'));
+    });
+
+    $('fichaClose').addEventListener('click', cerrarFicha);
+    $('ficha').addEventListener('cancel', function (e) { e.preventDefault(); cerrarFicha(); });
+    $('ficha').addEventListener('click', function (e) {
+      if (e.target === this) { cerrarFicha(); return; }
+      var x;
+      if ((x = e.target.closest('[data-talle]'))) { F.talle = x.getAttribute('data-talle'); renderFicha(); return; }
+      if ((x = e.target.closest('[data-img]'))) { F.img = +x.getAttribute('data-img'); renderFicha(); return; }
+      if ((x = e.target.closest('[data-anadia]'))) { F.dia = x.getAttribute('data-anadia'); renderFicha(); return; }
+      if ((x = e.target.closest('[data-rango]'))) { F.rango = +x.getAttribute('data-rango'); F.desde = F.hasta = ''; renderFicha(); return; }
+    });
+    $('ficha').addEventListener('change', function (e) {
+      if (e.target.id === 'anaEnt') { F.ent = e.target.value; renderFicha(); }
+      if (e.target.id === 'tblTalle') { F.talle = e.target.value; renderFicha(); }
+      if (e.target.id === 'anaDia') { F.dia = e.target.value; renderFicha(); }
+      if (e.target.id === 'hDesde' || e.target.id === 'hHasta') { F.desde = $('hDesde').value; F.hasta = $('hHasta').value; if (F.desde && F.hasta && F.desde > F.hasta) { var tmp = F.desde; F.desde = F.hasta; F.hasta = tmp; } renderFicha(); }
+    });
+    $('ficha').addEventListener('submit', function (e) {
+      if (e.target.id !== 'alertForm') return;
+      e.preventDefault();
+      var v = parseFloat($('alertVal').value); if (!(v > 0)) { $('alertVal').focus(); return; }
+      store.alertas[F.id] = { objetivo: v, visto: BY_ID[F.id].precio_min, nombre: BY_ID[F.id].nombre };
+      guardarLocal(); renderFicha(); revisarAlertas();
+    });
+    window.addEventListener('hashchange', desdeHash);
+    eventosMenu();
+    $('qchips').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-linea]'); if (!b) return;
+      var v = b.getAttribute('data-linea'); S.linea = S.linea === v ? '' : v; renderGrid();
+    });
+    $('btnFiltros').addEventListener('click', function () {
+      if (esMovil()) {
+        var o = $('filters').classList.toggle('open');
+        this.setAttribute('aria-expanded', o); $('btnFiltrosTxt').textContent = o ? 'Ocultar filtros' : 'Filtros';
+        return;
+      }
+      S.filtrosVisibles = !S.filtrosVisibles;
+      $('viewList').classList.toggle('sin-filtros', !S.filtrosVisibles);
+      this.setAttribute('aria-expanded', S.filtrosVisibles);
+      $('btnFiltrosTxt').textContent = S.filtrosVisibles ? 'Ocultar filtros' : 'Mostrar filtros';
+      $('sideAds').removeAttribute('data-n'); renderGrid();
+    });
+    var rz;
+    window.addEventListener('resize', function () {
+      clearTimeout(rz);
+      rz = setTimeout(function () {
+        if (S.vista !== 'list') return;
+        var m = esMovil(), c = m ? 1 : columnasGrid();
+        if (m !== gridLayout.movil || c !== gridLayout.cols) { $('sideAds').removeAttribute('data-n'); renderGrid(); }
+      }, 200);
+    });
+  }
+  function toggleCal() { var c = $('calendario'); c.hidden = !c.hidden; $('btnCal').setAttribute('aria-expanded', !c.hidden); if (!c.hidden) { renderCalendario(); c.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }
+  function contarFavs() { var n = Object.keys(store.favs).filter(function (id) { return BY_ID[id]; }).length; $('favCount').textContent = n || ''; }
+  function revisarAlertas() {
+    var hits = Object.keys(store.alertas).filter(function (id) { return BY_ID[id] && BY_ID[id].precio_min <= store.alertas[id].objetivo; });
+    var b = $('alertBanner'); b.hidden = !hits.length;
+    if (hits.length) b.innerHTML = '🔔 Bajó de tu precio objetivo: ' + hits.map(function (id) { return '<button class="btn-link" type="button" data-open="' + esc(id) + '">' + esc(BY_ID[id].nombre) + ' (' + $$(BY_ID[id].precio_min) + ')</button>'; }).join(', ');
+  }
+  function desdeHash() { var m = /#p=([^&]+)/.exec(location.hash); if (m) abrirFicha(decodeURIComponent(m[1]), true); }
+
+  /* =================================================================
+     FUNCIONES TRAÍDAS DE "PROYECTO X" (radarflash-ar.github.io/radarflash)
+     ================================================================= */
+
+  /* --- Señal de precio: ¿el descuento es real? ¿es buen momento? --- */
+  var SENAL_ORDEN = { minimo: 0, justo: 1, estable: 2, sin_datos: 3, caro: 4, suba: 5 };
+  var SENAL_TXT = {
+    minimo: 'Precio más bajo registrado', justo: 'Precio justo', estable: 'Precio estable',
+    caro: 'Más caro que su promedio', suba: 'Subió hace poco', sin_datos: 'Historial en construcción'
+  };
+  function calcularSenal(p) {
+    var h = historialProducto(p, isoMenos(90), HOY_ISO), pts = h.puntos;
+    var hoyMin = Math.min.apply(null, p.ofertas.map(function (o) { return o.precio; }));
+    var res = { k: 'sin_datos', esMin: false, puntos: pts.length, falsoAntes: false };
+    if (pts.length >= 2) {
+      var min = Math.min.apply(null, pts.map(function (x) { return x.min; }));
+      var prom = pts.reduce(function (a, x) { return a + x.min; }, 0) / pts.length;
+      var prev = pts[pts.length - 2].min;
+      res.esMin = pts.length >= 3 && hoyMin <= min * 1.005;   // con menos de 3 fechas no afirmamos "mínimo"
+      if (hoyMin > prev * 1.15) res.k = 'suba';
+      else if (pts.length < 3) res.k = 'sin_datos';
+      else if (res.esMin) res.k = 'minimo';
+      else if (hoyMin < prom * 0.98) res.k = 'justo';
+      else if (hoyMin > prom * 1.05) res.k = 'caro';
+      else res.k = 'estable';
+      // "Antes" inflado: con 5+ días de historial, el precio de lista nunca se vio como precio real
+      var maxReal = Math.max.apply(null, pts.map(function (x) { return x.max; }));
+      var lista = Math.max.apply(null, p.ofertas.map(function (o) { return o.precio_lista || 0; }));
+      if (pts.length >= 5 && lista && maxReal < lista * 0.8) res.falsoAntes = true;
+    }
+    res.txt = SENAL_TXT[res.k];
+    return res;
+  }
+  function chipSenal(p, grande) {
+    var s = p._senal; if (!s) return '';
+    return '<span class="senal senal-' + s.k + (grande ? ' grande' : '') + '" title="Según nuestro historial de precios">' + esc(s.txt) + '</span>' +
+      (s.falsoAntes ? '<span class="senal senal-suba' + (grande ? ' grande' : '') + '">El "antes" nunca se vio en el historial</span>' : '');
+  }
+
+  /* --- Mini curva de precio para las tarjetas --- */
+  function sparkMini(p) {
+    var pts = historialProducto(p, isoMenos(90), HOY_ISO).puntos;
+    if (pts.length < 2) return '';
+    var v = pts.map(function (x) { return x.min; }), mn = Math.min.apply(null, v), mx = Math.max.apply(null, v), w = 72, h = 22;
+    var d = v.map(function (y, i) { return (i ? 'L' : 'M') + (i * w / (v.length - 1)).toFixed(1) + ' ' + (mx === mn ? h / 2 : h - 2 - (y - mn) / (mx - mn) * (h - 4)).toFixed(1); }).join(' ');
+    var baja = v[v.length - 1] <= v[0];
+    return '<svg class="spark ' + (baja ? 'baja' : 'sube') + '" viewBox="0 0 ' + w + ' ' + h + '" width="' + w + '" height="' + h + '" aria-hidden="true"><path d="' + d + '" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  }
+
+  /* --- ¿Hay otro día de la semana más barato con tus medios de pago? --- */
+  function otroDiaMejor(p, ofs) {
+    var ent = S.entidad || '*';
+    var hoyR = mejorDelProducto(p, ofs, ent, S.dia); if (!hoyR) return null;
+    var best = null;
+    DIAS.forEach(function (d) {
+      if (d.id === S.dia) return;
+      var r = mejorDelProducto(p, ofs, ent, d.id);
+      if (r && r.final < hoyR.final - 1 && (!best || r.final < best.r.final)) best = { d: d, r: r };
+    });
+    return best ? { d: best.d, r: best.r, ahorro: hoyR.final - best.r.final } : null;
+  }
+
+  /* --- Valor actual de las cuotas (con inflación mensual estimada) --- */
+  function valorActualCuotas(total, n, tasaPct) {
+    var c = total / n, i = (tasaPct || 0) / 100;
+    if (!i) return total;
+    var va = 0; for (var k = 1; k <= n; k++) va += c / Math.pow(1 + i, k);   // primera cuota al mes siguiente
+    return va;
+  }
+  function htmlValorCuotas(o, n) {
+    var tasa = store.tasa != null ? store.tasa : CONFIG.TASA_MENSUAL;
+    var va = valorActualCuotas(o.precio, n, tasa);
+    return '<div class="va-cuotas" data-precio="' + o.precio + '" data-n="' + n + '"><label>¿Cuánto valen hoy ' + n + ' cuotas de ' + $$(o.precio / n) + '? Inflación mensual estimada ' +
+      '<input type="number" id="tasaInf" min="0" max="30" step="0.1" value="' + tasa + '" inputmode="decimal"> %</label>' +
+      '<p id="vaRes">Equivale a pagar hoy <b>' + $$(va) + '</b> en lugar de ' + $$(o.precio) + '. <small>Es una estimación para comparar con el pago de contado, no una oferta.</small></p></div>';
+  }
+
+  /* --- Cupones por tienda (promos_bancos.json → "cupones") --- */
+  function cuponesDe(t) { return (PROMOS.cupones || []).filter(function (c) { return vigente(c) && (c.tienda === t || c.tienda === '*'); }); }
+  function htmlCupones(t) {
+    return cuponesDe(t).map(function (c) {
+      return '<span class="cupon"><b>' + esc(c.codigo) + '</b> ' + esc(c.descripcion || '') + ' <button type="button" class="btn-txt" data-copiar="' + esc(c.codigo) + '">Copiar</button>' + linkBases(c.fuente) + '</span>';
+    }).join('');
+  }
+
+  /* --- Medición de clics salientes (GA4 opcional + endpoint propio opcional) --- */
+  function cargarGA() {
+    if (!CONFIG.GA4_ID || window.gtag) return;
+    var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(CONFIG.GA4_ID);
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date()); window.gtag('config', CONFIG.GA4_ID, { anonymize_ip: true });
+  }
+  function track(evento, datos) {
+    try { if (window.gtag && CONFIG.GA4_ID) window.gtag('event', evento, datos || {}); } catch (e) { /* sin medición */ }
+  }
+  function trackOutbound(a) {
+    var tienda = a.getAttribute('data-out'), card = a.closest('[data-pid]');
+    var datos = { tienda: tienda, producto: card ? card.getAttribute('data-pid') : (F.id || ''), url: a.href, transport_type: 'beacon' };
+    track('click_tienda', datos);
+    if (CONFIG.TRACK_URL && navigator.sendBeacon) {
+      try { navigator.sendBeacon(CONFIG.TRACK_URL, new Blob([JSON.stringify(Object.assign({ fecha: new Date().toISOString() }, datos))], { type: 'text/plain' })); } catch (e) { /* nada */ }
+    }
+  }
+
+  /* --- ¿Con qué pagás? (varios medios a la vez) --- */
+  function renderPay() {
+    var box = $('payChips'); if (!box) return;
+    var m = store.medios || [];
+    box.innerHTML = '<button type="button" class="pchip" data-medio="*" aria-pressed="' + (!m.length) + '">Mostrame todas las promos</button>' +
+      entidadesReales().map(function (e) { return '<button type="button" class="pchip" data-medio="' + esc(e.id) + '" aria-pressed="' + (m.indexOf(e.id) > -1) + '">' + esc(e.nombre) + '</button>'; }).join('');
+    var nota = $('payHint');
+    if (nota) nota.textContent = m.length ? 'Calculamos tu precio final con ' + m.map(entNombre).join(', ') + '.' : 'Elegí tus bancos o billeteras y calculamos tu precio final.';
+  }
+  function toggleMedio(id) {
+    var m = store.medios || [];
+    if (id === '*') m = [];
+    else if (m.indexOf(id) > -1) m = m.filter(function (x) { return x !== id; });
+    else m = m.concat([id]);
+    store.medios = m; S.entidad = '*';
+    guardarLocal(); renderPay();
+    var sel = $('selEntidad'); if (sel) sel.value = '*';
+    refrescar();
+  }
+
+  /* --- Avisos y alertas --- */
+  function emailOk(e) { return /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(String(e || '').trim()); }
+  function telAR(t) {   // código de área sin 0 + número sin 15 → +549XXXXXXXXXX
+    var d = String(t || '').replace(/\D/g, '').replace(/^54/, '').replace(/^9/, '').replace(/^0/, '');
+    d = d.replace(/^(\d{2,4})15(\d{6,8})$/, '$1$2');
+    return d.length === 10 ? '+549' + d : null;
+  }
+  function contarAlertas() {
+    var n = Object.keys(store.alertas).filter(function (id) { return BY_ID[id]; }).length + (store.avisos || []).length;
+    var c = $('alertCount'); if (c) c.textContent = n;
+  }
+  function bancosForm(sel) {
+    return '<div class="ttl">¿Con qué bancos o billeteras pagás?</div><p class="meta">Elegí todos los que tengas: calculamos tu precio final y te avisamos los días que tengan promo.</p><div class="chips bancos-form">' +
+      CONFIG.BANCOS_LISTA.map(function (b) { return '<label class="bchip"><input type="checkbox" name="bancos" value="' + esc(b) + '"' + (sel.indexOf(b) > -1 ? ' checked' : '') + '><span>' + esc(b) + '</span></label>'; }).join('') + '</div>' +
+      '<label class="check"><input type="checkbox" name="diasPromo" checked> Avisame los días que mi banco tenga promos en las tiendas de RadarFlash</label>';
+  }
+  function contactoForm() {
+    var c = store.contacto || {};
+    return '<div class="form-2"><label>Email<input type="email" name="email" placeholder="tu@email.com" autocomplete="email" value="' + esc(c.email || '') + '"></label>' +
+      '<label>WhatsApp' + (CONFIG.TELEFONO_OBLIGATORIO ? '' : ' <small>(opcional)</small>') + '<input type="tel" name="wa" placeholder="341 555 1234" autocomplete="tel-national" value="' + esc(c.waTxt || '') + '"><small>Código de área sin 0 y número sin 15</small></label></div>' +
+      '<label class="check legal-check"><input type="checkbox" name="acepto"> Acepto que RadarFlash guarde mi email y mi WhatsApp para avisarme de los productos que sigo, según la <a href="#privacidad" data-legal="privacidad">política de privacidad</a>. Me puedo dar de baja cuando quiera.</label>' +
+      '<label class="check legal-check"><input type="checkbox" name="marketing"> Opcional: también quiero recibir ofertas personalizadas de comercios aliados, enviadas por RadarFlash. Mis datos no se comparten con los comercios.</label>' +
+      '<p class="form-err" role="alert" hidden></p>';
+  }
+  function abrirDlg(html) {
+    $('dlgBody').innerHTML = html;
+    var d = $('dlg'); if (!d.open) { if (d.showModal) d.showModal(); else d.setAttribute('open', ''); }
+    var f = d.querySelector('input:not([type=checkbox]):not([type=radio]), select'); if (f) setTimeout(function () { f.focus(); }, 30);
+  }
+  function cerrarDlg() { var d = $('dlg'); if (d.open) { if (d.close) d.close(); else d.removeAttribute('open'); } }
+  function abrirAvisosGeneral() {
+    var marcas = {}; DATA.productos.forEach(function (p) { if (p.marca) marcas[p.marca] = 1; });
+    abrirDlg('<form class="dlg-form" id="formAvisos" novalidate><h2>Avisos de ofertas para vos</h2>' +
+      '<div class="form-2"><label>Marca<select name="marca"><option value="">Todas las marcas</option>' + Object.keys(marcas).sort().map(function (m) { return '<option>' + esc(m) + '</option>'; }).join('') + '</select></label>' +
+      '<label>Qué buscás<select name="rubro"><option value="">Todo</option>' + RUBROS.map(function (r) { return '<option value="' + r.id + '">' + esc(r.n) + '</option>'; }).join('') + '</select></label>' +
+      '<label>Tu talle <small>(opcional)</small><input name="talle" placeholder="Ej.: 42 o M"></label>' +
+      '<label>Descuento mínimo<select name="off"><option value="30">30% o más</option><option value="40" selected>40% o más</option><option value="50">50% o más</option></select></label></div>' +
+      bancosForm(store.bancosAviso || []) + contactoForm() +
+      '<button class="btn btn-go btn-full" type="submit">Quiero los avisos</button><p class="note">Te llega un aviso por email y WhatsApp el día que se cumpla. La primera vez te pedimos confirmar el email.</p></form>');
+  }
+  function abrirAlerta(id) {
+    var p = BY_ID[id]; if (!p) return;
+    var o = p.ofertas.slice().sort(function (a, b) { return a.precio - b.precio; })[0], a = store.alertas[id] || {};
+    abrirDlg('<form class="dlg-form" id="formAlerta" data-id="' + esc(id) + '" novalidate><h2>Avisame cuando baje</h2>' +
+      '<div class="dlg-prod">' + imgTag(p.imagen, '') + '<div><b>' + esc(p.nombre) + '</b><small>Hoy ' + $$(o.precio) + ' en ' + esc(tiendaNombre(o)) + '</small></div></div>' +
+      '<div class="ttl">¿Cuándo te avisamos?</div>' +
+      '<label class="radio"><input type="radio" name="tipo" value="baja"' + (a.tipo !== 'menos' ? ' checked' : '') + '> Cuando baje de precio</label>' +
+      '<label class="radio"><input type="radio" name="tipo" value="menos"' + (a.tipo === 'menos' ? ' checked' : '') + '> Cuando cueste menos de $ <input type="number" name="objetivo" min="1" step="any" value="' + Math.round((a.objetivo || o.precio * 0.9) / 100) * 100 + '"></label>' +
+      '<label>Tu talle <small>(opcional)</small><input name="talle" placeholder="Ej.: 42" value="' + esc(a.talle || F.talle || '') + '"></label>' +
+      bancosForm(store.bancosAviso || []) + contactoForm() +
+      '<button class="btn btn-go btn-full" type="submit">Activar alerta</button>' + (store.alertas[id] ? '<button class="btn btn-full" type="button" data-quitar-alerta="' + esc(id) + '">Quitar esta alerta</button>' : '') +
+      '<p class="note">Te llega un aviso por email y WhatsApp el día que se cumpla. La primera vez te pedimos confirmar el email.</p></form>');
+  }
+  function leerContacto(f) {
+    var err = f.querySelector('.form-err'), email = f.email.value.trim(), waTxt = f.wa.value.trim(), wa = waTxt ? telAR(waTxt) : null, msg = '';
+    if (!emailOk(email)) msg = 'Revisá el email.';
+    else if (waTxt && !wa) msg = 'Revisá el WhatsApp: código de área sin 0 y número sin 15 (10 dígitos).';
+    else if (CONFIG.TELEFONO_OBLIGATORIO && !wa) msg = 'Dejanos tu WhatsApp para avisarte.';
+    else if (!f.acepto.checked) msg = 'Para avisarte necesitamos que aceptes guardar tu email y WhatsApp.';
+    err.hidden = !msg; err.textContent = msg;
+    if (msg) return null;
+    var bancos = [].slice.call(f.querySelectorAll('input[name=bancos]:checked')).map(function (x) { return x.value; });
+    store.contacto = { email: email, waTxt: waTxt }; store.bancosAviso = bancos;
+    return { email: email, whatsapp: wa, bancos: bancos, dias_promo: !!(f.diasPromo && f.diasPromo.checked), marketing: !!f.marketing.checked };
+  }
+  function enviarAlta(payload) {
+    if (!CONFIG.ALERTAS_URL) { console.info('[RadarFlash] ALERTAS_URL vacío: la alerta quedó guardada solo en este navegador.', payload); return Promise.resolve(false); }
+    // text/plain evita el "preflight" CORS en servicios simples (Apps Script, etc.)
+    return fetch(CONFIG.ALERTAS_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) })
+      .then(function (r) { return r.ok || r.type === 'opaque'; }).catch(function () { return false; });
+  }
+  function confirmar(titulo, texto) {
+    abrirDlg('<div class="dlg-form dlg-ok"><h2>' + esc(titulo) + '</h2><p>' + texto + '</p><button class="btn btn-go btn-full" type="button" data-cerrar-dlg>Listo</button></div>');
+  }
+  function submitAvisos(f) {
+    var c = leerContacto(f); if (!c) return;
+    var av = { id: 'a' + Date.now(), marca: f.marca.value, rubro: f.rubro.value, talle: f.talle.value.trim(), off: +f.off.value, creado: HOY_ISO };
+    store.avisos = (store.avisos || []).concat([av]); guardarLocal(); contarAlertas();
+    track('alta_avisos', { marca: av.marca, rubro: av.rubro, off: av.off });
+    enviarAlta(Object.assign({ accion: 'alta', tipo: 'general' }, av, c)).then(function (ok) {
+      confirmar('¡Listo!', ok ? 'Te vamos a avisar por email' + (c.whatsapp ? ' y WhatsApp' : '') + ' cuando aparezca una oferta para vos. Revisá tu correo para confirmar el email.'
+        : 'Guardamos tu aviso. Cuando vuelvas a entrar te mostramos las ofertas que lo cumplan en "Mis alertas".');
+    });
+  }
+  function submitAlerta(f) {
+    var id = f.getAttribute('data-id'), p = BY_ID[id];
+    var tipo = f.querySelector('input[name=tipo]:checked').value, obj = parseFloat(f.objetivo.value);
+    if (tipo === 'menos' && !(obj > 0)) { var e = f.querySelector('.form-err'); e.hidden = false; e.textContent = 'Poné el precio al que querés que te avisemos.'; return; }
+    var c = leerContacto(f); if (!c) return;
+    store.alertas[id] = { tipo: tipo, objetivo: tipo === 'menos' ? obj : p.precio_min - 1, visto: p.precio_min, nombre: p.nombre, talle: f.talle.value.trim(), creado: HOY_ISO };
+    guardarLocal(); contarAlertas(); revisarAlertas();
+    track('alta_alerta', { producto: id, tipo: tipo });
+    enviarAlta(Object.assign({ accion: 'alta', tipo: 'producto', producto: id, nombre: p.nombre, urls: p.ofertas.map(function (o) { return o.url; }) }, store.alertas[id], c)).then(function (ok) {
+      confirmar('Alerta activada', (tipo === 'menos' ? 'Te avisamos cuando cueste menos de ' + $$(obj) : 'Te avisamos cuando baje de ' + $$(p.precio_min)) + (ok ? ' por email' + (c.whatsapp ? ' y WhatsApp' : '') + '.' : '. Mientras tanto la ves en "Mis alertas" cada vez que entres.'));
+      if ($('ficha').open && F.id === id) renderFicha();
+      render();
+    });
+  }
+  function verMisAlertas() {
+    var ids = Object.keys(store.alertas).filter(function (id) { return BY_ID[id]; });
+    var av = store.avisos || [];
+    var html = '<div class="dlg-form"><h2>Mis alertas</h2>';
+    if (!ids.length && !av.length) html += '<p>Todavía no tenés alertas. Tocá la campana 🔔 de cualquier producto o activá los avisos de ofertas.</p>';
+    if (ids.length) html += '<ul class="mis">' + ids.map(function (id) {
+      var a = store.alertas[id], p = BY_ID[id], ok = p.precio_min <= a.objetivo;
+      return '<li class="' + (ok ? 'cumplida' : '') + '"><button type="button" class="btn-txt" data-open="' + esc(id) + '">' + esc(p.nombre) + '</button><small>' +
+        (a.tipo === 'menos' ? 'Avisar debajo de ' + $$(a.objetivo) : 'Avisar si baja de ' + $$(a.visto || p.precio_min)) + ' · hoy ' + $$(p.precio_min) + (ok ? ' · <b>¡Se cumplió!</b>' : '') + '</small>' +
+        '<button type="button" class="btn-txt" data-quitar-alerta="' + esc(id) + '">Quitar</button></li>';
+    }).join('') + '</ul>';
+    if (av.length) html += '<div class="ttl">Avisos de ofertas</div><ul class="mis">' + av.map(function (a) {
+      var n = DATA.productos.filter(function (p) { return (!a.marca || p.marca === a.marca) && (!a.rubro || p.rubro === a.rubro) && maxOff(p) >= a.off && (!a.talle || p.ofertas.some(function (o) { return (o.talles_disponibles || []).indexOf(a.talle) > -1; })); }).length;
+      return '<li><span>' + esc([a.marca || 'Todas las marcas', a.rubro ? (RUBROS.filter(function (r) { return r.id === a.rubro; })[0] || {}).n : 'todo', a.talle ? 'talle ' + a.talle : '', a.off + '% OFF o más'].filter(Boolean).join(' · ')) + '</span>' +
+        '<small>' + n + ' ofertas lo cumplen hoy</small> <button type="button" class="btn-txt" data-ver-aviso="' + esc(a.id) + '">Ver</button> <button type="button" class="btn-txt" data-quitar-aviso="' + esc(a.id) + '">Quitar</button></li>';
+    }).join('') + '</ul>';
+    abrirDlg(html + '</div>');
+  }
+  function eventosX() {
+    $('btnAvisos') && $('btnAvisos').addEventListener('click', abrirAvisosGeneral);
+    $('btnMisAlertas').addEventListener('click', verMisAlertas);
+    $('payChips') && $('payChips').addEventListener('click', function (e) { var b = e.target.closest('[data-medio]'); if (b) toggleMedio(b.getAttribute('data-medio')); });
+    $('dlgClose').addEventListener('click', cerrarDlg);
+    $('dlg').addEventListener('click', function (e) {
+      if (e.target === this) { cerrarDlg(); return; }
+      var x;
+      if ((x = e.target.closest('[data-cerrar-dlg]'))) { cerrarDlg(); return; }
+      if ((x = e.target.closest('[data-quitar-alerta]'))) { delete store.alertas[x.getAttribute('data-quitar-alerta')]; guardarLocal(); contarAlertas(); revisarAlertas(); render(); if ($('ficha').open) renderFicha(); verMisAlertas(); return; }
+      if ((x = e.target.closest('[data-quitar-aviso]'))) { var q = x.getAttribute('data-quitar-aviso'); store.avisos = (store.avisos || []).filter(function (a) { return a.id !== q; }); guardarLocal(); contarAlertas(); verMisAlertas(); return; }
+      if ((x = e.target.closest('[data-ver-aviso]'))) {
+        var a = (store.avisos || []).filter(function (y) { return y.id === x.getAttribute('data-ver-aviso'); })[0]; if (!a) return;
+        cerrarDlg(); S.marca = a.marca || ''; S.rubro = a.rubro || ''; S.cat = ''; S.offMin = a.off; S.talle = a.talle || ''; syncToolbar(); syncFiltrosX(); irListado({ titulo: 'Tu aviso de ofertas' }); return;
+      }
+      if ((x = e.target.closest('[data-open]'))) { cerrarDlg(); abrirFicha(x.getAttribute('data-open')); }
+    });
+    $('dlg').addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (e.target.id === 'formAvisos') submitAvisos(e.target);
+      if (e.target.id === 'formAlerta') submitAlerta(e.target);
+    });
+    // filtros estilo X
+    $('fStore').addEventListener('change', function (e) { S.tienda = e.target.value; renderGrid(); });
+    $('fOff').addEventListener('change', function (e) { S.offMin = +e.target.value; renderGrid(); });
+    $('xToggles').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-tg]'); if (!b) return;
+      var k = b.getAttribute('data-tg'); S[k] = !S[k]; b.setAttribute('aria-pressed', S[k]);
+      if (k === 'multi') $('fMulti').checked = S.multi;
+      renderGrid();
+    });
+    // clics salientes
+    document.addEventListener('click', function (e) { var a = e.target.closest('a[data-out]'); if (a) trackOutbound(a); }, true);
+    // valor actual de cuotas
+    $('ficha').addEventListener('input', function (e) {
+      if (e.target.id !== 'tasaInf') return;
+      var box = e.target.closest('.va-cuotas'), t = parseFloat(String(e.target.value).replace(',', '.'));
+      if (isNaN(t) || t < 0) return;
+      store.tasa = t; guardarLocal();
+      var va = valorActualCuotas(+box.getAttribute('data-precio'), +box.getAttribute('data-n'), t);
+      $('vaRes').innerHTML = 'Equivale a pagar hoy <b>' + $$(va) + '</b> en lugar de ' + $$(+box.getAttribute('data-precio')) + '. <small>Es una estimación para comparar con el pago de contado, no una oferta.</small>';
+    });
+  }
+  function syncFiltrosX() {
+    if ($('fStore')) $('fStore').value = S.tienda;
+    if ($('fOff')) $('fOff').value = String(S.offMin || 0);
+    document.querySelectorAll('#xToggles [data-tg]').forEach(function (b) { b.setAttribute('aria-pressed', !!S[b.getAttribute('data-tg')]); });
+  }
+  function montarX() {
+    // "Actualizado" en la cabecera
+    var m = /(\d{4})-(\d{2})-(\d{2})\s+(\d{2}:\d{2})/.exec(DATA.generado || '');
+    if (m && $('lastUpd')) $('lastUpd').textContent = 'Actualizado ' + (m[1] + '-' + m[2] + '-' + m[3] === HOY_ISO ? '' : m[3] + '/' + m[2] + ' ') + m[4] + ' h';
+    $('fStore').innerHTML = '<option value="">Todas las tiendas</option>' + Object.keys(DATA.tiendas).map(function (t) { return '<option value="' + esc(t) + '">' + esc(DATA.tiendas[t].nombre) + '</option>'; }).join('');
+    syncFiltrosX(); renderPay(); contarAlertas(); cargarGA();
+    // aviso si promos_bancos.json trae datos de ejemplo vigentes
+    var ej = promosBanco().some(function (p) { return /ejemplo/i.test(p.medio || '') || /ejemplo/i.test(pTexto(p)); });
+    if ($('payWarn')) $('payWarn').hidden = !ej;
+  }
+
+
+  /* =================================================================
+     MOOV (listado) + COMPARAYA (tarjetas e información del inicio)
+     ================================================================= */
+  // Barra de promos del día (como la franja azul de Moov), armada con promos_bancos.json
+  function renderPromoBar() {
+    var bar = $('promoBar'); if (!bar) return;
+    var hoyP = promosBanco().filter(function (p) { return (p.dias || []).some(function (d) { return norm(d) === S.dia; }) && (+p.pct_reintegro || 0) > 0; })
+      .sort(function (a, b) { return (+b.pct_reintegro || 0) - (+a.pct_reintegro || 0); })[0];
+    var cuo = null;
+    (PROMOS.financiacion || []).filter(vigente).forEach(function (f) { var n = pCuotas(f); if (n && (!cuo || n > cuo.n)) cuo = { n: n, f: f }; });
+    var tiendas = Object.keys(DATA.tiendas).length;
+    var celdas = [];
+    if (hoyP) celdas.push('<span class="pb-ic">💳</span><span><b>' + esc(entNombre(hoyP.entidad)) + ' ' + hoyP.pct_reintegro + '% de reintegro</b><small>' + (diaNombre(S.dia)) + ' en ' + esc(hoyP.tiendas.map(function (t) { return t === '*' ? 'todas las tiendas' : (DATA.tiendas[t] || {}).nombre || t; }).join(', ')) + (hoyP.tope_reintegro_ars ? ' · tope ' + $$(hoyP.tope_reintegro_ars) : '') + '</small></span>');
+    else celdas.push('<span class="pb-ic">💳</span><span><b>Sin reintegros cargados para el ' + diaNombre(S.dia).toLowerCase() + '</b><small>Mirá qué día conviene en "Promos"</small></span>');
+    if (cuo) celdas.push('<span class="pb-ic">🗓️</span><span><b>Hasta ' + cuo.n + ' cuotas sin interés</b><small>en ' + esc((DATA.tiendas[cuo.f.tienda] || {}).nombre || cuo.f.tienda) + (cuo.f.minimo_compra ? ' desde ' + $$(cuo.f.minimo_compra) : '') + '</small></span>');
+    celdas.push('<span class="pb-ic">🔎</span><span><b>' + DATA.productos.length + ' productos en ' + tiendas + ' tiendas oficiales</b><small>Precios reales, sin recargos</small></span>');
+    bar.innerHTML = celdas.map(function (c) { return '<div class="pb-cell">' + c + '</div>'; }).join('') + '<button type="button" class="pb-link" data-open-cal>Ver promociones</button>';
+  }
+  // Filtros laterales desplegables (estilo Moov)
+  var DESC_OPC = [0, 20, 30, 40, 50];
+  function syncSidebar(lista) {
+    var mBox = $('fMarcas'); if (!mBox) return;
+    var c = {}; lista.forEach(function (p) { if (p.marca) c[p.marca] = (c[p.marca] || 0) + 1; });
+    if (S.marca && !c[S.marca]) c[S.marca] = 0;
+    mBox.innerHTML = '<button type="button" class="acc-opt" data-fm="" aria-pressed="' + !S.marca + '">Todas</button>' +
+      Object.keys(c).sort(function (a, b) { return c[b] - c[a] || a.localeCompare(b); }).map(function (m) { return '<button type="button" class="acc-opt" data-fm="' + esc(m) + '" aria-pressed="' + (S.marca === m) + '">' + esc(m) + '<small>' + c[m] + '</small></button>'; }).join('');
+    var t = {}; lista.forEach(function (p) { ofertasVisibles(p).forEach(function (o) { (o.talles_disponibles || []).forEach(function (x) { t[x] = 1; }); }); });
+    if (S.talle) t[S.talle] = 1;
+    $('fTalles').innerHTML = Object.keys(t).sort(ordenTalle).map(function (x) { return '<button type="button" class="size" data-ft="' + esc(x) + '" aria-pressed="' + (S.talle === x) + '">' + esc(x) + '</button>'; }).join('') || '<small class="meta">Sin datos de talles</small>';
+    $('fDesc').innerHTML = DESC_OPC.map(function (d) { return '<button type="button" class="acc-opt" data-fd="' + d + '" aria-pressed="' + ((S.offMin || 0) === d) + '">' + (d ? d + '% OFF o más' : 'Cualquiera') + '</button>'; }).join('');
+    if (document.activeElement !== $('pMin')) $('pMin').value = S.pmin || '';
+    if (document.activeElement !== $('pMax')) $('pMax').value = S.pmax || '';
+  }
+  function eventosSidebar() {
+    $('fBody').addEventListener('click', function (e) {
+      var x;
+      if ((x = e.target.closest('[data-fm]'))) { S.marca = x.getAttribute('data-fm'); syncToolbar(); renderGrid(); return; }
+      if ((x = e.target.closest('[data-ft]'))) { var t = x.getAttribute('data-ft'); S.talle = S.talle === t ? '' : t; syncToolbar(); renderGrid(); return; }
+      if ((x = e.target.closest('[data-fd]'))) { S.offMin = +x.getAttribute('data-fd'); syncFiltrosX(); renderGrid(); }
+    });
+    $('fPrecio').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var a = Math.max(0, +$('pMin').value || 0), b = Math.max(0, +$('pMax').value || 0);
+      if (a && b && a > b) { var tmp = a; a = b; b = tmp; }
+      S.pmin = a; S.pmax = b; renderGrid();
+    });
+  }
+  // Bloques informativos del inicio (estilo ComparaYa): por qué comparar, qué podés comparar y preguntas frecuentes
+  var FAQ = [
+    ['¿RadarFlash es gratis?', 'Sí. No hace falta registrarse para comparar. Solo pedimos tu email si querés recibir avisos de precio.'],
+    ['¿Puedo comprar directamente en RadarFlash?', 'No. RadarFlash no vende: te mostramos dónde está el mejor precio y te llevamos a la página oficial de la tienda para que compres ahí, con su garantía y sus medios de pago.'],
+    ['¿Cada cuánto se actualizan los precios?', 'Cada vez que corre nuestro relevamiento (arriba ves la hora de la última actualización). Si al entrar a la tienda el precio cambió, vale siempre el de la tienda.'],
+    ['¿Cómo calculan el precio con mi banco?', 'Usamos las promos que publican bancos y billeteras: reintegro = mínimo entre (precio × % de reintegro) y el tope. Es orientativo: el tope puede estar usado por otras compras y cada entidad tiene sus condiciones.'],
+    ['¿Cómo sé si un descuento es real?', 'Guardamos el precio de cada producto todos los días. Si el precio de hoy es el más bajo de nuestro historial, lo marcamos; si el precio "antes" nunca se vio, también te lo avisamos.'],
+    ['¿Ganan algo si compro?', 'Algunos enlaces son de afiliado: la tienda nos puede pagar una comisión, sin costo extra para vos. No cambia el orden ni los precios que mostramos.']
+  ];
+  function htmlInfoHome() {
+    var tiendas = Object.keys(DATA.tiendas).map(function (t) { return DATA.tiendas[t].nombre; });
+    var dif = DATA.productos.filter(function (p) { return p.ofertas.length > 1; }).map(function (p) { var a = p.ofertas[0].precio, b = p.ofertas[p.ofertas.length - 1].precio; return b > 0 ? (b - a) / b * 100 : 0; });
+    var maxDif = dif.length ? Math.round(Math.max.apply(null, dif)) : 0;
+    var cats = {}; DATA.productos.forEach(function (p) { cats[p.categoria] = (cats[p.categoria] || 0) + 1; });
+    var topCats = Object.keys(cats).sort(function (a, b) { return cats[b] - cats[a]; }).slice(0, 6);
+    return '<section class="info-x">' +
+      '<div class="info-card"><h2>¿Por qué comparar precios antes de comprar?</h2>' +
+        '<p>El mismo par de zapatillas puede costar muy distinto según la tienda' + (maxDif ? ': hoy encontramos diferencias de hasta <b>' + maxDif + '%</b> por el mismo producto' : '') + '. Sumale que cada banco da reintegros distintos según el día, y el precio final cambia todavía más.</p>' +
+        '<p>RadarFlash compara <b>' + DATA.productos.length + ' productos</b> en <b>' + tiendas.length + ' tiendas oficiales</b> (' + esc(tiendas.join(', ')) + ') para mostrarte todas las opciones en un solo lugar. No vendemos: te mostramos dónde está el mejor precio y te llevamos a la tienda oficial.</p></div>' +
+      '<div class="info-card"><h2>¿Qué podés comparar?</h2><div class="info-cats">' + topCats.map(function (c) {
+        return '<button type="button" class="info-cat" data-cat-home="' + esc(c) + '"><b>' + esc(c) + '</b><small>' + cats[c] + ' productos</small></button>';
+      }).join('') + '</div><p class="meta">Compará por talle, marca, tienda y medio de pago, con historial de precios de cada producto.</p></div>' +
+      '<div class="info-card" id="faq"><h2>Preguntas frecuentes</h2>' + FAQ.map(function (f) { return '<details class="faq"><summary>' + esc(f[0]) + '</summary><p>' + esc(f[1]) + '</p></details>'; }).join('') + '</div>' +
+      '</section>';
+  }
+  function eventosInfo() {
+    document.addEventListener('click', function (e) {
+      var x;
+      if ((x = e.target.closest('[data-cat-home]'))) { S.rubro = S.marca = ''; S.cat = x.getAttribute('data-cat-home'); syncToolbar(); irListado({ titulo: S.cat }); return; }
+      if ((x = e.target.closest('[data-faq]'))) {
+        e.preventDefault();
+        var go = function () { var f = $('faq'); if (f) { f.scrollIntoView({ behavior: 'smooth', block: 'start' }); var d = f.querySelector('details'); if (d) d.open = true; } };
+        if (S.vista !== 'home') { irInicio(); setTimeout(go, 120); } else go();
+      }
+    });
+  }
+
+  /* ---------- 14. CARGA ---------- */
+  function getJSON(u) { return fetch(u + '?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); }); }
+  function preparar(d) {
+    DATA = d; DATA.tiendas = DATA.tiendas || {};
+    DATA.productos = (DATA.productos || []).filter(function (p) { return p.ofertas && p.ofertas.length; });
+    DATA.productos.forEach(function (p) {
+      p.ofertas.sort(function (a, b) { return a.precio - b.precio; });
+      p.ofertas.forEach(function (o) { if (!DATA.tiendas[o.tienda]) DATA.tiendas[o.tienda] = { nombre: o.tienda_nombre || o.tienda }; });
+      p._busca = norm([p.nombre, p.marca, p.categoria, p.genero].concat(p.ofertas.map(function (o) { return o.producto_tienda + ' ' + tiendaNombre(o); })).join(' '));
+      p._linea = lineaDe(p);
+      p._primera = p.ofertas.reduce(function (m, o) { var s = HIST.series[claveUrl(o.url)]; var f = s && s.puntos && s.puntos[0] ? s.puntos[0].fecha : '9999'; return f < m ? f : m; }, '9999');
+      BY_ID[p.id] = p;
+    });
+    DATA.productos.forEach(function (p) { p._senal = calcularSenal(p); });
+    if (DATA.generado) $('lastUpdate').textContent = 'Precios actualizados el ' + fechaLinda(DATA.generado) + '.';
+  }
+  function iniciar() {
+    montarAds(document);
+    if (location.protocol === 'file:') { $('homeBody').innerHTML = '<div class="empty">Abrí el sitio con un servidor: en la carpeta <b>sitio</b> ejecutá <code>python -m http.server 8000</code> y entrá a http://localhost:8000</div>'; return; }
+    $('homeBody').innerHTML = '<section class="sec"><div class="rail">' + new Array(6).join('<div class="skeleton"></div>') + '</div></section>';
+    Promise.all([
+      getJSON(CONFIG.DATA_URL),
+      getJSON(CONFIG.PROMOS_URL).catch(function () { return { entidades: [], promos: [] }; }),
+      getJSON(CONFIG.HIST_URL).catch(function () { return { series: {} }; })
+    ]).then(function (r) {
+      PROMOS = r[1] || PROMOS; HIST = r[2] || HIST; HIST.series = HIST.series || {};
+      Object.keys(HIST.series).forEach(function (k) { var f = (HIST.series[k].puntos[0] || {}).fecha; if (f && (HIST_INICIO === '0000' || f < HIST_INICIO)) HIST_INICIO = f; });
+      preparar(r[0]); montarControles(); eventos(); montarX(); eventosX(); eventosSidebar(); eventosInfo(); contarFavs(); revisarAlertas(); renderHero(); renderHome(); desdeHash();
+    }).catch(function (e) { console.error(e); $('homeBody').innerHTML = '<div class="empty">No se pudieron cargar las ofertas. Probá recargar.</div>'; });
+  }
+  iniciar();
+})();

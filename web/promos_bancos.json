@@ -1,0 +1,421 @@
+{
+  "version": 3,
+  "actualizado": "2026-11-30",
+  "aviso": "Promos relevadas de las páginas oficiales de cada tienda/banco el 30/11/2026. Topes, días, carteras y condiciones cambian seguido: verificá siempre las bases en el link 'fuente' antes de pagar.",
+  "_ayuda": {
+    "promos": "Promos por banco/billetera y día. dias: lunes..domingo. tiendas: ids (moov, dash, nike, puma, cero26, digitalsport) o ['*'] = todas. tipo: reintegro | descuento. pct_reintegro: % (0 si solo da cuotas). tope_reintegro_ars: tope en pesos (null = sin tope). tope_periodo: mensual | por_compra | por_promocion. cuotas_sin_interes: 0 si no incluye.",
+    "calculo": "La web calcula reintegro = min(precio * pct_reintegro / 100, tope_reintegro_ars) y precio neto = precio - reintegro. Es orientativo: el tope puede consumirse con otras compras del mes.",
+    "financiacion": "Cuotas sin interés de cada tienda todos los días. entidades: ['*'] = todas las tarjetas bancarias, o ids. minimo_compra en pesos.",
+    "vigencia_hasta": "AAAA-MM-DD. Pasada esa fecha la web la oculta sola.",
+    "verificado": "true = confirmado en la fuente oficial; false = dato a confirmar (la web lo aclara).",
+    "cupones": "Cupones por tienda: {tienda: id o '*', codigo, descripcion, vigencia_hasta: 'AAAA-MM-DD', fuente: URL}. Solo se muestran los vigentes. Cargá solo cupones públicos y confirmados."
+  },
+  "entidades": [
+    {
+      "id": "*",
+      "nombre": "Todas las tarjetas (la que más conviene)",
+      "tipo": "todas"
+    },
+    {
+      "id": "galicia",
+      "nombre": "Banco Galicia",
+      "tipo": "banco"
+    },
+    {
+      "id": "santander",
+      "nombre": "Santander",
+      "tipo": "banco"
+    },
+    {
+      "id": "bbva",
+      "nombre": "BBVA",
+      "tipo": "banco"
+    },
+    {
+      "id": "macro",
+      "nombre": "Banco Macro",
+      "tipo": "banco"
+    },
+    {
+      "id": "nacion",
+      "nombre": "Banco Nación",
+      "tipo": "banco"
+    },
+    {
+      "id": "icbc",
+      "nombre": "ICBC",
+      "tipo": "banco"
+    },
+    {
+      "id": "ciudad",
+      "nombre": "Banco Ciudad",
+      "tipo": "banco"
+    },
+    {
+      "id": "naranjax",
+      "nombre": "Naranja X",
+      "tipo": "tarjeta"
+    },
+    {
+      "id": "modo",
+      "nombre": "MODO",
+      "tipo": "billetera"
+    },
+    {
+      "id": "mercadopago",
+      "nombre": "Mercado Pago",
+      "tipo": "billetera"
+    },
+    {
+      "id": "gocuotas",
+      "nombre": "Go Cuotas (débito)",
+      "tipo": "billetera"
+    }
+  ],
+  "promos": [
+    {
+      "id": "moov-galicia-vie-sab",
+      "entidad": "galicia",
+      "medio": "Crédito Visa, Mastercard y Amex Galicia",
+      "tiendas": [
+        "moov"
+      ],
+      "dias": [
+        "viernes",
+        "sabado"
+      ],
+      "tipo": "reintegro",
+      "pct_reintegro": 20,
+      "tope_reintegro_ars": 30000,
+      "tope_periodo": "mensual",
+      "cuotas_sin_interes": 9,
+      "minimo_compra": 0,
+      "aclaracion": "Cartera general 20%; Éminent 25% con tope $50.000/mes. Reintegro en el resumen. La página de Moov muestra $30.000 y $40.000 de tope para cartera general en distintas secciones: tomamos el menor. Válido online en Moov y Dexter (no Stock Center).",
+      "vigencia_desde": "2026-10-01",
+      "vigencia_hasta": "2026-12-31",
+      "fuente": "https://www.moov.com.ar/metodos-de-pago.html",
+      "verificado": true
+    },
+    {
+      "id": "moov-bbva-mar",
+      "entidad": "bbva",
+      "medio": "Crédito BBVA pagando con MODO",
+      "tiendas": [
+        "moov"
+      ],
+      "dias": [
+        "martes"
+      ],
+      "tipo": "reintegro",
+      "pct_reintegro": 20,
+      "tope_reintegro_ars": 50000,
+      "tope_periodo": "mensual",
+      "cuotas_sin_interes": 6,
+      "minimo_compra": 0,
+      "aclaracion": "Tope $50.000 por cuenta por mes. Online solo en Moov y Dexter.",
+      "vigencia_desde": "2026-12-01",
+      "vigencia_hasta": "2026-12-31",
+      "fuente": "https://www.moov.com.ar/metodos-de-pago.html",
+      "verificado": true
+    },
+    {
+      "id": "moov-ciudad-mar",
+      "entidad": "ciudad",
+      "medio": "Crédito Visa y Mastercard Banco Ciudad pagando con MODO, BUEPP o App Ciudad",
+      "tiendas": [
+        "moov"
+      ],
+      "dias": [
+        "martes"
+      ],
+      "tipo": "reintegro",
+      "pct_reintegro": 15,
+      "tope_reintegro_ars": null,
+      "tope_periodo": "",
+      "cuotas_sin_interes": 10,
+      "minimo_compra": 0,
+      "aclaracion": "Hasta 15% de reintegro, sin tope.",
+      "vigencia_desde": "2026-07-01",
+      "vigencia_hasta": "2026-12-31",
+      "fuente": "https://www.moov.com.ar/metodos-de-pago.html",
+      "verificado": true
+    },
+    {
+      "id": "moov-naranjax-lun-mar",
+      "entidad": "naranjax",
+      "medio": "Tarjeta Naranja X",
+      "tiendas": [
+        "moov"
+      ],
+      "dias": [
+        "lunes",
+        "martes"
+      ],
+      "tipo": "reintegro",
+      "pct_reintegro": 10,
+      "tope_reintegro_ars": 30000,
+      "tope_periodo": "por_promocion",
+      "cuotas_sin_interes": 9,
+      "minimo_compra": 0,
+      "aclaracion": "Solo en plan 9 cuotas (no aplica a plan Z, 5 o 6).",
+      "vigencia_desde": "2026-12-01",
+      "vigencia_hasta": "2026-12-31",
+      "fuente": "https://www.moov.com.ar/metodos-de-pago.html",
+      "verificado": true
+    },
+    {
+      "id": "dash-santander-mie",
+      "entidad": "santander",
+      "medio": "Visa crédito o débito Santander, pagando con QR desde App Santander o MODO",
+      "tiendas": [
+        "dash"
+      ],
+      "dias": [
+        "miercoles"
+      ],
+      "tipo": "reintegro",
+      "pct_reintegro": 15,
+      "tope_reintegro_ars": null,
+      "tope_periodo": "",
+      "cuotas_sin_interes": 6,
+      "minimo_compra": 0,
+      "aclaracion": "Súper Miércoles: 15% clientes con cuenta Santander, 25% suscriptos a Sorpresa, sin tope. Santander lo extiende hasta el 30/12 en comercios adheridos, pero Dash lo publicó solo hasta el 30/11: confirmá que siga adherido.",
+      "vigencia_desde": "2026-09-02",
+      "vigencia_hasta": "2026-12-30",
+      "fuente": "https://ayuda.santander.com.ar/JN72DYGKSJ-1/article/YAK2MDYBLR-como-aprovechar-beneficios-super-miercoles-pagando-con-qr-desde-app-santander/",
+      "verificado": false
+    },
+    {
+      "id": "ejemplo-editable",
+      "entidad": "modo",
+      "medio": "EJEMPLO: copiá este bloque para cargar una promo nueva",
+      "tiendas": [
+        "*"
+      ],
+      "dias": [
+        "domingo"
+      ],
+      "tipo": "reintegro",
+      "pct_reintegro": 10,
+      "tope_reintegro_ars": 5000,
+      "tope_periodo": "mensual",
+      "cuotas_sin_interes": 3,
+      "minimo_compra": 0,
+      "aclaracion": "Ejemplo de formato. Está vencido a propósito, así que la web no lo muestra.",
+      "vigencia_desde": "2026-01-01",
+      "vigencia_hasta": "2026-01-02",
+      "fuente": "",
+      "verificado": false
+    }
+  ],
+  "financiacion": [
+    {
+      "id": "moov-3csi-bancos",
+      "tienda": "moov",
+      "titulo": "3 cuotas sin interés sin mínimo",
+      "minimo_compra": 0,
+      "entidades": [
+        "galicia",
+        "bbva",
+        "nacion",
+        "icbc",
+        "macro",
+        "santander"
+      ],
+      "medios": "Galicia, BBVA, BNA, ICBC, Macro y Santander",
+      "vigencia_hasta": "",
+      "fuente": "https://www.moov.com.ar/metodos-de-pago.html",
+      "verificado": true,
+      "cuotas_sin_interes": 3
+    },
+    {
+      "id": "moov-3csi-todos",
+      "tienda": "moov",
+      "titulo": "3 cuotas sin interés con todos los bancos desde $99.999",
+      "minimo_compra": 99999,
+      "entidades": [
+        "*"
+      ],
+      "medios": "Visa y Mastercard bancarias (2 cuotas desde $49.999)",
+      "vigencia_hasta": "2026-12-31",
+      "fuente": "https://www.moov.com.ar/metodos-de-pago.html",
+      "verificado": true,
+      "cuotas_sin_interes": 3
+    },
+    {
+      "id": "moov-6csi-todos",
+      "tienda": "moov",
+      "titulo": "Hasta 6 cuotas sin interés con todos los bancos",
+      "minimo_compra": 149999,
+      "entidades": [
+        "*"
+      ],
+      "medios": "Visa y Mastercard bancarias. 2 cuotas desde $49.999, 3 desde $99.999, 6 desde $149.999",
+      "vigencia_hasta": "2026-12-31",
+      "fuente": "https://www.moov.com.ar/metodos-de-pago.html",
+      "verificado": true,
+      "cuotas_sin_interes": 6
+    },
+    {
+      "id": "moov-gocuotas",
+      "tienda": "moov",
+      "titulo": "Hasta 7 cuotas sin interés con débito (Go Cuotas)",
+      "minimo_compra": 0,
+      "entidades": [
+        "gocuotas"
+      ],
+      "medios": "Tarjeta de débito vía Go Cuotas, sin mínimo",
+      "vigencia_hasta": "2026-12-31",
+      "fuente": "https://www.moov.com.ar/metodos-de-pago.html",
+      "verificado": true,
+      "cuotas_sin_interes": 7
+    },
+    {
+      "id": "dash-3csi",
+      "tienda": "dash",
+      "titulo": "3 cuotas sin interés",
+      "minimo_compra": 0,
+      "entidades": [
+        "*"
+      ],
+      "medios": "Visa y Mastercard bancarias y no bancarias",
+      "vigencia_hasta": "",
+      "fuente": "https://www.dashdeportes.com.ar/formas-de-pago",
+      "verificado": true,
+      "cuotas_sin_interes": 3
+    },
+    {
+      "id": "dash-6csi",
+      "tienda": "dash",
+      "titulo": "6 cuotas sin interés desde $100.000",
+      "minimo_compra": 100000,
+      "entidades": [
+        "*"
+      ],
+      "medios": "Visa y Mastercard. Según Dash, no aplica a productos con descuento: confirmalo en el checkout",
+      "vigencia_hasta": "",
+      "fuente": "https://www.dashdeportes.com.ar/formas-de-pago",
+      "verificado": true,
+      "cuotas_sin_interes": 6
+    },
+    {
+      "id": "nike-6csi-todos",
+      "tienda": "nike",
+      "titulo": "Hasta 6 cuotas sin interés con todos los bancos",
+      "minimo_compra": 0,
+      "entidades": [
+        "*"
+      ],
+      "medios": "Visa y Mastercard (2, 3 y 6 cuotas)",
+      "vigencia_hasta": "",
+      "fuente": "https://www.nike.com.ar/promociones",
+      "verificado": true,
+      "cuotas_sin_interes": 6
+    },
+    {
+      "id": "nike-icbc-9",
+      "tienda": "nike",
+      "titulo": "Hasta 9 cuotas sin interés con ICBC Visa",
+      "minimo_compra": 0,
+      "entidades": [
+        "icbc"
+      ],
+      "medios": "ICBC Visa: 3, 6 y 9 cuotas. ICBC Mastercard: hasta 6",
+      "vigencia_hasta": "",
+      "fuente": "https://www.nike.com.ar/promociones",
+      "verificado": true,
+      "cuotas_sin_interes": 9
+    },
+    {
+      "id": "nike-gocuotas",
+      "tienda": "nike",
+      "titulo": "Hasta 4 cuotas sin interés con débito (Go Cuotas)",
+      "minimo_compra": 0,
+      "entidades": [
+        "gocuotas"
+      ],
+      "medios": "Tarjetas de débito vía Go Cuotas (2, 3 y 4 cuotas)",
+      "vigencia_hasta": "",
+      "fuente": "https://www.nike.com.ar/promociones",
+      "verificado": true,
+      "cuotas_sin_interes": 4
+    },
+    {
+      "id": "puma-3csi",
+      "tienda": "puma",
+      "titulo": "3 cuotas sin interés desde $125.000",
+      "minimo_compra": 125000,
+      "entidades": [
+        "*",
+        "mercadopago"
+      ],
+      "medios": "Visa y Mastercard bancarias, pagando a través de Mercado Pago",
+      "vigencia_hasta": "",
+      "fuente": "https://ar.puma.com/preguntas-frecuentes.html",
+      "verificado": true,
+      "cuotas_sin_interes": 3
+    },
+    {
+      "id": "puma-6csi",
+      "tienda": "puma",
+      "titulo": "6 cuotas sin interés desde $200.000",
+      "minimo_compra": 200000,
+      "entidades": [
+        "*",
+        "mercadopago"
+      ],
+      "medios": "Visa y Mastercard bancarias, pagando a través de Mercado Pago",
+      "vigencia_hasta": "",
+      "fuente": "https://ar.puma.com/preguntas-frecuentes.html",
+      "verificado": true,
+      "cuotas_sin_interes": 6
+    },
+    {
+      "id": "cero26-3csi",
+      "tienda": "cero26",
+      "titulo": "3 cuotas sin interés",
+      "minimo_compra": 0,
+      "entidades": [
+        "*"
+      ],
+      "medios": "Además ofrece '6 cuotas fijas' (la tienda no aclara si tienen interés)",
+      "vigencia_hasta": "",
+      "fuente": "https://www.cero26.com.ar/financiacion",
+      "verificado": true,
+      "cuotas_sin_interes": 3
+    },
+    {
+      "id": "digitalsport-ver",
+      "tienda": "digitalsport",
+      "titulo": "Promos publicadas como imágenes: consultá la web",
+      "minimo_compra": 0,
+      "entidades": [
+        "*"
+      ],
+      "medios": "Digital Sport publica su grilla de bancos en banners; no pudimos leer los datos de diciembre",
+      "vigencia_hasta": "",
+      "fuente": "https://www.digitalsport.com.ar/digitalsport/pages/promociones-vigentes-6/",
+      "verificado": false,
+      "cuotas_sin_interes": 0
+    }
+  ],
+  "promos_tienda": [
+    {
+      "id": "puma-25-2unid",
+      "tienda": "puma",
+      "titulo": "25% off extra llevando 2 o más productos de SALE seleccionados",
+      "fuente": "https://ar.puma.com/sale/oferta-por-descuento",
+      "vigencia_hasta": "",
+      "verificado": true
+    }
+  ],
+  "cupones": [
+    {
+      "tienda": "moov",
+      "codigo": "EJEMPLO10",
+      "descripcion": "Ejemplo vencido: 10% OFF en la primera compra",
+      "vigencia_hasta": "2025-01-01",
+      "fuente": ""
+    }
+  ]
+}

@@ -6,7 +6,7 @@ on:
   workflow_dispatch:            # botón "Run workflow" para correrlo a mano
   push:
     branches: [main]
-    paths: ["comparador.html", "privacidad.html", "promos_bancarias.json", "tiendas.json", "tiendas_comercial.csv"]
+    paths: ["web/**", "armar_web.py", "comparador.html", "privacidad.html", "promos_bancarias.json", "tiendas.json", "tiendas_comercial.csv"]
 
 permissions:
   contents: write
@@ -51,7 +51,11 @@ jobs:
       - name: Armar la web
         run: |
           mkdir -p _site
-          cp comparador.html _site/index.html
+          # Sitio nuevo (carpeta web/) + datos convertidos desde comparador.json
+          cp -r web/. _site/
+          python armar_web.py _site
+          # Versión anterior (Proyecto X) queda disponible en /anterior.html
+          cp comparador.html _site/anterior.html
           cp privacidad.html _site/ 2>/dev/null || true
           for f in comparador.json promos_bancarias.json estadisticas_web.json; do [ -f "$f" ] && cp "$f" _site/; done
           touch _site/.nojekyll

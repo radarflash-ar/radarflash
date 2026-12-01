@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>RadarFlash · Compará precios de zapatillas e indumentaria deportiva en Argentina</title>
+  <meta name="description" content="Compará precios reales de zapatillas, botines e indumentaria deportiva y urbana entre tiendas oficiales de Argentina. Historial de precios, talles disponibles y qué tarjeta y qué día conviene más." />
+  <meta name="theme-color" content="#111315" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css?v=14" />
+  <!-- PUBLICIDAD: pegá acá el script de tu red (ej. AdSense) y completá CONFIG.ADS en assets/app.js -->
+</head>
+<body>
+
+  <div class="strip"><div class="wrap strip-in"><span>Comparamos precios de tiendas oficiales · <b>No vendemos</b>: te llevamos a la tienda para comprar</span>
+    <nav class="strip-links" aria-label="Información"><a href="#tiendas" data-legal="tiendas">Tiendas</a><a href="#como-funciona" data-legal="como">¿Cómo funciona?</a><a href="#faq" data-faq>Preguntas frecuentes</a><a href="#privacidad" data-legal="privacidad">Privacidad</a></nav></div></div>
+
+  <header class="top">
+    <div class="wrap top-in">
+      <a class="logo" href="./" aria-label="RadarFlash, inicio"><svg class="logo-iso" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="none" stroke="#C8FF00" stroke-width="3"/><circle cx="20" cy="20" r="9.5" fill="none" stroke="#C8FF00" stroke-width="2.5" opacity=".55"/><path d="M20 20 L33 9" stroke="#C8FF00" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="20" r="3.5" fill="#C8FF00"/></svg><span class="logo-txt">Radar<em>Flash</em></span></a>
+      <form class="search" id="searchForm" role="search">
+        <label for="q" class="sr-only">Buscar</label>
+        <input type="search" id="q" placeholder="Buscar zapatillas, marcas, modelos…" autocomplete="off" />
+        <button type="submit" aria-label="Buscar"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M15.5 15.5 L21 21" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
+      </form>
+      <nav class="top-actions" aria-label="Accesos">
+        <button class="ico-btn" id="btnCal" type="button" aria-expanded="false" aria-controls="calendario"><span aria-hidden="true">💳</span><small>Promos</small></button>
+        <span class="upd-pill" aria-live="polite"><i aria-hidden="true"></i><span id="lastUpd">Actualizado</span></span>
+        <button class="ico-btn" id="btnMisAlertas" type="button"><span aria-hidden="true">🔔</span><small>Mis alertas <b id="alertCount"></b></small></button>
+        <button class="ico-btn" id="btnFavs" type="button" aria-pressed="false"><span aria-hidden="true">♡</span><small>Favoritos <b id="favCount"></b></small></button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Accesos rápidos (pastillas) -->
+  <nav class="quick" aria-label="Accesos rápidos"><div class="wrap quick-in" id="quick"></div></nav>
+  <!-- Menú por categoría y marca -->
+  <nav class="menu" aria-label="Categorías"><div class="wrap menu-in" id="menu"></div></nav>
+
+  <!-- Filtros rápidos + medio de pago -->
+  <section class="toolbar" aria-label="Filtros rápidos y medio de pago">
+    <div class="wrap toolbar-in">
+      <label class="tb"><span>Categoría</span><select id="tbCat"></select></label>
+      <label class="tb"><span>Marca</span><select id="tbMarca"></select></label>
+      <label class="tb"><span>Talle</span><select id="tbTalle"></select></label>
+      <label class="tb tb-pay"><span>Banco / tarjeta</span><select id="selEntidad"></select></label>
+      <label class="tb"><span>Día</span><select id="selDia"></select></label>
+    </div>
+    <p class="wrap paynote" id="payNote"></p>
+  </section>
+
+  <div class="wrap">
+    <div class="ad ad-leader" data-ad="top" aria-label="Publicidad"></div>
+    <section class="calendario" id="calendario" hidden aria-label="Promos bancarias por día"></section>
+    <div class="alert-banner" id="alertBanner" hidden></div>
+  </div>
+
+  <!-- INICIO -->
+  <main id="viewHome">
+    <section class="intro-x wrap" aria-labelledby="introTitle">
+      <h1 id="introTitle">El precio <mark>REAL</mark> de tus zapatillas</h1>
+      <p>Comparamos tiendas oficiales de Argentina, te mostramos si el descuento es de verdad y cuánto pagás con tu banco o billetera.</p>
+    </section>
+    <section class="pay-x wrap" aria-labelledby="payTitle">
+      <div class="pay-x-head"><h2 id="payTitle">¿Con qué pagás?</h2><span class="meta" id="payHint"></span></div>
+      <div class="pchips" id="payChips" role="group" aria-label="Bancos y billeteras"></div>
+      <p class="pay-warn" id="payWarn" hidden>Algunas promos son de ejemplo: confirmá siempre en tu banco.</p>
+    </section>
+    <section class="avisos-x wrap" aria-label="Avisos de ofertas">
+      <div class="avisos-in"><div><b>¿No querés estar mirando todos los días?</b><span>Te avisamos por email y WhatsApp cuando tu marca y tu talle bajen, y los días que tu banco tenga promo.</span></div>
+      <button class="btn btn-go" id="btnAvisos" type="button">Quiero avisos</button></div>
+    </section>
+    <section class="hero" aria-roledescription="carrusel" aria-label="Ofertas destacadas">
+      <div class="hero-track" id="heroTrack"></div>
+      <button class="hero-nav prev" id="heroPrev" type="button" aria-label="Anterior">‹</button>
+      <button class="hero-nav next" id="heroNext" type="button" aria-label="Siguiente">›</button>
+      <div class="hero-dots" id="heroDots"></div>
+    </section>
+    <div class="wrap" id="homeBody"></div>
+  </main>
+
+  <!-- LISTADO -->
+  <main id="viewList" class="wrap layout" hidden>
+    <aside class="filters" id="filters" aria-label="Filtros">
+      <button class="f-toggle" id="fToggle" type="button" aria-expanded="false" aria-controls="fBody">Filtros ▾</button>
+      <div class="f-body" id="fBody">
+        <label class="sw"><span>Solo en 2+ tiendas</span><input type="checkbox" id="fMulti" role="switch" /><i aria-hidden="true"></i></label>
+        <label class="sw"><span>Solo con descuento</span><input type="checkbox" id="fSale" role="switch" /><i aria-hidden="true"></i></label>
+        <details class="acc" open><summary>Género</summary><div class="chips" id="fGen"></div></details>
+        <details class="acc" open><summary>Marca</summary><div class="acc-list" id="fMarcas"></div></details>
+        <details class="acc"><summary>Talle</summary><div class="acc-sizes" id="fTalles"></div></details>
+        <details class="acc"><summary>Descuento</summary><div class="acc-list" id="fDesc"></div></details>
+        <details class="acc"><summary>Precio</summary><form class="acc-precio" id="fPrecio"><label>Mínimo<input type="number" id="pMin" min="0" step="1000" inputmode="numeric" placeholder="$ 0" /></label><label>Máximo<input type="number" id="pMax" min="0" step="1000" inputmode="numeric" placeholder="Sin tope" /></label><button class="btn btn-sm" type="submit">Aplicar</button></form></details>
+        <details class="acc"><summary>Tiendas</summary><div id="fTiendas"></div></details>
+        <button class="btn-link" id="btnReset" type="button">Limpiar filtros</button>
+      </div>
+    </aside>
+    <section aria-labelledby="resTitle">
+      <div class="promo-bar" id="promoBar" aria-label="Promos de hoy"></div>
+      <div class="results-head">
+        <div>
+          <nav class="crumbs" aria-label="Ruta"><button class="btn-link" id="btnHome" type="button">Inicio</button><span aria-hidden="true">/</span><span id="crumbAct">Productos</span></nav>
+          <h1 id="resTitle">Productos</h1>
+          <p id="resCount" aria-live="polite"></p>
+        </div>
+        <div class="rh-actions">
+          <button class="rh-btn" id="btnFiltros" type="button" aria-controls="filters" aria-expanded="true">
+            <span id="btnFiltrosTxt">Ocultar filtros</span>
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="16" cy="7" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="10" cy="17" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+          </button>
+        <label class="sort rh-btn"><span>Ordenar por</span>
+          <select id="sort">
+            <option value="ahorro">Mayor ahorro</option>
+            <option value="final">Menor precio final</option>
+            <option value="momento">Mejor momento</option>
+            <option value="off">Mayor % OFF</option>
+            <option value="precio">Menor precio</option>
+            <option value="tiendas">Más tiendas</option>
+            <option value="nuevo">Nuevos ingresos</option>
+          </select>
+        </label>
+        </div>
+      </div>
+      <div class="xbar">
+        <label class="xsel"><span>Tienda</span><select id="fStore"></select></label>
+        <label class="xsel"><span>Descuento</span><select id="fOff"><option value="0">Cualquier % OFF</option><option value="30">30% OFF o más</option><option value="40">40% OFF o más</option><option value="50">50% OFF o más</option><option value="60">60% OFF o más</option></select></label>
+        <div class="xtoggles" id="xToggles" role="group" aria-label="Filtros rápidos">
+          <button type="button" class="tg" data-tg="soloMin" aria-pressed="false">Solo precios mínimos</button>
+          <button type="button" class="tg" data-tg="multi" aria-pressed="false">En 2+ tiendas</button>
+          <button type="button" class="tg" data-tg="conPromo" aria-pressed="false">Con promo de mi banco</button>
+          <button type="button" class="tg" data-tg="otroDia" aria-pressed="false">Más barato otro día</button>
+        </div>
+      </div>
+      <div class="qchips" id="qchips" role="group" aria-label="Líneas y modelos"></div>
+      <div class="grid" id="grid"></div>
+    </section>
+    <!-- Columna de publicidad: 1 o 2 espacios .ad-slot-sidebar (sticky). Se oculta en pantallas < 992px. -->
+    <aside class="side-ads" id="sideAds" aria-label="Publicidad"></aside>
+  </main>
+
+  <div class="wrap"><div class="ad ad-leader" data-ad="bottom" aria-label="Publicidad"></div></div>
+
+  <footer class="foot">
+    <div class="wrap foot-cols">
+      <div>
+        <a class="logo" href="./"><svg class="logo-iso" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="none" stroke="#C8FF00" stroke-width="3"/><circle cx="20" cy="20" r="9.5" fill="none" stroke="#C8FF00" stroke-width="2.5" opacity=".55"/><path d="M20 20 L33 9" stroke="#C8FF00" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="20" r="3.5" fill="#C8FF00"/></svg><span class="logo-txt">Radar<em>Flash</em></span></a>
+        <p>RadarFlash es un comparador de precios de zapatillas, calzado e indumentaria deportiva y urbana en tiendas oficiales de Argentina. <span id="lastUpdate"></span></p>
+      </div>
+      <div>
+        <h2>Radar Flash</h2>
+        <ul>
+          <li><a href="#como-funciona" data-legal="como">Cómo funciona</a></li>
+          <li><a href="#tiendas" data-legal="tiendas">Tiendas que comparamos</a></li>
+          <li><button type="button" class="link-like" data-open-cal>Promos bancarias por día</button></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Legales</h2>
+        <ul>
+          <li><a href="#aviso-legal" data-legal="aviso">Aviso legal</a></li>
+          <li><a href="#afiliados" data-legal="afiliados">Enlaces de afiliado</a></li>
+          <li><a href="#privacidad" data-legal="privacidad">Privacidad</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap foot-legal" id="legalBox">
+      <p><b>RadarFlash no vende productos.</b> RadarFlash no tiene carrito ni cobra pagos: cada botón "Ir a la tienda" te redirige a la página oficial del producto en la tienda, donde se realiza la compra.</p>
+      <p>Precios, talles y stock se relevan automáticamente y pueden cambiar; el precio válido es el de la tienda al momento de comprar. Los cálculos con bancos, tarjetas y billeteras son orientativos: reintegros, topes, días y condiciones dependen de cada entidad.</p>
+      <p>Algunos enlaces son de afiliado: si comprás, la tienda nos puede pagar una comisión sin costo extra para vos. Los productos marcados "Patrocinado" son espacios pagos y siempre se identifican así.</p>
+      <p>Las marcas, logos y nombres comerciales mencionados pertenecen a sus respectivos dueños y se usan solo para identificar productos.</p>
+    </div>
+  </footer>
+
+  <dialog class="ficha" id="ficha" aria-labelledby="fichaTitle">
+    <button class="ficha-close" id="fichaClose" type="button" aria-label="Cerrar">×</button>
+    <div id="fichaBody"></div>
+  </dialog>
+  <dialog class="legal" id="legal" aria-labelledby="legalTitle">
+    <button class="ficha-close" type="button" data-close-legal aria-label="Cerrar">×</button>
+    <div id="legalBody"></div>
+  </dialog>
+
+  <dialog class="dlg" id="dlg" aria-label="Avisos y alertas">
+    <button class="ficha-close" id="dlgClose" type="button" aria-label="Cerrar">×</button>
+    <div id="dlgBody"></div>
+  </dialog>
+
+  <script src="assets/app.js?v=14" defer></script>
+</body>
+</html>
