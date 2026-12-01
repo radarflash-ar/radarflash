@@ -25,7 +25,7 @@ CAMPOS_COMERCIALES = ["tienda", "base_url", "tracking_template", "tracking_param
                       "coupon_vence", "is_sponsored", "sponsor_desde", "sponsor_vence", "sponsor_cupos", "utm_campaign", "notas"]
 PATROCINADOS_POR_TIENDA = 3   # cuántos productos destaca una tienda patrocinada (los de mayor descuento)
 DIAS_VENTANA = 60
-MIN_OFF = 30
+MIN_OFF = 10   # igual que DESCUENTO_MINIMO del scraper
 
 # Mismas reglas de exclusión que la web de RadarFlash (index.html)
 MARCAS_EXCLUIDAS = []   # ahora se muestran todas las marcas
@@ -111,7 +111,7 @@ TIENDA_MARCA = {"Nike AR": "Nike", "Puma AR": "Puma", "Adidas AR": "Adidas", "Ne
                 "Vans AR": "Vans", "Under Armour AR": "Under Armour", "Le Coq Sportif AR": "Le Coq Sportif",
                 "Reebok AR": "Reebok", "Asics AR": "Asics", "Converse AR": "Converse", "Lacoste AR": "Lacoste",
                 "Montagne": "Montagne", "Nike (Mercado Libre)": "Nike", "Billabong (Mercado Libre)": "Billabong",
-                "O'Neill (Mercado Libre)": "O'Neill", "Element (Mercado Libre)": "Element", "Zara AR": "Zara"}
+                "O'Neill (Mercado Libre)": "O'Neill", "Element (Mercado Libre)": "Element", "Zara AR": "Zara", "Kevingston (Mercado Libre)": "Kevingston", "Rusty (Mercado Libre)": "Rusty"}
 
 
 def limpiar_productos(productos):
