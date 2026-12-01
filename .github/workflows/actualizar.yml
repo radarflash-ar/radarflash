@@ -58,6 +58,9 @@ jobs:
           cp comparador.html _site/anterior.html
           cp privacidad.html _site/ 2>/dev/null || true
           for f in comparador.json promos_bancarias.json estadisticas_web.json; do [ -f "$f" ] && cp "$f" _site/; done
+          for f in robots.txt CNAME googlee*.html; do [ -f "$f" ] && cp "$f" _site/; done
+          BASE=$( [ -f CNAME ] && echo "https://$(cat CNAME)/" || echo "https://radarflash-ar.github.io/radarflash/" )
+          printf '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n<url><loc>%s</loc><lastmod>%s</lastmod><changefreq>hourly</changefreq></url>\n<url><loc>%sprivacidad.html</loc></url>\n</urlset>\n' "$BASE" "$(date -u +%Y-%m-%d)" "$BASE" > _site/sitemap.xml
           touch _site/.nojekyll
 
       - uses: actions/upload-pages-artifact@v3

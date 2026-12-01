@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://radarflash-ar.github.io/radarflash/sitemap.xml
