@@ -1362,10 +1362,10 @@
   // Barra de promos del día (como la franja azul de Moov), armada con promos_bancos.json
   function renderPromoBar() {
     var bar = $('promoBar'); if (!bar) return;
-    var hoyP = promosBanco().filter(function (p) { return (p.dias || []).some(function (d) { return norm(d) === S.dia; }) && (+p.pct_reintegro || 0) > 0; })
+    var hoyP = promosBanco().filter(function (p) { return p.tiendas.some(function (t) { return t === '*' || DATA.tiendas[t]; }) && (p.dias || []).some(function (d) { return norm(d) === S.dia; }) && (+p.pct_reintegro || 0) > 0; })
       .sort(function (a, b) { return (+b.pct_reintegro || 0) - (+a.pct_reintegro || 0); })[0];
     var cuo = null;
-    (PROMOS.financiacion || []).filter(vigente).forEach(function (f) { var n = pCuotas(f); if (n && (!cuo || n > cuo.n)) cuo = { n: n, f: f }; });
+    (PROMOS.financiacion || []).filter(function (f) { return vigente(f) && DATA.tiendas[f.tienda]; }).forEach(function (f) { var n = pCuotas(f); if (n && (!cuo || n > cuo.n)) cuo = { n: n, f: f }; });
     var tiendas = Object.keys(DATA.tiendas).length;
     var celdas = [];
     if (hoyP) celdas.push('<span class="pb-ic">💳</span><span><b>' + esc(entNombre(hoyP.entidad)) + ' ' + hoyP.pct_reintegro + '% de reintegro</b><small>' + (diaNombre(S.dia)) + ' en ' + esc(hoyP.tiendas.map(function (t) { return t === '*' ? 'todas las tiendas' : (DATA.tiendas[t] || {}).nombre || t; }).join(', ')) + (hoyP.tope_reintegro_ars ? ' · tope ' + $$(hoyP.tope_reintegro_ars) : '') + '</small></span>');
