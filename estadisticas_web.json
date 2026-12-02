@@ -1,20 +1,20 @@
 {
- "actualizado": "2026-12-02 03:24",
+ "actualizado": "2026-12-02 06:09",
  "kpis": {
-  "activas": 527,
-  "off_prom": 34.9,
-  "max_off": 72.0,
+  "activas": 559,
+  "off_prom": 34.8,
+  "max_off": 70.0,
   "ahorro_prom": 36400,
-  "nuevas_24h": 254,
+  "nuevas_24h": 242,
   "bajas_24h": 0,
-  "agotadas_24h": 42,
+  "agotadas_24h": 54,
   "en_minimo": 0
  },
  "por_marca": [
   {
    "nombre": "Under Armour",
-   "cantidad": 1,
-   "off_prom": 70.0
+   "cantidad": 2,
+   "off_prom": 65.0
   },
   {
    "nombre": "On Running",
@@ -23,18 +23,18 @@
   },
   {
    "nombre": "Adidas",
-   "cantidad": 61,
-   "off_prom": 54.4
-  },
-  {
-   "nombre": "Nike",
-   "cantidad": 41,
-   "off_prom": 47.6
+   "cantidad": 56,
+   "off_prom": 55.0
   },
   {
    "nombre": "Hurley",
    "cantidad": 14,
    "off_prom": 44.5
+  },
+  {
+   "nombre": "Nike",
+   "cantidad": 59,
+   "off_prom": 44.2
   },
   {
    "nombre": "Crocs",
@@ -53,18 +53,18 @@
   },
   {
    "nombre": "Jordan",
-   "cantidad": 1,
-   "off_prom": 40.0
-  },
-  {
-   "nombre": "Fila",
-   "cantidad": 16,
-   "off_prom": 37.7
+   "cantidad": 5,
+   "off_prom": 38.0
   },
   {
    "nombre": "New Balance",
    "cantidad": 6,
    "off_prom": 35.8
+  },
+  {
+   "nombre": "Fila",
+   "cantidad": 16,
+   "off_prom": 35.7
   },
   {
    "nombre": "Volcom",
@@ -79,17 +79,17 @@
   {
    "nombre": "Puma",
    "cantidad": 55,
-   "off_prom": 33.7
+   "off_prom": 33.3
+  },
+  {
+   "nombre": "Otras",
+   "cantidad": 98,
+   "off_prom": 30.7
   },
   {
    "nombre": "Reebok",
    "cantidad": 7,
    "off_prom": 29.9
-  },
-  {
-   "nombre": "Otras",
-   "cantidad": 85,
-   "off_prom": 29.8
   },
   {
    "nombre": "Billabong",
@@ -108,8 +108,8 @@
   },
   {
    "nombre": "Topper",
-   "cantidad": 35,
-   "off_prom": 26.2
+   "cantidad": 36,
+   "off_prom": 26.1
   },
   {
    "nombre": "Kappa",
@@ -155,31 +155,31 @@
  "rangos": [
   {
    "rango": "10–19%",
-   "cantidad": 93
+   "cantidad": 96
   },
   {
    "rango": "20–29%",
-   "cantidad": 129
+   "cantidad": 134
   },
   {
    "rango": "30–39%",
-   "cantidad": 122
+   "cantidad": 132
   },
   {
    "rango": "40–49%",
-   "cantidad": 50
+   "cantidad": 60
   },
   {
    "rango": "50–59%",
-   "cantidad": 47
+   "cantidad": 52
   },
   {
    "rango": "60–69%",
-   "cantidad": 55
+   "cantidad": 57
   },
   {
    "rango": "70% o más",
-   "cantidad": 31
+   "cantidad": 28
   }
  ],
  "serie": [
@@ -190,189 +190,117 @@
   },
   {
    "fecha": "2026-12-02",
-   "ofertas": 527,
-   "off_prom": 34.9
+   "ofertas": 559,
+   "off_prom": 34.8
   }
  ],
  "movimientos": [
   {
-   "fecha": "2026-12-02 03:24",
+   "fecha": "2026-12-02 06:09",
    "tipo": "agotada",
-   "producto": "Pantalón Hombre Kevingston Vermont Gabardina Algodón Marrón 44",
-   "marca": "Kevingston",
+   "producto": "Buzo Fila Comfort Letter III Hombre",
+   "marca": "Fila",
+   "off": 72,
+   "antes": 28700,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-02 06:09",
+   "tipo": "agotada",
+   "producto": "Short Entrenamiento Puma Tad Essentials 5 Hombre",
+   "marca": "Puma",
    "off": 22,
-   "antes": 99900,
+   "antes": 40200,
    "ahora": null
   },
   {
-   "fecha": "2026-12-02 03:24",
+   "fecha": "2026-12-02 06:09",
    "tipo": "agotada",
-   "producto": "Mochila Kevingston Vancouver Gris Unico",
-   "marca": "Kevingston",
-   "off": 44,
-   "antes": 63100,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-02 03:24",
-   "tipo": "agotada",
-   "producto": "Mochila Kevingston Juneau Porta Notebook",
-   "marca": "Kevingston",
-   "off": 44,
-   "antes": 63100,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-02 03:24",
-   "tipo": "agotada",
-   "producto": "Zapatillas Topper Bangle King Of The Kongo | Moov Gris 41",
-   "marca": "Topper",
-   "off": 32,
-   "antes": 86200,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-02 03:24",
-   "tipo": "agotada",
-   "producto": "CAMPERA NIKE FORM HOMBRE",
-   "marca": "Nike",
-   "off": 67,
+   "producto": "Camiseta Boca Juniors adidas Tercer Uniforme 25 26 Niño",
+   "marca": "Adidas",
+   "off": 50,
    "antes": 57500,
    "ahora": null
   },
   {
-   "fecha": "2026-12-02 03:24",
+   "fecha": "2026-12-02 06:09",
    "tipo": "agotada",
-   "producto": "CAMPERA NIKE FORM HD HOMBRE",
-   "marca": "Nike",
-   "off": 67,
-   "antes": 57500,
+   "producto": "Zapatillas Puma Carina 3.0 Luxe Mujer",
+   "marca": "Puma",
+   "off": 71,
+   "antes": 40200,
    "ahora": null
   },
   {
-   "fecha": "2026-12-02 03:24",
+   "fecha": "2026-12-02 06:09",
    "tipo": "agotada",
-   "producto": "SHORT ALTERNATIVO ADIDAS PERFORMANCE RIVER PLATE AWAY HOMBRE",
+   "producto": "MUSCULOSA ADIDAS SPORTSWEAR SEASONALS COLLEGIATE TYPOGRAPHY NIÑA",
    "marca": "Adidas",
    "off": 69,
-   "antes": 26400,
+   "antes": 51700,
    "ahora": null
   },
   {
-   "fecha": "2026-12-02 03:24",
+   "fecha": "2026-12-02 06:09",
    "tipo": "agotada",
-   "producto": "REMERA HURLEY ICON HOMBRE",
-   "marca": "Hurley",
-   "off": 70,
-   "antes": 34500,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-02 03:24",
-   "tipo": "agotada",
-   "producto": "Campera Nike SWOOSH MUJER",
-   "marca": "Nike",
-   "off": 70,
-   "antes": 57500,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-02 03:24",
-   "tipo": "agotada",
-   "producto": "ZAPATILLAS ASICS GEL-SHOGUN 7 HOMBRE",
-   "marca": "Asics",
-   "off": 60,
-   "antes": 55200,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-02 03:24",
-   "tipo": "agotada",
-   "producto": "ZAPATILLAS ON RUNNING CLOUDRUNNER 3 MUJER",
-   "marca": "On Running",
-   "off": 60,
-   "antes": 128800,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-02 03:24",
-   "tipo": "agotada",
-   "producto": "ZAPATILLAS ADIDAS PERFORMANCE DROPSET 4 TRAINER MUJER",
-   "marca": "Adidas",
-   "off": 60,
-   "antes": 110400,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-02 03:24",
-   "tipo": "agotada",
-   "producto": "ZAPATILLAS NIKE SPORTSWEAR AIR ZOOM UPTURN SC HOMBRE",
-   "marca": "Nike",
-   "off": 60,
-   "antes": 101200,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-02 03:24",
-   "tipo": "agotada",
-   "producto": "ZAPATILLAS ADIDAS ORIGINALS SAMBA LICENSED RIVER PLATE HOMBRE",
-   "marca": "Adidas",
-   "off": 65,
-   "antes": 77000,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-02 03:24",
-   "tipo": "agotada",
-   "producto": "ZAPATILLAS ADIDAS PERFORMANCE SUPERNOVA RISE 3 MUJER",
-   "marca": "Adidas",
-   "off": 65,
-   "antes": 101200,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-02 03:24",
-   "tipo": "agotada",
-   "producto": "ZAPATILLAS ADIDAS SPORTSWEAR FEROZA MERCEDES AMG PETRONAS F1 TEAM HOMBRE",
+   "producto": "CAMPERA ADIDAS PERFORMANCE ADI365 HOMBRE",
    "marca": "Adidas",
    "off": 70,
-   "antes": 65500,
+   "antes": 51700,
    "ahora": null
   },
   {
-   "fecha": "2026-12-02 03:24",
-   "tipo": "suba",
-   "producto": "ZAPATILLAS ADIDAS SPORTSWEAR BREAK START BOLD MUJER",
+   "fecha": "2026-12-02 06:09",
+   "tipo": "agotada",
+   "producto": "ZAPATILLAS ADIDAS PERFORMANCE SUPERNOVA EASE 2 MUJER",
+   "marca": "Adidas",
+   "off": 60,
+   "antes": 82800,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-02 06:09",
+   "tipo": "agotada",
+   "producto": "Zapatillas Adidas Sportswear ZERO V1 MUJER",
+   "marca": "Adidas",
+   "off": 60,
+   "antes": 78200,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-02 06:09",
+   "tipo": "agotada",
+   "producto": "Pantalón adidas Firebird 3 Tiras Mujer",
+   "marca": "Adidas",
+   "off": 23,
+   "antes": 195500,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-02 06:09",
+   "tipo": "agotada",
+   "producto": "Pantalón adidas Windbreaker Hombre",
    "marca": "Adidas",
    "off": 50,
-   "antes": 55200,
-   "ahora": 69000
-  },
-  {
-   "fecha": "2026-12-02 03:24",
-   "tipo": "suba",
-   "producto": "ZAPATILLAS FILA FASTNESS HOMBRE",
-   "marca": "Fila",
-   "off": 50,
-   "antes": 41400,
-   "ahora": 51700
-  },
-  {
-   "fecha": "2026-12-02 00:49",
-   "tipo": "agotada",
-   "producto": "Remera O'neill Hombre Jacks Pocket Azul L",
-   "marca": "O'Neill",
-   "off": 25,
-   "antes": 24100,
+   "antes": 97700,
    "ahora": null
   },
   {
-   "fecha": "2026-12-02 00:49",
+   "fecha": "2026-12-02 06:09",
    "tipo": "agotada",
-   "producto": "Buzo Canguro Con Capucha Unisex Corti Deportivo L Gris/dorado",
-   "marca": "Otras",
-   "off": 20,
-   "antes": 128100,
+   "producto": "Zapatillas adidas Sl 72 Rs Hombre",
+   "marca": "Adidas",
+   "off": 41,
+   "antes": 109200,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-02 06:09",
+   "tipo": "agotada",
+   "producto": "Zapatillas adidas Superstar St Gamuza Hombre",
+   "marca": "Adidas",
+   "off": 30,
+   "antes": 177100,
    "ahora": null
   }
  ],
