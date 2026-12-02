@@ -1095,3 +1095,28 @@ table.cmp td:last-child { width: 1%; }
 /* filas parejas: selectores arriba, toggles en su propia fila alineada a la izquierda; orden a la derecha del título */
 #viewList .xtoggles { flex: 1 0 100%; margin-left: 0; justify-content: flex-start; }
 #viewList .rh-actions { margin-left: auto; }
+
+/* =============================================================
+   v22 · Sin fila de chips de modelos + filtros laterales con casillas (estilo Dash)
+   ============================================================= */
+#viewList .qchips { display: none !important; }
+#viewList .xbar { margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid var(--border, #E5E7EB); }
+.ck-list { display: flex; flex-direction: column; gap: 1px; max-height: 248px; overflow-y: auto; padding-right: 4px !important; scrollbar-width: thin; }
+.ck-list.ck-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 8px; }
+.ck { display: flex; align-items: center; gap: 10px; padding: 6px 6px; border-radius: 8px; cursor: pointer; font: 500 14px Inter, sans-serif; color: #111315; position: relative; }
+.ck:hover { background: #F6F7F9; }
+.ck input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+.ck-box { flex: 0 0 18px; width: 18px; height: 18px; border: 1.5px solid #9CA3AF; border-radius: 4px; background: #fff; display: grid; place-items: center; transition: background .12s, border-color .12s; }
+.ck-box::after { content: ""; width: 5px; height: 10px; border: solid #C8FF00; border-width: 0 2.5px 2.5px 0; transform: rotate(45deg) translate(-1px, -1px); opacity: 0; }
+.ck input:checked + .ck-box { background: #111315; border-color: #111315; }
+.ck input:checked + .ck-box::after { opacity: 1; }
+.ck input:focus-visible + .ck-box { outline: 2px solid #059669; outline-offset: 2px; }
+.ck input:checked ~ .ck-t { font-weight: 700; }
+.ck-t { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ck small { color: #9CA3AF; font-size: 12px; }
+.ck.vacio { opacity: .45; }
+.ck-sw { flex: 0 0 16px; width: 16px; height: 16px; border-radius: 50%; border: 1px solid #D1D5DB; }
+/* el panel fijo nunca es más alto que la pantalla: tiene su propio scroll */
+@media (min-width: 1280px) {
+  #viewList .filters { position: sticky; top: 96px; max-height: calc(100vh - 112px); overflow-y: auto; overscroll-behavior: contain; padding-right: 6px; scrollbar-width: thin; }
+}

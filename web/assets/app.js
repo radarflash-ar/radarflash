@@ -52,7 +52,7 @@
   var S = {
     vista: 'home', titulo: 'Productos', q: '', cat: '', rubro: '', marca: '', talle: '', gen: '', tiendas: {}, multi: false, sale: false, extra: null,
     sort: store.sort || 'ahorro', entidad: store.entidad != null ? store.entidad : '*', dia: hoy, soloFavs: false, linea: '', filtrosVisibles: true,
-    tienda: '', offMin: 0, soloMin: false, conPromo: false, otroDia: false, pmin: 0, pmax: 0, hc: 'todo', colores: {}
+    tienda: '', offMin: 0, soloMin: false, conPromo: false, otroDia: false, pmin: 0, pmax: 0, hc: 'todo', colores: {}, fx: { cat: {}, gen: {}, marca: {}, talle: {}, desc: {}, tienda: {} }, fxExcl: ''
   };
 
   /* ---------- 3. UTILIDADES ---------- */
@@ -286,9 +286,25 @@
       if (S.tiendas[o.tienda] === false) return false;
       if (S.tienda && o.tienda !== S.tienda) return false;
       if (t && (o.talles_disponibles || []).indexOf(t) === -1) return false;
+      var ft = S.fxExcl === 'tienda' ? [] : Object.keys(S.fx.tienda);
+      if (ft.length && !S.fx.tienda[o.tienda]) return false;
+      var fl = S.fxExcl === 'talle' ? [] : Object.keys(S.fx.talle);
+      if (fl.length && !fl.some(function (x) { return (o.talles_disponibles || []).indexOf(x) > -1; })) return false;
       return true;
     });
   }
+  /* Filtros con casillas (varias a la vez dentro de cada sección) */
+  var RANGOS_DESC = [['10', 'De 10% a 19% OFF', 10, 20], ['20', 'De 20% a 29% OFF', 20, 30], ['30', 'De 30% a 39% OFF', 30, 40], ['40', 'De 40% a 49% OFF', 40, 50], ['50', '50% OFF o más', 50, 101]];
+  function pasaFacetas(p, excl) {
+    function on(k) { return k !== excl && Object.keys(S.fx[k]).length; }
+    if (on('cat') && !S.fx.cat[p.categoria]) return false;
+    if (on('gen') && !S.fx.gen[p.genero]) return false;
+    if (on('marca') && !S.fx.marca[p.marca]) return false;
+    if (on('desc')) { var m = maxOff(p); if (!RANGOS_DESC.some(function (r) { return S.fx.desc[r[0]] && m >= r[2] && m < r[3]; })) return false; }
+    if (excl !== 'color' && Object.keys(S.colores).length && !p._col.some(function (c) { return S.colores[c]; })) return false;
+    return true;
+  }
+  function limpiarFacetas() { S.fx = { cat: {}, gen: {}, marca: {}, talle: {}, desc: {}, tienda: {} }; S.colores = {}; }
   function esFutbol(p) { return p.categoria === 'Botines' || /camiseta|futbol|fútbol/i.test(p.nombre); }
   var HIST_INICIO = '0000';
   // Nuevo = apareció después del primer relevamiento y hace menos de 14 días, o la tienda lo marcó como nuevo en la última corrida
@@ -324,9 +340,10 @@
     lista.forEach(function (p) { p._k = k(p); });
     return lista.sort(function (a, b) { return a._k - b._k || a.precio_min - b.precio_min; });
   }
-  function filtrar() {
+  function filtrar(excl) {
     var q = norm(S.q).trim();
-    return ordenar(DATA.productos.filter(function (p) {
+    S.fxExcl = excl || '';
+    var res = DATA.productos.filter(function (p) {
       if (S.soloFavs && !store.favs[p.id]) return false;
       if (!cumple(p, { cat: S.cat, rubro: S.rubro, marca: S.marca, gen: S.gen, sale: S.sale })) return false;
       if (S.extra && !cumple(p, S.extra)) return false;
@@ -335,13 +352,15 @@
       var v = ofertasVisibles(p);
       if (!v.length || (S.multi && v.length < 2)) return false;
       if (S.offMin && maxOff(p) < S.offMin) return false;
-      if (Object.keys(S.colores).length && !p._col.some(function (c) { return S.colores[c]; })) return false;
+      if (!pasaFacetas(p, excl)) return false;
       if (S.pmin || S.pmax) { var pm = Math.min.apply(null, v.map(function (o) { return o.precio; })); if ((S.pmin && pm < S.pmin) || (S.pmax && pm > S.pmax)) return false; }
       if (S.soloMin && !(p._senal && p._senal.esMin)) return false;
       if (S.conPromo) { var r = mejorDelProducto(p, v, S.entidad || '*', S.dia); if (!r || !(r.reintegro > 0)) return false; }
       if (S.otroDia && !otroDiaMejor(p, v)) return false;
       return true;
-    }), S.sort);
+    });
+    S.fxExcl = '';
+    return excl ? res : ordenar(res, S.sort);
   }
 
   /* ---------- 7. PUBLICIDAD ---------- */
@@ -518,6 +537,7 @@
   /* ---------- 11. LISTADO ---------- */
   function renderChips(lista) {
     var box = $('qchips'); if (!box) return;
+    box.innerHTML = ''; box.hidden = true; S.linea = ''; return;   // fila de chips de modelos quitada
     var c = {};
     lista.forEach(function (p) { if (p._linea) c[p._linea] = (c[p._linea] || 0) + 1; });
     var ls = Object.keys(c).filter(function (k) { return c[k] > 1 || k === S.linea; }).sort(function (a, b) { return c[b] - c[a] || a.localeCompare(b); }).slice(0, 14);
@@ -542,7 +562,7 @@
     $('resTitle').textContent = (S.soloFavs ? 'Tus favoritos' : (S.q ? 'Resultados para “' + S.q + '”' : S.titulo)) + (S.linea ? ' · ' + S.linea : '');
     $('resCount').textContent = l.length + (l.length === 1 ? ' resultado' : ' resultados') + (S.talle ? ' · talle ' + S.talle + ' disponible' : '');
     if ($('crumbAct')) $('crumbAct').textContent = $('resTitle').textContent;
-    renderPromoBar(); syncSidebar(sinLinea);
+    renderPromoBar(); syncSidebar();
     if (!l.length) { $('grid').innerHTML = '<div class="empty">No hay productos con estos filtros.</div>'; return; }
     var movil = esMovil(), cols = movil ? 1 : columnasGrid();
     var cada = movil ? CONFIG.AD_MOVIL_CADA : cols * CONFIG.AD_FILAS_INFEED;
@@ -582,6 +602,7 @@
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
   function irInicio() {
+    limpiarFacetas();
     if (fichaAbierta()) { cerrarFicha(true); }
     S.vista = 'home'; S.q = ''; $('q').value = ''; S.extra = null; S.soloFavs = false; S.cat = S.rubro = S.marca = S.gen = ''; sincGen();
     $('btnFavs').setAttribute('aria-pressed', 'false');
@@ -974,6 +995,7 @@
         e.stopPropagation();
         var f = JSON.parse(link.getAttribute('data-f'));
         S.rubro = f.tag || f.anyTag ? (f.rubro || '') : (f.rubro || ''); S.cat = f.cat || ''; S.gen = f.gen || ''; S.marca = f.marca || ''; S.q = ''; $('q').value = '';
+        limpiarFacetas();
         var ex = {}; ['tag', 'anyTag', 'off', 'max', 'sale'].forEach(function (k) { if (f[k] != null) ex[k] = f[k]; });
         sincGen(); syncToolbar(); cerrarTodos();
         irListado({ extra: Object.keys(ex).length ? ex : null, titulo: f.t || 'Productos', sort: f.sort });
@@ -1065,9 +1087,7 @@
     $('btnHome').addEventListener('click', irInicio);
     $('fMulti').addEventListener('change', function (e) { S.multi = e.target.checked; syncFiltrosX(); renderGrid(); });
     $('fSale').addEventListener('change', function (e) { S.sale = e.target.checked; renderGrid(); });
-    $('fTiendas').addEventListener('change', function (e) { var id = e.target.getAttribute('data-tienda'); if (id) { S.tiendas[id] = e.target.checked; renderGrid(); } });
-    $('fGen').addEventListener('click', function (e) { var b = e.target.closest('.chip'); if (!b) return; S.gen = b.getAttribute('data-v'); Array.prototype.forEach.call(this.children, function (c) { c.setAttribute('aria-pressed', c === b); }); renderGrid(); });
-    $('btnReset').addEventListener('click', function () { S.q = S.cat = S.rubro = S.marca = S.talle = S.gen = ''; S.extra = null; S.multi = S.sale = false; S.tiendas = {}; S.tienda = ''; S.offMin = 0; S.soloMin = S.conPromo = S.otroDia = false; S.pmin = S.pmax = 0; S.colores = {}; syncFiltrosX(); $('q').value = ''; $('fMulti').checked = $('fSale').checked = false; montarControles(); syncToolbar(); renderGrid(); });
+    $('btnReset').addEventListener('click', function () { S.q = S.cat = S.rubro = S.marca = S.talle = S.gen = ''; S.extra = null; S.multi = S.sale = false; S.tiendas = {}; S.tienda = ''; S.offMin = 0; S.soloMin = S.conPromo = S.otroDia = false; S.pmin = S.pmax = 0; limpiarFacetas(); syncFiltrosX(); $('q').value = ''; $('fMulti').checked = $('fSale').checked = false; montarControles(); syncToolbar(); renderGrid(); });
     $('fToggle').addEventListener('click', function () { var o = $('filters').classList.toggle('open'); this.setAttribute('aria-expanded', o); });
     $('btnFavs').addEventListener('click', function () { S.soloFavs = !S.soloFavs; this.setAttribute('aria-pressed', S.soloFavs); if (S.soloFavs) irListado({ titulo: 'Tus favoritos' }); else irInicio(); });
     $('btnCal').addEventListener('click', toggleCal);
@@ -1097,7 +1117,7 @@
         return;
       }
       if ((x = e.target.closest('[data-k]'))) {
-        var v = x.getAttribute('data-k'); if (v === 'marcas') return; S.cat = S.rubro = S.marca = ''; S.gen = ''; sincGen();
+        var v = x.getAttribute('data-k'); if (v === 'marcas') return; limpiarFacetas(); S.cat = S.rubro = S.marca = ''; S.gen = ''; sincGen();
         if (v === 'marcas') return;
         if (v === 'home') { irInicio(); return; }
         if (v === 'sale') { syncToolbar(); irListado({ extra: { sale: true }, titulo: 'Sale', sort: 'off' }); return; }
@@ -1502,35 +1522,51 @@
   }
   // Filtros laterales desplegables (estilo Moov)
   var DESC_OPC = [0, 20, 30, 40, 50];
-  function syncSidebar(lista) {
+  function ckHtml(facet, val, txt, n, on, extra) {
+    return '<label class="ck' + (n || on ? '' : ' vacio') + '"><input type="checkbox" data-facet="' + facet + '" value="' + esc(val) + '"' + (on ? ' checked' : '') + ' />' +
+      '<span class="ck-box" aria-hidden="true"></span>' + (extra || '') + '<span class="ck-t">' + esc(txt) + '</span><small>' + (n || 0) + '</small></label>';
+  }
+  function contar(lista, fn) { var c = {}; lista.forEach(function (p) { [].concat(fn(p) || []).forEach(function (k) { if (k) c[k] = (c[k] || 0) + 1; }); }); return c; }
+  function syncSidebar() {
     var mBox = $('fMarcas'); if (!mBox) return;
-    var c = {}; lista.forEach(function (p) { if (p.marca) c[p.marca] = (c[p.marca] || 0) + 1; });
-    if (S.marca && !c[S.marca]) c[S.marca] = 0;
-    mBox.innerHTML = '<button type="button" class="acc-opt" data-fm="" aria-pressed="' + !S.marca + '">Todas</button>' +
-      Object.keys(c).sort(function (a, b) { return c[b] - c[a] || a.localeCompare(b); }).map(function (m) { return '<button type="button" class="acc-opt" data-fm="' + esc(m) + '" aria-pressed="' + (S.marca === m) + '">' + esc(m) + '<small>' + c[m] + '</small></button>'; }).join('');
-    var t = {}; lista.forEach(function (p) { ofertasVisibles(p).forEach(function (o) { (o.talles_disponibles || []).forEach(function (x) { t[x] = 1; }); }); });
-    if (S.talle) t[S.talle] = 1;
-    $('fTalles').innerHTML = Object.keys(t).sort(ordenTalle).map(function (x) { return '<button type="button" class="size" data-ft="' + esc(x) + '" aria-pressed="' + (S.talle === x) + '">' + esc(x) + '</button>'; }).join('') || '<small class="meta">Sin datos de talles</small>';
-    $('fDesc').innerHTML = DESC_OPC.map(function (d) { return '<button type="button" class="acc-opt" data-fd="' + d + '" aria-pressed="' + ((S.offMin || 0) === d) + '">' + (d ? d + '% OFF o más' : 'Cualquiera') + '</button>'; }).join('');
+    // Lo que viene del menú o de la barra de arriba también aparece tildado
+    if (S.marca) { S.fx.marca[S.marca] = 1; S.marca = ''; }
+    if (S.gen) { S.fx.gen[S.gen] = 1; S.gen = ''; sincGen(); }
+    if (S.cat) { S.fx.cat[S.cat] = 1; S.cat = ''; }
+    if (S.talle) { S.fx.talle[S.talle] = 1; S.talle = ''; }
+    syncToolbar();
+    function lista(k, fn, orden) {
+      var c = contar(filtrar(k), fn);
+      Object.keys(S.fx[k] || {}).forEach(function (v) { if (!c[v]) c[v] = 0; });
+      return Object.keys(c).sort(orden || function (a, b) { return c[b] - c[a] || a.localeCompare(b); }).map(function (v) { return [v, c[v]]; });
+    }
+    $('fCats').innerHTML = lista('cat', function (p) { return p.categoria; }).map(function (x) { return ckHtml('cat', x[0], x[0], x[1], S.fx.cat[x[0]]); }).join('');
+    $('fGen').innerHTML = lista('gen', function (p) { return p.genero; }, function (a, b) { return GENEROS.indexOf(a) - GENEROS.indexOf(b); }).map(function (x) { return ckHtml('gen', x[0], x[0], x[1], S.fx.gen[x[0]]); }).join('');
+    mBox.innerHTML = lista('marca', function (p) { return p.marca; }).map(function (x) { return ckHtml('marca', x[0], x[0], x[1], S.fx.marca[x[0]]); }).join('');
     var cBox = $('fColores');
     if (cBox && window.RadarClasif && window.RadarClasif.COLORES) {
-      var cc = {}; lista.forEach(function (p) { (p._col || []).forEach(function (c) { cc[c] = (cc[c] || 0) + 1; }); });
+      var cc = contar(filtrar('color'), function (p) { return p._col; });
       var hay = window.RadarClasif.COLORES.filter(function (c) { return cc[c.n] || S.colores[c.n]; });
-      cBox.innerHTML = hay.length ? hay.map(function (c) {
-        return '<button type="button" class="sw-opt" data-fc="' + esc(c.n) + '" aria-pressed="' + !!S.colores[c.n] + '" title="' + esc(c.n) + '"><i style="background:' + c.hex + '"></i><span>' + esc(c.n) + '</span></button>';
-      }).join('') + (Object.keys(S.colores).length ? '<button type="button" class="btn-link sw-clear" data-fc="">Quitar color</button>' : '')
+      cBox.innerHTML = hay.length ? hay.map(function (c) { return ckHtml('color', c.n, c.n, cc[c.n], S.colores[c.n], '<i class="ck-sw" style="background:' + c.hex + '"></i>'); }).join('')
         : '<small class="meta">Ningún producto de esta lista indica su color.</small>';
     }
+    var tl = contar(filtrar('talle'), function (p) { var t = []; ofertasVisibles(p, '').forEach(function (o) { (o.talles_disponibles || []).forEach(function (x) { if (t.indexOf(x) === -1) t.push(x); }); }); return t; });
+    Object.keys(S.fx.talle).forEach(function (v) { if (!tl[v]) tl[v] = 0; });
+    $('fTalles').innerHTML = Object.keys(tl).sort(ordenTalle).map(function (x) { return ckHtml('talle', x, x, tl[x], S.fx.talle[x]); }).join('') || '<small class="meta">Sin datos de talles</small>';
+    var dl = filtrar('desc');
+    $('fDesc').innerHTML = RANGOS_DESC.map(function (r) { var n = dl.filter(function (p) { var m = maxOff(p); return m >= r[2] && m < r[3]; }).length; return ckHtml('desc', r[0], r[1], n, S.fx.desc[r[0]]); }).join('');
+    var ts = contar(filtrar('tienda'), function (p) { var t = []; ofertasVisibles(p).forEach(function (o) { t.push(o.tienda); }); return t; });
+    $('fTiendas').innerHTML = Object.keys(DATA.tiendas).sort(function (a, b) { return (ts[b] || 0) - (ts[a] || 0) || DATA.tiendas[a].nombre.localeCompare(DATA.tiendas[b].nombre); })
+      .map(function (id) { return ckHtml('tienda', id, DATA.tiendas[id].nombre, ts[id], S.fx.tienda[id]); }).join('');
     if (document.activeElement !== $('pMin')) $('pMin').value = S.pmin || '';
     if (document.activeElement !== $('pMax')) $('pMax').value = S.pmax || '';
   }
   function eventosSidebar() {
-    $('fBody').addEventListener('click', function (e) {
-      var x;
-      if ((x = e.target.closest('[data-fm]'))) { S.marca = x.getAttribute('data-fm'); syncToolbar(); renderGrid(); return; }
-      if ((x = e.target.closest('[data-ft]'))) { var t = x.getAttribute('data-ft'); S.talle = S.talle === t ? '' : t; syncToolbar(); renderGrid(); return; }
-      if ((x = e.target.closest('[data-fd]'))) { S.offMin = +x.getAttribute('data-fd'); syncFiltrosX(); renderGrid(); return; }
-      if ((x = e.target.closest('[data-fc]'))) { var c = x.getAttribute('data-fc'); if (!c) S.colores = {}; else if (S.colores[c]) delete S.colores[c]; else S.colores[c] = 1; renderGrid(); }
+    $('fBody').addEventListener('change', function (e) {
+      var x = e.target; if (!x.matches || !x.matches('input[data-facet]')) return;
+      var k = x.getAttribute('data-facet'), v = x.value, set = k === 'color' ? S.colores : S.fx[k];
+      if (x.checked) set[v] = 1; else delete set[v];
+      renderGrid();
     });
     $('fPrecio').addEventListener('submit', function (e) {
       e.preventDefault();
