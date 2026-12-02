@@ -1,13 +1,13 @@
 {
- "actualizado": "2026-12-02 16:48",
+ "actualizado": "2026-12-02 17:28",
  "kpis": {
-  "activas": 819,
+  "activas": 817,
   "off_prom": 34.5,
   "max_off": 72.0,
-  "ahorro_prom": 36700,
-  "nuevas_24h": 287,
-  "bajas_24h": 3,
-  "agotadas_24h": 10,
+  "ahorro_prom": 36400,
+  "nuevas_24h": 276,
+  "bajas_24h": 5,
+  "agotadas_24h": 19,
   "en_minimo": 0
  },
  "por_marca": [
@@ -18,18 +18,18 @@
   },
   {
    "nombre": "Mitchell & Ness",
-   "cantidad": 8,
-   "off_prom": 61.2
+   "cantidad": 6,
+   "off_prom": 60.8
   },
   {
    "nombre": "Jordan",
-   "cantidad": 23,
+   "cantidad": 24,
    "off_prom": 56.7
   },
   {
    "nombre": "Adidas",
-   "cantidad": 103,
-   "off_prom": 45.9
+   "cantidad": 102,
+   "off_prom": 45.8
   },
   {
    "nombre": "Crocs",
@@ -48,8 +48,8 @@
   },
   {
    "nombre": "Nike",
-   "cantidad": 100,
-   "off_prom": 40.3
+   "cantidad": 99,
+   "off_prom": 40.1
   },
   {
    "nombre": "New Balance",
@@ -62,19 +62,19 @@
    "off_prom": 35.0
   },
   {
+   "nombre": "Puma",
+   "cantidad": 62,
+   "off_prom": 34.7
+  },
+  {
    "nombre": "Vans",
    "cantidad": 83,
    "off_prom": 34.7
   },
   {
-   "nombre": "Puma",
-   "cantidad": 62,
-   "off_prom": 34.6
-  },
-  {
    "nombre": "Fila",
    "cantidad": 15,
-   "off_prom": 33.3
+   "off_prom": 34.0
   },
   {
    "nombre": "Champion",
@@ -113,8 +113,8 @@
   },
   {
    "nombre": "Topper",
-   "cantidad": 37,
-   "off_prom": 25.6
+   "cantidad": 38,
+   "off_prom": 26.5
   },
   {
    "nombre": "Kappa",
@@ -185,11 +185,11 @@
   },
   {
    "rango": "60–69%",
-   "cantidad": 112
+   "cantidad": 109
   },
   {
    "rango": "70% o más",
-   "cantidad": 38
+   "cantidad": 39
   }
  ],
  "serie": [
@@ -200,11 +200,137 @@
   },
   {
    "fecha": "2026-12-02",
-   "ofertas": 819,
+   "ofertas": 817,
    "off_prom": 34.5
   }
  ],
  "movimientos": [
+  {
+   "fecha": "2026-12-02 17:28",
+   "tipo": "agotada",
+   "producto": "CAMISETA MITCHELL & NESS HAKEEM OLAJUWON HOUSTON ROCKETS 1996 HOMBRE",
+   "marca": "Mitchell & Ness",
+   "off": 60,
+   "antes": 69000,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-02 17:28",
+   "tipo": "agotada",
+   "producto": "CAMISETA MITCHELL & NESS NIKOLA JOKIC 2016 ALL-STAR (NBA) HOMBRE",
+   "marca": "Mitchell & Ness",
+   "off": 65,
+   "antes": 60900,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-02 17:28",
+   "tipo": "agotada",
+   "producto": "CAMPERA ADIDAS PERFORMANCE ANTHONY EDWARDS HOMBRE",
+   "marca": "Adidas",
+   "off": 65,
+   "antes": 101200,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-02 17:28",
+   "tipo": "agotada",
+   "producto": "ZAPATILLAS NIKE SPORTSWEAR AIR MAX DN8 MUJER",
+   "marca": "Nike",
+   "off": 65,
+   "antes": 181700,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-02 17:28",
+   "tipo": "agotada",
+   "producto": "REMERA ADIDAS PERFORMANCE SOFT LUX HOMBRE",
+   "marca": "Adidas",
+   "off": 64,
+   "antes": 28700,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-02 17:28",
+   "tipo": "agotada",
+   "producto": "Zapatillas Adidas Performance LIGRA 8 HOMBRE",
+   "marca": "Adidas",
+   "off": 50,
+   "antes": 74700,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-02 17:28",
+   "tipo": "agotada",
+   "producto": "Zapatillas Nike Sportswear AIR MAX SC HOMBRE",
+   "marca": "Nike",
+   "off": 57,
+   "antes": 92000,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-02 17:28",
+   "tipo": "agotada",
+   "producto": "ZAPATILLAS NIKE PEGASUS TURBO HOMBRE",
+   "marca": "Nike",
+   "off": 60,
+   "antes": 165600,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-02 17:28",
+   "tipo": "agotada",
+   "producto": "ZAPATILLAS PUMA POUNCE LITE ADP MUJER",
+   "marca": "Puma",
+   "off": 60,
+   "antes": 46000,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-02 17:28",
+   "tipo": "nueva",
+   "producto": "BUZO NIKE KOBE HOMBRE",
+   "marca": "Nike",
+   "off": 57,
+   "antes": null,
+   "ahora": 115000
+  },
+  {
+   "fecha": "2026-12-02 17:28",
+   "tipo": "nueva",
+   "producto": "ZAPATILLAS AIR JORDAN 1 LOW SE HOMBRE",
+   "marca": "Jordan",
+   "off": 57,
+   "antes": null,
+   "ahora": 138000
+  },
+  {
+   "fecha": "2026-12-02 17:28",
+   "tipo": "nueva",
+   "producto": "ZAPATILLAS NIKE SPORTSWEAR AIR FORCE 1 '07 MINI JEW MUJER",
+   "marca": "Nike",
+   "off": 60,
+   "antes": null,
+   "ahora": 115000
+  },
+  {
+   "fecha": "2026-12-02 17:28",
+   "tipo": "baja",
+   "producto": "ZAPATILLAS NIKE SPORTSWEAR AVA ROVER UNISEX",
+   "marca": "Nike",
+   "off": 69,
+   "antes": 138000,
+   "ahora": 115000
+  },
+  {
+   "fecha": "2026-12-02 17:28",
+   "tipo": "baja",
+   "producto": "ZAPATILLAS FILA FASTNESS HOMBRE",
+   "marca": "Fila",
+   "off": 60,
+   "antes": 51700,
+   "ahora": 41400
+  },
   {
    "fecha": "2026-12-02 16:48",
    "tipo": "agotada",
@@ -258,60 +384,6 @@
    "off": 60,
    "antes": 32200,
    "ahora": null
-  },
-  {
-   "fecha": "2026-12-02 16:48",
-   "tipo": "agotada",
-   "producto": "ZAPATILLAS NIKE RUN DEFY HOMBRE",
-   "marca": "Nike",
-   "off": 60,
-   "antes": 55200,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-02 16:48",
-   "tipo": "agotada",
-   "producto": "ZAPATILLAS PUMA COURT CLASSIC CLEAN HOMBRE",
-   "marca": "Puma",
-   "off": 60,
-   "antes": 43700,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-02 16:48",
-   "tipo": "agotada",
-   "producto": "ZAPATILLAS PUMA ANZARUN LITE AC NIÑOS",
-   "marca": "Puma",
-   "off": 69,
-   "antes": 74700,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-02 16:48",
-   "tipo": "agotada",
-   "producto": "Zapatillas adidas Campus 00s Beta",
-   "marca": "Adidas",
-   "off": 70,
-   "antes": 80500,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-02 16:48",
-   "tipo": "nueva",
-   "producto": "Short Honolulu Navy Blue",
-   "marca": "Otras",
-   "off": 33,
-   "antes": null,
-   "ahora": 46000
-  },
-  {
-   "fecha": "2026-12-02 16:48",
-   "tipo": "nueva",
-   "producto": "Vestido Ashley Ribbed Salsa",
-   "marca": "Otras",
-   "off": 45,
-   "antes": null,
-   "ahora": 34500
   }
  ],
  "top_bajadas_semana": [
@@ -323,6 +395,15 @@
    "off": 15,
    "antes": 495800,
    "ahora": 413200
+  },
+  {
+   "fecha": "2026-12-02 17:28",
+   "tipo": "baja",
+   "producto": "ZAPATILLAS NIKE SPORTSWEAR AVA ROVER UNISEX",
+   "marca": "Nike",
+   "off": 69,
+   "antes": 138000,
+   "ahora": 115000
   },
   {
    "fecha": "2026-12-02 16:48",
@@ -341,6 +422,15 @@
    "off": 19,
    "antes": 195200,
    "ahora": 184000
+  },
+  {
+   "fecha": "2026-12-02 17:28",
+   "tipo": "baja",
+   "producto": "ZAPATILLAS FILA FASTNESS HOMBRE",
+   "marca": "Fila",
+   "off": 60,
+   "antes": 51700,
+   "ahora": 41400
   }
  ]
 }

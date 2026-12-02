@@ -2,146 +2,6 @@
  {
   "fecha": "2026-12-02 16:48",
   "tipo": "nueva",
-  "producto": "Zapatillas Puma Cali Court Lth Mujer",
-  "marca": "Puma",
-  "origen": "Cero 26",
-  "off": 25,
-  "antes": null,
-  "ahora": 138000
- },
- {
-  "fecha": "2026-12-02 16:48",
-  "tipo": "nueva",
-  "producto": "Malla Hurley Ruffle Boardshort 18 Hombre",
-  "marca": "Hurley",
-  "origen": "Cero 26",
-  "off": 30,
-  "antes": null,
-  "ahora": 39400
- },
- {
-  "fecha": "2026-12-02 16:48",
-  "tipo": "nueva",
-  "producto": "Zapatillas Puma Court Classic Park Unisex",
-  "marca": "Puma",
-  "origen": "Cero 26",
-  "off": 20,
-  "antes": null,
-  "ahora": 128800
- },
- {
-  "fecha": "2026-12-02 16:48",
-  "tipo": "nueva",
-  "producto": "Zapatillas Adidas Originals Samba Og Mujer",
-  "marca": "Adidas",
-  "origen": "Cero 26",
-  "off": 30,
-  "antes": null,
-  "ahora": 177100
- },
- {
-  "fecha": "2026-12-02 16:48",
-  "tipo": "nueva",
-  "producto": "Remera Adidas Originals Gfx Hombre",
-  "marca": "Adidas",
-  "origen": "Cero 26",
-  "off": 30,
-  "antes": null,
-  "ahora": 48300
- },
- {
-  "fecha": "2026-12-02 16:48",
-  "tipo": "nueva",
-  "producto": "Zapatillas Adidas Originals Samba Long Tongue Mujer",
-  "marca": "Adidas",
-  "origen": "Cero 26",
-  "off": 30,
-  "antes": null,
-  "ahora": 169000
- },
- {
-  "fecha": "2026-12-02 16:48",
-  "tipo": "nueva",
-  "producto": "Short Adidas Originals Adibreak Mujer",
-  "marca": "Adidas",
-  "origen": "Cero 26",
-  "off": 30,
-  "antes": null,
-  "ahora": 56300
- },
- {
-  "fecha": "2026-12-02 16:48",
-  "tipo": "nueva",
-  "producto": "Zapatillas Nike Air Force 1 07 Hombre",
-  "marca": "Nike",
-  "origen": "Cero 26",
-  "off": 35,
-  "antes": null,
-  "ahora": 171900
- },
- {
-  "fecha": "2026-12-02 16:48",
-  "tipo": "nueva",
-  "producto": "Zapatillas Nike Zoom Vomero 5 Hombre",
-  "marca": "Nike",
-  "origen": "Cero 26",
-  "off": 25,
-  "antes": null,
-  "ahora": 301900
- },
- {
-  "fecha": "2026-12-02 16:48",
-  "tipo": "nueva",
-  "producto": "Pantalon Rush Town Cargo Hombre",
-  "marca": "Otras",
-  "origen": "Cero 26",
-  "off": 50,
-  "antes": null,
-  "ahora": 31600
- },
- {
-  "fecha": "2026-12-02 16:48",
-  "tipo": "nueva",
-  "producto": "Zapatillas Puma Suede Xl Unisex",
-  "marca": "Puma",
-  "origen": "Cero 26",
-  "off": 25,
-  "antes": null,
-  "ahora": 155200
- },
- {
-  "fecha": "2026-12-02 16:48",
-  "tipo": "nueva",
-  "producto": "Remera Adidas Originals Panel Hombre",
-  "marca": "Adidas",
-  "origen": "Cero 26",
-  "off": 20,
-  "antes": null,
-  "ahora": 128800
- },
- {
-  "fecha": "2026-12-02 16:48",
-  "tipo": "nueva",
-  "producto": "Zapatillas Puma Ca Match Unisex",
-  "marca": "Puma",
-  "origen": "Cero 26",
-  "off": 20,
-  "antes": null,
-  "ahora": 138000
- },
- {
-  "fecha": "2026-12-02 16:48",
-  "tipo": "nueva",
-  "producto": "Zapatillas Adidas Originals Samba Mujer",
-  "marca": "Adidas",
-  "origen": "Cero 26",
-  "off": 30,
-  "antes": null,
-  "ahora": 201200
- },
- {
-  "fecha": "2026-12-02 16:48",
-  "tipo": "nueva",
   "producto": "Zapatillas Adidas Originals Adiform Superstar 360 NiÑo/a",
   "marca": "Adidas",
   "origen": "Cero 26",
@@ -2997,6 +2857,146 @@
   "origen": "R A Store · Volcom (Mercado Libre)",
   "off": 25,
   "antes": 106300,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-02 17:28",
+  "tipo": "baja",
+  "producto": "ZAPATILLAS FILA FASTNESS HOMBRE",
+  "marca": "Fila",
+  "origen": "Dash Deportes",
+  "off": 60,
+  "antes": 51700,
+  "ahora": 41400
+ },
+ {
+  "fecha": "2026-12-02 17:28",
+  "tipo": "baja",
+  "producto": "ZAPATILLAS NIKE SPORTSWEAR AVA ROVER UNISEX",
+  "marca": "Nike",
+  "origen": "Grid",
+  "off": 69,
+  "antes": 138000,
+  "ahora": 115000
+ },
+ {
+  "fecha": "2026-12-02 17:28",
+  "tipo": "nueva",
+  "producto": "ZAPATILLAS NIKE SPORTSWEAR AIR FORCE 1 '07 MINI JEW MUJER",
+  "marca": "Nike",
+  "origen": "NBA Store AR",
+  "off": 60,
+  "antes": null,
+  "ahora": 115000
+ },
+ {
+  "fecha": "2026-12-02 17:28",
+  "tipo": "nueva",
+  "producto": "ZAPATILLAS AIR JORDAN 1 LOW SE HOMBRE",
+  "marca": "Jordan",
+  "origen": "NBA Store AR",
+  "off": 57,
+  "antes": null,
+  "ahora": 138000
+ },
+ {
+  "fecha": "2026-12-02 17:28",
+  "tipo": "nueva",
+  "producto": "BUZO NIKE KOBE HOMBRE",
+  "marca": "Nike",
+  "origen": "NBA Store AR",
+  "off": 57,
+  "antes": null,
+  "ahora": 115000
+ },
+ {
+  "fecha": "2026-12-02 17:28",
+  "tipo": "agotada",
+  "producto": "ZAPATILLAS PUMA POUNCE LITE ADP MUJER",
+  "marca": "Puma",
+  "origen": "Dash Deportes",
+  "off": 60,
+  "antes": 46000,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-02 17:28",
+  "tipo": "agotada",
+  "producto": "ZAPATILLAS NIKE PEGASUS TURBO HOMBRE",
+  "marca": "Nike",
+  "origen": "Dash Deportes",
+  "off": 60,
+  "antes": 165600,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-02 17:28",
+  "tipo": "agotada",
+  "producto": "Zapatillas Nike Sportswear AIR MAX SC HOMBRE",
+  "marca": "Nike",
+  "origen": "Dash Deportes",
+  "off": 57,
+  "antes": 92000,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-02 17:28",
+  "tipo": "agotada",
+  "producto": "Zapatillas Adidas Performance LIGRA 8 HOMBRE",
+  "marca": "Adidas",
+  "origen": "Dash Deportes",
+  "off": 50,
+  "antes": 74700,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-02 17:28",
+  "tipo": "agotada",
+  "producto": "REMERA ADIDAS PERFORMANCE SOFT LUX HOMBRE",
+  "marca": "Adidas",
+  "origen": "Dash Deportes",
+  "off": 64,
+  "antes": 28700,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-02 17:28",
+  "tipo": "agotada",
+  "producto": "ZAPATILLAS NIKE SPORTSWEAR AIR MAX DN8 MUJER",
+  "marca": "Nike",
+  "origen": "Grid",
+  "off": 65,
+  "antes": 181700,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-02 17:28",
+  "tipo": "agotada",
+  "producto": "CAMPERA ADIDAS PERFORMANCE ANTHONY EDWARDS HOMBRE",
+  "marca": "Adidas",
+  "origen": "NBA Store AR",
+  "off": 65,
+  "antes": 101200,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-02 17:28",
+  "tipo": "agotada",
+  "producto": "CAMISETA MITCHELL & NESS NIKOLA JOKIC 2016 ALL-STAR (NBA) HOMBRE",
+  "marca": "Mitchell & Ness",
+  "origen": "NBA Store AR",
+  "off": 65,
+  "antes": 60900,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-02 17:28",
+  "tipo": "agotada",
+  "producto": "CAMISETA MITCHELL & NESS HAKEEM OLAJUWON HOUSTON ROCKETS 1996 HOMBRE",
+  "marca": "Mitchell & Ness",
+  "origen": "NBA Store AR",
+  "off": 60,
+  "antes": 69000,
   "ahora": null
  }
 ]
