@@ -478,7 +478,7 @@
       '<span class="hc-sep" aria-hidden="true"></span><button type="button" class="hc-chip alt" data-q="sale">Hasta <b>' + maxPct + '% OFF</b></button><button type="button" class="hc-chip alt" data-q="nuevo">Nuevos ✨</button>' +
       '<button type="button" class="hc-chip alt" data-q="bajo">Menos de $50.000</button><button type="button" class="hc-chip alt" data-open-cal>Promos por día 💳</button>';
   }
-  function cantHome() { var w = window.innerWidth; return w < 600 ? 10 : w < 1200 ? 16 : 20; }
+  function cantHome() { var w = window.innerWidth; return w < 700 ? 10 : w < 1200 ? 12 : 16; }
   function renderHomeGrid() {
     var g = $('homeGrid'); if (!g) return;
     var c = hcActual();
