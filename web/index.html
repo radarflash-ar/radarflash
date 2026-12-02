@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/styles.css?v=19" />
+  <link rel="stylesheet" href="assets/styles.css?v=20" />
   <!-- PUBLICIDAD: pegá acá el script de tu red (ej. AdSense) y completá CONFIG.ADS en assets/app.js -->
 </head>
 <body>
@@ -98,6 +98,7 @@
         <label class="sw"><span>Solo con descuento</span><input type="checkbox" id="fSale" role="switch" /><i aria-hidden="true"></i></label>
         <details class="acc" open><summary>Género</summary><div class="chips" id="fGen"></div></details>
         <details class="acc" open><summary>Marca</summary><div class="acc-list" id="fMarcas"></div></details>
+        <details class="acc" open><summary>Color</summary><div class="acc-colors" id="fColores"></div><p class="acc-note">Según el color que indica cada tienda.</p></details>
         <details class="acc"><summary>Talle</summary><div class="acc-sizes" id="fTalles"></div></details>
         <details class="acc"><summary>Descuento</summary><div class="acc-list" id="fDesc"></div></details>
         <details class="acc"><summary>Precio</summary><form class="acc-precio" id="fPrecio"><label>Mínimo<input type="number" id="pMin" min="0" step="1000" inputmode="numeric" placeholder="$ 0" /></label><label>Máximo<input type="number" id="pMax" min="0" step="1000" inputmode="numeric" placeholder="Sin tope" /></label><button class="btn btn-sm" type="submit">Aplicar</button></form></details>
@@ -196,7 +197,7 @@
     <div id="dlgBody"></div>
   </dialog>
 
-  <script src="assets/clasificacion.js?v=2" defer></script>
-  <script src="assets/app.js?v=19" defer></script>
+  <script src="assets/clasificacion.js?v=3" defer></script>
+  <script src="assets/app.js?v=20" defer></script>
 </body>
 </html>

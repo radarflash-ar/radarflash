@@ -259,5 +259,30 @@
   var MARCAS_MENU = ['Adidas', 'Nike', 'Puma', 'New Balance', 'Vans', 'Fila', 'Topper', 'On Running', 'Converse', 'Reebok', 'Asics', 'Under Armour', 'Jordan',
     'Kevingston', 'Billabong', 'Element', 'Hurley', 'O\'Neill', 'Montagne', 'Lacoste', 'Levi\'s', 'Le Coq Sportif', 'Diadora', 'Kappa'];
 
-  window.RadarClasif = { clasificar: clasificar, MENU_DEPORTES: MENU_DEPORTES, MENU_MODA: MENU_MODA, MENUS: MENUS, MARCAS_MENU: MARCAS_MENU, norm: norm };
+  /* ---------- 6. COLORES (filtro "Color" del catálogo) ----------
+     Se detectan en el nombre del producto, el título de cada tienda y el link (muchas tiendas
+     ponen el color ahí: ".../zapatillas-xxx-negro/p"). Un producto puede tener varios colores. */
+  var COLORES = [
+    ['Negro', '#111315', 'negro|negra|negros|black|nero'],
+    ['Gris', '#9CA3AF', 'gris|grey|gray|plomo|grafito|melange|carbon'],
+    ['Blanco', '#FFFFFF', 'blanco|blanca|blancos|white|hueso|off ?white'],
+    ['Beige', '#E3D5B8', 'beige|crema|arena|natural|crudo|cream|sand|khaki|kaki'],
+    ['Marrón', '#7B4B2A', 'marron|chocolate|camel|tabaco|brown|cafe'],
+    ['Azul', '#1E3A8A', 'azul|navy|marino|blue|indigo'],
+    ['Celeste', '#7CC4F0', 'celeste|turquesa|aqua|sky'],
+    ['Verde', '#2E8B57', 'verde|green|oliva|militar|olive'],
+    ['Amarillo', '#F5D90A', 'amarillo|yellow|mostaza'],
+    ['Naranja', '#F28C28', 'naranja|orange|coral'],
+    ['Rojo', '#D62828', 'rojo|roja|red|scarlet'],
+    ['Rosa', '#F4A6C1', 'rosa|rosado|pink|fucsia|magenta'],
+    ['Violeta', '#7E57C2', 'violeta|lila|purple|morado|lavanda'],
+    ['Bordó', '#7A1F2B', 'bordo|bordeaux|burgundy|vino|maroon'],
+    ['Multicolor', 'conic-gradient(#D62828, #F5D90A, #2E8B57, #1E3A8A, #7E57C2, #D62828)', 'multicolor|multi color|estampado|estampada|print']
+  ].map(function (c) { return { n: c[0], hex: c[1], re: rx(c[2]) }; });
+  function colores(p) {
+    var texto = ' ' + norm([p.nombre].concat((p.ofertas || []).map(function (o) { return (o.producto_tienda || '') + ' ' + String(o.url || '').replace(/[-_/.?=&]+/g, ' '); })).join(' ')) + ' ';
+    return COLORES.filter(function (c) { return c.re.test(texto); }).map(function (c) { return c.n; });
+  }
+
+  window.RadarClasif = { clasificar: clasificar, MENU_DEPORTES: MENU_DEPORTES, MENU_MODA: MENU_MODA, MENUS: MENUS, MARCAS_MENU: MARCAS_MENU, COLORES: COLORES, colores: colores, norm: norm };
 })();
