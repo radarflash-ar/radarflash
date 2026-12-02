@@ -1,35 +1,35 @@
 {
- "actualizado": "2026-12-02 19:57",
+ "actualizado": "2026-12-02 22:00",
  "kpis": {
-  "activas": 842,
-  "off_prom": 34.0,
+  "activas": 816,
+  "off_prom": 34.3,
   "max_off": 72.0,
-  "ahorro_prom": 35300,
-  "nuevas_24h": 253,
+  "ahorro_prom": 35700,
+  "nuevas_24h": 214,
   "bajas_24h": 5,
-  "agotadas_24h": 41,
+  "agotadas_24h": 79,
   "en_minimo": 0
  },
  "por_marca": [
   {
    "nombre": "On Running",
-   "cantidad": 3,
-   "off_prom": 63.3
+   "cantidad": 1,
+   "off_prom": 60.0
   },
   {
    "nombre": "Mitchell & Ness",
-   "cantidad": 6,
+   "cantidad": 8,
    "off_prom": 60.0
   },
   {
    "nombre": "Jordan",
-   "cantidad": 24,
-   "off_prom": 56.7
+   "cantidad": 23,
+   "off_prom": 56.3
   },
   {
    "nombre": "Adidas",
-   "cantidad": 102,
-   "off_prom": 45.1
+   "cantidad": 103,
+   "off_prom": 45.6
   },
   {
    "nombre": "Crocs",
@@ -39,7 +39,7 @@
   {
    "nombre": "Hurley",
    "cantidad": 15,
-   "off_prom": 43.5
+   "off_prom": 43.1
   },
   {
    "nombre": "Asics",
@@ -49,12 +49,17 @@
   {
    "nombre": "Nike",
    "cantidad": 99,
-   "off_prom": 40.0
+   "off_prom": 39.9
   },
   {
    "nombre": "New Balance",
    "cantidad": 6,
    "off_prom": 36.8
+  },
+  {
+   "nombre": "Puma",
+   "cantidad": 62,
+   "off_prom": 35.3
   },
   {
    "nombre": "Volcom",
@@ -65,11 +70,6 @@
    "nombre": "Vans",
    "cantidad": 84,
    "off_prom": 34.6
-  },
-  {
-   "nombre": "Puma",
-   "cantidad": 67,
-   "off_prom": 34.5
   },
   {
    "nombre": "Champion",
@@ -84,12 +84,12 @@
   {
    "nombre": "Fila",
    "cantidad": 14,
-   "off_prom": 32.1
+   "off_prom": 31.4
   },
   {
    "nombre": "Otras",
-   "cantidad": 162,
-   "off_prom": 30.5
+   "cantidad": 157,
+   "off_prom": 31.3
   },
   {
    "nombre": "Billabong",
@@ -113,8 +113,8 @@
   },
   {
    "nombre": "Topper",
-   "cantidad": 47,
-   "off_prom": 26.5
+   "cantidad": 37,
+   "off_prom": 25.6
   },
   {
    "nombre": "Kappa",
@@ -128,8 +128,8 @@
   },
   {
    "nombre": "Reebok",
-   "cantidad": 42,
-   "off_prom": 19.3
+   "cantidad": 36,
+   "off_prom": 19.5
   },
   {
    "nombre": "Diadora",
@@ -165,15 +165,15 @@
  "rangos": [
   {
    "rango": "10–19%",
-   "cantidad": 186
+   "cantidad": 178
   },
   {
    "rango": "20–29%",
-   "cantidad": 192
+   "cantidad": 180
   },
   {
    "rango": "30–39%",
-   "cantidad": 197
+   "cantidad": 189
   },
   {
    "rango": "40–49%",
@@ -181,15 +181,15 @@
   },
   {
    "rango": "50–59%",
-   "cantidad": 69
+   "cantidad": 70
   },
   {
    "rango": "60–69%",
-   "cantidad": 103
+   "cantidad": 106
   },
   {
    "rango": "70% o más",
-   "cantidad": 38
+   "cantidad": 36
   }
  ],
  "serie": [
@@ -200,190 +200,190 @@
   },
   {
    "fecha": "2026-12-02",
-   "ofertas": 842,
-   "off_prom": 34.0
+   "ofertas": 816,
+   "off_prom": 34.3
   }
  ],
  "movimientos": [
   {
-   "fecha": "2026-12-02 19:57",
+   "fecha": "2026-12-02 22:00",
    "tipo": "agotada",
-   "producto": "ZAPATILLAS ADIDAS ORIGINALS JABBAR HI HOMBRE",
-   "marca": "Adidas",
-   "off": 60,
-   "antes": 73600,
+   "producto": "Zapatillas Mujer Puma Catch Soleit Ballerina Gris Vlc3 Gris 36 Ar",
+   "marca": "Puma",
+   "off": 22,
+   "antes": 89200,
    "ahora": null
   },
   {
-   "fecha": "2026-12-02 19:57",
+   "fecha": "2026-12-02 22:00",
    "tipo": "agotada",
-   "producto": "Zapatillas Nike Air Force 1 ´07 An21 Hombre",
+   "producto": "Zapatillas Puma Cc Park Vulc | Moov Marrón 41.5",
+   "marca": "Puma",
+   "off": 21,
+   "antes": 126500,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-02 22:00",
+   "tipo": "agotada",
+   "producto": "REMERA NIKE SPORTSWEAR CLUB MUJER",
    "marca": "Nike",
-   "off": 10,
-   "antes": 238000,
+   "off": 64,
+   "antes": 28700,
    "ahora": null
   },
   {
-   "fecha": "2026-12-02 19:57",
+   "fecha": "2026-12-02 22:00",
    "tipo": "agotada",
-   "producto": "ZAPATILLAS ATOMIK TAZZ NINO NINA BLANCA",
-   "marca": "Otras",
-   "off": 29,
-   "antes": 57400,
+   "producto": "ZAPATILLAS ON RUNNING CLOUDRUNNER 3 HOMBRE",
+   "marca": "On Running",
+   "off": 65,
+   "antes": 112700,
    "ahora": null
   },
   {
-   "fecha": "2026-12-02 19:57",
+   "fecha": "2026-12-02 22:00",
    "tipo": "agotada",
-   "producto": "BOTINES DE FUTSAL NIKE MERCURIAL VAPOR 16 ACADEMY VERDE",
+   "producto": "PANTALóN NIKE SPORTSWEAR TREND MUJER",
    "marca": "Nike",
-   "off": 20,
-   "antes": 184000,
+   "off": 65,
+   "antes": 72400,
    "ahora": null
   },
   {
-   "fecha": "2026-12-02 19:57",
+   "fecha": "2026-12-02 22:00",
    "tipo": "agotada",
-   "producto": "ZAPATILLAS DE RUNNING REEBOK CITYRIDE BORDO",
+   "producto": "SHORT JORDAN FLIGHT MUJER",
+   "marca": "Jordan",
+   "off": 67,
+   "antes": 57500,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-02 22:00",
+   "tipo": "agotada",
+   "producto": "ZAPATILLAS DE RUNNING REEBOK ENERGEN TECH 2 MUJER GRIS",
    "marca": "Reebok",
    "off": 20,
    "antes": 92000,
    "ahora": null
   },
   {
-   "fecha": "2026-12-02 19:57",
+   "fecha": "2026-12-02 22:00",
    "tipo": "agotada",
-   "producto": "ZAPATILLAS REEBOK ERS WORLD GRIS",
+   "producto": "ZAPATILLAS DE RUNNING PUMA SCEND PRO 2 GRIS",
+   "marca": "Puma",
+   "off": 20,
+   "antes": 87400,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-02 22:00",
+   "tipo": "agotada",
+   "producto": "ZAPATILLAS DE RUNNING REEBOK CITYRIDE AZUL",
    "marca": "Reebok",
-   "off": 38,
-   "antes": 115000,
+   "off": 20,
+   "antes": 90400,
    "ahora": null
   },
   {
-   "fecha": "2026-12-02 19:57",
+   "fecha": "2026-12-02 22:00",
    "tipo": "agotada",
-   "producto": "BOTINES DE FUTBOL ADIDAS PREDATOR LEAGUE FG NINO NINA AZUL",
+   "producto": "ZAPATILLAS PUMA CARINA STREET MUJER BLANCA",
+   "marca": "Puma",
+   "off": 25,
+   "antes": 103500,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-02 22:00",
+   "tipo": "agotada",
+   "producto": "ZAPATILLAS DE RUNNING PUMA CONDUCT PRO NEGRA",
+   "marca": "Puma",
+   "off": 30,
+   "antes": 100600,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-02 22:00",
+   "tipo": "agotada",
+   "producto": "ZAPATILLAS DE RUNNING REEBOK ENERGEN LITE PLUS 3 GRIS",
+   "marca": "Reebok",
+   "off": 20,
+   "antes": 76100,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-02 22:00",
+   "tipo": "agotada",
+   "producto": "BOTINES DE FUTBOL PUMA FUTURE 7 PRO FG/AG ROSA",
+   "marca": "Puma",
+   "off": 30,
+   "antes": 161000,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-02 22:00",
+   "tipo": "agotada",
+   "producto": "ZAPATILLAS DE RUNNING ADIDAS RUNFALCON 5 VERDE",
    "marca": "Adidas",
-   "off": 40,
-   "antes": 82800,
+   "off": 20,
+   "antes": 101200,
    "ahora": null
   },
   {
-   "fecha": "2026-12-02 19:57",
+   "fecha": "2026-12-02 22:00",
    "tipo": "agotada",
-   "producto": "BOTINES DE FUTBOL ADIDAS PREDATOR LEAGUE FT FG NINO NINA AMARILLO",
-   "marca": "Adidas",
-   "off": 40,
-   "antes": 82800,
+   "producto": "ZAPATILLAS DE RUNNING REEBOK ENERGEN LITE MUJER GRIS",
+   "marca": "Reebok",
+   "off": 20,
+   "antes": 73600,
    "ahora": null
   },
   {
-   "fecha": "2026-12-02 19:57",
+   "fecha": "2026-12-02 22:00",
    "tipo": "agotada",
-   "producto": "ZAPATILLAS DE RUNNING TOPPER LAMBI NINA ROSA",
-   "marca": "Topper",
-   "off": 15,
-   "antes": 57400,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-02 19:57",
-   "tipo": "agotada",
-   "producto": "BOTINES DE FUTBOL TOPPER STINGRAY III MACH 1 TF UNISEX NEGRO",
-   "marca": "Topper",
-   "off": 38,
-   "antes": 64400,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-02 19:57",
-   "tipo": "agotada",
-   "producto": "ZAPATILLAS ADDNICE BABY BOW VELCRO NIÑA BLANCA",
+   "producto": "OJOTAS PONY OASIS NIÑO NIÑA NEGRA",
    "marca": "Otras",
-   "off": 12,
-   "antes": 57500,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-02 19:57",
-   "tipo": "agotada",
-   "producto": "Zapatillas Addnice Baby Bow Velcro Niña Blanca",
-   "marca": "Otras",
-   "off": 12,
-   "antes": 57500,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-02 19:57",
-   "tipo": "agotada",
-   "producto": "REMERA NIKE STRIDE HOMBRE",
-   "marca": "Nike",
-   "off": 70,
-   "antes": 37900,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-02 19:57",
-   "tipo": "agotada",
-   "producto": "ZAPATILLAS TOPPER DRIVE 2 MUJER",
-   "marca": "Topper",
-   "off": 60,
-   "antes": 41400,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-02 19:57",
-   "tipo": "agotada",
-   "producto": "ZAPATILLAS NIKE MOTIVA HOMBRE",
-   "marca": "Nike",
-   "off": 60,
-   "antes": 115000,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-02 19:57",
-   "tipo": "agotada",
-   "producto": "ZAPATILLAS ADIDAS SPORTSWEAR TENSAUR RUN 3.0 NIÑOS",
-   "marca": "Adidas",
-   "off": 60,
-   "antes": 41400,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-02 19:57",
-   "tipo": "agotada",
-   "producto": "ZAPATILLAS FILA VECTOR HOMBRE",
-   "marca": "Fila",
-   "off": 60,
+   "off": 14,
    "antes": 34500,
    "ahora": null
   },
   {
-   "fecha": "2026-12-02 19:57",
+   "fecha": "2026-12-02 22:00",
    "tipo": "agotada",
-   "producto": "Zapatillas Adidas Sportswear VS PACE 2.0 NIÑOS",
-   "marca": "Adidas",
-   "off": 60,
+   "producto": "Ojotas Pony Oasis Niño Niña Negra",
+   "marca": "Otras",
+   "off": 14,
    "antes": 34500,
    "ahora": null
   },
   {
-   "fecha": "2026-12-02 19:57",
+   "fecha": "2026-12-02 22:00",
    "tipo": "agotada",
-   "producto": "Botines de fútbol FUTURE 8 MATCH FG/AG Mid unisex",
-   "marca": "Otras",
-   "off": 50,
-   "antes": 86200,
+   "producto": "ZAPATILLAS TOPPER LEROI MUJER BLANCA",
+   "marca": "Topper",
+   "off": 29,
+   "antes": 73600,
    "ahora": null
   },
   {
-   "fecha": "2026-12-02 19:57",
-   "tipo": "baja",
-   "producto": "ZAPATILLAS NIKE SPORTSWEAR AVA ROVER UNISEX",
-   "marca": "Nike",
-   "off": 69,
-   "antes": 138000,
-   "ahora": 115000
+   "fecha": "2026-12-02 22:00",
+   "tipo": "agotada",
+   "producto": "Zapatillas Topper Leroi Mujer Blanca",
+   "marca": "Topper",
+   "off": 29,
+   "antes": 73600,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-02 22:00",
+   "tipo": "agotada",
+   "producto": "ZAPATILLAS TOPPER UMPIRE UNISEX GRIS",
+   "marca": "Topper",
+   "off": 30,
+   "antes": 80500,
+   "ahora": null
   }
  ],
  "top_bajadas_semana": [
