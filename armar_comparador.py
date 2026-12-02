@@ -29,7 +29,7 @@ MIN_OFF = 10   # igual que DESCUENTO_MINIMO del scraper
 
 # Mismas reglas de exclusión que la web de RadarFlash (index.html)
 MARCAS_EXCLUIDAS = []   # ahora se muestran todas las marcas
-PALABRAS_EXCLUIDAS = ["botella", "vaso", "pelota", "canillera", "llavero"]
+PALABRAS_EXCLUIDAS = ["botella", "vaso", "llavero"]
 # Modelos que son zapatillas aunque el nombre no diga "zapatillas"
 RE_MODELO_ZAPATILLA = re.compile(r"\b(air ?max|air force|dunk|pegasus|vomero|zoom|revolution|killshot|jordan|samba|gazelle|"
                                  r"campus|forum|superstar|stan smith|ultraboost|galaxy|suede|rs-?x|cali|caven|court|"

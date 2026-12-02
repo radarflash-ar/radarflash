@@ -297,6 +297,7 @@
   function cumple(p, f) {
     f = f || {};
     if (f.tag && !(p._t && p._t[f.tag])) return false;
+    if (f.anyTag && !f.anyTag.some(function (k) { return p._t && p._t[k]; })) return false;
     if (f.off && maxOff(p) < f.off) return false;
     if (f.cat && p.categoria !== f.cat) return false;
     if (f.rubro && p.rubro !== f.rubro) return false;
@@ -829,7 +830,7 @@
     $('menu').querySelectorAll('.mi > .top').forEach(function (b) {
       var k = b.getAttribute('data-k') || '';
       var act = S.vista === 'home' ? k === 'home'
-        : (S.extra && S.extra.tag && (k === 'dep' || k === 'moda') && S.extra.tag.split(':')[0] === k) || (k === 'r:' + rub && !!rub && !gen) || (k === 'g:' + gen && !!gen) || (k === 'marcas' && !!S.marca) || (k === 'sale' && S.extra && S.extra.sale);
+        : (S.extra && (k === 'dep' || k === 'moda') && String(S.extra.tag || (S.extra.anyTag || [])[0] || '').split(':')[0] === k) || (k === 'sale' && S.extra && (S.extra.off || S.extra.sale)) || (k === 'r:' + rub && !!rub && !gen) || (k === 'g:' + gen && !!gen) || (k === 'marcas' && !!S.marca) || (k === 'sale' && S.extra && S.extra.sale);
       b.setAttribute('aria-current', !!act);
     });
   }
@@ -840,7 +841,7 @@
   function cumpleMenu(p, f) {
     return (!f.tag || !!(p._t && p._t[f.tag])) && (!f.rubro || p.rubro === f.rubro) && (!f.cat || p.categoria === f.cat) && (!f.gen || p.genero === f.gen) && (!f.marca || p.marca === f.marca);
   }
-  function cuenta(f) { return DATA.productos.filter(function (p) { return cumpleMenu(p, f); }).length; }
+  function cuenta(f) { return DATA.productos.filter(function (p) { return cumpleMenu(p, f) && cumple(p, f); }).length; }
   function ddLink(txt, f, extraCls) {
     var n = cuenta(f);
     return '<li><button type="button" class="dd-link' + (extraCls || '') + (n ? '' : ' vacio') + '" data-f="' + esc(JSON.stringify(f)) + '"' + (n ? '' : ' title="Sin ofertas hoy"') + '>' + esc(txt) + ' <small>' + n + '</small></button></li>';
@@ -904,19 +905,43 @@
     }).join('');
     return cols + '<div class="dd-foot"><button type="button" class="btn btn-go" data-f="' + esc(JSON.stringify({ tag: def.tag, t: def.titulo })) + '">' + esc(def.pie) + ' (' + cuenta({ tag: def.tag }) + ')</button></div>';
   }
+  // Panel limpio (estilo Dash): columnas cortas, sin contadores; enlaces vacíos ocultos, "Ver todo" siempre visible
+  function ddLimpio(txt, f, cls) {
+    var g = {}; Object.keys(f).forEach(function (k) { g[k] = f[k]; }); g.t = g.t || txt;
+    return '<li><button type="button" class="dd-link' + (cls || '') + '" data-f="' + esc(JSON.stringify(g)) + '">' + esc(txt) + '</button></li>';
+  }
+  function panelLimpio(cols, titulo) {
+    if (!cols) return '';
+    return '<div class="dd-clean">' + cols.map(function (c) {
+      var items = c.items.filter(function (it) { return cuenta(it[1]); }).map(function (it) {
+        var f = {}; Object.keys(it[1]).forEach(function (k) { f[k] = it[1][k]; }); f.t = [it[1].gen, titulo === it[0] ? '' : titulo, it[0]].filter(Boolean).join(' · ');
+        return ddLimpio(it[0], f);
+      }).join('');
+      if (c.todo) { var ft = {}; Object.keys(c.todo).forEach(function (k) { ft[k] = c.todo[k]; }); ft.t = c.todoT || [c.todo.gen, c.t].filter(Boolean).join(' · '); items += ddLimpio('Ver todo', ft, ' dd-all'); }
+      return '<div class="dd-col"><h4>' + esc(c.t) + '</h4><ul>' + items + '</ul></div>';
+    }).join('') + '</div>';
+  }
+  function panelMarcasLimpio() {
+    var lista = (window.RadarClasif && window.RadarClasif.MARCAS_MENU) || MARCAS_PRINCIPALES;
+    var presentes = lista.map(marcaReal).filter(function (m) { return cuenta({ marca: m }); });
+    agrupar({}, 'marca').forEach(function (m) { if (presentes.length < 24 && m !== 'Otras' && presentes.indexOf(m) === -1) presentes.push(m); });
+    return '<div class="dd-clean dd-marcas"><div class="dd-col dd-wide"><h4>Marcas</h4><ul class="dd-mgrid">' +
+      presentes.map(function (m) { return ddLimpio(m, { marca: m, t: m }); }).join('') + '</ul>' +
+      '<ul><li><button type="button" class="dd-link dd-all" data-f="' + esc(JSON.stringify({ t: 'Todas las marcas' })) + '">Ver todas las marcas</button></li></ul></div></div>';
+  }
   function montarMenu() {
+    var M = (window.RadarClasif && window.RadarClasif.MENUS) || {};
     var it = [
       { k: 'home', t: 'Inicio' },
-      { k: 'dep', t: 'Deportes', dd: panelMega(window.RadarClasif && window.RadarClasif.MENU_DEPORTES), mega: 1 },
-      { k: 'moda', t: 'Moda', dd: panelMega(window.RadarClasif && window.RadarClasif.MENU_MODA), mega: 1 },
-      { k: 'r:calzado', t: 'Zapatillas', dd: panelRubro('calzado') },
-      { k: 'r:indumentaria', t: 'Indumentaria', dd: panelRubro('indumentaria') },
-      { k: 'r:accesorios', t: 'Accesorios', dd: panelRubro('accesorios') },
-      { k: 'g:Hombre', t: 'Hombre', dd: panelGenero('Hombre') },
-      { k: 'g:Mujer', t: 'Mujer', dd: panelGenero('Mujer') },
-      { k: 'g:Niños', t: 'Kids' },
-      { k: 'marcas', t: 'Marcas', dd: panelMarcas() },
-      { k: 'sale', t: 'Sale', cls: ' sale' }
+      { k: 'g:Hombre', t: 'Hombre', dd: panelLimpio(M['g:Hombre']) },
+      { k: 'g:Mujer', t: 'Mujer', dd: panelLimpio(M['g:Mujer']) },
+      { k: 'g:Niños', t: 'Niños', dd: panelLimpio(M['g:Niños']) },
+      { k: 'r:calzado', t: 'Calzado', dd: panelLimpio(M['r:calzado'], 'Calzado') },
+      { k: 'r:indumentaria', t: 'Indumentaria', dd: panelLimpio(M['r:indumentaria'], 'Indumentaria') },
+      { k: 'dep', t: 'Deportes', dd: panelLimpio(M.dep) },
+      { k: 'moda', t: 'Moda', dd: panelLimpio(M.moda, 'Moda') },
+      { k: 'marcas', t: 'Marca', dd: panelMarcasLimpio() },
+      { k: 'sale', t: 'Sale', cls: ' sale', dd: panelLimpio(M.sale, 'Sale') }
     ];
     $('menu').innerHTML = it.map(function (x, i) {
       var id = 'dd-' + i;
@@ -947,15 +972,10 @@
       if (link) {
         e.stopPropagation();
         var f = JSON.parse(link.getAttribute('data-f'));
-        if (f.tag) {
-          S.rubro = S.cat = S.gen = ''; S.marca = f.marca || ''; S.q = ''; $('q').value = '';
-          sincGen(); syncToolbar(); cerrarTodos();
-          irListado({ extra: { tag: f.tag }, titulo: f.t || 'Productos' });
-          return;
-        }
-        S.rubro = f.rubro || ''; S.cat = f.cat || ''; S.gen = f.gen || ''; S.marca = f.marca || ''; S.q = ''; $('q').value = '';
+        S.rubro = f.tag || f.anyTag ? (f.rubro || '') : (f.rubro || ''); S.cat = f.cat || ''; S.gen = f.gen || ''; S.marca = f.marca || ''; S.q = ''; $('q').value = '';
+        var ex = {}; ['tag', 'anyTag', 'off', 'max', 'sale'].forEach(function (k) { if (f[k] != null) ex[k] = f[k]; });
         sincGen(); syncToolbar(); cerrarTodos();
-        irListado({ titulo: [f.cat || (f.rubro ? NOMBRE_RUBRO[f.rubro] : ''), f.gen, f.marca].filter(Boolean).join(' · ') || 'Productos' });
+        irListado({ extra: Object.keys(ex).length ? ex : null, titulo: f.t || 'Productos', sort: f.sort });
         return;
       }
       var top = e.target.closest('.mi.has-dd > .top');

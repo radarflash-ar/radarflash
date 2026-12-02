@@ -881,7 +881,6 @@ table.cmp td:last-child { width: 1%; }
 .intro-x { padding-top: 34px; }
 .intro-x h2 { font: 700 clamp(24px, 3vw, 34px)/1.1 'Space Grotesk', sans-serif; letter-spacing: -.02em; margin: 0 0 8px; color: #111315; }
 .intro-x h2 mark { background: #C8FF00; color: #111315; padding: 0 .12em; border-radius: 6px; }
-.ad-leader { margin-top: 24px; }
 @media (max-width: 600px) {
   .hc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 10px; }
   .hc-grid .card-foot { flex-direction: column; }
@@ -961,3 +960,23 @@ table.cmp td:last-child { width: 1%; }
 }
 @media (max-width: 600px) { .pdp-sim-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
 .pdp-sim .cuotas-g, .pdp-sim .mini-b, .pdp-sim .netline, .pdp-sim .tchip, .pdp-sim [class*="senal"], .pdp-sim .card-foot { display: none !important; }
+
+/* =============================================================
+   v18 · Menús desplegables limpios (estilo Dash): columnas cortas,
+   sin contadores, "Ver todo" al final de cada columna
+   ============================================================= */
+.dd:has(.dd-clean) { padding: 20px 0 24px; }
+.dd-in:has(.dd-clean) { display: block; }
+.dd-clean { display: flex; gap: 20px 64px; justify-content: center; flex-wrap: wrap; }
+.dd-clean .dd-col { min-width: 180px; }
+.dd-clean .dd-col h4 { border-bottom: 0; padding-bottom: 0; margin-bottom: 8px; color: var(--carbon, #111315); font-size: 13px; }
+.dd-clean .dd-link { font-size: 15px; padding: 5px 8px; }
+.dd-clean .dd-link.dd-all { font-weight: 700; text-decoration: underline; text-decoration-color: var(--volt, #C8FF00); text-decoration-thickness: 3px; text-underline-offset: 4px; margin-top: 4px; }
+.dd-clean.dd-marcas .dd-col { min-width: min(760px, 100%); }
+.dd-mgrid { display: grid !important; grid-template-columns: repeat(4, minmax(140px, 1fr)); gap: 0 28px !important; margin-bottom: 6px !important; }
+.mi > .top.sale .caret { color: var(--volt, #C8FF00); }
+@media (max-width: 820px) {
+  .dd-clean { justify-content: flex-start; gap: 16px 28px; }
+  .dd-clean .dd-col { min-width: 140px; }
+  .dd-mgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

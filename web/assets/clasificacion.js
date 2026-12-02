@@ -83,6 +83,25 @@
 
   var CAT_RUBRO = { remeras: /remera|chomba|musculosa|camisa/i, buzos: /buzo|campera|sweater/i, pantalones: /pantal|short|bermuda|calza|malla/i, jeans: /jean/i };
 
+  /* Tipo de producto (para los menús por género, Calzado e Indumentaria) */
+  var TIPO = {
+    'ind:remeras': rx('remera|remeras|camiseta|camisetas|musculosa|musculosas|top|tee|t-?shirt|camisa|camisas'),
+    'ind:chombas': rx('chomba|chombas|polo'),
+    'ind:buzos': rx('buzo|buzos|hoodie|canguro|sweater|sweaters|cardigan|polar'),
+    'ind:camperas': rx('campera|camperas|chaleco|chalecos|parka|rompeviento|rompevientos|chaqueta|puffer|anorak'),
+    'ind:pantalones': rx('pantalon|pantalones|jogger|joggers|babucha|cargo|jean|jeans'),
+    'ind:shorts': rx('short|shorts|bermuda|bermudas|malla|mallas|boardshort'),
+    'ind:calzas': rx('calza|calzas|leggings|biker'),
+    'ind:conjuntos': rx('conjunto|conjuntos|tracksuit|jogging completo|equipo deportivo'),
+    'acc:medias': rx('media|medias|soquete|soquetes|socks'),
+    'acc:gorras': rx('gorra|gorras|gorro|gorros|piluso|pilusos|cap|visera|beanie|bucket'),
+    'acc:mochilas': rx('mochila|mochilas|rinonera|rinoneras|bolso|bolsos|morral|bag|backpack|bandolera'),
+    'cal:ojotas': rx('ojota|ojotas|sandalia|sandalias|chinela|chinelas|slide|slides|crocs|clog|gomon')
+  };
+  var TIPO_CAT = { remeras: 'ind:remeras', musculosas: 'ind:remeras', camisas: 'ind:remeras', chombas: 'ind:chombas', buzos: 'ind:buzos', sweaters: 'ind:buzos',
+    camperas: 'ind:camperas', pantalones: 'ind:pantalones', jeans: 'ind:pantalones', shorts: 'ind:shorts', bermudas: 'ind:shorts', mallas: 'ind:shorts',
+    calzas: 'ind:calzas', medias: 'acc:medias', ojotas: 'cal:ojotas' };
+
   function tieneMarca(lista, marca) { var m = norm(marca); return lista.indexOf(m) !== -1; }
 
   /* ---------- 3. CLASIFICAR UN PRODUCTO ---------- */
@@ -143,6 +162,28 @@
         if (MODA_SUB['tend:basicos'].test(texto)) t['moda:tend:basicos'] = 1;
       }
     }
+    // Tipo de producto
+    if (rub === 'calzado') {
+      if (esBotin) t['cal:botines'] = 1;
+      else if (TIPO['cal:ojotas'].test(texto) || cat === 'ojotas') t['cal:ojotas'] = 1;
+      else {
+        t['cal:zapatillas'] = 1;
+        if (t.moda) t['cal:urbanas'] = 1;
+        if (t['dep:running']) t['cal:running'] = 1;
+        if (t['dep:training']) t['cal:training'] = 1;
+        if (!t['cal:urbanas'] && !t['cal:running'] && !t['cal:training']) t['cal:urbanas'] = 1;   // respaldo
+      }
+    } else if (rub === 'accesorios' || /accesorio|medias/.test(cat)) {
+      var a = false;
+      ['acc:medias', 'acc:gorras', 'acc:mochilas'].forEach(function (k) { if (TIPO[k].test(texto)) { t[k] = 1; a = true; } });
+      if (!a) t['acc:otros'] = 1;   // pelotas, botellas, canilleras, etc.
+    } else {
+      var i = false;
+      ['ind:conjuntos', 'ind:chombas', 'ind:remeras', 'ind:buzos', 'ind:camperas', 'ind:calzas', 'ind:shorts', 'ind:pantalones'].forEach(function (k) {
+        if (TIPO[k].test(texto) && !(k === 'ind:remeras' && t['ind:chombas'])) { t[k] = 1; i = true; }
+      });
+      if (!i && TIPO_CAT[cat]) t[TIPO_CAT[cat]] = 1;
+    }
     return t;
   }
 
@@ -169,5 +210,54 @@
     ]
   };
 
-  window.RadarClasif = { clasificar: clasificar, MENU_DEPORTES: MENU_DEPORTES, MENU_MODA: MENU_MODA, norm: norm };
+  /* ---------- 5. MENÚS LIMPIOS DE LA BARRA (columnas cortas, sin contadores) ----------
+     Cada enlace es un filtro: tag / anyTag (cualquiera de estas etiquetas), gen, rubro,
+     off (% OFF mínimo), max (precio máximo), sale. Los enlaces sin productos hoy se ocultan
+     ("Ver todo" siempre queda). */
+  function porGenero(g) {
+    return [
+      { t: 'Calzado', items: [['Todas las zapatillas', { gen: g, tag: 'cal:zapatillas' }], ['Zapatillas urbanas', { gen: g, tag: 'cal:urbanas' }],
+        ['Running / Training', { gen: g, anyTag: ['cal:running', 'cal:training'] }], ['Botines', { gen: g, tag: 'cal:botines' }],
+        ['Ojotas / Sandalias', { gen: g, tag: 'cal:ojotas' }]], todo: { gen: g, rubro: 'calzado' } },
+      { t: 'Indumentaria', items: [['Remeras', { gen: g, tag: 'ind:remeras' }], ['Buzos', { gen: g, tag: 'ind:buzos' }], ['Camperas', { gen: g, tag: 'ind:camperas' }],
+        ['Pantalones', { gen: g, tag: 'ind:pantalones' }], ['Shorts', { gen: g, tag: 'ind:shorts' }], ['Conjuntos', { gen: g, tag: 'ind:conjuntos' }]], todo: { gen: g, rubro: 'indumentaria' } },
+      { t: 'Accesorios', items: [['Medias', { gen: g, tag: 'acc:medias' }], ['Gorras', { gen: g, tag: 'acc:gorras' }], ['Mochilas y Riñoneras', { gen: g, tag: 'acc:mochilas' }],
+        ['Pelotas y Otros', { gen: g, tag: 'acc:otros' }]], todo: { gen: g, rubro: 'accesorios' } }
+    ];
+  }
+  function generos(base) {
+    return { t: 'Por género', items: [['Hombre', Object.assign({ gen: 'Hombre' }, base)], ['Mujer', Object.assign({ gen: 'Mujer' }, base)],
+      ['Niños', Object.assign({ gen: 'Niños' }, base)], ['Unisex', Object.assign({ gen: 'Unisex' }, base)]] };
+  }
+  var MENUS = {
+    'g:Hombre': porGenero('Hombre'), 'g:Mujer': porGenero('Mujer'), 'g:Niños': porGenero('Niños'),
+    'r:calzado': [
+      { t: 'Por estilo', items: [['Zapatillas urbanas', { tag: 'cal:urbanas' }], ['Running', { tag: 'cal:running' }], ['Training', { tag: 'cal:training' }],
+        ['Botines', { tag: 'cal:botines' }], ['Ojotas / Sandalias', { tag: 'cal:ojotas' }]], todo: { rubro: 'calzado' } },
+      generos({ rubro: 'calzado' })
+    ],
+    'r:indumentaria': [
+      { t: 'Prendas', items: [['Remeras', { tag: 'ind:remeras' }], ['Buzos', { tag: 'ind:buzos' }], ['Camperas', { tag: 'ind:camperas' }], ['Pantalones', { tag: 'ind:pantalones' }],
+        ['Shorts', { tag: 'ind:shorts' }], ['Chombas', { tag: 'ind:chombas' }], ['Calzas', { tag: 'ind:calzas' }]], todo: { rubro: 'indumentaria' } },
+      generos({ rubro: 'indumentaria' })
+    ],
+    'dep': [
+      { t: 'Disciplinas y rubros', items: [['Fútbol', { tag: 'dep:futbol' }], ['Running', { tag: 'dep:running' }], ['Gimnasio y Training', { tag: 'dep:training' }],
+        ['Básquet', { tag: 'dep:basquet' }], ['Tenis / Pádel', { anyTag: ['dep:tenis', 'dep:padel'] }],
+        ['Outdoor / Otros', { anyTag: ['dep:outdoor', 'dep:natacion', 'dep:surf', 'dep:rugby', 'dep:hockey', 'dep:skate'] }]], todo: { tag: 'dep' }, todoT: 'Deportes' },
+      { t: 'Por tipo', items: [['Calzado deportivo', { tag: 'dep', rubro: 'calzado' }], ['Indumentaria deportiva', { tag: 'dep', rubro: 'indumentaria' }], ['Accesorios', { tag: 'dep', rubro: 'accesorios' }]] }
+    ],
+    'moda': [
+      { t: 'Estilo y prendas', items: [['Calzado urbano / retro', { tag: 'moda:cal' }], ['Buzos y camperas', { tag: 'moda:ind:buzos' }],
+        ['Remeras y pantalones', { anyTag: ['moda:ind:remeras', 'moda:ind:pantalones', 'moda:ind:jeans'] }], ['Accesorios', { tag: 'moda:acc' }]], todo: { tag: 'moda' }, todoT: 'Moda' },
+      { t: 'Tendencias / líneas', items: [['Retro & Terrace', { tag: 'moda:tend:retro' }], ['Chunky / Dad shoes', { tag: 'moda:tend:chunky' }], ['Básicos diarios', { tag: 'moda:tend:basicos' }]] }
+    ],
+    'sale': [
+      { t: 'Por descuento', items: [['30% OFF o más', { off: 30, sort: 'off' }], ['50% OFF o más', { off: 50, sort: 'off' }], ['Menos de $50.000', { sale: true, max: 50000, sort: 'precio' }], ['Todo en Sale', { sale: true, sort: 'off' }]] }
+    ]
+  };
+  var MARCAS_MENU = ['Adidas', 'Nike', 'Puma', 'New Balance', 'Vans', 'Fila', 'Topper', 'On Running', 'Converse', 'Reebok', 'Asics', 'Under Armour', 'Jordan',
+    'Kevingston', 'Billabong', 'Element', 'Hurley', 'O\'Neill', 'Montagne', 'Lacoste', 'Levi\'s', 'Le Coq Sportif', 'Diadora', 'Kappa'];
+
+  window.RadarClasif = { clasificar: clasificar, MENU_DEPORTES: MENU_DEPORTES, MENU_MODA: MENU_MODA, MENUS: MENUS, MARCAS_MENU: MARCAS_MENU, norm: norm };
 })();
