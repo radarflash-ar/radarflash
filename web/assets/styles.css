@@ -1148,3 +1148,77 @@ table.cmp td:last-child { width: 1%; }
 .tl-b.agotado { color: #B0B4BA; background: #F6F7F9 linear-gradient(to top right, transparent calc(50% - 1px), #D1D5DB calc(50% - 1px), #D1D5DB calc(50% + 1px), transparent calc(50% + 1px)); cursor: not-allowed; border-color: #E5E7EB; }
 .tl-b:focus-visible { outline: 2px solid #059669; outline-offset: 2px; }
 .tl-none { font-size: 14px; color: #6B7280; margin: 0; }
+
+/* =============================================================
+   v24 · Ficha sin recortes + formas de pago · Barra: banco junto al descuento + todas las tarjetas
+   ============================================================= */
+/* precio: el anterior tachado y el % OFF siempre juntos, sin superponerse */
+.pp-row { align-items: center; }
+.pp-now { white-space: nowrap; }
+.pp-was { display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; }
+.pp-old { line-height: 1; }
+.pp-lines li > span:last-child { min-width: 0; }
+.pp-fin-li { display: block !important; padding-left: 26px; }
+/* formas de pago */
+.fin > summary { cursor: pointer; font-size: 14px; font-weight: 600; color: #111315; text-decoration: underline; text-underline-offset: 3px; list-style: none; }
+.fin > summary::-webkit-details-marker { display: none; }
+.fin > summary::after { content: " ▾"; text-decoration: none; display: inline-block; margin-left: 4px; }
+.fin[open] > summary::after { content: " ▴"; }
+.fin-list { list-style: none; margin: 10px 0 0; padding: 0; border: 1px solid #E5E7EB; border-radius: 10px; overflow: hidden; }
+.fin-list li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 14px; border-top: 1px solid #F0F1F3; }
+.fin-list li:first-child { border-top: 0; }
+.fin-list li > div { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.fin-list li b { font-size: 14.5px; }
+.fin-list li small { font-size: 12.5px; color: #6B7280; }
+.fin-m { text-align: right; white-space: nowrap; display: flex; flex-direction: column; align-items: flex-end; }
+.fin-m b { font-family: var(--display, 'Space Grotesk', sans-serif); font-size: 16px; }
+.fin-list li.no { background: #FAFAFB; }
+.fin-list li.no b { color: #6B7280; }
+
+/* tabla "Precios por tienda": nada cortado */
+table.cmp td, table.cmp th { vertical-align: middle; }
+table.cmp .p { white-space: nowrap; }
+table.cmp td small { display: block; line-height: 1.35; }
+table.cmp td:last-child { text-align: right; white-space: nowrap; }
+@media (max-width: 760px) {
+  .tbl-wrap { overflow: visible; }
+  table.cmp, table.cmp tbody { display: block; width: 100%; }
+  table.cmp tr:first-child { display: none; }                 /* encabezado */
+  table.cmp tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; padding: 14px; margin-bottom: 10px; border: 1px solid #E5E7EB; border-radius: 12px; }
+  table.cmp td { display: block; padding: 0 !important; border: 0 !important; min-width: 0; }
+  table.cmp td:nth-child(2) { text-align: right; }
+  table.cmp td:nth-child(3), table.cmp td:nth-child(4), table.cmp td:nth-child(5) { grid-column: 1 / -1; text-align: left; white-space: normal; }
+  table.cmp td:nth-child(5) .btn { width: 100%; justify-content: center; }
+}
+
+/* barra de filtros: "Con promo de mi banco" al lado del descuento */
+#viewList .tg-banco { align-self: flex-end; height: 40px; padding: 0 16px; border-color: #111315; }
+#viewList .tg-banco[aria-pressed="true"] { background: #C8FF00; }
+
+/* barra de promos: desplegable con todas las tarjetas */
+.pb-all { flex: 1 0 100%; border-top: 1px solid #2a2e33; }
+.pb-all > summary { cursor: pointer; padding: 10px 16px; font: 600 13px Inter, sans-serif; color: #fff; list-style: none; text-decoration: underline; text-underline-offset: 3px; }
+.pb-all > summary::-webkit-details-marker { display: none; }
+.pb-all > summary::after { content: " ▾"; display: inline-block; text-decoration: none; margin-left: 4px; color: #C8FF00; }
+.pb-all[open] > summary::after { content: " ▴"; }
+.pb-all-in { background: #fff; color: #111315; padding: 16px; max-height: 420px; overflow: auto; }
+.pb-all-in h4 { margin: 4px 0 8px; font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: #4B5563; }
+.pb-tbl { overflow-x: auto; margin-bottom: 14px; }
+.pb-all-in table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.pb-all-in th, .pb-all-in td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #F0F1F3; vertical-align: top; }
+.pb-all-in tr:first-child th { font-size: 12px; color: #6B7280; font-weight: 700; border-bottom: 1.5px solid #111315; }
+.pb-all-in th[scope] { font-weight: 700; white-space: nowrap; }
+.pb-hoy { background: #C8FF00; color: #111315; font-size: 11px; font-weight: 800; padding: 1px 6px; border-radius: 4px; margin-left: 4px; }
+.pb-foot { margin: 4px 0 0; font-size: 12.5px; color: #6B7280; }
+/* arreglos de superposición: la lista de formas de pago no hereda el estilo de las líneas de precio */
+.pp-lines .fin-list li { display: flex; align-items: center; gap: 12px; }
+.fin-list li > div { flex: 1 1 auto; min-width: 0; }
+.pp-lines .fin-list li > .fin-m, .fin-m { flex: 0 0 auto; min-width: max-content; }
+.fin-list li small { overflow-wrap: anywhere; }
+@media (max-width: 760px) {
+  table.cmp { min-width: 0 !important; }
+  table.cmp td, table.cmp td:last-child { width: auto !important; white-space: normal; }
+  table.cmp tr.top1 { background: var(--volt-tint, #F4FFD1); border-color: #111315; }
+  table.cmp tr.top1 td { background: transparent; }
+  table.cmp .n { white-space: nowrap; }
+}

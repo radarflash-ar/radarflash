@@ -657,11 +657,13 @@
     var antes = barata.precio_lista && barata.precio_lista > barata.precio ? barata.precio_lista : 0;
     var off = antes ? Math.round((antes - barata.precio) / antes * 100) : 0;
     var h = '<div class="pp"><div class="pp-row"><b class="pp-now">' + $$(barata.precio) + '</b>' +
-      (antes ? '<s class="pp-old">' + $$(antes) + '</s><span class="pp-off">' + off + '% OFF</span>' : '') + '</div>' +
+      (antes ? '<span class="pp-was"><s class="pp-old">' + $$(antes) + '</s><span class="pp-off">' + off + '% OFF</span></span>' : '') + '</div>' +
       '<p class="pp-store">Mejor precio en <b>' + esc(tiendaNombre(barata)) + '</b>' +
       (p.ofertas.length > 1 && cara.precio > barata.precio ? ' · hasta ' + $$(cara.precio) + ' en otras tiendas' : '') + '</p>';
     var lineas = [];
     if (cuo) lineas.push('<li><span class="pp-ic" aria-hidden="true">💳</span><span>Hasta <b>' + cuo.n + ' cuotas sin interés</b> de ' + $$(cuo.o.precio / cuo.n) + (cuo.o !== barata ? ' en ' + esc(tiendaNombre(cuo.o)) : '') + '</span></li>');
+    var fin = htmlFormasPago(p, barata);
+    if (fin) lineas.push('<li class="pp-fin-li">' + fin + '</li>');
     var r = mejorDelProducto(p, base, '*', hoy);
     if (r && r.reintegro > 0) lineas.push('<li><span class="pp-ic" aria-hidden="true">🏦</span><span>Hoy con <b>' + esc(entNombre(r.entidad)) + '</b>: ' + $$(r.final) + ' <small>(' + Math.round(r.reintegro / r.precio * 100) + '% de reintegro' + (r.verificado ? '' : ', a confirmar') + ')</small></span></li>');
     var cup = cuponesDe(barata.tienda)[0];
@@ -669,6 +671,29 @@
     if (lineas.length) h += '<ul class="pp-lines">' + lineas.join('') + '</ul>';
     h += chipSenal(p, false);
     return h + '</div>';
+  }
+  /* Todas las formas de pago de la tienda más barata: 1 pago, cuotas de la tienda y cuotas de bancos */
+  function htmlFormasPago(p, o) {
+    var filas = [{ n: 1, t: '1 pago', monto: o.precio, sub: 'Transferencia, débito o crédito', ok: true }], vistos = {};
+    financiacion(o.tienda).forEach(function (f) {
+      var n = pCuotas(f); if (!n) return;
+      var ents = f.entidades || ['*'];
+      var sub = f.medios || (ents.indexOf('*') > -1 ? 'Todas las tarjetas bancarias' : ents.map(entNombre).join(', '));
+      var k = n + '|' + sub; if (vistos[k]) return; vistos[k] = 1;
+      filas.push({ n: n, t: n + ' cuotas sin interés', monto: o.precio / n, sub: sub, ok: o.precio >= (f.minimo_compra || 0), min: f.minimo_compra });
+    });
+    promosBanco().forEach(function (pr) {
+      var n = pCuotas(pr); if (!n || !deTienda(pr, o.tienda) || pr.ejemplo) return;
+      var sub = entNombre(pr.entidad) + ' · ' + diasTxt(pr.dias);
+      var k = n + '|' + sub; if (vistos[k]) return; vistos[k] = 1;
+      filas.push({ n: n, t: n + ' cuotas sin interés', monto: o.precio / n, sub: sub, ok: !pr.minimo_compra || o.precio >= pr.minimo_compra, min: pr.minimo_compra });
+    });
+    if (filas.length < 2) return '';
+    filas.sort(function (a, b) { return (b.ok - a.ok) || a.n - b.n; });
+    return '<details class="fin"><summary>Ver todas las formas de pago en ' + esc(tiendaNombre(o)) + '</summary><ul class="fin-list">' + filas.map(function (f) {
+      return '<li class="' + (f.ok ? '' : 'no') + '"><div><b>' + esc(f.t) + '</b><small>' + esc(f.sub) + '</small></div>' +
+        '<span class="fin-m">' + (f.ok ? (f.n > 1 ? '<b>' + $$(f.monto) + '</b><small>por cuota</small>' : '<b>' + $$(f.monto) + '</b>') : '<small>Desde ' + $$(f.min) + ' de compra</small>') + '</span></li>';
+    }).join('') + '</ul></details>';
   }
   /* Talles: grilla de botones; disponibles, agotados (tachados) y el elegido */
   function htmlTallesFicha(p) {
@@ -1161,6 +1186,7 @@
       if ((x = e.target.closest('[data-open]'))) abrirFicha(x.getAttribute('data-open'));
     });
 
+    document.addEventListener('toggle', function (e) { if (e.target.classList && e.target.classList.contains('pb-all')) pbAbierto = e.target.open; }, true);
     $('ficha').addEventListener('toggle', function (e) { if (e.target.classList && e.target.classList.contains('pdp-more')) F.anaOpen = e.target.open; }, true);
     $('ficha').addEventListener('click', function (e) {
       var x;
@@ -1492,7 +1518,7 @@
     // filtros estilo X
     $('fStore').addEventListener('change', function (e) { S.tienda = e.target.value; renderGrid(); });
     $('fOff').addEventListener('change', function (e) { S.offMin = +e.target.value; renderGrid(); });
-    $('xToggles').addEventListener('click', function (e) {
+    document.querySelector('#viewList .xbar').addEventListener('click', function (e) {
       var b = e.target.closest('[data-tg]'); if (!b) return;
       var k = b.getAttribute('data-tg'); S[k] = !S[k]; b.setAttribute('aria-pressed', S[k]);
       if (k === 'multi') $('fMulti').checked = S.multi;
@@ -1513,7 +1539,7 @@
   function syncFiltrosX() {
     if ($('fStore')) $('fStore').value = S.tienda;
     if ($('fOff')) $('fOff').value = String(S.offMin || 0);
-    document.querySelectorAll('#xToggles [data-tg]').forEach(function (b) { b.setAttribute('aria-pressed', !!S[b.getAttribute('data-tg')]); });
+    document.querySelectorAll('#viewList .xbar [data-tg]').forEach(function (b) { b.setAttribute('aria-pressed', !!S[b.getAttribute('data-tg')]); });
   }
   function montarX() {
     // "Actualizado" en la cabecera
@@ -1543,7 +1569,30 @@
     else celdas.push('<span class="pb-ic">💳</span><span><b>Sin reintegros cargados para el ' + diaNombre(S.dia).toLowerCase() + '</b><small>Mirá qué día conviene en "Promos"</small></span>');
     if (cuo) celdas.push('<span class="pb-ic">🗓️</span><span><b>Hasta ' + cuo.n + ' cuotas sin interés</b><small>en ' + esc((DATA.tiendas[cuo.f.tienda] || {}).nombre || cuo.f.tienda) + (cuo.f.minimo_compra ? ' desde ' + $$(cuo.f.minimo_compra) : '') + '</small></span>');
     celdas.push('<span class="pb-ic">🔎</span><span><b>' + DATA.productos.length + ' productos en ' + tiendas + ' tiendas oficiales</b><small>Precios reales, sin recargos</small></span>');
-    bar.innerHTML = celdas.map(function (c) { return '<div class="pb-cell">' + c + '</div>'; }).join('') + '<button type="button" class="pb-link" data-open-cal>Ver promociones</button>';
+    bar.innerHTML = celdas.map(function (c) { return '<div class="pb-cell">' + c + '</div>'; }).join('') + htmlTodasTarjetas();
+  }
+  // Desplegable: todas las tarjetas, bancos y billeteras con sus beneficios (cualquier día) + cuotas de cada tienda
+  var pbAbierto = false;
+  function htmlTodasTarjetas() {
+    var porEnt = {};
+    promosBanco().filter(function (p) { p.tiendas = p.tiendas || ['*']; return !p.ejemplo && p.tiendas.some(function (t) { return t === '*' || DATA.tiendas[t]; }); }).forEach(function (p) { (porEnt[p.entidad] = porEnt[p.entidad] || []).push(p); });
+    var ents = Object.keys(porEnt).sort(function (a, b) { return entNombre(a).localeCompare(entNombre(b)); });
+    var hoyId = hoy;
+    var filas = ents.map(function (e) {
+      return porEnt[e].map(function (p, i) {
+        var esHoy = (p.dias || []).some(function (d) { return norm(d) === hoyId; }) || !(p.dias || []).length;
+        return '<tr>' + (i === 0 ? '<th rowspan="' + porEnt[e].length + '" scope="rowgroup">' + esc(entNombre(e)) + '</th>' : '') +
+          '<td>' + esc(resumenPromo(p)) + (p.verificado ? '' : ' <em>(a confirmar)</em>') + '</td><td>' + esc(diasTxt(p.dias)) + (esHoy ? ' <span class="pb-hoy">Hoy</span>' : '') + '</td>' +
+          '<td>' + esc(p.tiendas.map(function (t) { return t === '*' ? 'Todas' : (DATA.tiendas[t] || {}).nombre || t; }).join(', ')) + '</td></tr>';
+      }).join('');
+    }).join('');
+    var fin = (PROMOS.financiacion || []).filter(function (f) { return vigente(f) && DATA.tiendas[f.tienda] && pCuotas(f); })
+      .sort(function (a, b) { return ((DATA.tiendas[a.tienda] || {}).nombre || '').localeCompare((DATA.tiendas[b.tienda] || {}).nombre || '') || pCuotas(a) - pCuotas(b); })
+      .map(function (f) { return '<tr><th scope="row">' + esc((DATA.tiendas[f.tienda] || {}).nombre || f.tienda) + '</th><td>' + pCuotas(f) + ' cuotas sin interés' + (f.minimo_compra ? ' desde ' + $$(f.minimo_compra) : '') + '</td><td colspan="2">' + esc(f.medios || '') + '</td></tr>'; }).join('');
+    return '<details class="pb-all"' + (pbAbierto ? ' open' : '') + '><summary>Ver todas las tarjetas, bancos y cuotas</summary><div class="pb-all-in">' +
+      (filas ? '<h4>Reintegros y promos por banco o billetera</h4><div class="pb-tbl"><table><tr><th>Banco / billetera</th><th>Beneficio</th><th>Días</th><th>Tiendas</th></tr>' + filas + '</table></div>' : '<p>No hay promos bancarias cargadas en este momento.</p>') +
+      (fin ? '<h4>Cuotas sin interés de cada tienda</h4><div class="pb-tbl"><table><tr><th>Tienda</th><th>Cuotas</th><th colspan="2">Con qué medios</th></tr>' + fin + '</table></div>' : '') +
+      '<p class="pb-foot">Promos sujetas a topes y condiciones de cada entidad. <button type="button" class="btn-txt" data-open-cal>Ver calendario por día</button></p></div></details>';
   }
   // Filtros laterales desplegables (estilo Moov)
   var DESC_OPC = [0, 20, 30, 40, 50];

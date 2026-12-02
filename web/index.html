@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/styles.css?v=23" />
+  <link rel="stylesheet" href="assets/styles.css?v=24" />
   <!-- PUBLICIDAD: pegá acá el script de tu red (ej. AdSense) y completá CONFIG.ADS en assets/app.js -->
 </head>
 <body>
@@ -136,10 +136,10 @@
       <div class="xbar">
         <label class="xsel"><span>Tienda</span><select id="fStore"></select></label>
         <label class="xsel"><span>Descuento</span><select id="fOff"><option value="0">Cualquier % OFF</option><option value="10">10% OFF o más</option><option value="20">20% OFF o más</option><option value="30">30% OFF o más</option><option value="40">40% OFF o más</option><option value="50">50% OFF o más</option><option value="60">60% OFF o más</option></select></label>
+        <button type="button" class="tg tg-banco" data-tg="conPromo" aria-pressed="false">💳 Con promo de mi banco</button>
         <div class="xtoggles" id="xToggles" role="group" aria-label="Filtros rápidos">
           <button type="button" class="tg" data-tg="soloMin" aria-pressed="false">Solo precios mínimos</button>
           <button type="button" class="tg" data-tg="multi" aria-pressed="false">En 2+ tiendas</button>
-          <button type="button" class="tg" data-tg="conPromo" aria-pressed="false">Con promo de mi banco</button>
           <button type="button" class="tg" data-tg="otroDia" aria-pressed="false">Más barato otro día</button>
         </div>
       </div>
@@ -199,6 +199,6 @@
   </dialog>
 
   <script src="assets/clasificacion.js?v=3" defer></script>
-  <script src="assets/app.js?v=23" defer></script>
+  <script src="assets/app.js?v=24" defer></script>
 </body>
 </html>
