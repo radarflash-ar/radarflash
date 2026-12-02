@@ -1,13 +1,13 @@
 {
- "actualizado": "2026-12-01 22:40",
+ "actualizado": "2026-12-02 00:49",
  "kpis": {
-  "activas": 534,
-  "off_prom": 35.5,
+  "activas": 528,
+  "off_prom": 35.1,
   "max_off": 72.0,
-  "ahorro_prom": 37800,
-  "nuevas_24h": 291,
+  "ahorro_prom": 37400,
+  "nuevas_24h": 269,
   "bajas_24h": 0,
-  "agotadas_24h": 6,
+  "agotadas_24h": 26,
   "en_minimo": 0
  },
  "por_marca": [
@@ -23,13 +23,13 @@
   },
   {
    "nombre": "Adidas",
-   "cantidad": 68,
-   "off_prom": 56.4
+   "cantidad": 57,
+   "off_prom": 54.4
   },
   {
    "nombre": "Nike",
-   "cantidad": 40,
-   "off_prom": 48.8
+   "cantidad": 44,
+   "off_prom": 49.9
   },
   {
    "nombre": "Asics",
@@ -38,8 +38,8 @@
   },
   {
    "nombre": "Hurley",
-   "cantidad": 16,
-   "off_prom": 47.4
+   "cantidad": 15,
+   "off_prom": 45.6
   },
   {
    "nombre": "Crocs",
@@ -57,6 +57,16 @@
    "off_prom": 40.0
   },
   {
+   "nombre": "Fila",
+   "cantidad": 16,
+   "off_prom": 38.3
+  },
+  {
+   "nombre": "New Balance",
+   "cantidad": 6,
+   "off_prom": 35.8
+  },
+  {
    "nombre": "Volcom",
    "cantidad": 1,
    "off_prom": 35.0
@@ -67,24 +77,14 @@
    "off_prom": 34.9
   },
   {
-   "nombre": "Fila",
-   "cantidad": 13,
-   "off_prom": 34.8
-  },
-  {
    "nombre": "Puma",
    "cantidad": 51,
-   "off_prom": 32.8
-  },
-  {
-   "nombre": "New Balance",
-   "cantidad": 5,
-   "off_prom": 31.2
+   "off_prom": 32.5
   },
   {
    "nombre": "Otras",
-   "cantidad": 86,
-   "off_prom": 30.3
+   "cantidad": 84,
+   "off_prom": 30.0
   },
   {
    "nombre": "Reebok",
@@ -103,13 +103,13 @@
   },
   {
    "nombre": "O'Neill",
-   "cantidad": 7,
-   "off_prom": 26.4
+   "cantidad": 6,
+   "off_prom": 26.7
   },
   {
    "nombre": "Topper",
-   "cantidad": 35,
-   "off_prom": 25.4
+   "cantidad": 36,
+   "off_prom": 26.3
   },
   {
    "nombre": "Kappa",
@@ -159,7 +159,7 @@
   },
   {
    "rango": "20–29%",
-   "cantidad": 132
+   "cantidad": 130
   },
   {
    "rango": "30–39%",
@@ -171,15 +171,15 @@
   },
   {
    "rango": "50–59%",
-   "cantidad": 34
+   "cantidad": 39
   },
   {
    "rango": "60–69%",
-   "cantidad": 58
+   "cantidad": 60
   },
   {
    "rango": "70% o más",
-   "cantidad": 44
+   "cantidad": 33
   }
  ],
  "serie": [
@@ -187,116 +187,193 @@
    "fecha": "2026-12-01",
    "ofertas": 534,
    "off_prom": 35.5
+  },
+  {
+   "fecha": "2026-12-02",
+   "ofertas": 528,
+   "off_prom": 35.1
   }
  ],
  "movimientos": [
   {
-   "fecha": "2026-12-01 22:40",
+   "fecha": "2026-12-02 00:49",
    "tipo": "agotada",
-   "producto": "Puma 400497-01 Hombre - Liso - Estándar",
-   "marca": "Puma",
-   "off": 32,
-   "antes": 109300,
+   "producto": "Remera O'neill Hombre Jacks Pocket Azul L",
+   "marca": "O'Neill",
+   "off": 25,
+   "antes": 24100,
    "ahora": null
   },
   {
-   "fecha": "2026-12-01 22:10",
+   "fecha": "2026-12-02 00:49",
    "tipo": "agotada",
-   "producto": "ZAPATILLAS NEW BALANCE 530 UNISEX",
-   "marca": "New Balance",
-   "off": 59,
-   "antes": 85100,
+   "producto": "Buzo Canguro Con Capucha Unisex Corti Deportivo L Gris/dorado",
+   "marca": "Otras",
+   "off": 20,
+   "antes": 128100,
    "ahora": null
   },
   {
-   "fecha": "2026-12-01 22:10",
+   "fecha": "2026-12-02 00:49",
    "tipo": "agotada",
-   "producto": "ZAPATILLAS TOPPER DRIVE 2 MUJER",
-   "marca": "Topper",
+   "producto": "Pantalón Adidas Performance BOCA JUNIORS TRAINING HOMBRE",
+   "marca": "Adidas",
+   "off": 70,
+   "antes": 44800,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-02 00:49",
+   "tipo": "agotada",
+   "producto": "CAMPERA ADIDAS SPORTSWEAR STADIUM HOMBRE",
+   "marca": "Adidas",
+   "off": 70,
+   "antes": 44800,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-02 00:49",
+   "tipo": "agotada",
+   "producto": "PANTALóN ADIDAS PERFORMANCE STADIUM HOMBRE",
+   "marca": "Adidas",
+   "off": 70,
+   "antes": 37900,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-02 00:49",
+   "tipo": "agotada",
+   "producto": "SHORT ADIDAS ORIGINALS BOB MARLEY HOMBRE",
+   "marca": "Adidas",
+   "off": 70,
+   "antes": 31000,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-02 00:49",
+   "tipo": "agotada",
+   "producto": "CALZAS ADIDAS PERFORMANCE ADIZERO MUJER",
+   "marca": "Adidas",
+   "off": 70,
+   "antes": 31000,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-02 00:49",
+   "tipo": "agotada",
+   "producto": "PANTALóN ADIDAS SPORTSWEAR SMALL LOGO HOMBRE",
+   "marca": "Adidas",
+   "off": 70,
+   "antes": 27600,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-02 00:49",
+   "tipo": "agotada",
+   "producto": "SHORT MLB LOS ANGELES DODGERS HOMBRE",
+   "marca": "Otras",
+   "off": 70,
+   "antes": 57500,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-02 00:49",
+   "tipo": "agotada",
+   "producto": "SHORT ADIDAS PERFORMANCE ADI365 MUJER",
+   "marca": "Adidas",
+   "off": 70,
+   "antes": 57500,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-02 00:49",
+   "tipo": "agotada",
+   "producto": "REMERA HURLEY BORN FROM WATER HOMBRE",
+   "marca": "Hurley",
+   "off": 70,
+   "antes": 34500,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-02 00:49",
+   "tipo": "agotada",
+   "producto": "REMERA HURLEY SMOOTH FLOW HOMBRE",
+   "marca": "Hurley",
+   "off": 70,
+   "antes": 34500,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-02 00:49",
+   "tipo": "agotada",
+   "producto": "ZAPATILLAS ADIDAS PERFORMANCE SUPERNOVA GLIDE HOMBRE",
+   "marca": "Adidas",
    "off": 60,
-   "antes": 41400,
+   "antes": 101200,
    "ahora": null
   },
   {
-   "fecha": "2026-12-01 22:10",
+   "fecha": "2026-12-02 00:49",
    "tipo": "agotada",
-   "producto": "ZAPATILLAS FILA COMET 2 HOMBRE",
-   "marca": "Fila",
+   "producto": "ZAPATILLAS ADIDAS SPORTSWEAR GRAND COURT ALPHA SK8 UNISEX",
+   "marca": "Adidas",
+   "off": 60,
+   "antes": 69000,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-02 00:49",
+   "tipo": "agotada",
+   "producto": "ZAPATILLAS ADIDAS SPORTSWEAR BREAK START BOLD MUJER",
+   "marca": "Adidas",
+   "off": 60,
+   "antes": 55200,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-02 00:49",
+   "tipo": "agotada",
+   "producto": "ZAPATILLAS ADIDAS SPORTSWEAR GAMECHASER HOMBRE",
+   "marca": "Adidas",
+   "off": 60,
+   "antes": 55200,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-02 00:49",
+   "tipo": "agotada",
+   "producto": "ZAPATILLAS ADIDAS ORIGINALS RUNVISTA HALO HOMBRE",
+   "marca": "Adidas",
    "off": 60,
    "antes": 46000,
    "ahora": null
   },
   {
-   "fecha": "2026-12-01 22:10",
+   "fecha": "2026-12-02 00:49",
    "tipo": "agotada",
-   "producto": "ZAPATILLAS ADIDAS PERFORMANCE RESPONSE 2 MUJER",
+   "producto": "ZAPATILLAS PUMA CELL THRILL HOMBRE",
+   "marca": "Puma",
+   "off": 65,
+   "antes": 48300,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-02 00:49",
+   "tipo": "agotada",
+   "producto": "ZAPATILLAS ADIDAS SPORTSWEAR RUNVISTA HOMBRE",
    "marca": "Adidas",
-   "off": 60,
-   "antes": 64400,
+   "off": 65,
+   "antes": 40200,
    "ahora": null
   },
   {
-   "fecha": "2026-12-01 22:10",
+   "fecha": "2026-12-02 00:49",
    "tipo": "agotada",
-   "producto": "Zapatillas Nike Sportswear V2K RUN MUJER",
-   "marca": "Nike",
-   "off": 64,
-   "antes": 115000,
+   "producto": "ZAPATILLAS ADIDAS SPORTSWEAR BAREEDA DECODE MUJER",
+   "marca": "Adidas",
+   "off": 70,
+   "antes": 44800,
    "ahora": null
-  },
-  {
-   "fecha": "2026-12-01 22:10",
-   "tipo": "nueva",
-   "producto": "Pantalón Hombre Kevingston Vermont Gabardina Algodón Marrón 44",
-   "marca": "Otras",
-   "off": 22,
-   "antes": null,
-   "ahora": 99900
-  },
-  {
-   "fecha": "2026-12-01 22:10",
-   "tipo": "nueva",
-   "producto": "Jean Niño Kevingston Torino V Chupin Negro",
-   "marca": "Otras",
-   "off": 67,
-   "antes": null,
-   "ahora": 38000
-  },
-  {
-   "fecha": "2026-12-01 22:10",
-   "tipo": "nueva",
-   "producto": "Pantalón Kevingston Maine Carpintero Marrón Liso 1s",
-   "marca": "Otras",
-   "off": 39,
-   "antes": null,
-   "ahora": 75900
-  },
-  {
-   "fecha": "2026-12-01 22:10",
-   "tipo": "nueva",
-   "producto": "Pantalón Niños Kevingston Maine Carpintero Negro 1s",
-   "marca": "Otras",
-   "off": 39,
-   "antes": null,
-   "ahora": 75900
-  },
-  {
-   "fecha": "2026-12-01 22:10",
-   "tipo": "nueva",
-   "producto": "Cap Hombre Kevingston Sparkle Bordada Argentina Azul Azul Marino Único",
-   "marca": "Otras",
-   "off": 13,
-   "antes": null,
-   "ahora": 35300
-  },
-  {
-   "fecha": "2026-12-01 22:10",
-   "tipo": "nueva",
-   "producto": "Cap Hombre Kevingston Sparkle Bordada Vancouver Beige Beige Unico",
-   "marca": "Otras",
-   "off": 13,
-   "antes": null,
-   "ahora": 35300
   }
  ],
  "top_bajadas_semana": []

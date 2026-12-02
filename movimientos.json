@@ -2,306 +2,6 @@
  {
   "fecha": "2026-12-01 22:10",
   "tipo": "nueva",
-  "producto": "BUZO ADIDAS PERFORMANCE ADI365 MUJER",
-  "marca": "Adidas",
-  "origen": "Dash Deportes",
-  "off": 70,
-  "antes": null,
-  "ahora": 58600
- },
- {
-  "fecha": "2026-12-01 22:10",
-  "tipo": "nueva",
-  "producto": "PANTALóN ADIDAS SPORTSWEAR AUDI REVOLUT F1 HOMBRE",
-  "marca": "Adidas",
-  "origen": "Dash Deportes",
-  "off": 70,
-  "antes": null,
-  "ahora": 58600
- },
- {
-  "fecha": "2026-12-01 22:10",
-  "tipo": "nueva",
-  "producto": "PANTALóN NIKE STRIDE HOMBRE",
-  "marca": "Nike",
-  "origen": "Dash Deportes",
-  "off": 70,
-  "antes": null,
-  "ahora": 65500
- },
- {
-  "fecha": "2026-12-01 22:10",
-  "tipo": "nueva",
-  "producto": "CALZAS ADIDAS PERFORMANCE ADIZERO HOMBRE",
-  "marca": "Adidas",
-  "origen": "Dash Deportes",
-  "off": 70,
-  "antes": null,
-  "ahora": 69000
- },
- {
-  "fecha": "2026-12-01 22:10",
-  "tipo": "nueva",
-  "producto": "REMERA ADIDAS SPORTSWEAR AUDI REVOLUT F1 HOMBRE",
-  "marca": "Adidas",
-  "origen": "Dash Deportes",
-  "off": 70,
-  "antes": null,
-  "ahora": 69000
- },
- {
-  "fecha": "2026-12-01 22:10",
-  "tipo": "nueva",
-  "producto": "CAMPERA NIKE UV REPEL HOMBRE",
-  "marca": "Nike",
-  "origen": "Dash Deportes",
-  "off": 70,
-  "antes": null,
-  "ahora": 86200
- },
- {
-  "fecha": "2026-12-01 22:10",
-  "tipo": "nueva",
-  "producto": "SHORT ADIDAS PERFORMANCE Z.N.E MUJER",
-  "marca": "Adidas",
-  "origen": "Dash Deportes",
-  "off": 69,
-  "antes": null,
-  "ahora": 33300
- },
- {
-  "fecha": "2026-12-01 22:10",
-  "tipo": "nueva",
-  "producto": "SHORT ALTERNATIVO ADIDAS PERFORMANCE RIVER PLATE AWAY HOMBRE",
-  "marca": "Adidas",
-  "origen": "Dash Deportes",
-  "off": 69,
-  "antes": null,
-  "ahora": 26400
- },
- {
-  "fecha": "2026-12-01 22:10",
-  "tipo": "nueva",
-  "producto": "MUSCULOSA ADIDAS PERFORMANCE Z.N.E MUJER",
-  "marca": "Adidas",
-  "origen": "Dash Deportes",
-  "off": 69,
-  "antes": null,
-  "ahora": 26400
- },
- {
-  "fecha": "2026-12-01 22:10",
-  "tipo": "nueva",
-  "producto": "SHORT ADIDAS SPORTSWEAR CHELSEA HOMBRE",
-  "marca": "Adidas",
-  "origen": "Dash Deportes",
-  "off": 69,
-  "antes": null,
-  "ahora": 74700
- },
- {
-  "fecha": "2026-12-01 22:10",
-  "tipo": "nueva",
-  "producto": "MUSCULOSA ADIDAS SPORTSWEAR SEASONALS COLLEGIATE TYPOGRAPHY NIÑA",
-  "marca": "Adidas",
-  "origen": "Dash Deportes",
-  "off": 69,
-  "antes": null,
-  "ahora": 51700
- },
- {
-  "fecha": "2026-12-01 22:10",
-  "tipo": "nueva",
-  "producto": "MUSCULOSA HURLEY BABY MUJER",
-  "marca": "Hurley",
-  "origen": "Dash Deportes",
-  "off": 69,
-  "antes": null,
-  "ahora": 36800
- },
- {
-  "fecha": "2026-12-01 22:10",
-  "tipo": "nueva",
-  "producto": "SHORT HURLEY GLOAMING 2.5 MUJER",
-  "marca": "Hurley",
-  "origen": "Dash Deportes",
-  "off": 68,
-  "antes": null,
-  "ahora": 43700
- },
- {
-  "fecha": "2026-12-01 22:10",
-  "tipo": "nueva",
-  "producto": "Zapatillas Puma Caven 2.0",
-  "marca": "Puma",
-  "origen": "Dexter",
-  "off": 27,
-  "antes": null,
-  "ahora": 92000
- },
- {
-  "fecha": "2026-12-01 22:10",
-  "tipo": "nueva",
-  "producto": "Zapatillas adidas Breaknet 3.0 Sintético Hombre",
-  "marca": "Adidas",
-  "origen": "Dexter",
-  "off": 32,
-  "antes": null,
-  "ahora": 86200
- },
- {
-  "fecha": "2026-12-01 22:10",
-  "tipo": "nueva",
-  "producto": "Zapatillas Puma Rebound V6 Low",
-  "marca": "Puma",
-  "origen": "Dexter",
-  "off": 27,
-  "antes": null,
-  "ahora": 92000
- },
- {
-  "fecha": "2026-12-01 22:10",
-  "tipo": "nueva",
-  "producto": "Zapatillas Puma Karmen Ii Idol Cuero Mujer",
-  "marca": "Puma",
-  "origen": "Dexter",
-  "off": 30,
-  "antes": null,
-  "ahora": 112700
- },
- {
-  "fecha": "2026-12-01 22:10",
-  "tipo": "nueva",
-  "producto": "Zapatillas Topper Umpire",
-  "marca": "Topper",
-  "origen": "Dexter",
-  "off": 29,
-  "antes": null,
-  "ahora": 86200
- },
- {
-  "fecha": "2026-12-01 22:10",
-  "tipo": "nueva",
-  "producto": "Zapatillas adidas Breaknet 3.0 Mujer",
-  "marca": "Adidas",
-  "origen": "Dexter",
-  "off": 32,
-  "antes": null,
-  "ahora": 86200
- },
- {
-  "fecha": "2026-12-01 22:10",
-  "tipo": "nueva",
-  "producto": "Camiseta Boca Juniors adidas Tercer Uniforme 2026 Hombre",
-  "marca": "Adidas",
-  "origen": "Dexter",
-  "off": 20,
-  "antes": null,
-  "ahora": 138000
- },
- {
-  "fecha": "2026-12-01 22:10",
-  "tipo": "nueva",
-  "producto": "Zapatillas Topper Vallarta Mujer",
-  "marca": "Topper",
-  "origen": "Dexter",
-  "off": 22,
-  "antes": null,
-  "ahora": 80500
- },
- {
-  "fecha": "2026-12-01 22:10",
-  "tipo": "nueva",
-  "producto": "Zapatillas Topper Terre",
-  "marca": "Topper",
-  "origen": "Dexter",
-  "off": 21,
-  "antes": null,
-  "ahora": 72400
- },
- {
-  "fecha": "2026-12-01 22:10",
-  "tipo": "nueva",
-  "producto": "Zapatillas adidas Streettalk Cuero Sintético Hombre",
-  "marca": "Adidas",
-  "origen": "Dexter",
-  "off": 26,
-  "antes": null,
-  "ahora": 119600
- },
- {
-  "fecha": "2026-12-01 22:10",
-  "tipo": "nueva",
-  "producto": "Zapatillas Topper Capitan Tt",
-  "marca": "Topper",
-  "origen": "Dexter",
-  "off": 24,
-  "antes": null,
-  "ahora": 74700
- },
- {
-  "fecha": "2026-12-01 22:10",
-  "tipo": "nueva",
-  "producto": "Zapatillas Topper Stoke Infantil sintético",
-  "marca": "Topper",
-  "origen": "Dexter",
-  "off": 17,
-  "antes": null,
-  "ahora": 63200
- },
- {
-  "fecha": "2026-12-01 22:10",
-  "tipo": "nueva",
-  "producto": "Zapatillas Entrenamiento Topper Strong Pace 4 Hombre",
-  "marca": "Topper",
-  "origen": "Dexter",
-  "off": 27,
-  "antes": null,
-  "ahora": 63200
- },
- {
-  "fecha": "2026-12-01 22:10",
-  "tipo": "nueva",
-  "producto": "Zapatillas Tenis Topper First Wave Hombre",
-  "marca": "Topper",
-  "origen": "Dexter",
-  "off": 22,
-  "antes": null,
-  "ahora": 80500
- },
- {
-  "fecha": "2026-12-01 22:10",
-  "tipo": "nueva",
-  "producto": "Short Entrenamiento Puma Tad Essentials 5 Hombre",
-  "marca": "Puma",
-  "origen": "Dexter",
-  "off": 22,
-  "antes": null,
-  "ahora": 40200
- },
- {
-  "fecha": "2026-12-01 22:10",
-  "tipo": "nueva",
-  "producto": "Zapatillas Puma Carina Mia OG Mujer",
-  "marca": "Puma",
-  "origen": "Dexter",
-  "off": 21,
-  "antes": null,
-  "ahora": 109200
- },
- {
-  "fecha": "2026-12-01 22:10",
-  "tipo": "nueva",
-  "producto": "Zapatillas Topper Wind 5 Hombre",
-  "marca": "Topper",
-  "origen": "Dexter",
-  "off": 19,
-  "antes": null,
-  "ahora": 74700
- },
- {
-  "fecha": "2026-12-01 22:10",
-  "tipo": "nueva",
   "producto": "Botines Fútbol Topper Kaiser 4 TF Hombre",
   "marca": "Topper",
   "origen": "Dexter",
@@ -2997,6 +2697,306 @@
   "origen": "On Sports (Mercado Libre)",
   "off": 32,
   "antes": 109300,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-02 00:49",
+  "tipo": "suba",
+  "producto": "ZAPATILLAS NIKE VOMERO 18 HOMBRE",
+  "marca": "Nike",
+  "origen": "Dash Deportes",
+  "off": 52,
+  "antes": 113800,
+  "ahora": 184000
+ },
+ {
+  "fecha": "2026-12-02 00:49",
+  "tipo": "nueva",
+  "producto": "ZAPATILLAS PUMA VULC FS V NIÑOS",
+  "marca": "Puma",
+  "origen": "Dash Deportes",
+  "off": 50,
+  "antes": null,
+  "ahora": 40200
+ },
+ {
+  "fecha": "2026-12-02 00:49",
+  "tipo": "nueva",
+  "producto": "CAMPERA NIKE FORM HD HOMBRE",
+  "marca": "Nike",
+  "origen": "Dash Deportes",
+  "off": 67,
+  "antes": null,
+  "ahora": 57500
+ },
+ {
+  "fecha": "2026-12-02 00:49",
+  "tipo": "nueva",
+  "producto": "CAMPERA NIKE FORM HOMBRE",
+  "marca": "Nike",
+  "origen": "Dash Deportes",
+  "off": 67,
+  "antes": null,
+  "ahora": 57500
+ },
+ {
+  "fecha": "2026-12-02 00:49",
+  "tipo": "nueva",
+  "producto": "Pantalón Nike Sportswear CLUB MUJER",
+  "marca": "Nike",
+  "origen": "Dash Deportes",
+  "off": 65,
+  "antes": null,
+  "ahora": 57500
+ },
+ {
+  "fecha": "2026-12-02 00:49",
+  "tipo": "nueva",
+  "producto": "REMERA HURLEY PIRANHAS HOMBRE",
+  "marca": "Hurley",
+  "origen": "Dash Deportes",
+  "off": 65,
+  "antes": null,
+  "ahora": 46000
+ },
+ {
+  "fecha": "2026-12-02 00:49",
+  "tipo": "nueva",
+  "producto": "SHORT ALTERNATIVO ADIDAS PERFORMANCE RIVER PLATE TERCERA HOMBRE",
+  "marca": "Adidas",
+  "origen": "Dash Deportes",
+  "off": 65,
+  "antes": null,
+  "ahora": 32200
+ },
+ {
+  "fecha": "2026-12-02 00:49",
+  "tipo": "nueva",
+  "producto": "PANTALóN ADIDAS SPORTSWEAR ESSENTIALS HOMBRE",
+  "marca": "Adidas",
+  "origen": "Dash Deportes",
+  "off": 65,
+  "antes": null,
+  "ahora": 32200
+ },
+ {
+  "fecha": "2026-12-02 00:49",
+  "tipo": "nueva",
+  "producto": "MUSCULOSA ADIDAS PERFORMANCE ADIZERO HOMBRE",
+  "marca": "Adidas",
+  "origen": "Dash Deportes",
+  "off": 65,
+  "antes": null,
+  "ahora": 48300
+ },
+ {
+  "fecha": "2026-12-02 00:49",
+  "tipo": "suba",
+  "producto": "Bolso Nike Academy Team Negro M CU8090-010",
+  "marca": "Nike",
+  "origen": "Nike (Mercado Libre)",
+  "off": 33,
+  "antes": 79700,
+  "ahora": 84300
+ },
+ {
+  "fecha": "2026-12-02 00:49",
+  "tipo": "agotada",
+  "producto": "ZAPATILLAS ADIDAS SPORTSWEAR BAREEDA DECODE MUJER",
+  "marca": "Adidas",
+  "origen": "Dash Deportes",
+  "off": 70,
+  "antes": 44800,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-02 00:49",
+  "tipo": "agotada",
+  "producto": "ZAPATILLAS ADIDAS SPORTSWEAR RUNVISTA HOMBRE",
+  "marca": "Adidas",
+  "origen": "Dash Deportes",
+  "off": 65,
+  "antes": 40200,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-02 00:49",
+  "tipo": "agotada",
+  "producto": "ZAPATILLAS PUMA CELL THRILL HOMBRE",
+  "marca": "Puma",
+  "origen": "Dash Deportes",
+  "off": 65,
+  "antes": 48300,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-02 00:49",
+  "tipo": "agotada",
+  "producto": "ZAPATILLAS ADIDAS ORIGINALS RUNVISTA HALO HOMBRE",
+  "marca": "Adidas",
+  "origen": "Dash Deportes",
+  "off": 60,
+  "antes": 46000,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-02 00:49",
+  "tipo": "agotada",
+  "producto": "ZAPATILLAS ADIDAS SPORTSWEAR GAMECHASER HOMBRE",
+  "marca": "Adidas",
+  "origen": "Dash Deportes",
+  "off": 60,
+  "antes": 55200,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-02 00:49",
+  "tipo": "agotada",
+  "producto": "ZAPATILLAS ADIDAS SPORTSWEAR BREAK START BOLD MUJER",
+  "marca": "Adidas",
+  "origen": "Dash Deportes",
+  "off": 60,
+  "antes": 55200,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-02 00:49",
+  "tipo": "agotada",
+  "producto": "ZAPATILLAS ADIDAS SPORTSWEAR GRAND COURT ALPHA SK8 UNISEX",
+  "marca": "Adidas",
+  "origen": "Dash Deportes",
+  "off": 60,
+  "antes": 69000,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-02 00:49",
+  "tipo": "agotada",
+  "producto": "ZAPATILLAS ADIDAS PERFORMANCE SUPERNOVA GLIDE HOMBRE",
+  "marca": "Adidas",
+  "origen": "Dash Deportes",
+  "off": 60,
+  "antes": 101200,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-02 00:49",
+  "tipo": "agotada",
+  "producto": "REMERA HURLEY SMOOTH FLOW HOMBRE",
+  "marca": "Hurley",
+  "origen": "Dash Deportes",
+  "off": 70,
+  "antes": 34500,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-02 00:49",
+  "tipo": "agotada",
+  "producto": "REMERA HURLEY BORN FROM WATER HOMBRE",
+  "marca": "Hurley",
+  "origen": "Dash Deportes",
+  "off": 70,
+  "antes": 34500,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-02 00:49",
+  "tipo": "agotada",
+  "producto": "SHORT ADIDAS PERFORMANCE ADI365 MUJER",
+  "marca": "Adidas",
+  "origen": "Dash Deportes",
+  "off": 70,
+  "antes": 57500,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-02 00:49",
+  "tipo": "agotada",
+  "producto": "SHORT MLB LOS ANGELES DODGERS HOMBRE",
+  "marca": "Otras",
+  "origen": "Dash Deportes",
+  "off": 70,
+  "antes": 57500,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-02 00:49",
+  "tipo": "agotada",
+  "producto": "PANTALóN ADIDAS SPORTSWEAR SMALL LOGO HOMBRE",
+  "marca": "Adidas",
+  "origen": "Dash Deportes",
+  "off": 70,
+  "antes": 27600,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-02 00:49",
+  "tipo": "agotada",
+  "producto": "CALZAS ADIDAS PERFORMANCE ADIZERO MUJER",
+  "marca": "Adidas",
+  "origen": "Dash Deportes",
+  "off": 70,
+  "antes": 31000,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-02 00:49",
+  "tipo": "agotada",
+  "producto": "SHORT ADIDAS ORIGINALS BOB MARLEY HOMBRE",
+  "marca": "Adidas",
+  "origen": "Dash Deportes",
+  "off": 70,
+  "antes": 31000,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-02 00:49",
+  "tipo": "agotada",
+  "producto": "PANTALóN ADIDAS PERFORMANCE STADIUM HOMBRE",
+  "marca": "Adidas",
+  "origen": "Dash Deportes",
+  "off": 70,
+  "antes": 37900,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-02 00:49",
+  "tipo": "agotada",
+  "producto": "CAMPERA ADIDAS SPORTSWEAR STADIUM HOMBRE",
+  "marca": "Adidas",
+  "origen": "Dash Deportes",
+  "off": 70,
+  "antes": 44800,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-02 00:49",
+  "tipo": "agotada",
+  "producto": "Pantalón Adidas Performance BOCA JUNIORS TRAINING HOMBRE",
+  "marca": "Adidas",
+  "origen": "Dash Deportes",
+  "off": 70,
+  "antes": 44800,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-02 00:49",
+  "tipo": "agotada",
+  "producto": "Buzo Canguro Con Capucha Unisex Corti Deportivo L Gris/dorado",
+  "marca": "Otras",
+  "origen": "DTS Sport (Mercado Libre)",
+  "off": 20,
+  "antes": 128100,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-02 00:49",
+  "tipo": "agotada",
+  "producto": "Remera O'neill Hombre Jacks Pocket Azul L",
+  "marca": "O'Neill",
+  "origen": "O'Neill (Mercado Libre)",
+  "off": 25,
+  "antes": 24100,
   "ahora": null
  }
 ]
