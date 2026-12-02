@@ -1,13 +1,13 @@
 {
- "actualizado": "2026-12-02 12:14",
+ "actualizado": "2026-12-02 15:20",
  "kpis": {
-  "activas": 521,
-  "off_prom": 34.7,
+  "activas": 525,
+  "off_prom": 34.5,
   "max_off": 70.0,
-  "ahorro_prom": 34700,
-  "nuevas_24h": 126,
-  "bajas_24h": 3,
-  "agotadas_24h": 148,
+  "ahorro_prom": 33900,
+  "nuevas_24h": 113,
+  "bajas_24h": 8,
+  "agotadas_24h": 156,
   "en_minimo": 0
  },
  "por_marca": [
@@ -23,13 +23,13 @@
   },
   {
    "nombre": "Adidas",
-   "cantidad": 56,
-   "off_prom": 52.0
+   "cantidad": 64,
+   "off_prom": 50.6
   },
   {
    "nombre": "Nike",
-   "cantidad": 51,
-   "off_prom": 46.9
+   "cantidad": 46,
+   "off_prom": 45.7
   },
   {
    "nombre": "Crocs",
@@ -47,16 +47,6 @@
    "off_prom": 42.0
   },
   {
-   "nombre": "New Balance",
-   "cantidad": 4,
-   "off_prom": 40.0
-  },
-  {
-   "nombre": "Fila",
-   "cantidad": 15,
-   "off_prom": 36.0
-  },
-  {
    "nombre": "Volcom",
    "cantidad": 1,
    "off_prom": 35.0
@@ -67,9 +57,14 @@
    "off_prom": 34.8
   },
   {
-   "nombre": "Puma",
-   "cantidad": 43,
-   "off_prom": 33.0
+   "nombre": "New Balance",
+   "cantidad": 3,
+   "off_prom": 33.7
+  },
+  {
+   "nombre": "Fila",
+   "cantidad": 15,
+   "off_prom": 33.3
   },
   {
    "nombre": "Champion",
@@ -77,9 +72,9 @@
    "off_prom": 33.0
   },
   {
-   "nombre": "Otras",
-   "cantidad": 88,
-   "off_prom": 31.1
+   "nombre": "Puma",
+   "cantidad": 46,
+   "off_prom": 32.9
   },
   {
    "nombre": "Jordan",
@@ -87,14 +82,19 @@
    "off_prom": 31.0
   },
   {
-   "nombre": "Reebok",
-   "cantidad": 7,
-   "off_prom": 29.9
+   "nombre": "Otras",
+   "cantidad": 87,
+   "off_prom": 30.7
   },
   {
    "nombre": "Billabong",
    "cantidad": 31,
-   "off_prom": 29.4
+   "off_prom": 30.0
+  },
+  {
+   "nombre": "Reebok",
+   "cantidad": 7,
+   "off_prom": 29.9
   },
   {
    "nombre": "Element",
@@ -103,8 +103,8 @@
   },
   {
    "nombre": "Topper",
-   "cantidad": 36,
-   "off_prom": 26.8
+   "cantidad": 35,
+   "off_prom": 27.0
   },
   {
    "nombre": "O'Neill",
@@ -127,17 +127,17 @@
    "off_prom": 21.6
   },
   {
+   "nombre": "Diadora",
+   "cantidad": 1,
+   "off_prom": 16.0
+  },
+  {
    "nombre": "Converse",
-   "cantidad": 3,
-   "off_prom": 15.3
+   "cantidad": 4,
+   "off_prom": 15.8
   },
   {
    "nombre": "Head",
-   "cantidad": 1,
-   "off_prom": 15.0
-  },
-  {
-   "nombre": "Diadora",
    "cantidad": 1,
    "off_prom": 15.0
   },
@@ -160,11 +160,11 @@
  "rangos": [
   {
    "rango": "10–19%",
-   "cantidad": 102
+   "cantidad": 105
   },
   {
    "rango": "20–29%",
-   "cantidad": 124
+   "cantidad": 122
   },
   {
    "rango": "30–39%",
@@ -172,19 +172,19 @@
   },
   {
    "rango": "40–49%",
-   "cantidad": 40
+   "cantidad": 42
   },
   {
    "rango": "50–59%",
-   "cantidad": 34
+   "cantidad": 47
   },
   {
    "rango": "60–69%",
-   "cantidad": 70
+   "cantidad": 61
   },
   {
    "rango": "70% o más",
-   "cantidad": 29
+   "cantidad": 26
   }
  ],
  "serie": [
@@ -195,189 +195,189 @@
   },
   {
    "fecha": "2026-12-02",
-   "ofertas": 521,
-   "off_prom": 34.7
+   "ofertas": 525,
+   "off_prom": 34.5
   }
  ],
  "movimientos": [
   {
-   "fecha": "2026-12-02 12:14",
+   "fecha": "2026-12-02 15:20",
    "tipo": "agotada",
-   "producto": "Zapatillas Topper Lifestyle Unisex Terre Blanco-gris Ras",
-   "marca": "Topper",
-   "off": 10,
-   "antes": 83800,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-02 12:14",
-   "tipo": "agotada",
-   "producto": "Remera Con Estampa Mujer Billabong Beach Tour",
+   "producto": "Musculosa Corta Mujer Billabong New Beginnings Tank",
    "marca": "Billabong",
-   "off": 30,
-   "antes": 32200,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-02 12:14",
-   "tipo": "agotada",
-   "producto": "Musculosa Hombre Billabong Rose Arch Diamond Singlet",
-   "marca": "Billabong",
-   "off": 40,
-   "antes": 20700,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-02 12:14",
-   "tipo": "agotada",
-   "producto": "Zapatillas Hombre New Balance 574 U574nve Urbanas Ezap",
-   "marca": "New Balance",
-   "off": 10,
-   "antes": 160400,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-02 12:14",
-   "tipo": "agotada",
-   "producto": "Zapatillas Hush Puppies Troyes Hombre 160205 Ezap",
-   "marca": "Otras",
-   "off": 10,
-   "antes": 123200,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-02 12:14",
-   "tipo": "agotada",
-   "producto": "Ojotas Bagunza Grid Hombre",
-   "marca": "Otras",
-   "off": 63,
+   "off": 20,
    "antes": 27600,
    "ahora": null
   },
   {
-   "fecha": "2026-12-02 12:14",
+   "fecha": "2026-12-02 15:20",
    "tipo": "agotada",
-   "producto": "BUZO ADIDAS ORIGINALS MESSI NIÑOS",
+   "producto": "Zapatillas Nike Hombre Air Max Alpha Trainer 6 Fq1833-001",
+   "marca": "Nike",
+   "off": 17,
+   "antes": 200700,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-02 15:20",
+   "tipo": "agotada",
+   "producto": "Zapatillas Topper Gondor Iii En Negro/blanco | Stock Center",
+   "marca": "Topper",
+   "off": 20,
+   "antes": 69000,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-02 15:20",
+   "tipo": "agotada",
+   "producto": "PANTALóN ADIDAS SPORTSWEAR Z.N.E MUJER",
    "marca": "Adidas",
+   "off": 65,
+   "antes": 60900,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-02 15:20",
+   "tipo": "agotada",
+   "producto": "SHORT NBA LOS ANGELES LAKERS HOMBRE",
+   "marca": "Otras",
+   "off": 68,
+   "antes": 65500,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-02 15:20",
+   "tipo": "agotada",
+   "producto": "BUZO NIKE RUN HOMBRE",
+   "marca": "Nike",
+   "off": 70,
+   "antes": 48300,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-02 15:20",
+   "tipo": "agotada",
+   "producto": "CAMPERA ADIDAS SPORTSWEAR STADIUM HOMBRE",
+   "marca": "Adidas",
+   "off": 70,
+   "antes": 44800,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-02 15:20",
+   "tipo": "agotada",
+   "producto": "ZAPATILLAS NEW BALANCE 530 UNISEX",
+   "marca": "New Balance",
+   "off": 59,
+   "antes": 85100,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-02 15:20",
+   "tipo": "agotada",
+   "producto": "ZAPATILLAS FILA COMET 2 MUJER",
+   "marca": "Fila",
+   "off": 60,
+   "antes": 46000,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-02 15:20",
+   "tipo": "agotada",
+   "producto": "ZAPATILLAS ADIDAS PERFORMANCE ADIZERO BOSTON 13 MUJER",
+   "marca": "Adidas",
+   "off": 60,
+   "antes": 138000,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-02 15:20",
+   "tipo": "agotada",
+   "producto": "ZAPATILLAS ADIDAS PERFORMANCE SUPERNOVA EASE 2 HOMBRE",
+   "marca": "Adidas",
+   "off": 60,
+   "antes": 82800,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-02 15:20",
+   "tipo": "agotada",
+   "producto": "ZAPATILLAS NIKE RUN DEFY MUJER",
+   "marca": "Nike",
+   "off": 60,
+   "antes": 55200,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-02 15:20",
+   "tipo": "agotada",
+   "producto": "ZAPATILLAS NIKE SPORTSWEAR COURT BOROUGH LOW RECRAFT NIÑOS",
+   "marca": "Nike",
+   "off": 60,
+   "antes": 55200,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-02 15:20",
+   "tipo": "agotada",
+   "producto": "Zapatillas PUMA FLYER LITE 3 ADP HOMBRE",
+   "marca": "Puma",
+   "off": 60,
+   "antes": 41400,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-02 15:20",
+   "tipo": "agotada",
+   "producto": "ZAPATILLAS FILA VECTOR HOMBRE",
+   "marca": "Fila",
+   "off": 60,
+   "antes": 34500,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-02 15:20",
+   "tipo": "agotada",
+   "producto": "ZAPATILLAS PUMA COURT CLASSIC VULC NIÑOS",
+   "marca": "Puma",
+   "off": 60,
+   "antes": 34500,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-02 15:20",
+   "tipo": "agotada",
+   "producto": "ZAPATILLAS NIKE QUEST 6 MUJER",
+   "marca": "Nike",
+   "off": 65,
+   "antes": 72400,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-02 15:20",
+   "tipo": "agotada",
+   "producto": "ZAPATILLAS NIKE FLEX TRAIN MUJER",
+   "marca": "Nike",
+   "off": 70,
+   "antes": 58600,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-02 15:20",
+   "tipo": "agotada",
+   "producto": "ZAPATILLAS PUMA SCEND PRO 2 MUJER",
+   "marca": "Puma",
    "off": 70,
    "antes": 37900,
    "ahora": null
   },
   {
-   "fecha": "2026-12-02 12:14",
+   "fecha": "2026-12-02 15:20",
    "tipo": "agotada",
-   "producto": "REMERA NIKE SPORTSWEAR VINTAGE HOMBRE",
-   "marca": "Nike",
-   "off": 70,
-   "antes": 80500,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-02 12:14",
-   "tipo": "agotada",
-   "producto": "ZAPATILLAS ADIDAS SPORTSWEAR GRAND COURT ALPHA 0 HOMBRE",
-   "marca": "Adidas",
-   "off": 50,
-   "antes": 80500,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-02 12:14",
-   "tipo": "agotada",
-   "producto": "ZAPATILLAS PUMA REBOUND RETRO SD HOMBRE",
-   "marca": "Puma",
-   "off": 50,
-   "antes": 80500,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-02 12:14",
-   "tipo": "agotada",
-   "producto": "ZAPATILLAS PUMA RBD BREAK LOW HOMBRE",
-   "marca": "Puma",
-   "off": 50,
-   "antes": 74700,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-02 12:14",
-   "tipo": "agotada",
-   "producto": "Zapatillas Adidas Performance LIGRA 8 HOMBRE",
-   "marca": "Adidas",
-   "off": 50,
-   "antes": 74700,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-02 12:14",
-   "tipo": "agotada",
-   "producto": "ZAPATILLAS ADIDAS SPORTSWEAR BREAK START BOLD MUJER",
-   "marca": "Adidas",
-   "off": 50,
-   "antes": 69000,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-02 12:14",
-   "tipo": "agotada",
-   "producto": "ZAPATILLAS PUMA CELL THRILL DASH ADP UNISEX",
-   "marca": "Puma",
-   "off": 50,
-   "antes": 69000,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-02 12:14",
-   "tipo": "agotada",
-   "producto": "ZAPATILLAS PUMA REBOUND V6 LOW ADP HOMBRE",
-   "marca": "Puma",
-   "off": 50,
-   "antes": 63200,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-02 12:14",
-   "tipo": "agotada",
-   "producto": "ZAPATILLAS PUMA SKYROCKET LITE 2 ADP UNISEX",
-   "marca": "Puma",
+   "producto": "Camiseta Manchester City 25/26 Visitante juvenil",
+   "marca": "Otras",
    "off": 50,
    "antes": 57500,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-02 12:14",
-   "tipo": "agotada",
-   "producto": "ZAPATILLAS ADIDAS PERFORMANCE CLOUDFOAM FLEX HOMBRE",
-   "marca": "Adidas",
-   "off": 50,
-   "antes": 57500,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-02 12:14",
-   "tipo": "agotada",
-   "producto": "ZAPATILLAS PUMA CLUB II ERA UNISEX",
-   "marca": "Puma",
-   "off": 50,
-   "antes": 51700,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-02 12:14",
-   "tipo": "agotada",
-   "producto": "ZAPATILLAS FILA FASTNESS HOMBRE",
-   "marca": "Fila",
-   "off": 50,
-   "antes": 51700,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-02 12:14",
-   "tipo": "agotada",
-   "producto": "ZAPATILLAS PUMA VULC FS V NIÑOS",
-   "marca": "Puma",
-   "off": 50,
-   "antes": 40200,
    "ahora": null
   }
  ],
@@ -401,6 +401,15 @@
    "ahora": 41400
   },
   {
+   "fecha": "2026-12-02 15:20",
+   "tipo": "baja",
+   "producto": "Zapatillas Vans M WARD",
+   "marca": "Vans",
+   "off": 40,
+   "antes": 102300,
+   "ahora": 90800
+  },
+  {
    "fecha": "2026-12-02 12:14",
    "tipo": "baja",
    "producto": "ZAPATILLAS FILA ORIGINAL FITNESS BOLD MUJER",
@@ -408,6 +417,42 @@
    "off": 60,
    "antes": 35600,
    "ahora": 28700
+  },
+  {
+   "fecha": "2026-12-02 15:20",
+   "tipo": "baja",
+   "producto": "ZAPATILLAS ADIDAS SPORTSWEAR TENSAUR RUN 3.0 NIÑOS",
+   "marca": "Adidas",
+   "off": 60,
+   "antes": 46000,
+   "ahora": 41400
+  },
+  {
+   "fecha": "2026-12-02 15:20",
+   "tipo": "baja",
+   "producto": "Zapatilla De Hombre Nike Court Vision Low Dh2987-100",
+   "marca": "Nike",
+   "off": 18,
+   "antes": 164200,
+   "ahora": 160300
+  },
+  {
+   "fecha": "2026-12-02 15:20",
+   "tipo": "baja",
+   "producto": "Zapatilla Botita Mid Casual Atomik Molo High Mujer Dygsport",
+   "marca": "Otras",
+   "off": 22,
+   "antes": 86400,
+   "ahora": 85600
+  },
+  {
+   "fecha": "2026-12-02 15:20",
+   "tipo": "baja",
+   "producto": "Zapatilla Diadora Mujer Lodi De Cuero Urbana En Oferta Blanco Liso 36 Ar",
+   "marca": "Diadora",
+   "off": 16,
+   "antes": 41500,
+   "ahora": 41100
   }
  ]
 }
