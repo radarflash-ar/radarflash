@@ -1054,3 +1054,44 @@ table.cmp td:last-child { width: 1%; }
 .sw-clear { grid-column: 1 / -1; justify-self: start; font-size: 13px; margin-top: 2px; }
 .acc-note { margin: 8px 0 0; font-size: 12px; color: var(--muted, #9CA3AF); }
 @media (max-width: 1279.98px) { .acc-colors { grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); } }
+
+/* =============================================================
+   v21 · Catálogo: tres columnas simétricas a todo el ancho
+   (filtros 232 px · resultados · publicidad 300 px) y zona superior ordenada
+   ============================================================= */
+@media (min-width: 1280px) {
+  #viewList.wrap { width: calc(100% - 32px); max-width: none; }          /* 16 px de margen a cada lado */
+  #viewList.layout { grid-template-columns: 232px minmax(0, 1fr) 300px; gap: 28px; }
+  #viewList.layout.sin-filtros { grid-template-columns: 0 minmax(0, 1fr) 300px; gap: 0 28px; }
+  #viewList .side-ads { display: flex; width: 300px; }
+  #viewList .ad-slot-sidebar { width: 300px; min-height: 600px; }
+  #viewList .ad-slot-sidebar--2 { width: 300px; min-height: 250px; }
+  #viewList .grid { gap: 44px 20px; }
+}
+/* La columna central nunca se desborda sobre la publicidad */
+#viewList > section { min-width: 0; }
+
+/* Bloque oscuro de promos: celdas parejas que llenan todo el ancho de la columna */
+#viewList .promo-bar { display: flex; flex-wrap: wrap; width: 100%; margin: 0 0 18px; }
+#viewList .pb-cell { flex: 1 1 0; min-width: 200px; }
+#viewList .pb-cell:last-of-type { border-right: 0; }
+#viewList .pb-link { flex: 1 0 100%; }
+
+/* Encabezado de resultados alineado al mismo borde que la grilla */
+#viewList .results-head { margin: 0 0 12px; padding: 0; }
+
+/* Barra de filtros rápidos: fila 1 = selectores + toggles, fila 2 = chips de modelos */
+#viewList .xbar { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 16px; margin: 0 0 12px; padding: 14px 0 0; border-top: 1px solid var(--border, #E5E7EB); }
+#viewList .xsel select { min-width: 170px; }
+#viewList .xtoggles { margin-left: auto; justify-content: flex-end; }
+#viewList .qchips { flex-wrap: wrap; overflow: visible; gap: 8px; padding: 12px 0 18px; margin: 0 0 18px; border-bottom: 1px solid var(--border, #E5E7EB); }
+#viewList .qchips[hidden] { display: none; }
+#viewList .qchip { padding: 7px 14px; font-size: 14px; }
+@media (max-width: 1279.98px) { #viewList .xtoggles { margin-left: 0; justify-content: flex-start; } }
+@media (max-width: 991.98px) {
+  #viewList .qchips { flex-wrap: nowrap; overflow-x: auto; }   /* en celular, una fila deslizable */
+  #viewList .pb-cell { min-width: 100%; }
+}
+/* filas parejas: selectores arriba, toggles en su propia fila alineada a la izquierda; orden a la derecha del título */
+#viewList .xtoggles { flex: 1 0 100%; margin-left: 0; justify-content: flex-start; }
+#viewList .rh-actions { margin-left: auto; }

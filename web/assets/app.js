@@ -345,7 +345,7 @@
   }
 
   /* ---------- 7. PUBLICIDAD ---------- */
-  var AD_MED = { top: '970×90 · móvil 320×100', bottom: '970×90 · móvil 320×100', side: '160×600', side2: '160×600', producto: '728×90 · móvil 320×100', infeed: 'adaptable · 728×90 / móvil 300×250' };
+  var AD_MED = { top: '970×90 · móvil 320×100', bottom: '970×90 · móvil 320×100', side: '300×600', side2: '300×250 / 300×600', producto: '728×90 · móvil 320×100', infeed: 'adaptable · 728×90 / móvil 300×250' };
   function htmlAd(t, c) { return '<div class="ad ' + c + '" data-ad="' + t + '"></div>'; }
   function montarAds(root) {
     (root || document).querySelectorAll('.ad[data-ad]:not([data-done])').forEach(function (el) {
