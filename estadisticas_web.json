@@ -1,13 +1,13 @@
 {
- "actualizado": "2026-12-02 17:57",
+ "actualizado": "2026-12-02 19:57",
  "kpis": {
-  "activas": 840,
-  "off_prom": 34.1,
+  "activas": 842,
+  "off_prom": 34.0,
   "max_off": 72.0,
   "ahorro_prom": 35300,
-  "nuevas_24h": 273,
-  "bajas_24h": 4,
-  "agotadas_24h": 22,
+  "nuevas_24h": 253,
+  "bajas_24h": 5,
+  "agotadas_24h": 41,
   "en_minimo": 0
  },
  "por_marca": [
@@ -18,7 +18,7 @@
   },
   {
    "nombre": "Mitchell & Ness",
-   "cantidad": 5,
+   "cantidad": 6,
    "off_prom": 60.0
   },
   {
@@ -28,8 +28,8 @@
   },
   {
    "nombre": "Adidas",
-   "cantidad": 103,
-   "off_prom": 45.5
+   "cantidad": 102,
+   "off_prom": 45.1
   },
   {
    "nombre": "Crocs",
@@ -49,7 +49,7 @@
   {
    "nombre": "Nike",
    "cantidad": 99,
-   "off_prom": 39.6
+   "off_prom": 40.0
   },
   {
    "nombre": "New Balance",
@@ -62,19 +62,14 @@
    "off_prom": 35.0
   },
   {
-   "nombre": "Puma",
-   "cantidad": 62,
-   "off_prom": 34.7
-  },
-  {
    "nombre": "Vans",
-   "cantidad": 83,
-   "off_prom": 34.7
+   "cantidad": 84,
+   "off_prom": 34.6
   },
   {
-   "nombre": "Fila",
-   "cantidad": 15,
-   "off_prom": 34.0
+   "nombre": "Puma",
+   "cantidad": 67,
+   "off_prom": 34.5
   },
   {
    "nombre": "Champion",
@@ -87,8 +82,13 @@
    "off_prom": 32.3
   },
   {
+   "nombre": "Fila",
+   "cantidad": 14,
+   "off_prom": 32.1
+  },
+  {
    "nombre": "Otras",
-   "cantidad": 164,
+   "cantidad": 162,
    "off_prom": 30.5
   },
   {
@@ -102,11 +102,6 @@
    "off_prom": 29.7
   },
   {
-   "nombre": "Topper",
-   "cantidad": 50,
-   "off_prom": 27.1
-  },
-  {
    "nombre": "Rip Curl",
    "cantidad": 27,
    "off_prom": 26.9
@@ -115,6 +110,11 @@
    "nombre": "O'Neill",
    "cantidad": 6,
    "off_prom": 26.7
+  },
+  {
+   "nombre": "Topper",
+   "cantidad": 47,
+   "off_prom": 26.5
   },
   {
    "nombre": "Kappa",
@@ -128,8 +128,8 @@
   },
   {
    "nombre": "Reebok",
-   "cantidad": 40,
-   "off_prom": 19.7
+   "cantidad": 42,
+   "off_prom": 19.3
   },
   {
    "nombre": "Diadora",
@@ -165,31 +165,31 @@
  "rangos": [
   {
    "rango": "10–19%",
-   "cantidad": 188
+   "cantidad": 186
   },
   {
    "rango": "20–29%",
-   "cantidad": 187
+   "cantidad": 192
   },
   {
    "rango": "30–39%",
-   "cantidad": 196
+   "cantidad": 197
   },
   {
    "rango": "40–49%",
-   "cantidad": 59
+   "cantidad": 57
   },
   {
    "rango": "50–59%",
-   "cantidad": 65
+   "cantidad": 69
   },
   {
    "rango": "60–69%",
-   "cantidad": 106
+   "cantidad": 103
   },
   {
    "rango": "70% o más",
-   "cantidad": 39
+   "cantidad": 38
   }
  ],
  "serie": [
@@ -200,190 +200,190 @@
   },
   {
    "fecha": "2026-12-02",
-   "ofertas": 840,
-   "off_prom": 34.1
+   "ofertas": 842,
+   "off_prom": 34.0
   }
  ],
  "movimientos": [
   {
-   "fecha": "2026-12-02 17:57",
+   "fecha": "2026-12-02 19:57",
    "tipo": "agotada",
-   "producto": "CAMISETA MITCHELL & NESS NIKOLA JOKIC 2016 ALL-STAR (NBA) HOMBRE",
-   "marca": "Mitchell & Ness",
-   "off": 65,
-   "antes": 60900,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-02 17:57",
-   "tipo": "agotada",
-   "producto": "CAMPERA ADIDAS PERFORMANCE ANTHONY EDWARDS HOMBRE",
+   "producto": "ZAPATILLAS ADIDAS ORIGINALS JABBAR HI HOMBRE",
    "marca": "Adidas",
-   "off": 65,
-   "antes": 101200,
+   "off": 60,
+   "antes": 73600,
    "ahora": null
   },
   {
-   "fecha": "2026-12-02 17:57",
+   "fecha": "2026-12-02 19:57",
    "tipo": "agotada",
-   "producto": "ZAPATILLAS NIKE SPORTSWEAR AIR MAX AURA MUJER",
+   "producto": "Zapatillas Nike Air Force 1 ´07 An21 Hombre",
    "marca": "Nike",
-   "off": 65,
-   "antes": 133400,
+   "off": 10,
+   "antes": 238000,
    "ahora": null
   },
   {
-   "fecha": "2026-12-02 17:57",
-   "tipo": "suba",
-   "producto": "ZAPATILLAS NIKE SPORTSWEAR AVA ROVER UNISEX",
-   "marca": "Nike",
-   "off": 63,
-   "antes": 115000,
-   "ahora": 138000
-  },
-  {
-   "fecha": "2026-12-02 17:57",
-   "tipo": "nueva",
+   "fecha": "2026-12-02 19:57",
+   "tipo": "agotada",
    "producto": "ZAPATILLAS ATOMIK TAZZ NINO NINA BLANCA",
    "marca": "Otras",
    "off": 29,
-   "antes": null,
-   "ahora": 57400
+   "antes": 57400,
+   "ahora": null
   },
   {
-   "fecha": "2026-12-02 17:57",
-   "tipo": "nueva",
+   "fecha": "2026-12-02 19:57",
+   "tipo": "agotada",
    "producto": "BOTINES DE FUTSAL NIKE MERCURIAL VAPOR 16 ACADEMY VERDE",
    "marca": "Nike",
    "off": 20,
-   "antes": null,
-   "ahora": 184000
+   "antes": 184000,
+   "ahora": null
   },
   {
-   "fecha": "2026-12-02 17:57",
-   "tipo": "nueva",
+   "fecha": "2026-12-02 19:57",
+   "tipo": "agotada",
    "producto": "ZAPATILLAS DE RUNNING REEBOK CITYRIDE BORDO",
    "marca": "Reebok",
    "off": 20,
-   "antes": null,
-   "ahora": 92000
-  },
-  {
-   "fecha": "2026-12-02 17:57",
-   "tipo": "nueva",
-   "producto": "ZAPATILLAS REEBOK ERS WORLD GRIS",
-   "marca": "Reebok",
-   "off": 38,
-   "antes": null,
-   "ahora": 115000
-  },
-  {
-   "fecha": "2026-12-02 17:57",
-   "tipo": "nueva",
-   "producto": "BOTINES DE FUTBOL ADIDAS PREDATOR LEAGUE FG NINO NINA AZUL",
-   "marca": "Adidas",
-   "off": 40,
-   "antes": null,
-   "ahora": 82800
-  },
-  {
-   "fecha": "2026-12-02 17:57",
-   "tipo": "nueva",
-   "producto": "BOTINES DE FUTBOL ADIDAS PREDATOR LEAGUE FT FG NINO NINA AMARILLO",
-   "marca": "Adidas",
-   "off": 40,
-   "antes": null,
-   "ahora": 82800
-  },
-  {
-   "fecha": "2026-12-02 17:57",
-   "tipo": "nueva",
-   "producto": "ZAPATILLAS DE RUNNING TOPPER LAMBI NINA ROSA",
-   "marca": "Topper",
-   "off": 15,
-   "antes": null,
-   "ahora": 57400
-  },
-  {
-   "fecha": "2026-12-02 17:57",
-   "tipo": "nueva",
-   "producto": "BOTINES DE FUTBOL TOPPER STINGRAY III MACH 1 TF UNISEX NEGRO",
-   "marca": "Topper",
-   "off": 38,
-   "antes": null,
-   "ahora": 64400
-  },
-  {
-   "fecha": "2026-12-02 17:28",
-   "tipo": "agotada",
-   "producto": "CAMISETA MITCHELL & NESS HAKEEM OLAJUWON HOUSTON ROCKETS 1996 HOMBRE",
-   "marca": "Mitchell & Ness",
-   "off": 60,
-   "antes": 69000,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-02 17:28",
-   "tipo": "agotada",
-   "producto": "CAMISETA MITCHELL & NESS NIKOLA JOKIC 2016 ALL-STAR (NBA) HOMBRE",
-   "marca": "Mitchell & Ness",
-   "off": 65,
-   "antes": 60900,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-02 17:28",
-   "tipo": "agotada",
-   "producto": "CAMPERA ADIDAS PERFORMANCE ANTHONY EDWARDS HOMBRE",
-   "marca": "Adidas",
-   "off": 65,
-   "antes": 101200,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-02 17:28",
-   "tipo": "agotada",
-   "producto": "ZAPATILLAS NIKE SPORTSWEAR AIR MAX DN8 MUJER",
-   "marca": "Nike",
-   "off": 65,
-   "antes": 181700,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-02 17:28",
-   "tipo": "agotada",
-   "producto": "REMERA ADIDAS PERFORMANCE SOFT LUX HOMBRE",
-   "marca": "Adidas",
-   "off": 64,
-   "antes": 28700,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-02 17:28",
-   "tipo": "agotada",
-   "producto": "Zapatillas Adidas Performance LIGRA 8 HOMBRE",
-   "marca": "Adidas",
-   "off": 50,
-   "antes": 74700,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-02 17:28",
-   "tipo": "agotada",
-   "producto": "Zapatillas Nike Sportswear AIR MAX SC HOMBRE",
-   "marca": "Nike",
-   "off": 57,
    "antes": 92000,
    "ahora": null
   },
   {
-   "fecha": "2026-12-02 17:28",
+   "fecha": "2026-12-02 19:57",
    "tipo": "agotada",
-   "producto": "ZAPATILLAS NIKE PEGASUS TURBO HOMBRE",
+   "producto": "ZAPATILLAS REEBOK ERS WORLD GRIS",
+   "marca": "Reebok",
+   "off": 38,
+   "antes": 115000,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-02 19:57",
+   "tipo": "agotada",
+   "producto": "BOTINES DE FUTBOL ADIDAS PREDATOR LEAGUE FG NINO NINA AZUL",
+   "marca": "Adidas",
+   "off": 40,
+   "antes": 82800,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-02 19:57",
+   "tipo": "agotada",
+   "producto": "BOTINES DE FUTBOL ADIDAS PREDATOR LEAGUE FT FG NINO NINA AMARILLO",
+   "marca": "Adidas",
+   "off": 40,
+   "antes": 82800,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-02 19:57",
+   "tipo": "agotada",
+   "producto": "ZAPATILLAS DE RUNNING TOPPER LAMBI NINA ROSA",
+   "marca": "Topper",
+   "off": 15,
+   "antes": 57400,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-02 19:57",
+   "tipo": "agotada",
+   "producto": "BOTINES DE FUTBOL TOPPER STINGRAY III MACH 1 TF UNISEX NEGRO",
+   "marca": "Topper",
+   "off": 38,
+   "antes": 64400,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-02 19:57",
+   "tipo": "agotada",
+   "producto": "ZAPATILLAS ADDNICE BABY BOW VELCRO NIÑA BLANCA",
+   "marca": "Otras",
+   "off": 12,
+   "antes": 57500,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-02 19:57",
+   "tipo": "agotada",
+   "producto": "Zapatillas Addnice Baby Bow Velcro Niña Blanca",
+   "marca": "Otras",
+   "off": 12,
+   "antes": 57500,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-02 19:57",
+   "tipo": "agotada",
+   "producto": "REMERA NIKE STRIDE HOMBRE",
+   "marca": "Nike",
+   "off": 70,
+   "antes": 37900,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-02 19:57",
+   "tipo": "agotada",
+   "producto": "ZAPATILLAS TOPPER DRIVE 2 MUJER",
+   "marca": "Topper",
+   "off": 60,
+   "antes": 41400,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-02 19:57",
+   "tipo": "agotada",
+   "producto": "ZAPATILLAS NIKE MOTIVA HOMBRE",
    "marca": "Nike",
    "off": 60,
-   "antes": 165600,
+   "antes": 115000,
    "ahora": null
+  },
+  {
+   "fecha": "2026-12-02 19:57",
+   "tipo": "agotada",
+   "producto": "ZAPATILLAS ADIDAS SPORTSWEAR TENSAUR RUN 3.0 NIÑOS",
+   "marca": "Adidas",
+   "off": 60,
+   "antes": 41400,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-02 19:57",
+   "tipo": "agotada",
+   "producto": "ZAPATILLAS FILA VECTOR HOMBRE",
+   "marca": "Fila",
+   "off": 60,
+   "antes": 34500,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-02 19:57",
+   "tipo": "agotada",
+   "producto": "Zapatillas Adidas Sportswear VS PACE 2.0 NIÑOS",
+   "marca": "Adidas",
+   "off": 60,
+   "antes": 34500,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-02 19:57",
+   "tipo": "agotada",
+   "producto": "Botines de fútbol FUTURE 8 MATCH FG/AG Mid unisex",
+   "marca": "Otras",
+   "off": 50,
+   "antes": 86200,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-02 19:57",
+   "tipo": "baja",
+   "producto": "ZAPATILLAS NIKE SPORTSWEAR AVA ROVER UNISEX",
+   "marca": "Nike",
+   "off": 69,
+   "antes": 138000,
+   "ahora": 115000
   }
  ],
  "top_bajadas_semana": [
@@ -398,6 +398,15 @@
   },
   {
    "fecha": "2026-12-02 17:28",
+   "tipo": "baja",
+   "producto": "ZAPATILLAS NIKE SPORTSWEAR AVA ROVER UNISEX",
+   "marca": "Nike",
+   "off": 69,
+   "antes": 138000,
+   "ahora": 115000
+  },
+  {
+   "fecha": "2026-12-02 19:57",
    "tipo": "baja",
    "producto": "ZAPATILLAS NIKE SPORTSWEAR AVA ROVER UNISEX",
    "marca": "Nike",

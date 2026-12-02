@@ -2,366 +2,6 @@
  {
   "fecha": "2026-12-02 16:48",
   "tipo": "nueva",
-  "producto": "PANTALóN ADIDAS ORIGINALS SST 2.0 TP HOMBRE",
-  "marca": "Adidas",
-  "origen": "Grid",
-  "off": 65,
-  "antes": null,
-  "ahora": 60900
- },
- {
-  "fecha": "2026-12-02 16:48",
-  "tipo": "nueva",
-  "producto": "CAMISETA MITCHELL & NESS NIKOLA JOKIC 2016 ALL-STAR (NBA) HOMBRE",
-  "marca": "Mitchell & Ness",
-  "origen": "Grid",
-  "off": 65,
-  "antes": null,
-  "ahora": 60900
- },
- {
-  "fecha": "2026-12-02 16:48",
-  "tipo": "nueva",
-  "producto": "Remera NBA FRONT WORDMARK PATCH REGULAR FIT JERSEY CHICAGO BULLS HOMBRE",
-  "marca": "Otras",
-  "origen": "Grid",
-  "off": 65,
-  "antes": null,
-  "ahora": 26400
- },
- {
-  "fecha": "2026-12-02 16:48",
-  "tipo": "nueva",
-  "producto": "REMERA NIKE SPORTSWEAR CLUB MUJER",
-  "marca": "Nike",
-  "origen": "Grid",
-  "off": 64,
-  "antes": null,
-  "ahora": 28700
- },
- {
-  "fecha": "2026-12-02 16:48",
-  "tipo": "nueva",
-  "producto": "BUZO JORDAN RARE AIR HOMBRE",
-  "marca": "Jordan",
-  "origen": "Grid",
-  "off": 64,
-  "antes": null,
-  "ahora": 57500
- },
- {
-  "fecha": "2026-12-02 16:48",
-  "tipo": "nueva",
-  "producto": "ZAPATILLAS JORDAN STADIUM 90 DE MUJER",
-  "marca": "Jordan",
-  "origen": "Grid",
-  "off": 64,
-  "antes": null,
-  "ahora": 115000
- },
- {
-  "fecha": "2026-12-02 16:48",
-  "tipo": "nueva",
-  "producto": "BUZO JORDAN FLIGHT HOMBRE",
-  "marca": "Jordan",
-  "origen": "Grid",
-  "off": 63,
-  "antes": null,
-  "ahora": 115000
- },
- {
-  "fecha": "2026-12-02 16:48",
-  "tipo": "nueva",
-  "producto": "ZAPATILLAS NIKE SPORTSWEAR AVA ROVER UNISEX",
-  "marca": "Nike",
-  "origen": "Grid",
-  "off": 63,
-  "antes": null,
-  "ahora": 138000
- },
- {
-  "fecha": "2026-12-02 16:48",
-  "tipo": "nueva",
-  "producto": "PANTALóN PUMA WARDROBE ESSENTIALS PEACH TOUCH MUJER",
-  "marca": "Puma",
-  "origen": "Grid",
-  "off": 62,
-  "antes": null,
-  "ahora": 57500
- },
- {
-  "fecha": "2026-12-02 16:48",
-  "tipo": "nueva",
-  "producto": "Remera Nike Basquet Lebron Hombre",
-  "marca": "Nike",
-  "origen": "Fuencarral",
-  "off": 30,
-  "antes": null,
-  "ahora": 77300
- },
- {
-  "fecha": "2026-12-02 16:48",
-  "tipo": "nueva",
-  "producto": "Buzo Nike Basquet Lebron Masked Menace Hombre",
-  "marca": "Nike",
-  "origen": "Fuencarral",
-  "off": 30,
-  "antes": null,
-  "ahora": 144900
- },
- {
-  "fecha": "2026-12-02 16:48",
-  "tipo": "nueva",
-  "producto": "Musculosa Nike Training One Mujer",
-  "marca": "Nike",
-  "origen": "Fuencarral",
-  "off": 25,
-  "antes": null,
-  "ahora": 77600
- },
- {
-  "fecha": "2026-12-02 16:48",
-  "tipo": "nueva",
-  "producto": "Zapatillas Puma Rs Surge Hairy Suede Unisex",
-  "marca": "Puma",
-  "origen": "Fuencarral",
-  "off": 30,
-  "antes": null,
-  "ahora": 185100
- },
- {
-  "fecha": "2026-12-02 16:48",
-  "tipo": "nueva",
-  "producto": "Remera Nike Sportswear Hombre",
-  "marca": "Nike",
-  "origen": "Fuencarral",
-  "off": 20,
-  "antes": null,
-  "ahora": 82800
- },
- {
-  "fecha": "2026-12-02 16:48",
-  "tipo": "nueva",
-  "producto": "Gorra Nike Club Unisex",
-  "marca": "Nike",
-  "origen": "Fuencarral",
-  "off": 20,
-  "antes": null,
-  "ahora": 70800
- },
- {
-  "fecha": "2026-12-02 16:48",
-  "tipo": "nueva",
-  "producto": "Short Nike Flow Ftbl Latam Hombre",
-  "marca": "Nike",
-  "origen": "Fuencarral",
-  "off": 25,
-  "antes": null,
-  "ahora": 90600
- },
- {
-  "fecha": "2026-12-02 16:48",
-  "tipo": "nueva",
-  "producto": "Zapatillas Nike Total 90 Se Hombre",
-  "marca": "Nike",
-  "origen": "Fuencarral",
-  "off": 20,
-  "antes": null,
-  "ahora": 239200
- },
- {
-  "fecha": "2026-12-02 16:48",
-  "tipo": "nueva",
-  "producto": "Campera Jordan Flight Club Mujer",
-  "marca": "Jordan",
-  "origen": "Fuencarral",
-  "off": 25,
-  "antes": null,
-  "ahora": 267400
- },
- {
-  "fecha": "2026-12-02 16:48",
-  "tipo": "nueva",
-  "producto": "Campera Nike Club Puffer Hombre",
-  "marca": "Nike",
-  "origen": "Fuencarral",
-  "off": 35,
-  "antes": null,
-  "ahora": 358800
- },
- {
-  "fecha": "2026-12-02 16:48",
-  "tipo": "nueva",
-  "producto": "Campera Adidas Originals Premium Hombre",
-  "marca": "Adidas",
-  "origen": "Fuencarral",
-  "off": 15,
-  "antes": null,
-  "ahora": 293200
- },
- {
-  "fecha": "2026-12-02 16:48",
-  "tipo": "nueva",
-  "producto": "Campera Adidas Originals Bomber Premium Essentials Hombre",
-  "marca": "Adidas",
-  "origen": "Fuencarral",
-  "off": 15,
-  "antes": null,
-  "ahora": 293200
- },
- {
-  "fecha": "2026-12-02 16:48",
-  "tipo": "nueva",
-  "producto": "Pantalon Adidas Originals Sst Premium Hombre",
-  "marca": "Adidas",
-  "origen": "Fuencarral",
-  "off": 15,
-  "antes": null,
-  "ahora": 234600
- },
- {
-  "fecha": "2026-12-02 16:48",
-  "tipo": "nueva",
-  "producto": "Buzo Adidas Originals Cutline Mujer",
-  "marca": "Adidas",
-  "origen": "Fuencarral",
-  "off": 15,
-  "antes": null,
-  "ahora": 293200
- },
- {
-  "fecha": "2026-12-02 16:48",
-  "tipo": "nueva",
-  "producto": "Zapatillas Adidas Originals Adistar Control 5 Unisex",
-  "marca": "Adidas",
-  "origen": "Fuencarral",
-  "off": 15,
-  "antes": null,
-  "ahora": 273700
- },
- {
-  "fecha": "2026-12-02 16:48",
-  "tipo": "nueva",
-  "producto": "Buzo Adidas Originals Cutline Tracktop Mujer",
-  "marca": "Adidas",
-  "origen": "Fuencarral",
-  "off": 15,
-  "antes": null,
-  "ahora": 312800
- },
- {
-  "fecha": "2026-12-02 16:48",
-  "tipo": "nueva",
-  "producto": "Zapatillas Adidas Climacool Con Cordones Unisex",
-  "marca": "Adidas",
-  "origen": "Fuencarral",
-  "off": 25,
-  "antes": null,
-  "ahora": 327700
- },
- {
-  "fecha": "2026-12-02 16:48",
-  "tipo": "nueva",
-  "producto": "Buzo Jordan Brooklyn Fleece Hombre",
-  "marca": "Jordan",
-  "origen": "Fuencarral",
-  "off": 25,
-  "antes": null,
-  "ahora": 155200
- },
- {
-  "fecha": "2026-12-02 16:48",
-  "tipo": "nueva",
-  "producto": "Zapatillas Adidas Originals Superstar Ii Mujer",
-  "marca": "Adidas",
-  "origen": "Fuencarral",
-  "off": 15,
-  "antes": null,
-  "ahora": 263900
- },
- {
-  "fecha": "2026-12-02 16:48",
-  "tipo": "nueva",
-  "producto": "Zapatillas Puma Speedcat Venus Mujer",
-  "marca": "Puma",
-  "origen": "Fuencarral",
-  "off": 30,
-  "antes": null,
-  "ahora": 144900
- },
- {
-  "fecha": "2026-12-02 16:48",
-  "tipo": "nueva",
-  "producto": "Zapatillas Adidas Originals Busenitz Vintage Hombre",
-  "marca": "Adidas",
-  "origen": "Fuencarral",
-  "off": 15,
-  "antes": null,
-  "ahora": 175900
- },
- {
-  "fecha": "2026-12-02 16:48",
-  "tipo": "nueva",
-  "producto": "Zuecos Adidas Originals Campus 00s Winter Mujer",
-  "marca": "Adidas",
-  "origen": "Fuencarral",
-  "off": 30,
-  "antes": null,
-  "ahora": 201200
- },
- {
-  "fecha": "2026-12-02 16:48",
-  "tipo": "nueva",
-  "producto": "Precio reducido de",
-  "marca": "Otras",
-  "origen": "New Balance AR",
-  "off": 10,
-  "antes": null,
-  "ahora": 160400
- },
- {
-  "fecha": "2026-12-02 16:48",
-  "tipo": "nueva",
-  "producto": "SuperComp Trail",
-  "marca": "Otras",
-  "origen": "New Balance AR",
-  "off": 25,
-  "antes": null,
-  "ahora": 280300
- },
- {
-  "fecha": "2026-12-02 16:48",
-  "tipo": "nueva",
-  "producto": "Fresh Foam 680 V9 M",
-  "marca": "Otras",
-  "origen": "New Balance AR",
-  "off": 30,
-  "antes": null,
-  "ahora": 124800
- },
- {
-  "fecha": "2026-12-02 16:48",
-  "tipo": "nueva",
-  "producto": "Buzo Trackside Fleece Hoodie WT61U6QS",
-  "marca": "Otras",
-  "origen": "New Balance AR",
-  "off": 30,
-  "antes": null,
-  "ahora": 98200
- },
- {
-  "fecha": "2026-12-02 16:48",
-  "tipo": "nueva",
-  "producto": "Fresh Foam X Hierro Trek",
-  "marca": "Otras",
-  "origen": "New Balance AR",
-  "off": 25,
-  "antes": null,
-  "ahora": 228600
- },
- {
-  "fecha": "2026-12-02 16:48",
-  "tipo": "nueva",
   "producto": "Ellipse Breathe",
   "marca": "Otras",
   "origen": "New Balance AR",
@@ -2997,6 +2637,366 @@
   "origen": "Grid",
   "off": 65,
   "antes": 60900,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-02 19:57",
+  "tipo": "nueva",
+  "producto": "ZAPATILLAS NIKE RUN SWIFT 3 HOMBRE",
+  "marca": "Nike",
+  "origen": "Dash Deportes",
+  "off": 50,
+  "antes": null,
+  "ahora": 103500
+ },
+ {
+  "fecha": "2026-12-02 19:57",
+  "tipo": "nueva",
+  "producto": "Ojotas Pony Oasis Niño Niña Negra",
+  "marca": "Otras",
+  "origen": "Solo Deportes",
+  "off": 14,
+  "antes": null,
+  "ahora": 34500
+ },
+ {
+  "fecha": "2026-12-02 19:57",
+  "tipo": "nueva",
+  "producto": "OJOTAS PONY OASIS NIÑO NIÑA NEGRA",
+  "marca": "Otras",
+  "origen": "Solo Deportes",
+  "off": 14,
+  "antes": null,
+  "ahora": 34500
+ },
+ {
+  "fecha": "2026-12-02 19:57",
+  "tipo": "nueva",
+  "producto": "ZAPATILLAS DE RUNNING REEBOK ENERGEN LITE MUJER GRIS",
+  "marca": "Reebok",
+  "origen": "Solo Deportes",
+  "off": 20,
+  "antes": null,
+  "ahora": 73600
+ },
+ {
+  "fecha": "2026-12-02 19:57",
+  "tipo": "nueva",
+  "producto": "ZAPATILLAS DE RUNNING ADIDAS RUNFALCON 5 VERDE",
+  "marca": "Adidas",
+  "origen": "Solo Deportes",
+  "off": 20,
+  "antes": null,
+  "ahora": 101200
+ },
+ {
+  "fecha": "2026-12-02 19:57",
+  "tipo": "nueva",
+  "producto": "BOTINES DE FUTBOL PUMA FUTURE 7 PRO FG/AG ROSA",
+  "marca": "Puma",
+  "origen": "Solo Deportes",
+  "off": 30,
+  "antes": null,
+  "ahora": 161000
+ },
+ {
+  "fecha": "2026-12-02 19:57",
+  "tipo": "nueva",
+  "producto": "ZAPATILLAS DE RUNNING REEBOK ENERGEN LITE PLUS 3 GRIS",
+  "marca": "Reebok",
+  "origen": "Solo Deportes",
+  "off": 20,
+  "antes": null,
+  "ahora": 76100
+ },
+ {
+  "fecha": "2026-12-02 19:57",
+  "tipo": "nueva",
+  "producto": "ZAPATILLAS DE RUNNING PUMA CONDUCT PRO NEGRA",
+  "marca": "Puma",
+  "origen": "Solo Deportes",
+  "off": 30,
+  "antes": null,
+  "ahora": 100600
+ },
+ {
+  "fecha": "2026-12-02 19:57",
+  "tipo": "nueva",
+  "producto": "ZAPATILLAS PUMA CARINA STREET MUJER BLANCA",
+  "marca": "Puma",
+  "origen": "Solo Deportes",
+  "off": 25,
+  "antes": null,
+  "ahora": 103500
+ },
+ {
+  "fecha": "2026-12-02 19:57",
+  "tipo": "nueva",
+  "producto": "ZAPATILLAS DE RUNNING REEBOK CITYRIDE AZUL",
+  "marca": "Reebok",
+  "origen": "Solo Deportes",
+  "off": 20,
+  "antes": null,
+  "ahora": 90400
+ },
+ {
+  "fecha": "2026-12-02 19:57",
+  "tipo": "nueva",
+  "producto": "ZAPATILLAS DE RUNNING PUMA SCEND PRO 2 GRIS",
+  "marca": "Puma",
+  "origen": "Solo Deportes",
+  "off": 20,
+  "antes": null,
+  "ahora": 87400
+ },
+ {
+  "fecha": "2026-12-02 19:57",
+  "tipo": "nueva",
+  "producto": "ZAPATILLAS DE RUNNING REEBOK ENERGEN TECH 2 MUJER GRIS",
+  "marca": "Reebok",
+  "origen": "Solo Deportes",
+  "off": 20,
+  "antes": null,
+  "ahora": 92000
+ },
+ {
+  "fecha": "2026-12-02 19:57",
+  "tipo": "nueva",
+  "producto": "Remera Adidas Originals Essentials Trifolio Hombre",
+  "marca": "Adidas",
+  "origen": "Cero 26",
+  "off": 30,
+  "antes": null,
+  "ahora": 56300
+ },
+ {
+  "fecha": "2026-12-02 19:57",
+  "tipo": "baja",
+  "producto": "ZAPATILLAS NIKE SPORTSWEAR AVA ROVER UNISEX",
+  "marca": "Nike",
+  "origen": "Grid",
+  "off": 69,
+  "antes": 138000,
+  "ahora": 115000
+ },
+ {
+  "fecha": "2026-12-02 19:57",
+  "tipo": "nueva",
+  "producto": "REMERA MITCHELL & NESS TRACY MCGRADY HOMBRE",
+  "marca": "Mitchell & Ness",
+  "origen": "Grid",
+  "off": 60,
+  "antes": null,
+  "ahora": 27600
+ },
+ {
+  "fecha": "2026-12-02 19:57",
+  "tipo": "nueva",
+  "producto": "Campera Vans MTE Hillgate Puffer",
+  "marca": "Vans",
+  "origen": "Vans AR",
+  "off": 23,
+  "antes": null,
+  "ahora": 228800
+ },
+ {
+  "fecha": "2026-12-02 19:57",
+  "tipo": "nueva",
+  "producto": "ZAPATILLAS PUMA LA FRANCE RNR HOMBRE",
+  "marca": "Puma",
+  "origen": "NBA Store AR",
+  "off": 56,
+  "antes": null,
+  "ahora": 126500
+ },
+ {
+  "fecha": "2026-12-02 19:57",
+  "tipo": "agotada",
+  "producto": "Botines de fútbol FUTURE 8 MATCH FG/AG Mid unisex",
+  "marca": "Otras",
+  "origen": "Puma AR",
+  "off": 50,
+  "antes": 86200,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-02 19:57",
+  "tipo": "agotada",
+  "producto": "Zapatillas Adidas Sportswear VS PACE 2.0 NIÑOS",
+  "marca": "Adidas",
+  "origen": "Dash Deportes",
+  "off": 60,
+  "antes": 34500,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-02 19:57",
+  "tipo": "agotada",
+  "producto": "ZAPATILLAS FILA VECTOR HOMBRE",
+  "marca": "Fila",
+  "origen": "Dash Deportes",
+  "off": 60,
+  "antes": 34500,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-02 19:57",
+  "tipo": "agotada",
+  "producto": "ZAPATILLAS ADIDAS SPORTSWEAR TENSAUR RUN 3.0 NIÑOS",
+  "marca": "Adidas",
+  "origen": "Dash Deportes",
+  "off": 60,
+  "antes": 41400,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-02 19:57",
+  "tipo": "agotada",
+  "producto": "ZAPATILLAS NIKE MOTIVA HOMBRE",
+  "marca": "Nike",
+  "origen": "Dash Deportes",
+  "off": 60,
+  "antes": 115000,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-02 19:57",
+  "tipo": "agotada",
+  "producto": "ZAPATILLAS TOPPER DRIVE 2 MUJER",
+  "marca": "Topper",
+  "origen": "Dash Deportes",
+  "off": 60,
+  "antes": 41400,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-02 19:57",
+  "tipo": "agotada",
+  "producto": "REMERA NIKE STRIDE HOMBRE",
+  "marca": "Nike",
+  "origen": "Dash Deportes",
+  "off": 70,
+  "antes": 37900,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-02 19:57",
+  "tipo": "agotada",
+  "producto": "Zapatillas Addnice Baby Bow Velcro Niña Blanca",
+  "marca": "Otras",
+  "origen": "Solo Deportes",
+  "off": 12,
+  "antes": 57500,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-02 19:57",
+  "tipo": "agotada",
+  "producto": "ZAPATILLAS ADDNICE BABY BOW VELCRO NIÑA BLANCA",
+  "marca": "Otras",
+  "origen": "Solo Deportes",
+  "off": 12,
+  "antes": 57500,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-02 19:57",
+  "tipo": "agotada",
+  "producto": "BOTINES DE FUTBOL TOPPER STINGRAY III MACH 1 TF UNISEX NEGRO",
+  "marca": "Topper",
+  "origen": "Solo Deportes",
+  "off": 38,
+  "antes": 64400,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-02 19:57",
+  "tipo": "agotada",
+  "producto": "ZAPATILLAS DE RUNNING TOPPER LAMBI NINA ROSA",
+  "marca": "Topper",
+  "origen": "Solo Deportes",
+  "off": 15,
+  "antes": 57400,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-02 19:57",
+  "tipo": "agotada",
+  "producto": "BOTINES DE FUTBOL ADIDAS PREDATOR LEAGUE FT FG NINO NINA AMARILLO",
+  "marca": "Adidas",
+  "origen": "Solo Deportes",
+  "off": 40,
+  "antes": 82800,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-02 19:57",
+  "tipo": "agotada",
+  "producto": "BOTINES DE FUTBOL ADIDAS PREDATOR LEAGUE FG NINO NINA AZUL",
+  "marca": "Adidas",
+  "origen": "Solo Deportes",
+  "off": 40,
+  "antes": 82800,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-02 19:57",
+  "tipo": "agotada",
+  "producto": "ZAPATILLAS REEBOK ERS WORLD GRIS",
+  "marca": "Reebok",
+  "origen": "Solo Deportes",
+  "off": 38,
+  "antes": 115000,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-02 19:57",
+  "tipo": "agotada",
+  "producto": "ZAPATILLAS DE RUNNING REEBOK CITYRIDE BORDO",
+  "marca": "Reebok",
+  "origen": "Solo Deportes",
+  "off": 20,
+  "antes": 92000,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-02 19:57",
+  "tipo": "agotada",
+  "producto": "BOTINES DE FUTSAL NIKE MERCURIAL VAPOR 16 ACADEMY VERDE",
+  "marca": "Nike",
+  "origen": "Solo Deportes",
+  "off": 20,
+  "antes": 184000,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-02 19:57",
+  "tipo": "agotada",
+  "producto": "ZAPATILLAS ATOMIK TAZZ NINO NINA BLANCA",
+  "marca": "Otras",
+  "origen": "Solo Deportes",
+  "off": 29,
+  "antes": 57400,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-02 19:57",
+  "tipo": "agotada",
+  "producto": "Zapatillas Nike Air Force 1 ´07 An21 Hombre",
+  "marca": "Nike",
+  "origen": "Cero 26",
+  "off": 10,
+  "antes": 238000,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-02 19:57",
+  "tipo": "agotada",
+  "producto": "ZAPATILLAS ADIDAS ORIGINALS JABBAR HI HOMBRE",
+  "marca": "Adidas",
+  "origen": "NBA Store AR",
+  "off": 60,
+  "antes": 73600,
   "ahora": null
  }
 ]
