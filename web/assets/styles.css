@@ -1120,3 +1120,31 @@ table.cmp td:last-child { width: 1%; }
 @media (min-width: 1280px) {
   #viewList .filters { position: sticky; top: 96px; max-height: calc(100vh - 112px); overflow-y: auto; overscroll-behavior: contain; padding-right: 6px; scrollbar-width: thin; }
 }
+
+/* =============================================================
+   v23 · Ficha: precio, cuotas y promos en líneas cortas + grilla de talles
+   ============================================================= */
+.pp { padding: 4px 0 14px; border-bottom: 1px solid var(--border, #E5E7EB); margin-bottom: 14px; }
+.pp-row { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 12px; }
+.pp-now { font-family: var(--display, 'Space Grotesk', sans-serif); font-size: clamp(30px, 3.2vw, 38px); font-weight: 700; letter-spacing: -.02em; line-height: 1.05; color: #111315; }
+.pp-old { font-size: 18px; color: #9CA3AF; }
+.pp-off { background: #C8FF00; color: #111315; font-weight: 800; font-size: 14px; padding: 3px 8px; border-radius: 6px; align-self: center; }
+.pp-store { margin: 6px 0 0; font-size: 14px; color: #4B5563; }
+.pp-lines { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 7px; }
+.pp-lines li { display: flex; gap: 9px; align-items: baseline; font-size: 15px; color: #111315; line-height: 1.35; }
+.pp-lines li small { color: #6B7280; }
+.pp-ic { flex: 0 0 auto; }
+.pp .senal { margin-top: 12px; display: inline-block; }
+.pp-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
+.pp-actions .btn-go { flex: 1 1 220px; justify-content: center; font-size: 16px; padding: 13px 18px; }
+/* talles */
+.tl-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 10px; }
+.tl-head span { font-weight: 700; font-size: 15px; }
+.tl-head small { color: #9CA3AF; font-size: 12px; }
+.tl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 8px; }
+.tl-b { height: 46px; border: 1.5px solid #D1D5DB; border-radius: 6px; background: #fff; color: #111315; font: 600 15px Inter, sans-serif; cursor: pointer; transition: border-color .12s, background .12s; }
+.tl-b:hover:not(:disabled) { border-color: #111315; }
+.tl-b[aria-pressed="true"] { background: #111315; border-color: #111315; color: #C8FF00; }
+.tl-b.agotado { color: #B0B4BA; background: #F6F7F9 linear-gradient(to top right, transparent calc(50% - 1px), #D1D5DB calc(50% - 1px), #D1D5DB calc(50% + 1px), transparent calc(50% + 1px)); cursor: not-allowed; border-color: #E5E7EB; }
+.tl-b:focus-visible { outline: 2px solid #059669; outline-offset: 2px; }
+.tl-none { font-size: 14px; color: #6B7280; margin: 0; }

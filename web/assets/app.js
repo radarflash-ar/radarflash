@@ -652,6 +652,39 @@
     sumar(misma); sumar(marca); sumar(otros.filter(function (q) { return q.rubro === p.rubro; }));
     return lista;
   }
+  /* Precio limpio: precio grande, antes tachado, % OFF y 2–3 líneas cortas de cuotas y promos */
+  function htmlPrecioFicha(p, base, barata, cara, cuo) {
+    var antes = barata.precio_lista && barata.precio_lista > barata.precio ? barata.precio_lista : 0;
+    var off = antes ? Math.round((antes - barata.precio) / antes * 100) : 0;
+    var h = '<div class="pp"><div class="pp-row"><b class="pp-now">' + $$(barata.precio) + '</b>' +
+      (antes ? '<s class="pp-old">' + $$(antes) + '</s><span class="pp-off">' + off + '% OFF</span>' : '') + '</div>' +
+      '<p class="pp-store">Mejor precio en <b>' + esc(tiendaNombre(barata)) + '</b>' +
+      (p.ofertas.length > 1 && cara.precio > barata.precio ? ' · hasta ' + $$(cara.precio) + ' en otras tiendas' : '') + '</p>';
+    var lineas = [];
+    if (cuo) lineas.push('<li><span class="pp-ic" aria-hidden="true">💳</span><span>Hasta <b>' + cuo.n + ' cuotas sin interés</b> de ' + $$(cuo.o.precio / cuo.n) + (cuo.o !== barata ? ' en ' + esc(tiendaNombre(cuo.o)) : '') + '</span></li>');
+    var r = mejorDelProducto(p, base, '*', hoy);
+    if (r && r.reintegro > 0) lineas.push('<li><span class="pp-ic" aria-hidden="true">🏦</span><span>Hoy con <b>' + esc(entNombre(r.entidad)) + '</b>: ' + $$(r.final) + ' <small>(' + Math.round(r.reintegro / r.precio * 100) + '% de reintegro' + (r.verificado ? '' : ', a confirmar') + ')</small></span></li>');
+    var cup = cuponesDe(barata.tienda)[0];
+    if (cup) lineas.push('<li><span class="pp-ic" aria-hidden="true">🏷️</span><span>Cupón <b>' + esc(cup.codigo) + '</b> ' + esc(cup.descripcion || '') + ' <button type="button" class="btn-txt" data-copiar="' + esc(cup.codigo) + '">Copiar</button></span></li>');
+    if (lineas.length) h += '<ul class="pp-lines">' + lineas.join('') + '</ul>';
+    h += chipSenal(p, false);
+    return h + '</div>';
+  }
+  /* Talles: grilla de botones; disponibles, agotados (tachados) y el elegido */
+  function htmlTallesFicha(p) {
+    var disp = {}, todos = [];
+    p.ofertas.forEach(function (o) {
+      (o.talles_disponibles || []).forEach(function (t) { disp[t] = 1; if (todos.indexOf(t) === -1) todos.push(t); });
+      (o.talles_agotados || []).forEach(function (t) { if (todos.indexOf(t) === -1) todos.push(t); });
+    });
+    if (!todos.length) return '<p class="tl-none">La tienda no informa talles: consultalos en su página.</p>';
+    todos.sort(ordenTalle);
+    return '<div class="tl"><div class="tl-head"><span>Elegí tu talle</span>' + (F.talle ? '<button type="button" class="btn-txt" data-talle="">Ver todos</button>' : '<small>Disponibles en al menos una tienda</small>') + '</div>' +
+      '<div class="tl-grid" role="group" aria-label="Talles">' + todos.map(function (t) {
+        var ok = !!disp[t];
+        return '<button type="button" class="tl-b' + (ok ? '' : ' agotado') + '" data-talle="' + esc(t) + '" aria-pressed="' + (t === F.talle) + '"' + (ok ? '' : ' disabled title="Agotado"') + '>' + esc(t) + '</button>';
+      }).join('') + '</div></div>';
+  }
   function ofertasFicha(p) {
     return p.ofertas.filter(function (o) { return S.tiendas[o.tienda] !== false; }).map(function (o) {
       var conTalles = (o.talles_disponibles || []).length || (o.talles_agotados || []).length;
@@ -686,19 +719,11 @@
       '<h2 id="fichaTitle">' + esc(p.nombre) + '</h2>' +
       '<p class="ficha-sub">' + esc([p.categoria, p.genero].filter(Boolean).join(' · ')) + ' · ' + p.ofertas.length + (p.ofertas.length > 1 ? ' tiendas' : ' tienda') + '</p>' +
       (variantes ? '<div class="ttl">Variante / color (código en cada tienda)</div><div class="variantes">' + variantes + '</div>' : '') +
-      '<div class="best"><span class="lbl">Mejor precio actual' + (F.talle ? ' · talle ' + esc(F.talle) : '') + '</span>' +
-        '<div class="big"><b>' + $$(barata.precio) + '</b><span>en <strong>' + esc(tiendaNombre(barata)) + '</strong></span></div>' +
-        (ref ? '<span class="save">Ahorrás ' + $$(ref - barata.precio) + ' (' + Math.round((ref - barata.precio) / ref * 100) + '%) ' + refTxt + '</span>' : '<span class="meta">Una sola tienda con precio para comparar.</span>') +
-        (cuo ? '<span class="cuotas-dest">💳 Hasta <b>' + cuo.n + ' cuotas sin interés</b> de ' + $$(cuo.o.precio / cuo.n) + ' en ' + esc(tiendaNombre(cuo.o)) + (cuo.min ? ' (compra mínima ' + $$(cuo.min) + ')' : '') + '</span>' : '') +
-        '<div class="actions">' + btnIr(barata, 'btn-go', 'Ir a ' + esc(tiendaNombre(barata))) +
-          '<button class="btn btn-sm" type="button" data-fav="' + esc(p.id) + '" aria-pressed="' + fav + '">' + (fav ? '♥ Guardado' : '♡ Favorito') + '</button>' +
-          '<button class="btn btn-sm" type="button" data-alerta="' + esc(p.id) + '" aria-pressed="' + !!alerta + '">🔔 ' + (alerta ? (alerta.tipo === 'menos' ? 'Alerta debajo de ' + $$(alerta.objetivo) : 'Alerta activa') : 'Avisame cuando baje') + '</button></div>' +
-        chipSenal(p, true) +
-        (cuo ? htmlValorCuotas(cuo.o, cuo.n) : '') +
-        (htmlCupones(barata.tienda) ? '<div class="cupones"><span class="lbl">Cupón en ' + esc(tiendaNombre(barata)) + '</span>' + htmlCupones(barata.tienda) + '</div>' : '') +
-      '</div>' +
-      (talles.length ? '<div class="ttl">Talle</div><div class="sizes"><button class="size" type="button" data-talle="" aria-pressed="' + !F.talle + '">Todos</button>' +
-        talles.map(function (t) { return '<button class="size" type="button" data-talle="' + esc(t) + '" aria-pressed="' + (t === F.talle) + '">' + esc(t) + '</button>'; }).join('') + '</div>' : '<p class="meta">La tienda no informa talles: consultalos en su página.</p>') +
+      htmlPrecioFicha(p, base, barata, cara, cuo) +
+      '<div class="actions pp-actions">' + btnIr(barata, 'btn-go', 'Ir a ' + esc(tiendaNombre(barata))) +
+        '<button class="btn btn-sm" type="button" data-fav="' + esc(p.id) + '" aria-pressed="' + fav + '">' + (fav ? '♥ Guardado' : '♡ Favorito') + '</button>' +
+        '<button class="btn btn-sm" type="button" data-alerta="' + esc(p.id) + '" aria-pressed="' + !!alerta + '">🔔 ' + (alerta ? (alerta.tipo === 'menos' ? 'Alerta debajo de ' + $$(alerta.objetivo) : 'Alerta activa') : 'Avisame cuando baje') + '</button></div>' +
+      htmlTallesFicha(p) +
       '</div></div>';
 
     // Tabla por tienda (menor a mayor)
