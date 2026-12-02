@@ -1,13 +1,13 @@
 {
- "actualizado": "2026-12-02 00:49",
+ "actualizado": "2026-12-02 03:24",
  "kpis": {
-  "activas": 528,
-  "off_prom": 35.1,
+  "activas": 527,
+  "off_prom": 34.9,
   "max_off": 72.0,
-  "ahorro_prom": 37400,
-  "nuevas_24h": 269,
+  "ahorro_prom": 36400,
+  "nuevas_24h": 254,
   "bajas_24h": 0,
-  "agotadas_24h": 26,
+  "agotadas_24h": 42,
   "en_minimo": 0
  },
  "por_marca": [
@@ -18,28 +18,23 @@
   },
   {
    "nombre": "On Running",
-   "cantidad": 3,
-   "off_prom": 61.7
+   "cantidad": 2,
+   "off_prom": 62.5
   },
   {
    "nombre": "Adidas",
-   "cantidad": 57,
+   "cantidad": 61,
    "off_prom": 54.4
   },
   {
    "nombre": "Nike",
-   "cantidad": 44,
-   "off_prom": 49.9
-  },
-  {
-   "nombre": "Asics",
-   "cantidad": 3,
-   "off_prom": 48.0
+   "cantidad": 41,
+   "off_prom": 47.6
   },
   {
    "nombre": "Hurley",
-   "cantidad": 15,
-   "off_prom": 45.6
+   "cantidad": 14,
+   "off_prom": 44.5
   },
   {
    "nombre": "Crocs",
@@ -52,6 +47,11 @@
    "off_prom": 42.0
   },
   {
+   "nombre": "Asics",
+   "cantidad": 2,
+   "off_prom": 42.0
+  },
+  {
    "nombre": "Jordan",
    "cantidad": 1,
    "off_prom": 40.0
@@ -59,7 +59,7 @@
   {
    "nombre": "Fila",
    "cantidad": 16,
-   "off_prom": 38.3
+   "off_prom": 37.7
   },
   {
    "nombre": "New Balance",
@@ -78,18 +78,18 @@
   },
   {
    "nombre": "Puma",
-   "cantidad": 51,
-   "off_prom": 32.5
-  },
-  {
-   "nombre": "Otras",
-   "cantidad": 84,
-   "off_prom": 30.0
+   "cantidad": 55,
+   "off_prom": 33.7
   },
   {
    "nombre": "Reebok",
    "cantidad": 7,
    "off_prom": 29.9
+  },
+  {
+   "nombre": "Otras",
+   "cantidad": 85,
+   "off_prom": 29.8
   },
   {
    "nombre": "Billabong",
@@ -108,8 +108,8 @@
   },
   {
    "nombre": "Topper",
-   "cantidad": 36,
-   "off_prom": 26.3
+   "cantidad": 35,
+   "off_prom": 26.2
   },
   {
    "nombre": "Kappa",
@@ -118,8 +118,8 @@
   },
   {
    "nombre": "Kevingston",
-   "cantidad": 49,
-   "off_prom": 22.6
+   "cantidad": 46,
+   "off_prom": 21.6
   },
   {
    "nombre": "Converse",
@@ -155,11 +155,11 @@
  "rangos": [
   {
    "rango": "10–19%",
-   "cantidad": 92
+   "cantidad": 93
   },
   {
    "rango": "20–29%",
-   "cantidad": 130
+   "cantidad": 129
   },
   {
    "rango": "30–39%",
@@ -167,19 +167,19 @@
   },
   {
    "rango": "40–49%",
-   "cantidad": 52
+   "cantidad": 50
   },
   {
    "rango": "50–59%",
-   "cantidad": 39
+   "cantidad": 47
   },
   {
    "rango": "60–69%",
-   "cantidad": 60
+   "cantidad": 55
   },
   {
    "rango": "70% o más",
-   "cantidad": 33
+   "cantidad": 31
   }
  ],
  "serie": [
@@ -190,11 +190,173 @@
   },
   {
    "fecha": "2026-12-02",
-   "ofertas": 528,
-   "off_prom": 35.1
+   "ofertas": 527,
+   "off_prom": 34.9
   }
  ],
  "movimientos": [
+  {
+   "fecha": "2026-12-02 03:24",
+   "tipo": "agotada",
+   "producto": "Pantalón Hombre Kevingston Vermont Gabardina Algodón Marrón 44",
+   "marca": "Kevingston",
+   "off": 22,
+   "antes": 99900,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-02 03:24",
+   "tipo": "agotada",
+   "producto": "Mochila Kevingston Vancouver Gris Unico",
+   "marca": "Kevingston",
+   "off": 44,
+   "antes": 63100,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-02 03:24",
+   "tipo": "agotada",
+   "producto": "Mochila Kevingston Juneau Porta Notebook",
+   "marca": "Kevingston",
+   "off": 44,
+   "antes": 63100,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-02 03:24",
+   "tipo": "agotada",
+   "producto": "Zapatillas Topper Bangle King Of The Kongo | Moov Gris 41",
+   "marca": "Topper",
+   "off": 32,
+   "antes": 86200,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-02 03:24",
+   "tipo": "agotada",
+   "producto": "CAMPERA NIKE FORM HOMBRE",
+   "marca": "Nike",
+   "off": 67,
+   "antes": 57500,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-02 03:24",
+   "tipo": "agotada",
+   "producto": "CAMPERA NIKE FORM HD HOMBRE",
+   "marca": "Nike",
+   "off": 67,
+   "antes": 57500,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-02 03:24",
+   "tipo": "agotada",
+   "producto": "SHORT ALTERNATIVO ADIDAS PERFORMANCE RIVER PLATE AWAY HOMBRE",
+   "marca": "Adidas",
+   "off": 69,
+   "antes": 26400,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-02 03:24",
+   "tipo": "agotada",
+   "producto": "REMERA HURLEY ICON HOMBRE",
+   "marca": "Hurley",
+   "off": 70,
+   "antes": 34500,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-02 03:24",
+   "tipo": "agotada",
+   "producto": "Campera Nike SWOOSH MUJER",
+   "marca": "Nike",
+   "off": 70,
+   "antes": 57500,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-02 03:24",
+   "tipo": "agotada",
+   "producto": "ZAPATILLAS ASICS GEL-SHOGUN 7 HOMBRE",
+   "marca": "Asics",
+   "off": 60,
+   "antes": 55200,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-02 03:24",
+   "tipo": "agotada",
+   "producto": "ZAPATILLAS ON RUNNING CLOUDRUNNER 3 MUJER",
+   "marca": "On Running",
+   "off": 60,
+   "antes": 128800,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-02 03:24",
+   "tipo": "agotada",
+   "producto": "ZAPATILLAS ADIDAS PERFORMANCE DROPSET 4 TRAINER MUJER",
+   "marca": "Adidas",
+   "off": 60,
+   "antes": 110400,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-02 03:24",
+   "tipo": "agotada",
+   "producto": "ZAPATILLAS NIKE SPORTSWEAR AIR ZOOM UPTURN SC HOMBRE",
+   "marca": "Nike",
+   "off": 60,
+   "antes": 101200,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-02 03:24",
+   "tipo": "agotada",
+   "producto": "ZAPATILLAS ADIDAS ORIGINALS SAMBA LICENSED RIVER PLATE HOMBRE",
+   "marca": "Adidas",
+   "off": 65,
+   "antes": 77000,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-02 03:24",
+   "tipo": "agotada",
+   "producto": "ZAPATILLAS ADIDAS PERFORMANCE SUPERNOVA RISE 3 MUJER",
+   "marca": "Adidas",
+   "off": 65,
+   "antes": 101200,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-02 03:24",
+   "tipo": "agotada",
+   "producto": "ZAPATILLAS ADIDAS SPORTSWEAR FEROZA MERCEDES AMG PETRONAS F1 TEAM HOMBRE",
+   "marca": "Adidas",
+   "off": 70,
+   "antes": 65500,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-02 03:24",
+   "tipo": "suba",
+   "producto": "ZAPATILLAS ADIDAS SPORTSWEAR BREAK START BOLD MUJER",
+   "marca": "Adidas",
+   "off": 50,
+   "antes": 55200,
+   "ahora": 69000
+  },
+  {
+   "fecha": "2026-12-02 03:24",
+   "tipo": "suba",
+   "producto": "ZAPATILLAS FILA FASTNESS HOMBRE",
+   "marca": "Fila",
+   "off": 50,
+   "antes": 41400,
+   "ahora": 51700
+  },
   {
    "fecha": "2026-12-02 00:49",
    "tipo": "agotada",
@@ -211,168 +373,6 @@
    "marca": "Otras",
    "off": 20,
    "antes": 128100,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-02 00:49",
-   "tipo": "agotada",
-   "producto": "Pantalón Adidas Performance BOCA JUNIORS TRAINING HOMBRE",
-   "marca": "Adidas",
-   "off": 70,
-   "antes": 44800,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-02 00:49",
-   "tipo": "agotada",
-   "producto": "CAMPERA ADIDAS SPORTSWEAR STADIUM HOMBRE",
-   "marca": "Adidas",
-   "off": 70,
-   "antes": 44800,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-02 00:49",
-   "tipo": "agotada",
-   "producto": "PANTALóN ADIDAS PERFORMANCE STADIUM HOMBRE",
-   "marca": "Adidas",
-   "off": 70,
-   "antes": 37900,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-02 00:49",
-   "tipo": "agotada",
-   "producto": "SHORT ADIDAS ORIGINALS BOB MARLEY HOMBRE",
-   "marca": "Adidas",
-   "off": 70,
-   "antes": 31000,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-02 00:49",
-   "tipo": "agotada",
-   "producto": "CALZAS ADIDAS PERFORMANCE ADIZERO MUJER",
-   "marca": "Adidas",
-   "off": 70,
-   "antes": 31000,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-02 00:49",
-   "tipo": "agotada",
-   "producto": "PANTALóN ADIDAS SPORTSWEAR SMALL LOGO HOMBRE",
-   "marca": "Adidas",
-   "off": 70,
-   "antes": 27600,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-02 00:49",
-   "tipo": "agotada",
-   "producto": "SHORT MLB LOS ANGELES DODGERS HOMBRE",
-   "marca": "Otras",
-   "off": 70,
-   "antes": 57500,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-02 00:49",
-   "tipo": "agotada",
-   "producto": "SHORT ADIDAS PERFORMANCE ADI365 MUJER",
-   "marca": "Adidas",
-   "off": 70,
-   "antes": 57500,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-02 00:49",
-   "tipo": "agotada",
-   "producto": "REMERA HURLEY BORN FROM WATER HOMBRE",
-   "marca": "Hurley",
-   "off": 70,
-   "antes": 34500,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-02 00:49",
-   "tipo": "agotada",
-   "producto": "REMERA HURLEY SMOOTH FLOW HOMBRE",
-   "marca": "Hurley",
-   "off": 70,
-   "antes": 34500,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-02 00:49",
-   "tipo": "agotada",
-   "producto": "ZAPATILLAS ADIDAS PERFORMANCE SUPERNOVA GLIDE HOMBRE",
-   "marca": "Adidas",
-   "off": 60,
-   "antes": 101200,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-02 00:49",
-   "tipo": "agotada",
-   "producto": "ZAPATILLAS ADIDAS SPORTSWEAR GRAND COURT ALPHA SK8 UNISEX",
-   "marca": "Adidas",
-   "off": 60,
-   "antes": 69000,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-02 00:49",
-   "tipo": "agotada",
-   "producto": "ZAPATILLAS ADIDAS SPORTSWEAR BREAK START BOLD MUJER",
-   "marca": "Adidas",
-   "off": 60,
-   "antes": 55200,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-02 00:49",
-   "tipo": "agotada",
-   "producto": "ZAPATILLAS ADIDAS SPORTSWEAR GAMECHASER HOMBRE",
-   "marca": "Adidas",
-   "off": 60,
-   "antes": 55200,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-02 00:49",
-   "tipo": "agotada",
-   "producto": "ZAPATILLAS ADIDAS ORIGINALS RUNVISTA HALO HOMBRE",
-   "marca": "Adidas",
-   "off": 60,
-   "antes": 46000,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-02 00:49",
-   "tipo": "agotada",
-   "producto": "ZAPATILLAS PUMA CELL THRILL HOMBRE",
-   "marca": "Puma",
-   "off": 65,
-   "antes": 48300,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-02 00:49",
-   "tipo": "agotada",
-   "producto": "ZAPATILLAS ADIDAS SPORTSWEAR RUNVISTA HOMBRE",
-   "marca": "Adidas",
-   "off": 65,
-   "antes": 40200,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-02 00:49",
-   "tipo": "agotada",
-   "producto": "ZAPATILLAS ADIDAS SPORTSWEAR BAREEDA DECODE MUJER",
-   "marca": "Adidas",
-   "off": 70,
-   "antes": 44800,
    "ahora": null
   }
  ],
