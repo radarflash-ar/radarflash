@@ -1,9 +1,22 @@
 name: Buscar ofertas y publicar la web
 
+# Cómo funciona:
+#  - Cada hora la BÚSQUEDA corre en una compu de casa conectada a GitHub (PC con Windows o Mac),
+#    porque varias tiendas bloquean a los servidores de Estados Unidos.
+#    Si la compu está apagada o en reposo, la búsqueda espera y la web sigue con las últimas ofertas.
+#  - El ARMADO y la PUBLICACIÓN de la web corren siempre en GitHub (no dependen de la compu).
+#  - Botón "Run workflow" → "Dónde buscar": elegí "github" para buscar desde GitHub si la compu no está.
+
 on:
   schedule:
     - cron: "7 * * * *"        # cada hora, en el minuto 7
-  workflow_dispatch:            # botón "Run workflow" para correrlo a mano
+  workflow_dispatch:
+    inputs:
+      donde:
+        description: "Dónde buscar las ofertas (vacío = lo que diga .github/buscar_en.txt)"
+        type: choice
+        options: ["", mi-compu, github]
+        default: ""
   push:
     branches: [main]
     paths: ["web/**", "armar_web.py", "comparador.html", "privacidad.html", "promos_bancarias.json", "tiendas.json", "tiendas_comercial.csv"]
@@ -14,39 +27,61 @@ permissions:
   id-token: write
 
 concurrency:
-  group: radarflash
+  # las publicaciones por cambios en la web no esperan a la búsqueda
+  group: radarflash-${{ github.event_name == 'push' && 'web' || 'busqueda' }}
   cancel-in-progress: false
 
 jobs:
-  buscar:
+  decidir:
+    if: github.event_name != 'push'
     runs-on: ubuntu-latest
+    outputs:
+      donde: ${{ steps.d.outputs.donde }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github
+      - id: d
+        # .github/buscar_en.txt dice dónde buscar ("mi-compu" o "github"); el botón manual puede elegir otra cosa
+        run: |
+          D="${{ inputs.donde }}"
+          [ -z "$D" ] && D=$(tr -d '[:space:]' < .github/buscar_en.txt 2>/dev/null || echo github)
+          echo "Buscar en: $D"
+          echo "donde=$D" >> "$GITHUB_OUTPUT"
+
+  buscar:
+    needs: decidir
+    runs-on: ${{ needs.decidir.outputs.donde == 'mi-compu' && fromJSON('["self-hosted", "radarflash"]') || 'ubuntu-latest' }}
     timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
 
       - uses: actions/setup-python@v5
+        if: runner.environment == 'github-hosted'
         with:
           python-version: "3.12"
-          cache: pip
 
-      - name: Instalar dependencias
-        run: |
-          pip install -r requirements.txt
-          python -m playwright install --with-deps chromium
+      - name: Buscar ofertas y guardar (Windows)
+        if: runner.os == 'Windows'
+        shell: cmd
+        run: python .github\scripts\ciclo_busqueda.py
 
-      - name: Buscar ofertas (solo en las corridas programadas o manuales)
-        if: github.event_name != 'push'
-        continue-on-error: true
-        run: python scraper_ofertas.py
+      - name: Buscar ofertas y guardar (Mac / Linux)
+        if: runner.os != 'Windows'
+        run: python3 .github/scripts/ciclo_busqueda.py
 
-      - name: Guardar datos en el repositorio
-        if: github.event_name != 'push'
-        run: |
-          git config user.name "radarflash-bot"
-          git config user.email "radarflash-bot@users.noreply.github.com"
-          git add -A -- '*.json'
-          git diff --cached --quiet || git commit -m "Ofertas actualizadas $(date -u +'%Y-%m-%d %H:%M') UTC"
-          git pull --rebase --autostash && git push
+  armar:
+    needs: [decidir, buscar]
+    if: always() && (needs.buscar.result == 'success' || needs.buscar.result == 'skipped') && needs.decidir.result != 'failure'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main            # trae las ofertas que la búsqueda acaba de guardar
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
 
       - name: Armar la web
         run: |
@@ -68,7 +103,8 @@ jobs:
           path: _site
 
   publicar:
-    needs: buscar
+    needs: armar
+    if: always() && needs.armar.result == 'success'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
