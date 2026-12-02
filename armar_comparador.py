@@ -111,7 +111,8 @@ TIENDA_MARCA = {"Nike AR": "Nike", "Puma AR": "Puma", "Adidas AR": "Adidas", "Ne
                 "Vans AR": "Vans", "Under Armour AR": "Under Armour", "Le Coq Sportif AR": "Le Coq Sportif",
                 "Reebok AR": "Reebok", "Asics AR": "Asics", "Converse AR": "Converse", "Lacoste AR": "Lacoste",
                 "Montagne": "Montagne", "Nike (Mercado Libre)": "Nike", "Billabong (Mercado Libre)": "Billabong",
-                "O'Neill (Mercado Libre)": "O'Neill", "Element (Mercado Libre)": "Element", "Zara AR": "Zara", "Kevingston (Mercado Libre)": "Kevingston", "Rusty (Mercado Libre)": "Rusty"}
+                "O'Neill (Mercado Libre)": "O'Neill", "Element (Mercado Libre)": "Element", "Zara AR": "Zara", "Kevingston (Mercado Libre)": "Kevingston", "Rusty (Mercado Libre)": "Rusty", "Saucony AR": "Saucony",
+                "NBA Store AR": "NBA", "Rip Curl AR": "Rip Curl", "Quiksilver AR": "Quiksilver", "Rusty AR": "Rusty"}
 
 
 def limpiar_productos(productos):

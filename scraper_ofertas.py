@@ -73,7 +73,7 @@ def cargar_tiendas():
     todas = data.get("tiendas", [])
     activas = [t for t in todas if t.get("activa", True) and t.get("url")]
     if activas:
-        URLS_OBJETIVO[:] = [{"tienda": t["tienda"], "url": t["url"], "tipo": t.get("tipo", "web")} for t in activas]
+        URLS_OBJETIVO[:] = [{"tienda": t["tienda"], "url": t["url"], "tipo": t.get("tipo", "web"), "urls_extra": t.get("urls_extra") or []} for t in activas]
     for t in todas:
         af = t.get("afiliado") or {}
         if af.get("estado") in ("si", "posible"):
@@ -782,95 +782,101 @@ async def correr_buscador():
                     conteo[tienda] = c
                     continue
 
-                await page.goto(fuente["url"], timeout=55000, wait_until="domcontentloaded")
-                await page.wait_for_timeout(6000)
-                for _ in range(5):
-                    await page.mouse.wheel(0, 1300)
-                    await page.wait_for_timeout(1200)
+                # una tienda puede tener varias páginas de ofertas: "url" + "urls_extra"
+                for u in [fuente["url"]] + list(fuente.get("urls_extra") or []):
+                  c_ini = c
+                  try:
+                    await page.goto(u, timeout=55000, wait_until="domcontentloaded")
+                    await page.wait_for_timeout(6000)
+                    for _ in range(5):
+                        await page.mouse.wheel(0, 1300)
+                        await page.wait_for_timeout(1200)
 
-                cards = await page.query_selector_all(selectores_cards)
-                for card in cards:
-                    try:
-                        texto_card = await card.inner_text()
-                        nums = extraer_precios_sin_cuotas(texto_card)
-                        if len(nums) < 2:
-                            continue
+                    cards = await page.query_selector_all(selectores_cards)
+                    for card in cards:
+                        try:
+                            texto_card = await card.inner_text()
+                            nums = extraer_precios_sin_cuotas(texto_card)
+                            if len(nums) < 2:
+                                continue
 
-                        nums_ord = sorted(list(set(nums)), reverse=True)
-                        p_lista, p_of = nums_ord[0], nums_ord[1]
-                        if not (p_lista > p_of > 0):
-                            continue
+                            nums_ord = sorted(list(set(nums)), reverse=True)
+                            p_lista, p_of = nums_ord[0], nums_ord[1]
+                            if not (p_lista > p_of > 0):
+                                continue
 
-                        off = round(((p_lista - p_of) / p_lista) * 100)
-                        if off < DESCUENTO_MINIMO or off > DESCUENTO_MAXIMO:
-                            continue
+                            off = round(((p_lista - p_of) / p_lista) * 100)
+                            if off < DESCUENTO_MINIMO or off > DESCUENTO_MAXIMO:
+                                continue
 
-                        t_el = await card.query_selector(".pdp-link a, .link, .product-name, .gl-product-card__name, [data-auto-id='product-card-title'], .vtex-product-summary-2-x-productBrand, [class*='productBrand'], h2, h3, a[title]")
-                        titulo = (await t_el.inner_text()).strip() if t_el else ""
-                        if not titulo_valido(titulo):
-                            lineas = [l.strip() for l in texto_card.splitlines() if titulo_valido(l) and "$" not in l and "%" not in l]
-                            titulo = lineas[0] if lineas else ""
-                        if not titulo_valido(titulo):
-                            continue
+                            t_el = await card.query_selector(".pdp-link a, .link, .product-name, .gl-product-card__name, [data-auto-id='product-card-title'], .vtex-product-summary-2-x-productBrand, [class*='productBrand'], h2, h3, a[title]")
+                            titulo = (await t_el.inner_text()).strip() if t_el else ""
+                            if not titulo_valido(titulo):
+                                lineas = [l.strip() for l in texto_card.splitlines() if titulo_valido(l) and "$" not in l and "%" not in l]
+                                titulo = lineas[0] if lineas else ""
+                            if not titulo_valido(titulo):
+                                continue
 
-                        l_el = await card.query_selector("a[href]")
-                        href = await l_el.get_attribute("href") if l_el else ""
-                        if not href:
-                            href = await card.get_attribute("href") or ""
-                        if href and href.startswith("/"):
-                            href = "/".join(fuente["url"].split("/")[:3]) + href
+                            l_el = await card.query_selector("a[href]")
+                            href = await l_el.get_attribute("href") if l_el else ""
+                            if not href:
+                                href = await card.get_attribute("href") or ""
+                            if href and href.startswith("/"):
+                                href = "/".join(u.split("/")[:3]) + href
 
-                        i_el = await card.query_selector("img")
-                        img_url = (await i_el.get_attribute("src") or await i_el.get_attribute("data-src") or "") if i_el else ""
+                            i_el = await card.query_selector("img")
+                            img_url = (await i_el.get_attribute("src") or await i_el.get_attribute("data-src") or "") if i_el else ""
 
-                        p_cli = round(p_of * MARGEN_GANANCIA, -2)
-                        nom = re.sub(r"\s+", " ", titulo.splitlines()[0]).strip()[:80]
-                        clave = f"{tienda}_{nom}"
-                        if clave in estado_actual:
-                            continue
+                            p_cli = round(p_of * MARGEN_GANANCIA, -2)
+                            nom = re.sub(r"\s+", " ", titulo.splitlines()[0]).strip()[:80]
+                            clave = f"{tienda}_{nom}"
+                            if clave in estado_actual:
+                                continue
 
-                        modalidad = "REVISAR_RETIRO_SUCURSAL" if tienda == "Moov" else "ENVIO_ESTANDAR"
-                        est = "NUEVA" if clave not in estado_anterior else ("CAMBIO_PRECIO" if estado_anterior[clave]["Costo_Oferta"] != p_of else "ACTIVA")
-                        item = {
-                            "Origen": tienda, "Producto": nom, "Lista": p_lista,
-                            "Costo_Oferta": p_of, "OFF": off, "Precio_Venta": p_cli,
-                            "Ganancia": p_cli - p_of, "Modalidad_Promo": modalidad,
-                            "Imagen": img_url, "URL_Compra": href, "Estado": est,
-                            "Ultima_Revision": ahora
-                        }
-                        hallazgos.append(item)
-                        estado_actual[clave] = item
-                        c += 1
-                    except Exception:
-                        continue
-                if c == 0:   # plan B: lector genérico
-                    for g in await page.evaluate(JS_GENERICO):
-                        nums = extraer_precios_sin_cuotas(g["texto"])
-                        if len(nums) < 2:
+                            modalidad = "REVISAR_RETIRO_SUCURSAL" if tienda == "Moov" else "ENVIO_ESTANDAR"
+                            est = "NUEVA" if clave not in estado_anterior else ("CAMBIO_PRECIO" if estado_anterior[clave]["Costo_Oferta"] != p_of else "ACTIVA")
+                            item = {
+                                "Origen": tienda, "Producto": nom, "Lista": p_lista,
+                                "Costo_Oferta": p_of, "OFF": off, "Precio_Venta": p_cli,
+                                "Ganancia": p_cli - p_of, "Modalidad_Promo": modalidad,
+                                "Imagen": img_url, "URL_Compra": href, "Estado": est,
+                                "Ultima_Revision": ahora
+                            }
+                            hallazgos.append(item)
+                            estado_actual[clave] = item
+                            c += 1
+                        except Exception:
                             continue
-                        nums_ord = sorted(set(nums), reverse=True)
-                        p_lista, p_of = nums_ord[0], nums_ord[1]
-                        off = round((p_lista - p_of) / p_lista * 100) if p_lista else 0
-                        if not (p_lista > p_of > 0) or off < DESCUENTO_MINIMO or off > DESCUENTO_MAXIMO:
-                            continue
-                        titulo = g["titulo"]
-                        if not titulo_valido(titulo):
-                            lineas = [l.strip() for l in g["texto"].splitlines() if titulo_valido(l) and "$" not in l and "%" not in l]
-                            titulo = lineas[0] if lineas else ""
-                        if not titulo_valido(titulo):
-                            continue
-                        nom = re.sub(r"\s+", " ", titulo.splitlines()[0]).strip()[:80]
-                        clave = f"{tienda}_{nom}"
-                        if clave in estado_actual:
-                            continue
-                        p_cli = round(p_of * MARGEN_GANANCIA, -2)
-                        est = "NUEVA" if clave not in estado_anterior else ("CAMBIO_PRECIO" if estado_anterior[clave]["Costo_Oferta"] != p_of else "ACTIVA")
-                        item = {"Origen": tienda, "Producto": nom, "Lista": p_lista, "Costo_Oferta": p_of, "OFF": off,
-                                "Precio_Venta": p_cli, "Ganancia": p_cli - p_of, "Modalidad_Promo": "ENVIO_ESTANDAR",
-                                "Imagen": g["img"], "URL_Compra": g["href"], "Estado": est, "Ultima_Revision": ahora}
-                        hallazgos.append(item)
-                        estado_actual[clave] = item
-                        c += 1
+                    if c == c_ini:   # plan B: lector genérico
+                        for g in await page.evaluate(JS_GENERICO):
+                            nums = extraer_precios_sin_cuotas(g["texto"])
+                            if len(nums) < 2:
+                                continue
+                            nums_ord = sorted(set(nums), reverse=True)
+                            p_lista, p_of = nums_ord[0], nums_ord[1]
+                            off = round((p_lista - p_of) / p_lista * 100) if p_lista else 0
+                            if not (p_lista > p_of > 0) or off < DESCUENTO_MINIMO or off > DESCUENTO_MAXIMO:
+                                continue
+                            titulo = g["titulo"]
+                            if not titulo_valido(titulo):
+                                lineas = [l.strip() for l in g["texto"].splitlines() if titulo_valido(l) and "$" not in l and "%" not in l]
+                                titulo = lineas[0] if lineas else ""
+                            if not titulo_valido(titulo):
+                                continue
+                            nom = re.sub(r"\s+", " ", titulo.splitlines()[0]).strip()[:80]
+                            clave = f"{tienda}_{nom}"
+                            if clave in estado_actual:
+                                continue
+                            p_cli = round(p_of * MARGEN_GANANCIA, -2)
+                            est = "NUEVA" if clave not in estado_anterior else ("CAMBIO_PRECIO" if estado_anterior[clave]["Costo_Oferta"] != p_of else "ACTIVA")
+                            item = {"Origen": tienda, "Producto": nom, "Lista": p_lista, "Costo_Oferta": p_of, "OFF": off,
+                                    "Precio_Venta": p_cli, "Ganancia": p_cli - p_of, "Modalidad_Promo": "ENVIO_ESTANDAR",
+                                    "Imagen": g["img"], "URL_Compra": g["href"], "Estado": est, "Ultima_Revision": ahora}
+                            hallazgos.append(item)
+                            estado_actual[clave] = item
+                            c += 1
+                  except Exception as e:
+                    print(f"   ({u[:70]} no cargó: {str(e)[:60]})")
                 print(f" -> {c} ofertas reales en {tienda}")
                 conteo[tienda] = c
             except Exception as e:

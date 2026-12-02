@@ -33,7 +33,7 @@ MARCAS = ["New Balance", "Under Armour", "Jordan", "Nike", "Adidas", "Puma", "As
           "Converse", "Vans", "Fila", "Topper", "Le Coq Sportif", "Salomon", "Mizuno", "Saucony",
           "Hoka", "On Running", "Umbro", "Kappa", "Head", "Diadora", "Skechers", "Columbia",
           "Billabong", "Quiksilver", "Roxy", "O'Neill", "Element", "Volcom", "Rip Curl", "Hurley", "DC Shoes",
-          "Rusty", "Kevingston", "Zara", "Levi's", "Wrangler", "Lacoste", "Tommy Hilfiger", "Champion", "Mitchell & Ness", "Crocs"]
+          "Rusty", "Kevingston", "Saucony", "Zara", "Levi's", "Wrangler", "Lacoste", "Tommy Hilfiger", "Champion", "Mitchell & Ness", "Crocs"]
 ALIAS_MARCAS = {"levis": "Levi's", "levi s": "Levi's", "oneill": "O'Neill", "o neill": "O'Neill", "dc": "DC Shoes",
                 "tommy": "Tommy Hilfiger", "ripcurl": "Rip Curl"}
 _RE_MARCAS = [(m, re.compile(r"\b" + re.escape(m) + r"\b", re.I)) for m in sorted(MARCAS, key=len, reverse=True)]

@@ -187,11 +187,11 @@
     "fuente": ""
    },
    "promos_url": "",
-   "nota": ""
+   "nota": "Link de ofertas actualizado (diciembre 2026)"
   },
   {
    "tienda": "Digital Sport",
-   "url": "https://www.digitalsport.com.ar/sale",
+   "url": "https://www.digitalsport.com.ar/sale-fin-de-temporada/",
    "tipo": "web",
    "rubro": "multimarca deportiva",
    "activa": true,
@@ -204,7 +204,18 @@
     "fuente": ""
    },
    "promos_url": "https://www.digitalsport.com.ar/sport78/promociones-bancarias/",
-   "nota": ""
+   "nota": "Sale de fin de temporada + Adidas en sale + secciones On Running, Tienda Fútbol 78, Team Sport Argentina, Blast, Dionysos, Fluid y Sport78",
+   "urls_extra": [
+    "https://www.digitalsport.com.ar/sale/prods/?&brand=AD",
+    "https://www.digitalsport.com.ar/on-running/",
+    "https://www.digitalsport.com.ar/tienda-futbol-78/",
+    "https://www.digitalsport.com.ar/team-sport-argentina/",
+    "https://www.digitalsport.com.ar/blast/",
+    "https://www.digitalsport.com.ar/dionysos/",
+    "https://www.digitalsport.com.ar/fluid/",
+    "https://www.digitalsport.com.ar/sport78/",
+    "https://www.digitalsport.com.ar/sale"
+   ]
   },
   {
    "tienda": "Sporting",
@@ -225,7 +236,7 @@
   },
   {
    "tienda": "Solo Deportes",
-   "url": "https://www.solodeportes.com.ar/ofertas",
+   "url": "https://www.solodeportes.com.ar/ofertas.html",
    "tipo": "web",
    "rubro": "multimarca deportiva",
    "activa": true,
@@ -238,11 +249,11 @@
     "fuente": ""
    },
    "promos_url": "",
-   "nota": ""
+   "nota": "Link de ofertas actualizado (diciembre 2026)"
   },
   {
    "tienda": "Open Sports",
-   "url": "https://www.opensports.com.ar/sale",
+   "url": "https://www.opensports.com.ar/ofertas.html",
    "tipo": "web",
    "rubro": "multimarca deportiva",
    "activa": true,
@@ -255,7 +266,7 @@
     "fuente": ""
    },
    "promos_url": "",
-   "nota": ""
+   "nota": "Link de ofertas actualizado (diciembre 2026)"
   },
   {
    "tienda": "Vaypol",
@@ -276,11 +287,11 @@
   },
   {
    "tienda": "Cero 26",
-   "url": "https://www.cero26.com.ar/sale",
+   "url": "https://www.cero26.com.ar/cero26/240?map=productClusterIds&order=OrderByTopSaleDESC",
    "tipo": "web",
    "rubro": "multimarca deportiva",
    "activa": true,
-   "url_verificada": true,
+   "url_verificada": false,
    "afiliado": {
     "estado": "no_encontrado",
     "red": "",
@@ -289,28 +300,14 @@
     "fuente": ""
    },
    "promos_url": "",
-   "nota": ""
+   "nota": "Link de ofertas actualizado (diciembre 2026)",
+   "urls_extra": [
+    "https://www.cero26.com.ar/sale"
+   ]
   },
   {
    "tienda": "Tripstore",
-   "url": "https://www.tripstore.com.ar/hombre/zapatillas/urbanas.html",
-   "tipo": "web",
-   "rubro": "urbana",
-   "activa": true,
-   "url_verificada": true,
-   "afiliado": {
-    "estado": "no_encontrado",
-    "red": "",
-    "comision": "",
-    "cookie": "",
-    "fuente": ""
-   },
-   "promos_url": "",
-   "nota": ""
-  },
-  {
-   "tienda": "Grid",
-   "url": "https://www.grid.com.ar/sale",
+   "url": "https://www.tripstore.com.ar/sale.html",
    "tipo": "web",
    "rubro": "urbana",
    "activa": true,
@@ -323,7 +320,24 @@
     "fuente": ""
    },
    "promos_url": "",
-   "nota": ""
+   "nota": "Link de ofertas actualizado (diciembre 2026)"
+  },
+  {
+   "tienda": "Grid",
+   "url": "https://www.grid.com.ar/sale-diciembre?map=productClusternames&order=OrderByBestDiscountDESC",
+   "tipo": "web",
+   "rubro": "urbana",
+   "activa": true,
+   "url_verificada": false,
+   "afiliado": {
+    "estado": "no_encontrado",
+    "red": "",
+    "comision": "",
+    "cookie": "",
+    "fuente": ""
+   },
+   "promos_url": "",
+   "nota": "Link de ofertas actualizado (diciembre 2026)"
   },
   {
    "tienda": "Aurelius",
@@ -361,7 +375,7 @@
   },
   {
    "tienda": "Fuencarral",
-   "url": "",
+   "url": "https://www.tiendafuencarral.com.ar/tienda-fuencarral/241?map=productClusterIds&order=OrderByReleaseDateDESC",
    "tipo": "web",
    "rubro": "urbana",
    "activa": true,
@@ -374,7 +388,7 @@
     "fuente": ""
    },
    "promos_url": "",
-   "nota": "Confirmar la dirección exacta de la tienda online"
+   "nota": "Link de ofertas actualizado (diciembre 2026)"
   },
   {
    "tienda": "Fila AR",
@@ -395,7 +409,7 @@
   },
   {
    "tienda": "New Balance AR",
-   "url": "https://www.newbalance.com.ar/sale",
+   "url": "https://www.newbalance.com.ar/rebajas-3/",
    "tipo": "web",
    "rubro": "marca",
    "activa": true,
@@ -408,11 +422,11 @@
     "fuente": ""
    },
    "promos_url": "",
-   "nota": ""
+   "nota": "Link de ofertas actualizado (diciembre 2026)"
   },
   {
    "tienda": "Under Armour AR",
-   "url": "https://www.underarmour.com.ar/sale",
+   "url": "https://www.underarmour.com.ar/coleccion/outlet?sort=score_desc&page=0",
    "tipo": "web",
    "rubro": "marca",
    "activa": true,
@@ -426,11 +440,11 @@
     "nota_af": "Hay programa en Chile (Soicos), no en Argentina"
    },
    "promos_url": "",
-   "nota": ""
+   "nota": "Link de ofertas actualizado (diciembre 2026)"
   },
   {
    "tienda": "Reebok AR",
-   "url": "https://www.reebok.com.ar/sale",
+   "url": "https://reebok.com.ar/collections/off-season",
    "tipo": "web",
    "rubro": "marca",
    "activa": true,
@@ -443,7 +457,7 @@
     "fuente": ""
    },
    "promos_url": "",
-   "nota": ""
+   "nota": "Link de ofertas actualizado (diciembre 2026)"
   },
   {
    "tienda": "Asics AR",
@@ -934,6 +948,193 @@
    },
    "promos_url": "",
    "nota": "Marca similar agregada (moda urbana / surf)"
+  },
+  {
+   "tienda": "Saucony AR",
+   "url": "https://saucony.com.ar/sale/",
+   "tipo": "web",
+   "rubro": "deportes",
+   "activa": true,
+   "url_verificada": false,
+   "afiliado": {
+    "estado": "no_encontrado",
+    "red": "",
+    "comision": "",
+    "cookie": "",
+    "fuente": ""
+   },
+   "promos_url": "",
+   "nota": "Agregada en diciembre 2026"
+  },
+  {
+   "tienda": "Newsport",
+   "url": "https://www.newsport.com.ar/rebajas?map=productClusternames&order=OrderByReleaseDateDESC",
+   "tipo": "web",
+   "rubro": "deportes",
+   "activa": true,
+   "url_verificada": false,
+   "afiliado": {
+    "estado": "no_encontrado",
+    "red": "",
+    "comision": "",
+    "cookie": "",
+    "fuente": ""
+   },
+   "promos_url": "",
+   "nota": "Agregada en diciembre 2026"
+  },
+  {
+   "tienda": "Templo del Fútbol",
+   "url": "https://www.templodelfutbol.com.ar/templo-del-futbol/176?map=productClusterIds&order=OrderByReleaseDateDESC",
+   "tipo": "web",
+   "rubro": "deportes",
+   "activa": true,
+   "url_verificada": false,
+   "afiliado": {
+    "estado": "no_encontrado",
+    "red": "",
+    "comision": "",
+    "cookie": "",
+    "fuente": ""
+   },
+   "promos_url": "",
+   "nota": "Agregada en diciembre 2026"
+  },
+  {
+   "tienda": "NBA Store AR",
+   "url": "https://www.nbastore.com.ar/sale-diciembre?map=productClusternames&order=OrderByBestDiscountDESC",
+   "tipo": "web",
+   "rubro": "deportes",
+   "activa": true,
+   "url_verificada": false,
+   "afiliado": {
+    "estado": "no_encontrado",
+    "red": "",
+    "comision": "",
+    "cookie": "",
+    "fuente": ""
+   },
+   "promos_url": "",
+   "nota": "Agregada en diciembre 2026"
+  },
+  {
+   "tienda": "Seven Sport",
+   "url": "https://www.sevensport.com.ar/ofertas",
+   "tipo": "web",
+   "rubro": "deportes",
+   "activa": true,
+   "url_verificada": false,
+   "afiliado": {
+    "estado": "no_encontrado",
+    "red": "",
+    "comision": "",
+    "cookie": "",
+    "fuente": ""
+   },
+   "promos_url": "",
+   "nota": "Agregada en diciembre 2026"
+  },
+  {
+   "tienda": "Solo Fútbol",
+   "url": "https://www.solofutbol.com/ofertas.html",
+   "tipo": "web",
+   "rubro": "deportes",
+   "activa": true,
+   "url_verificada": false,
+   "afiliado": {
+    "estado": "no_encontrado",
+    "red": "",
+    "comision": "",
+    "cookie": "",
+    "fuente": ""
+   },
+   "promos_url": "",
+   "nota": "Agregada en diciembre 2026"
+  },
+  {
+   "tienda": "Solo Urbano",
+   "url": "https://www.solourbano.com/ofertas.html",
+   "tipo": "web",
+   "rubro": "moda",
+   "activa": true,
+   "url_verificada": false,
+   "afiliado": {
+    "estado": "no_encontrado",
+    "red": "",
+    "comision": "",
+    "cookie": "",
+    "fuente": ""
+   },
+   "promos_url": "",
+   "nota": "Agregada en diciembre 2026"
+  },
+  {
+   "tienda": "Zeus Shoes",
+   "url": "https://www.zeus-shoes.com/",
+   "tipo": "web",
+   "rubro": "moda",
+   "activa": true,
+   "url_verificada": false,
+   "afiliado": {
+    "estado": "no_encontrado",
+    "red": "",
+    "comision": "",
+    "cookie": "",
+    "fuente": ""
+   },
+   "promos_url": "",
+   "nota": "Agregada en diciembre 2026"
+  },
+  {
+   "tienda": "Rip Curl AR",
+   "url": "https://www.ripcurlargentina.com/shop/?post_type=product&onsale=1",
+   "tipo": "web",
+   "rubro": "surf",
+   "activa": true,
+   "url_verificada": false,
+   "afiliado": {
+    "estado": "no_encontrado",
+    "red": "",
+    "comision": "",
+    "cookie": "",
+    "fuente": ""
+   },
+   "promos_url": "",
+   "nota": "Agregada en diciembre 2026"
+  },
+  {
+   "tienda": "Quiksilver AR",
+   "url": "https://www.quiksilver.com.ar/sale",
+   "tipo": "web",
+   "rubro": "surf",
+   "activa": true,
+   "url_verificada": false,
+   "afiliado": {
+    "estado": "no_encontrado",
+    "red": "",
+    "comision": "",
+    "cookie": "",
+    "fuente": ""
+   },
+   "promos_url": "",
+   "nota": "Agregada en diciembre 2026"
+  },
+  {
+   "tienda": "Rusty AR",
+   "url": "https://rusty.com.ar/collections/sale-1",
+   "tipo": "web",
+   "rubro": "surf",
+   "activa": true,
+   "url_verificada": false,
+   "afiliado": {
+    "estado": "no_encontrado",
+    "red": "",
+    "comision": "",
+    "cookie": "",
+    "fuente": ""
+   },
+   "promos_url": "",
+   "nota": "Agregada en diciembre 2026"
   }
  ]
 }
