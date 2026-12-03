@@ -445,9 +445,11 @@
     var b = e.target.closest && e.target.closest('.ficha-gal .thumbs [data-img]');
     if (b && b.getAttribute('aria-current') !== 'true') verFoto(b);
   });
-  function imgTag(src, alt) {
+  // prioridad: true solo para las primeras fotos de arriba (se piden ya y con prioridad alta); el resto, diferidas
+  var cardPrio = 0;   // cuántas tarjetas más llevan foto prioritaria (solo las primeras de arriba de la pantalla)
+  function imgTag(src, alt, prioridad) {
     var u = safeUrl(src);
-    return u ? '<img src="' + esc(u) + '" alt="' + esc(alt) + '" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement(\'span\'),{className:\'noimg\',textContent:\'Sin foto\'}))">' : '<span class="noimg">Sin foto</span>';
+    return u ? '<img src="' + esc(u) + '" alt="' + esc(alt) + '"' + (prioridad ? ' loading="eager" fetchpriority="high"' : ' loading="lazy" fetchpriority="low"') + ' decoding="async" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement(\'span\'),{className:\'noimg\',textContent:\'Sin foto\'}))">' : '<span class="noimg">Sin foto</span>';
   }
   function mejorOferta(p) { var v = ofertasVisibles(p), m = v[0]; v.forEach(function (o) { if (o.precio < m.precio) m = o; }); return m; }
   function htmlCard(p, i) {
@@ -479,7 +481,7 @@
     return '<article class="card" data-pid="' + esc(p.id) + '" style="animation-delay:' + Math.min(i || 0, 10) * 25 + 'ms">' +
       '<button class="fav" type="button" data-fav="' + esc(p.id) + '" aria-pressed="' + fav + '" aria-label="Favorito: ' + esc(p.nombre) + '">' + (fav ? '♥' : '♡') + '</button>' +
       '<button class="card-open" type="button" data-open="' + esc(p.id) + '" aria-label="Comparar precios de ' + esc(p.nombre) + '">' +
-        '<div class="thumb">' + imgTag(p.imagen, p.nombre) + '<span class="cb-row">' + badge + patro + '</span>' + chipT + '</div>' +
+        '<div class="thumb">' + imgTag(p.imagen, p.nombre, cardPrio > 0 && cardPrio--) + '<span class="cb-row">' + badge + patro + '</span>' + chipT + '</div>' +
         '<div class="card-body">' +
           '<span class="sub top-sub">' + esc(sub) + '</span>' +
           '<span class="name">' + esc(p.nombre) + '</span>' +
@@ -572,6 +574,12 @@
   var RX_FUERA_RUBRO = /\b(linga|candado|inflador|casco|botella|termo|vaso|llavero|parlante|auricular|reloj|cubre ?asiento|portabicicleta|luz led|pedal|camara de bici|bicicleta)\b/i;
   function esMarcaClasica(m) { return HOME_EXCLUIR.indexOf(norm(m).trim()) !== -1; }
   function esHomeSport(p) {
+    if (p._hs !== undefined && !Object.keys(S.fx.tienda || {}).length && !S.tienda) return p._hs;
+    var r = esHomeSportCalc(p);
+    if (!Object.keys(S.fx.tienda || {}).length && !S.tienda) p._hs = r;
+    return r;
+  }
+  function esHomeSportCalc(p) {
     if (!p.imagen || esMarcaClasica(p.marca) || RX_FUERA_RUBRO.test(norm(p.nombre))) return false;
     if (HOME_MARCAS.indexOf(p.marca) !== -1) return true;
     return ofertasVisibles(p).some(function (o) { return HOME_TIENDAS.indexOf(o.tienda) !== -1; }) &&
@@ -651,7 +659,9 @@
     if (c.id === 'todo' && !S.cat && !S.rubro && !S.marca && srt === 'relevantes') l = ordenVidriera(l, cantHome());
     if ($('hcSort')) $('hcSort').value = srt;
     $('hcCount').textContent = l.length + (l.length === 1 ? ' producto con descuento' : ' productos con descuento') + (c.id !== 'todo' ? ' · ' + c.t : '');
-    g.innerHTML = l.length ? l.slice(0, cantHome()).map(htmlCard).join('') : '<div class="empty">No hay ofertas con este filtro hoy.</div>';
+    cardPrio = esMovil() ? 2 : 4;   // primera fila visible
+    g.innerHTML = l.length ? l.slice(0, cantHome()).map(function (p, i) { return htmlCard(p, i); }).join('') : '<div class="empty">No hay ofertas con este filtro hoy.</div>';
+    cardPrio = 0;
     $('btnVerTodo').textContent = 'Ver las ' + l.length + ' ofertas con filtros →';
     $('btnVerTodo').hidden = !l.length;
   }
@@ -743,11 +753,14 @@
   };
   var SM_RUBROS = [['calzado', 'Calzado'], ['indumentaria', 'Indumentaria'], ['accesorios', 'Accesorios']];
   var smPila = [];
+  var smMemo = {};
   function smCuenta(f) {
-    return DATA.productos.filter(function (p) {
+    var k = JSON.stringify([f.gen, f.rubro, f.tag, f.cp, f.marca, f.tienda]);
+    if (smMemo[k] != null) return smMemo[k];
+    return (smMemo[k] = DATA.productos.filter(function (p) {
       return (!f.gen || p.genero === f.gen) && (!f.rubro || p.rubro === f.rubro) && (!f.tag || (p._t && p._t[f.tag])) &&
         (!f.cp || p._cp === f.cp) && (!f.marca || p.marca === f.marca) && (!f.tienda || p.ofertas.some(function (o) { return o.tienda === f.tienda; }));
-    }).length;
+    }).length);
   }
   function smItem(txt, f, cls) {
     var n = smCuenta(f); if (!n) return '';
@@ -894,9 +907,10 @@
     medir(); window.addEventListener('resize', medir);
     if (window.ResizeObserver && hdr) new ResizeObserver(medir).observe(hdr);
     var ult = 0;
+    var scr = false, pendS = false;
     window.addEventListener('scroll', function () {
-      var y = window.scrollY; document.body.classList.toggle('scrolled', y > 60);
-      ult = y;
+      if (pendS) return; pendS = true;
+      requestAnimationFrame(function () { pendS = false; var s = window.scrollY > 60; if (s !== scr) { scr = s; document.body.classList.toggle('scrolled', s); } });
     }, { passive: true });
   }
   /* ---------- Filtros en celular: panel a pantalla completa ---------- */
@@ -963,16 +977,47 @@
     if ($('crumbAct')) $('crumbAct').textContent = $('resTitle').textContent;
     renderPromoBar(); syncSidebar();
     if (!l.length) { $('grid').innerHTML = '<div class="empty">No hay productos con estos filtros.</div>'; return; }
-    var movil = esMovil(), cols = movil ? 1 : columnasGrid();
+    var movil = esMovil(), cols = movil ? 2 : colsCache();
     var cada = movil ? CONFIG.AD_MOVIL_CADA : cols * CONFIG.AD_FILAS_INFEED;
-    var h = '';
-    l.forEach(function (p, i) { h += htmlCard(p, i); if ((i + 1) % cada === 0 && i < l.length - 1) h += htmlAd('infeed', 'ad-slot-infeed'); });
-    $('grid').innerHTML = h; montarAds($('grid'));
-    var filas = Math.ceil(l.length / Math.max(1, columnasGrid()));
+    // Render progresivo: primero un lote; el resto se agrega al acercarse al final (o con "Ver más")
+    GR.lista = l; GR.n = 0; GR.cada = cada; GR.lote = loteGrid(cols, movil);
+    $('grid').innerHTML = '';
+    agregarLote();
+    var filas = Math.ceil(l.length / Math.max(1, cols));
     renderLateral(!movil && filas > CONFIG.AD_FILAS_2DO_LATERAL);
-    gridLayout = { movil: movil, cols: columnasGrid() };
+    gridLayout = { movil: movil, cols: movil ? 1 : cols };
   }
   var gridLayout = { movil: null, cols: 0 };
+  /* ---------- Render progresivo del catálogo ---------- */
+  var GR = { lista: [], n: 0, cada: 6, lote: 24 }, grObs = null, colsMemo = { w: 0, c: 3 };
+  function colsCache() {   // columnas reales de la grilla, medidas una vez por ancho de ventana (medir obliga al navegador a acomodar todo)
+    if (colsMemo.w !== window.innerWidth || !colsMemo.c) { colsMemo = { w: window.innerWidth, c: columnasGrid() }; }
+    return colsMemo.c;
+  }
+  function loteGrid(cols, movil) { return movil ? 12 : Math.max(cols, 1) * 6; }   // celular: 12 · PC: 6 filas
+  function agregarLote() {
+    var g = $('grid'); if (!g) return;
+    var desde = GR.n, hasta = Math.min(GR.lista.length, desde + GR.lote), h = '';
+    cardPrio = desde === 0 ? (esMovil() ? 2 : 4) : 0;
+    for (var i = desde; i < hasta; i++) {
+      h += htmlCard(GR.lista[i], i);
+      if ((i + 1) % GR.cada === 0 && i < GR.lista.length - 1) h += htmlAd('infeed', 'ad-slot-infeed');
+    }
+    cardPrio = 0;
+    var viejo = $('gridMas'); if (viejo) viejo.remove();
+    g.insertAdjacentHTML('beforeend', h);
+    GR.n = hasta;
+    montarAds(g);
+    if (GR.n < GR.lista.length) {
+      var resto = GR.lista.length - GR.n;
+      g.insertAdjacentHTML('beforeend', '<div class="grid-mas" id="gridMas"><button type="button" class="btn" data-mas>Ver más productos (' + resto.toLocaleString('es-AR') + ')</button></div>');
+      if ('IntersectionObserver' in window) {
+        if (!grObs) grObs = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) agregarLote(); }, { rootMargin: '1400px 0px' });
+        grObs.disconnect(); grObs.observe($('gridMas'));
+      }
+    } else if (grObs) grObs.disconnect();
+  }
+  document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('[data-mas]')) agregarLote(); });
   var hcAncho = 0;
   window.addEventListener('resize', function () { var n = cantHome(); if (S.vista === 'home' && n !== hcAncho && DATA.productos.length) { hcAncho = n; renderHomeGrid(); } });
   function esMovil() { return window.innerWidth < CONFIG.BP_MOVIL; }
@@ -1552,7 +1597,17 @@
       if ((x = e.target.closest('[data-alerta]'))) { abrirAlerta(x.getAttribute('data-alerta')); return; }
       if ((x = e.target.closest('[data-hist]'))) { abrirFicha(x.getAttribute('data-hist')); setTimeout(function () { var h = $('secHist'); if (h) h.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 80); return; }
       if ((x = e.target.closest('[data-copiar]'))) { var cod = x.getAttribute('data-copiar'); (navigator.clipboard ? navigator.clipboard.writeText(cod) : Promise.reject()).then(function () { x.textContent = '¡Copiado!'; }, function () { x.textContent = cod; }); return; }
-      if ((x = e.target.closest('[data-fav]'))) { var id = x.getAttribute('data-fav'); if (store.favs[id]) delete store.favs[id]; else store.favs[id] = 1; guardarLocal(); contarFavs(); render(); if (fichaAbierta()) renderFicha(); return; }
+      if ((x = e.target.closest('[data-fav]'))) {
+        var id = x.getAttribute('data-fav'), on = !store.favs[id]; if (on) store.favs[id] = 1; else delete store.favs[id];
+        guardarLocal(); contarFavs();
+        document.querySelectorAll('[data-fav="' + (window.CSS && CSS.escape ? CSS.escape(id) : id) + '"]').forEach(function (b) {   // solo los botones de ese producto
+          b.setAttribute('aria-pressed', String(on));
+          if (b.classList.contains('fav')) b.textContent = on ? '♥' : '♡';
+          else b.textContent = on ? '♥ Guardado' : '♡ Favorito';
+        });
+        if (S.soloFavs && S.vista === 'list') renderGrid();   // en "Tus favoritos" sí cambia la lista
+        return;
+      }
       if ((x = e.target.closest('[data-open-cal]'))) { e.preventDefault(); if ($('calendario').hidden) toggleCal(); else $('calendario').scrollIntoView({ behavior: 'smooth' }); return; }
       if ((x = e.target.closest('[data-legal]'))) { e.preventDefault(); abrirLegal(x.getAttribute('data-legal')); return; }
       if ((x = e.target.closest('[data-close-legal]'))) { $('legal').close(); return; }
@@ -1630,7 +1685,7 @@
     });
     $('btnFiltros').addEventListener('click', function () {
       if (esMovil()) { if ($('filters').classList.contains('open')) cerrarDrawer(); else abrirDrawer(); return; }
-      S.filtrosVisibles = !S.filtrosVisibles;
+      S.filtrosVisibles = !S.filtrosVisibles; colsMemo.w = 0;   // cambian las columnas de la grilla
       $('viewList').classList.toggle('sin-filtros', !S.filtrosVisibles);
       this.setAttribute('aria-expanded', S.filtrosVisibles);
       $('btnFiltrosTxt').textContent = S.filtrosVisibles ? 'Ocultar filtros' : 'Mostrar filtros';
@@ -1643,7 +1698,7 @@
       clearTimeout(rz);
       rz = setTimeout(function () {
         if (S.vista !== 'list') return;
-        var m = esMovil(), c = m ? 1 : columnasGrid();
+        colsMemo.w = 0; var m = esMovil(), c = m ? 1 : colsCache();
         if (m !== gridLayout.movil || c !== gridLayout.cols) { $('sideAds').removeAttribute('data-n'); renderGrid(); }
       }, 200);
     });

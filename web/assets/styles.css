@@ -1545,8 +1545,11 @@ html, body { max-width: 100%; overflow-x: clip; }   /* clip (no hidden): no romp
   .hc-bar, .rh-actions {
     position: sticky; top: 52px; z-index: 35; display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
     padding: 8px 0; margin: 6px 0 10px; background: #fff;
-    /* fondo blanco de borde a borde sin agregar ancho (no genera scroll horizontal) */
-    box-shadow: 0 0 0 100vmax #fff, 0 1px 0 100vmax #E5E7EB; clip-path: inset(0 -100vmax -1px -100vmax);
+  }
+  /* fondo blanco de borde a borde con una capa liviana (antes: sombra de 100vmax, que se repintaba al deslizar) */
+  .hc-bar::before, .rh-actions::before {
+    content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 100vw; transform: translateX(-50%);
+    background: #fff; border-bottom: 1px solid #E5E7EB; z-index: -1; pointer-events: none;
   }
   .hcb-sort { display: block; position: relative; }
   .hcb-sort select, .rh-actions .sort select { width: 100%; min-height: 44px; border: 1.5px solid #111315; border-radius: 12px; background: #fff; font: 700 15px Inter, sans-serif; padding: 0 12px; color: #111315; }
@@ -1602,4 +1605,35 @@ html, body { max-width: 100%; overflow-x: clip; }   /* clip (no hidden): no romp
   .card .minis .mini-b.stock { flex: 0 1 auto; min-width: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: inline-flex; align-items: center; }
   .card .minis .mini-b.stock .t-corta { overflow: hidden; text-overflow: ellipsis; }
   .card .minis .mini-b.promo { display: none; }
+}
+
+/* v35 · Rendimiento */
+.grid-mas { grid-column: 1 / -1; display: flex; justify-content: center; padding: 8px 0 4px; }
+.grid-mas .btn { min-height: 44px; padding: 0 22px; }
+/* las barras fijas y la barra compacta se mueven en su propia capa (sin repintar la página) */
+@media (max-width: 600px) {
+  .mbar { contain: layout paint; }
+  .side-menu { will-change: transform; contain: layout paint; }
+  .sm-body { contain: content; }
+}
+#viewList .filters.open .f-body { contain: content; }
+/* las tarjetas que se agregan al bajar no repiten la animación de entrada */
+.grid .card:nth-child(n+13) { animation: none; }
+/* Precio en 2 líneas de alto fijo también en PC: en 3–4 columnas "precio + tachado + %" no siempre entra en una */
+@media (min-width: 601px) {
+  .card .price-row { height: 50px; flex-wrap: wrap; align-content: flex-start; column-gap: 8px; row-gap: 0; white-space: normal; overflow: hidden; }
+  .card .price-row .price { line-height: 28px; }
+  .card .price-row .list, .card .price-row .offg { line-height: 22px; }
+}
+/* Textos largos/cortos según el ANCHO DE LA TARJETA (no de la pantalla): en tarjetas angostas de PC
+   "Ir a Stock Center" pasa a "Ver oferta" en vez de cortarse con "…" */
+.card { container-type: inline-size; container-name: tarjeta; }
+@container tarjeta (max-width: 290px) {
+  .t-larga { display: none; }
+  .t-corta { display: inline; }
+}
+@container tarjeta (max-width: 290px) {
+  .card-foot { display: grid !important; grid-template-columns: 1fr 1fr; gap: 6px; padding-top: 8px; }
+  .card-foot .ico-sq { order: 1; width: 100%; min-width: 0; height: 34px; min-height: 34px; flex: none; }
+  .card-foot .btn-ir { order: 2; grid-column: 1 / -1; width: 100%; min-height: 40px; display: flex; align-items: center; justify-content: center; white-space: nowrap; }
 }
