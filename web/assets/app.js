@@ -447,10 +447,17 @@
   });
   // prioridad: true solo para las primeras fotos de arriba (se piden ya y con prioridad alta); el resto, diferidas
   var cardPrio = 0;   // cuántas tarjetas más llevan foto prioritaria (solo las primeras de arriba de la pantalla)
-  function imgTag(src, alt, prioridad) {
-    var u = safeUrl(src);
-    return u ? '<img src="' + esc(u) + '" alt="' + esc(alt) + '"' + (prioridad ? ' loading="eager" fetchpriority="high"' : ' loading="lazy" fetchpriority="low"') + ' decoding="async" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement(\'span\'),{className:\'noimg\',textContent:\'Sin foto\'}))">' : '<span class="noimg">Sin foto</span>';
+  // alts: otras fotos del producto (si la principal no carga, se prueba la siguiente antes de "Sin foto")
+  function imgTag(src, alt, prioridad, alts) {
+    var lista = [src].concat(alts || []).map(safeUrl).filter(function (x, i, a) { return x && a.indexOf(x) === i; }).slice(0, 4);
+    var u = lista[0];
+    return u ? '<img src="' + esc(u) + '" alt="' + esc(alt) + '"' + (lista.length > 1 ? ' data-alts="' + esc(lista.slice(1).join(' ')) + '"' : '') + (prioridad ? ' loading="eager" fetchpriority="high"' : ' loading="lazy" fetchpriority="low"') + ' decoding="async" referrerpolicy="no-referrer" onerror="window.rfImgFalla&&window.rfImgFalla(this)">' : '<span class="noimg">Sin foto</span>';
   }
+  window.rfImgFalla = function (img) {
+    var alts = (img.getAttribute('data-alts') || '').split(' ').filter(Boolean);
+    if (alts.length) { img.setAttribute('data-alts', alts.slice(1).join(' ')); img.src = alts[0]; return; }
+    img.replaceWith(Object.assign(document.createElement('span'), { className: 'noimg', textContent: 'Sin foto' }));
+  };
   function mejorOferta(p) { var v = ofertasVisibles(p), m = v[0]; v.forEach(function (o) { if (o.precio < m.precio) m = o; }); return m; }
   function htmlCard(p, i) {
     var v = ofertasVisibles(p), m = mejorOferta(p), off = maxOff(p), fav = !!store.favs[p.id], al = !!store.alertas[p.id];
@@ -469,7 +476,7 @@
     var cuotasTxt = ct ? '<span class="cuotas-g"><span class="t-larga">' + ct.n + ' cuotas sin interés de ' + $$(m.precio / ct.n) + '</span><span class="t-corta">' + ct.n + 'x ' + $$(m.precio / ct.n) + ' sin interés</span></span>' : '<span class="cuotas-g vacio" aria-hidden="true"></span>';
     var promoT = promosTiendaPropias(m.tienda).length ? '<span class="mini-b promo">% Promo de la tienda</span>' : '';
     var rango = talles.length > 1 ? esc(talles[0]) + ' a ' + esc(talles[talles.length - 1]) : esc(talles[0] || '');
-    var stock = talles.length ? '<span class="mini-b stock" title="Stock en talles ' + rango + '"><span class="t-larga">Stock en ' + (talles.length > 1 ? 'talles ' : 'talle ') + rango + '</span><span class="t-corta">' + (talles.length > 1 ? 'Talles ' + esc(talles[0]) + '–' + esc(talles[talles.length - 1]) : 'Talle ' + rango) + '</span></span>' : '<span class="mini-b stock">En stock</span>';
+    var stock = talles.length ? '<span class="mini-b stock" title="Stock en talles ' + rango + '"><span class="t-larga">Stock en ' + (talles.length > 1 ? 'talles ' : 'talle ') + rango + '</span><span class="t-corta">' + (talles.length > 1 ? 'Talles ' + esc(talles[0]) + '–' + esc(talles[talles.length - 1]) : 'Talle ' + rango) + '</span></span>' : '<span class="mini-b stock sin-talles" title="La tienda no informa talles"><span class="t-larga">Consultar talles en tienda</span><span class="t-corta">Consultar talles</span></span>';
     // Líneas de banco (Proyecto X)
     var lineas = '';
     if (S.entidad) {
@@ -481,7 +488,7 @@
     return '<article class="card" data-pid="' + esc(p.id) + '" style="animation-delay:' + Math.min(i || 0, 10) * 25 + 'ms">' +
       '<button class="fav" type="button" data-fav="' + esc(p.id) + '" aria-pressed="' + fav + '" aria-label="Favorito: ' + esc(p.nombre) + '">' + (fav ? '♥' : '♡') + '</button>' +
       '<button class="card-open" type="button" data-open="' + esc(p.id) + '" aria-label="Comparar precios de ' + esc(p.nombre) + '">' +
-        '<div class="thumb">' + imgTag(p.imagen, p.nombre, cardPrio > 0 && cardPrio--) + '<span class="cb-row">' + badge + patro + '</span>' + chipT + '</div>' +
+        '<div class="thumb">' + imgTag(p.imagen, p.nombre, cardPrio > 0 && cardPrio--, p.imagenes) + '<span class="cb-row">' + badge + patro + '</span>' + chipT + '</div>' +
         '<div class="card-body">' +
           '<span class="sub top-sub">' + esc(sub) + '</span>' +
           '<span class="name">' + esc(p.nombre) + '</span>' +
@@ -1146,7 +1153,7 @@
       (o.talles_disponibles || []).forEach(function (t) { disp[t] = 1; if (todos.indexOf(t) === -1) todos.push(t); });
       (o.talles_agotados || []).forEach(function (t) { if (todos.indexOf(t) === -1) todos.push(t); });
     });
-    if (!todos.length) return '<p class="tl-none">La tienda no informa talles: consultalos en su página.</p>';
+    if (!todos.length) return '<div class="tl"><div class="tl-head"><span>Talles</span></div><p class="tl-none">Consultar talles en tienda: esta publicación no informa talles. Revisalos en la página de la tienda antes de comprar.</p></div>';
     todos.sort(ordenTalle);
     return '<div class="tl"><div class="tl-head"><span>Elegí tu talle</span>' + (F.talle ? '<button type="button" class="btn-txt" data-talle="">Ver todos</button>' : '<small>Disponibles en al menos una tienda</small>') + '</div>' +
       '<div class="tl-grid" role="group" aria-label="Talles">' + todos.map(function (t) {
@@ -1211,7 +1218,7 @@
           (o.nota ? '<br><span class="pill warn">' + esc(o.nota) + '</span>' : '') + htmlPromosTienda(o.tienda, o) + htmlCupones(o.tienda) + '</td>' +
           '<td><span class="p">' + $$(o.precio) + '</span>' + (o.precio_lista ? '<small><s>' + $$(o.precio_lista) + '</s> · ' + o.off + '% OFF</small>' : '') + '</td>' +
           '<td>' + net + '</td>' +
-          '<td>' + ((o.talles_disponibles || []).length ? '<span class="pill ok">' + esc(o.talles_disponibles.slice().sort(ordenTalle).join(', ')) + '</span>' : '<small>Ver en la tienda</small>') +
+          '<td>' + ((o.talles_disponibles || []).length ? '<span class="pill ok">' + esc(o.talles_disponibles.slice().sort(ordenTalle).join(', ')) + '</span>' : ((o.talles_agotados || []).length ? '<small>Sin talles con stock</small>' : '<small class="sin-talles">Consultar talles en tienda</small>')) +
             (F.talle && !x.disp ? '<br><span class="pill warn">Talle ' + esc(F.talle) + ' agotado</span>' : '') + (x.sinDato ? '<br><span class="pill warn">Talle sin confirmar</span>' : '') + '</td>' +
           '<td>' + btnIr(o, i === 0 ? 'btn-go btn-sm' : 'btn-sm', 'Ir a la tienda') + '</td></tr>';
       }).join('') + '</table></div></section>';

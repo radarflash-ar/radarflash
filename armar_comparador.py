@@ -255,7 +255,7 @@ def main():
         g["ofertas"].append({
             "tienda": it["Origen"], "precio": precio, "lista": int(round(float(it.get("Lista") or 0))),
             "off": int(round(float(it.get("OFF") or 0))), "url": it.get("URL_Compra", ""),
-            "talles": it.get("talles_disponibles") or [], "actualizado": it.get("Ultima_Revision", ""),
+            "talles": it.get("talles_disponibles") or [], "talles_agotados": it.get("talles_agotados") or [], "actualizado": it.get("Ultima_Revision", ""),
             "_imgs": [x for x in (imgs or [it.get("Imagen", "")]) if x]})
         reg = hist.get(clave_estado)
         if reg:

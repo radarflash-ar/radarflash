@@ -15,7 +15,9 @@ ARCHIVO_ESTADO = "estado_stock.json"
 # Las fotos extra y los talles casi nunca están en el listado del outlet:
 # hay que entrar a la página de cada producto. Esto se hace en una 2ª pasada.
 REVISAR_DETALLE = True          # False = no entra a cada producto (más rápido, sin galería ni talles)
-MAX_DETALLES_POR_CORRIDA = 250  # tope de productos a revisar por pasada (prioriza mayor % OFF)
+MAX_DETALLES_POR_CORRIDA = 400  # tope de páginas de producto a abrir por pasada (prioriza nunca revisados)
+MAX_DETALLES_API = 700          # tope aparte para tiendas con API rápida (VTEX, Vaypol, Zara, adidas)
+HORAS_REUSO_DETALLE = 20        # lo revisado hace menos de esto (con datos) se reutiliza
 CONCURRENCIA_DETALLE = 4        # pestañas en paralelo para la 2ª pasada
 MAX_IMAGENES = 20               # fotos máximas por producto (frente, dorso, detalles…)
 TAMANIO_VTEX = "800-auto"       # tamaño pedido a las imágenes VTEX (ancho-alto)
@@ -221,25 +223,47 @@ def deduplicar_imagenes(urls, base=""):
 # ==========================================================================
 #  TALLES: normalización
 # ==========================================================================
-TALLES_LETRA = {"XXS", "XS", "S", "M", "L", "XL", "XXL", "XXXL", "2XL", "3XL", "U", "UNICO", "ÚNICO", "TU", "S/M", "M/L", "L/XL"}
+TALLES_LETRA = {"XXS", "XS", "S", "M", "L", "XL", "XXL", "XXXL", "XXXXL", "2XL", "3XL", "4XL", "5XL"}
+_UNICO = re.compile(r"^(u|unico|único|tu|t\.?\s?u\.?|talle unico|talle único|talla unica|talla única|one size|os|unica|única|unisize|único talle)$", re.I)
 
 def normalizar_talle(texto):
-    """'Talle 40' -> '40', ' m ' -> 'M', 'US 9.5' -> 'US 9.5'. Devuelve '' si no parece un talle."""
+    """Lleva cada talle a una forma estable sin perder opciones válidas.
+    'Talle 40' -> '40' · ' m ' -> 'M' · 'AR 39 | UK 6' -> '39' · 'EU 36 (23,4cm)' -> 'EU 36'
+    'T.U.' -> 'Único' · 'XS/S' -> 'XS/S' · 'M / L' -> 'M/L' · '10 años' -> '10 años'
+    '13-14 años' -> '13-14 años' · '12-18 meses' -> '12-18 meses'. Devuelve '' si no parece un talle."""
     if texto is None:
         return ""
     t = re.sub(r"\s+", " ", str(texto)).strip()
-    t = re.sub(r"^(talle|talla|size|tamanho|tam\.?)\s*[:\-]?\s*", "", t, flags=re.IGNORECASE)
-    t = re.sub(r"\s*(\(.*?\)|-?\s*sin stock|-?\s*agotado|-?\s*no disponible)\s*$", "", t, flags=re.IGNORECASE)
-    t = t.replace(",", ".").strip()
-    if not t or len(t) > 12:
+    # 'AR 39 | UK 6' / 'AR 39 - US 7' -> nos quedamos con la parte argentina
+    m = re.search(r"\bAR\s?(\d{1,2}(?:[.,]5)?)\b", t, re.I)
+    if m and re.search(r"\b(UK|US|EU|BR|CM)\b", t, re.I):
+        return m.group(1).replace(",", ".")
+    t = re.sub(r"^(talle|talla|size|tamanho|tam\.?)\s*[:\-]?\s*(?=\S)", "", t, flags=re.IGNORECASE) if not _UNICO.match(t) else t
+    t = re.sub(r"\s*(\(.*?\)|-?\s*sin stock|-?\s*agotado|-?\s*no disponible|-?\s*últimas? unidad(es)?|-?\s*avisame.*)\s*$", "", t, flags=re.IGNORECASE)
+    t = t.strip(" .-|")
+    if not t or len(t) > 16:
         return ""
-    up = t.upper()
+    if _UNICO.match(t):
+        return "Único"
+    # niños: '10 años', '13-14 años', '4a', '12-18 meses', '6M' (meses)
+    m = re.fullmatch(r"(\d{1,2})(?:\s?[-/a]\s?(\d{1,2}))?\s?(años|anos|a|y|yrs?)", t, re.I)
+    if m:
+        return (f"{m.group(1)}-{m.group(2)}" if m.group(2) else m.group(1)) + " años"
+    m = re.fullmatch(r"(\d{1,2})(?:\s?[-/a]\s?(\d{1,2}))?\s?(meses|m)", t, re.I)
+    if m and (m.group(2) or m.group(3).lower() == "meses"):
+        return (f"{m.group(1)}-{m.group(2)}" if m.group(2) else m.group(1)) + " meses"
+    up = t.upper().replace(",", ".")
+    up = re.sub(r"\s*/\s*", "/", up)
     if up in TALLES_LETRA:
-        return "Único" if up in ("U", "UNICO", "ÚNICO", "TU") else up
+        return up
+    if re.fullmatch(r"(XXS|XS|S|M|L|XL|XXL|2XL|3XL)/(XS|S|M|L|XL|XXL|2XL|3XL|XXXL)", up):   # XS/S, M/L
+        return up
     if re.fullmatch(r"(US|UK|EU|AR|BR)?\s?\d{1,2}(\.5)?(\s?(US|UK|EU|AR|BR))?", up):
-        return up.replace("AR", "").strip() if up.startswith("AR") or up.endswith("AR") else up
+        return re.sub(r"\bAR\b", "", up).strip() if "AR" in up else up
     if re.fullmatch(r"\d{1,2}\s?[-/]\s?\d{1,2}", up):          # 35-38, 39/42 (medias)
         return up.replace(" ", "")
+    if re.fullmatch(r"\d{2,3}", up) and 20 <= int(up) <= 130:      # cintura 28-48 / ropa interior 85-120
+        return up
     return ""
 
 def armar_talles(lista):
@@ -338,6 +362,80 @@ async def detalle_adidas(context, url):
     res["imagenes"] = deduplicar_imagenes(imgs, url)
     return res
 
+async def detalle_vaypol(context, url):
+    """vaypol.com.ar (Next.js): la página trae en __NEXT_DATA__ todas las variantes
+    con talle argentino y stock (count_on_hand), y la galería completa."""
+    r = await context.request.get(url, timeout=25000)
+    if not r.ok:
+        return None
+    m = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', await r.text(), re.S)
+    if not m:
+        return None
+    def buscar(o, d=0):
+        if isinstance(o, dict):
+            if isinstance(o.get("variants"), list) and "images" in o:
+                return o
+            o = list(o.values())
+        if isinstance(o, list) and d < 10:
+            for x in o:
+                y = buscar(x, d + 1)
+                if y:
+                    return y
+        return None
+    prod = buscar(json.loads(m.group(1)))
+    if not prod:
+        return None
+    lista = []
+    for v in prod.get("variants") or []:
+        eq = v.get("equivalence_table") or {}
+        lista.append((v.get("size") or eq.get("ar_size") or "", (v.get("count_on_hand") or 0) > 0))
+    res = armar_talles(lista)
+    res["talles_fuente"] = "vaypol_api" if res["talles_todos"] else "sin_datos"
+    imgs = []
+    for im in prod.get("images") or []:
+        if isinstance(im, dict):
+            imgs.append(((im.get("zoom") or {}).get("url")) or ((im.get("large") or {}).get("url")) or "")
+        elif isinstance(im, str):
+            imgs.append(im)
+    res["imagenes"] = deduplicar_imagenes(imgs, url)
+    return res
+
+_ZARA_PAGE = {}
+JS_ZARA_DET = r"""
+async (u) => {
+  const r = await fetch(u + (u.includes('?') ? '&' : '?') + 'ajax=true');
+  if (!r.ok) return null;
+  const j = await r.json();
+  const cs = ((j.product || {}).detail || {}).colors || [];
+  const v1 = new URL(u).searchParams.get('v1');
+  const c = cs.find(x => String(x.productId) === v1) || cs[0];
+  if (!c) return null;
+  return {
+    sizes: (c.sizes || []).map(s => [s.name, /in_stock|low_on_stock/.test(s.availability || '')]),
+    imgs: (c.xmedia || []).filter(m => (m.type || 'image') === 'image').map(m =>
+      ((m.extraInfo || {}).deliveryUrl || String(m.url || '').replace('{width}', '1024')))
+  };
+}
+"""
+
+async def detalle_zara(context, url):
+    """zara.com/ar: la misma URL del producto con &ajax=true devuelve talles y disponibilidad.
+    Hay que pedirla desde una página de Zara (con sus cookies); fuera del navegador da 403."""
+    pg = _ZARA_PAGE.get(id(context))
+    if pg is None or pg.is_closed():
+        pg = await context.new_page()
+        await pg.goto("https://www.zara.com/ar/es/", timeout=45000, wait_until="domcontentloaded")
+        await pg.wait_for_timeout(2500)
+        _ZARA_PAGE[id(context)] = pg
+    d = await pg.evaluate(JS_ZARA_DET, url)
+    if not d:
+        return None
+    res = armar_talles(d.get("sizes") or [])
+    res["talles_fuente"] = "zara_api" if res["talles_todos"] else "sin_datos"
+    imgs = [u if "?" in u or not u else u + "?w=1024" for u in d.get("imgs") or []]
+    res["imagenes"] = deduplicar_imagenes(imgs, url)
+    return res
+
 # JS que corre DENTRO de la página del producto (fallback genérico: Moov, Puma, Cero 26…)
 JS_DETALLE = r"""
 () => {
@@ -372,9 +470,11 @@ JS_DETALLE = r"""
   // 2) Galería: imágenes del área de producto, sin recomendados/header/footer
   const fuera = '[class*="related" i],[class*="recommend" i],[class*="similar" i],[class*="shelf" i],[class*="upsell" i],[class*="crosssell" i],[class*="cross-sell" i],[class*="you-may" i],[class*="also" i],[id*="recommend" i],header,footer,nav,[class*="header" i],[class*="footer" i],[class*="minicart" i],[class*="mini-cart" i]';
   const cont = '[class*="gallery" i],[class*="carousel" i],[class*="slider" i],[class*="swiper" i],[class*="product-image" i],[class*="productImage" i],[class*="primary-images" i],[class*="pdp" i],[class*="zoom" i],[data-testid*="image" i]';
+  // closest() que ignora <html>/<body>: Lacoste pone "light-header" en <html> y se descartaba toda la galería
+  const dentro = (el, q) => { const c = el.closest(q); return !!c && c !== document.documentElement && c !== document.body; };
   const seen = new Set();
   document.querySelectorAll(`:is(${cont}) img, :is(${cont}) source`).forEach(el => {
-    if (el.closest(fuera)) return;
+    if (dentro(el, fuera)) return;
     let src = el.currentSrc || el.getAttribute('src') || el.getAttribute('data-src') || el.getAttribute('data-zoom-image') || el.getAttribute('data-lazy') || '';
     const ss = el.getAttribute('srcset') || el.getAttribute('data-srcset');
     if (ss) {   // el candidato más grande del srcset
@@ -395,15 +495,29 @@ JS_DETALLE = r"""
     '[class*="sku-selector" i] [class*="item" i]', '[class*="skuSelector" i] [class*="item" i]',
     '[data-attr="size"] [data-attr-value]', '[data-attr-value]', '[data-testid*="size" i]',
     'select[name*="talle" i] option', 'select[id*="talle" i] option', 'select[name*="size" i] option',
-    'select[id*="size" i] option', 'select[class*="size" i] option'
+    'select[id*="size" i] option', 'select[class*="size" i] option',
+    '[class*="size" i] label', '[class*="talle" i] label', '[variation-available]',
+    '[class*="size" i] [role="option"]', '[class*="dropdown-option" i]',
+    'input[type="radio"][name*="talle" i] + label', 'input[type="radio"][name*="size" i] + label',
+    '.js-insta-variant', '[data-option-value]', '.swatch-option[option-label]', 'label.sizeLbl'
   ].join(',');
-  const noEsGrilla = '[class*="guide" i],[class*="guia" i],table,[class*="chart" i],[class*="recommend" i],[class*="related" i],header,footer,nav';
+  // OJO: no excluir por "recommend" a secas: Stock Center pone los talles dentro de
+  // "attribute-popup-recommendation" (recomendador de talle), y se perdían todos.
+  const noEsGrilla = '[class*="guide" i],[class*="guia" i],table,[class*="chart" i],[class*="recommendations" i],[class*="recommended-products" i],[class*="product-recommend" i],[class*="related" i],[class*="carousel-products" i],[class*="shelf" i],header,footer,nav';
   const malo = /unavailable|unselectable|not-?selectable|disabled|out-?of-?stock|outofstock|sin-?stock|agotad|crossed|strike|not-?available|nostock|no-stock|soldout|sold-out|is-empty/i;
   document.querySelectorAll(sel).forEach(el => {
-    if (el.closest(noEsGrilla)) return;
-    if (el.tagName !== 'OPTION' && !el.getClientRects().length) return;      // oculto
-    const txt = (el.getAttribute('data-attr-value') || el.getAttribute('data-value') || el.getAttribute('aria-label') || el.textContent || '').trim();
+    if (dentro(el, noEsGrilla)) return;
+    // oculto -> se descarta, salvo opciones de un desplegable cerrado (Lacoste) o selects
+    const desplegable = el.matches('[class*="dropdown-option" i],[role="option"],[variation-available]');
+    if (el.tagName !== 'OPTION' && !desplegable && !el.getClientRects().length) return;
+    const visible = (el.textContent || '').trim().replace(/\s+/g, ' ');
+    // Lacoste: data-value="6" es el talle UK; el texto visible "AR 39 | UK 6" trae el argentino
+    let txt = /\bAR\s?\d/i.test(visible) && visible.length <= 24 ? visible
+      : (el.getAttribute('data-attr-value') || el.getAttribute('option-label') || el.getAttribute('data-option-value') || el.getAttribute('data-value') || el.getAttribute('aria-label') || visible || '').trim();
+    // Digital Sport: <label class="sizeLbl nostock">38<div class="bubble">SIN STOCK…</div></label>
+    if (el.matches('label.sizeLbl') && el.firstChild) txt = (el.firstChild.textContent || '').trim();
     if (!txt || txt.length > 24) return;
+    if (/\n|\t/.test(el.textContent || '') && el.children.length > 2) return;   // contenedor, no un talle
     if (el.tagName === 'OPTION' && (!el.value || /eleg|selec|choose/i.test(txt))) return;
     let off = el.disabled === true || el.getAttribute('aria-disabled') === 'true' || el.hasAttribute('disabled');
     let n = el;
@@ -419,6 +533,13 @@ JS_DETALLE = r"""
     if (/sin stock|agotad|no disponible/i.test(el.getAttribute('aria-label') || '') ) off = true;
     out.sizes.push({ txt, off });
   });
+  // 4) Tiendanube: todas las variantes con stock en data-variants
+  const dv = document.querySelector('[data-variants]');
+  if (dv) { try {
+    out.tn = JSON.parse(dv.getAttribute('data-variants')).map(v => ({
+      o: [v.option0, v.option1, v.option2], ok: v.available !== false && (v.stock === null || v.stock === undefined || v.stock > 0),
+      img: v.image_url || '' }));
+  } catch (e) {} }
   return out;
 }
 """
@@ -444,14 +565,31 @@ async def detalle_dom(context, url, img_card=""):
     m = re.search(r"/([A-Za-z0-9][A-Za-z0-9\-_]{4,})\.html", url)
     if m:
         cod = m.group(1).lower()
-        propias = [u for u in candidatas if u and cod in u.lower()]
+        propias = []
+        # Lacoste: la URL dice 46SMA0065BR y las fotos 46SMA0065 -> probamos recortando el final
+        for n in range(len(cod), 5, -1):
+            propias = [u for u in candidatas if u and cod[:n] in u.lower()]
+            if propias or n <= len(cod) - 3:
+                break
         if propias:
             candidatas = propias
     imgs = deduplicar_imagenes(candidatas, url)
 
-    # Talles: 1) JSON-LD por talle con availability (explícito)
+    # Talles: 0) Tiendanube data-variants (todas las variantes con stock real)
+    tn = d.get("tn") or []
+    idx_talle = None
+    if tn:
+        mejor = 0
+        for i in range(3):
+            n = sum(1 for v in tn if normalizar_talle((v.get("o") or [None] * 3)[i]))
+            if n > mejor:
+                mejor, idx_talle = n, i
+    # 1) JSON-LD por talle con availability (explícito)
     of = [o for o in d.get("jsonld_offers", []) if normalizar_talle(o.get("size"))]
-    if len(of) >= 2:
+    if idx_talle is not None:
+        res = armar_talles([(v["o"][idx_talle], v.get("ok")) for v in tn])
+        res["talles_fuente"] = "tiendanube"
+    elif len(of) >= 2:
         res = armar_talles([(o["size"], "InStock" in o["avail"] or "LimitedAvailability" in o["avail"]) for o in of])
         res["talles_fuente"] = "jsonld"
     else:
@@ -479,6 +617,10 @@ async def obtener_detalle(context, item):
             res = await detalle_vtex(context, url)
         elif "adidas.com.ar" in host:
             res = await detalle_adidas(context, url)
+        elif "vaypol.com.ar" in host:
+            res = await detalle_vaypol(context, url)
+        elif "zara.com" in host:
+            res = await detalle_zara(context, url)
     except Exception:
         res = None
     if res is None or (not res.get("imagenes") and res.get("talles_fuente") == "sin_datos"):
@@ -491,9 +633,30 @@ async def obtener_detalle(context, item):
 
 async def enriquecer_detalles(context, hallazgos, estado_anterior, ahora):
     """2ª pasada: galería + talles para cada oferta (prioriza mayor % OFF)."""
-    orden = sorted(hallazgos, key=lambda x: -x["OFF"])
-    # los que ya trajeron fotos y talles desde la API de la tienda no se vuelven a abrir
-    a_revisar = [x for x in orden if x.get("talles_fuente") != "api_tienda"][:MAX_DETALLES_POR_CORRIDA]
+    # Antes revisaba siempre los de mayor % OFF, así que los mismos 250 se repasaban
+    # en cada corrida y el resto nunca tenía fotos completas ni talles.
+    # Ahora: 1º los nunca revisados, 2º los que quedaron "sin_datos", 3º los más viejos.
+    # Lo revisado hace menos de HORAS_REUSO_DETALLE con datos se reutiliza tal cual.
+    def previo(x):
+        return estado_anterior.get(f"{x['Origen']}_{x['Producto']}") or {}
+    def antiguedad(x):
+        rev = previo(x).get("talles_revisado") or ""
+        try:
+            return (datetime.strptime(ahora, "%Y-%m-%d %H:%M") - datetime.strptime(rev, "%Y-%m-%d %H:%M")).total_seconds() / 3600
+        except Exception:
+            return 1e9                        # nunca revisado
+    def prioridad(x):
+        pv = previo(x)
+        nunca = not pv.get("talles_revisado")
+        vacio = (pv.get("talles_fuente") or "sin_datos").startswith("sin_datos") or len(pv.get("imagenes") or []) < 2
+        return (0 if nunca else 1 if vacio else 2, -antiguedad(x), -x["OFF"])
+    candidatos = [x for x in hallazgos if x.get("talles_fuente") != "api_tienda"
+                  and not (antiguedad(x) < HORAS_REUSO_DETALLE and not prioridad(x)[0] < 2)]
+    candidatos.sort(key=prioridad)
+    # los lectores por API (VTEX, Vaypol, Zara, adidas) son rápidos: tienen tope propio
+    rapido = lambda x: bool(re.search(r"/p/?$|vaypol\.com|zara\.com|adidas\.com\.ar", x.get("URL_Compra") or ""))
+    a_revisar = [x for x in candidatos if rapido(x)][:MAX_DETALLES_API] + \
+                [x for x in candidatos if not rapido(x)][:MAX_DETALLES_POR_CORRIDA]
     sem = asyncio.Semaphore(CONCURRENCIA_DETALLE)
     hechos = {"ok": 0, "fallo": 0}
 

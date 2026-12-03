@@ -1637,3 +1637,109 @@ html, body { max-width: 100%; overflow-x: clip; }   /* clip (no hidden): no romp
   .card-foot .ico-sq { order: 1; width: 100%; min-width: 0; height: 34px; min-height: 34px; flex: none; }
   .card-foot .btn-ir { order: 2; grid-column: 1 / -1; width: 100%; min-height: 40px; display: flex; align-items: center; justify-content: center; white-space: nowrap; }
 }
+
+/* =========================================================
+   v36 · Estilo D "Zara + Nike" (elegido por el usuario el 03/12/2026)
+   - Nike: títulos gruesos condensados (Anton), fotos sobre gris #F5F5F5,
+     botones píldora, % OFF en verde, tarjeta nombre / tienda / precio.
+   - Zara: cabecera blanca, mucho aire, etiquetas en mayúscula chica espaciada,
+     sin bordes ni sombras.
+   - Colores: negro #111, blanco, grises #F5F5F5 / #707072, verde #007D48.
+   El lima (--volt) pasa a blanco sobre negro; donde era subrayado/acento sobre
+   blanco se reemplaza por negro. NO toca el anuncio de arriba (data-ad="top").
+   ========================================================= */
+:root {
+  --carbon: #111111; --carbon-2: #2B2B2B; --ink: #111111; --ink-2: #2B2B2B; --ink-3: #707072; --muted: #9E9EA0;
+  --volt: #FFFFFF; --volt-tint: #F5F5F5; --accent: #111111;
+  --ice: #FFFFFF; --bg: #FFFFFF; --soft: #F5F5F5; --border: #E5E5E5; --line: #E5E5E5;
+  --emerald: #007D48; --emerald-dk: #00552F; --emerald-bg: #EAF5EF; --off: #007D48; --link: #111111;
+  --radius: 0px; --shadow: none;
+  --display: 'Anton', 'Inter', system-ui, sans-serif;
+  --font: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+}
+/* Anton solo para títulos grandes; el resto de lo que usaba la fuente "display" vuelve a Inter */
+.price, .slide .s-price b, .best .big b, .kpi b, .store-price, .tile b, .ana-res b.n, table.cmp .p,
+.card .name, .menu-in button, .ficha-info h2, h3, .foot h2, .results-head h1, .sec-head h2 { font-family: var(--font) !important; letter-spacing: 0; }
+.hc-head h2, .slide h2, .hero h1, .rf-hero-t { font-family: var(--display); font-weight: 400; text-transform: uppercase; letter-spacing: .005em; }
+
+/* Franja superior estilo Zara */
+.strip { background: #F5F5F5; color: #111; border: 0; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; }
+.strip b { color: #111; }
+.strip a { color: #111; }
+
+/* Cabecera blanca */
+.top, header.top { background: #FFFFFF; color: #111; box-shadow: 0 1px 0 #E5E5E5 !important; }
+.logo, .logo span.logo-txt, .sm-head .logo-txt { color: #111 !important; font-family: 'Anton', sans-serif; font-weight: 400; letter-spacing: .01em; text-transform: uppercase; }
+.logo-txt em, .sm-head .logo-txt em { color: #111 !important; }
+.logo-iso circle, .logo-iso path { stroke: #111 !important; }
+.logo-iso circle[fill="#C8FF00"] { fill: #111 !important; }
+.search { background: #F5F5F5; border: 1px solid transparent; }
+.search:focus-within { border-color: #111; background: #fff; }
+.search input { background: transparent; }
+.search button { background: transparent !important; color: #111 !important; }
+.ico-btn, header.top .ico-btn { color: #111; }
+.ico-btn[aria-pressed="true"], .ico-btn[aria-expanded="true"] { color: #111; text-decoration: underline; text-underline-offset: 4px; }
+.burger span { background: #111 !important; }
+.upd-pill { color: #707072; background: #F5F5F5; }
+.mbar { background: #FFFFFF !important; box-shadow: 0 1px 0 #E5E5E5 !important; color: #111; }
+.mbar .mb-ico { color: #111; }
+header.top .ico-btn small b:not(:empty) { background: #111; color: #fff; }
+
+/* Menú de categorías: mayúscula chica y espaciada (Zara) */
+.menu { background: #fff; border-bottom: 1px solid #E5E5E5; }
+.menu-in button { font-weight: 400 !important; font-size: 12px !important; letter-spacing: .16em !important; text-transform: uppercase; }
+.menu-in button[aria-current="true"] { text-decoration-color: #111; text-decoration-thickness: 1px; }
+.mi > .top::after { background: #111 !important; height: 1px !important; }
+.menu-in .sale, .mi > .top.sale { background: transparent !important; color: #111 !important; }
+.dd { border-top: 1px solid #111 !important; }
+.sec-head h2::after { background: #111; height: 1px; }
+
+/* Botones píldora (Nike) */
+.btn { border-radius: 999px !important; border-width: 1px; font-weight: 500; }
+.btn-go, .best .btn-go, .slide .btn-go { background: #111 !important; color: #fff !important; border-color: #111 !important; }
+.btn-go:hover { background: #2B2B2B !important; color: #fff !important; }
+.btn-lime { background: #111; color: #fff; border-color: #111; }
+.btn-out { border-color: #CACACB !important; }
+
+/* Chips y filtros */
+.hc-chip[aria-pressed="true"], .chip[aria-pressed="true"], .size[aria-pressed="true"], .ranges button[aria-pressed="true"], .qchip[aria-pressed="true"] { background: #111 !important; color: #fff !important; border-color: #111 !important; }
+.hc-chip b, .quick-in button b { background: transparent !important; color: inherit !important; }
+.f-cnt, .rh-actions .f-cnt, .hc-bar .f-cnt { background: #111 !important; color: #fff !important; }
+.tile:nth-child(3n+3):not(.has-img) { background: #F5F5F5; color: #111; }
+.tile { border-radius: 0; }
+.tienda-tile small { color: #fff; }
+
+/* Tarjeta de producto (Nike) */
+.thumb { background: #F5F5F5 !important; border-radius: 0 !important; }
+.cb { border-radius: 0; box-shadow: none; }
+.cb-sale { background: #111 !important; color: #fff !important; }
+.cb.cb-off { background: #fff !important; color: #007D48 !important; border-radius: 0 !important; margin-left: 0 !important; }
+.badge-sale { background: #111; color: #fff; }
+.badge-new { background: #fff; color: #111; }
+.fav[aria-pressed="true"] { background: #111; color: #fff; border-color: #111; }
+.card .name { font-weight: 500 !important; font-size: 15px !important; }
+.card .sub, .card .meta { color: #707072; }
+.card .price { font-weight: 600; }
+.pct, .card .pct { color: #007D48; }
+.cuotas-g { color: #111 !important; font-weight: 500 !important; }
+.mini-b.stock { color: #707072; }
+.mini-b.stock.sin-talles { color: #707072; font-weight: 500; letter-spacing: .02em; }
+.mini-b.promo { background: #F5F5F5; color: #111; }
+.tchip { border-radius: 0; }
+
+/* Ficha */
+.ficha-info h2 { font-weight: 500 !important; }
+.pdp-back:hover, .pdp-back:focus-visible { background: #111 !important; color: #fff !important; }
+.tl-none { font-size: 13px; color: #707072; padding: 12px 14px; background: #F5F5F5; }
+small.sin-talles { color: #707072; }
+table.cmp tr.top1 td, table.cmp tr.top1 { background: #F5F5F5 !important; }
+.cuotas-dest b, .best .big b, .slide .s-price b { color: #fff; }
+
+/* Pie */
+.foot { background: #111; border-top: 0; }
+.foot .logo, .foot .logo span.logo-txt, .foot .logo-txt em { color: #fff !important; }
+.foot .logo-iso circle, .foot .logo-iso path { stroke: #fff !important; }
+.foot .logo-iso circle[fill="#C8FF00"] { fill: #fff !important; }
+
+:focus-visible { outline: 2px solid #111; outline-offset: 2px; box-shadow: none; }
+.hc-head h1 { font-family: var(--display); font-weight: 400; text-transform: uppercase; letter-spacing: .005em; font-size: clamp(30px, 4vw, 56px); line-height: .95; }

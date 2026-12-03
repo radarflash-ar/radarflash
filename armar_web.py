@@ -151,7 +151,10 @@ def main():
                 "tienda": tid, "tienda_nombre": tiendas[tid]["nombre"], "producto_tienda": nombre,
                 "precio": o["precio"], "precio_lista": lista,
                 "off": int(o.get("off") or 0) if lista else 0, "precio_anterior": None,
-                "talles_disponibles": o.get("talles") or [], "talles_agotados": [],
+                "talles_disponibles": o.get("talles") or [], "talles_agotados": o.get("talles_agotados") or [],
+                # la tienda no informó talles: la publicación sigue visible y la web muestra
+                # "Consultar talles en tienda" en vez de dejar el espacio en blanco
+                "sin_talles_informados": not (o.get("talles") or o.get("talles_agotados")),
                 "url": o["url"], "url_afiliado": url_afiliado(o["url"], comercial.get(nom)),
                 "patrocinado": (str((comercial.get(nom) or {}).get("is_sponsored", "")).lower() in ("si", "sí", "yes", "true", "1")),
             })
@@ -190,7 +193,8 @@ def main():
                                                        [o.get("producto_tienda") or "" for o in ofs]),
             "imagen": img, "imagenes": [x for x in (p.get("imagenes") or []) if x] or ([img] if img else []),
             "precio_min": ofs[0]["precio"], "precio_max": ofs[-1]["precio"], "cant_tiendas": len(ofs),
-            "talles": talles, "ofertas": ofs, "patrocinado": bool(p.get("patrocinado")),
+            "talles": talles, "sin_talles_informados": all(o["sin_talles_informados"] for o in ofs),
+            "ofertas": ofs, "patrocinado": bool(p.get("patrocinado")),
         })
 
     os.makedirs(SALIDA, exist_ok=True)
