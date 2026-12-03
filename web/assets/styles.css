@@ -1495,3 +1495,28 @@ html, body { max-width: 100%; overflow-x: clip; }   /* clip (no hidden): no romp
   .results-head { display: contents; }
   .results-head > div:first-child { margin-bottom: 4px; }
 }
+
+/* v32 · Menú lateral por niveles */
+@media (max-width: 600px) {
+  .sm-body { padding-top: 0; }
+  .sm-panel { animation: none; }
+  .sm-panel.entra-der { animation: smDer .2s ease; }
+  .sm-panel.entra-izq { animation: smIzq .2s ease; }
+  @keyframes smDer { from { transform: translateX(28px); opacity: 0; } to { transform: none; opacity: 1; } }
+  @keyframes smIzq { from { transform: translateX(-28px); opacity: 0; } to { transform: none; opacity: 1; } }
+  .sm-dest { padding-top: 14px; }
+  .sm-main { margin-top: 8px !important; border-top: 1px solid #F1F2F4; }
+  .sm-go { font-weight: 700; }
+  .sm-r { display: inline-flex; align-items: center; gap: 10px; }
+  .sm-r i { font-style: normal; font-size: 24px; line-height: 1; color: #111315; }
+  .sm-util { margin-top: 18px !important; border-top: 6px solid #F4F5F7; }
+  .sm-back-btn { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 54px; padding: 0 16px; border: 0; border-bottom: 1px solid #E5E7EB; background: #F7F8F9; font: 800 18px/1 var(--display, Inter, sans-serif); color: #111315; cursor: pointer; text-align: left; }
+  .sm-back-btn i { font-style: normal; font-size: 28px; line-height: 1; margin-top: -2px; }
+  .sm-all { font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
+  .sm-acc { border-bottom: 1px solid #F1F2F4; }
+  .sm-acc > summary { list-style: none; display: flex; align-items: center; justify-content: space-between; min-height: 52px; padding: 0 18px; font: 700 16px/1.2 var(--display, Inter, sans-serif); cursor: pointer; }
+  .sm-acc > summary::-webkit-details-marker { display: none; }
+  .sm-acc > summary i { font-style: normal; font-size: 20px; transition: transform .15s; }
+  .sm-acc[open] > summary i { transform: rotate(180deg); }
+  .sm-acc ul .sm-link { padding-left: 30px; font-weight: 500; font-size: 15px; min-height: 46px; background: #FCFCFD; }
+}

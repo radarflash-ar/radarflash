@@ -730,40 +730,91 @@
     b.setAttribute('aria-expanded', abierto);
     $('btnFiltrosTxt').innerHTML = movil ? 'Filtros' + (n ? ' <b class="f-cnt">' + n + '</b>' : '') : (abierto ? 'Ocultar filtros' : 'Mostrar filtros');
   }
-  /* ---------- Menú lateral (3 rayas) en celular ---------- */
-  function htmlMenuLateral() {
-    function it(txt, f, n) { return '<li><button type="button" class="sm-link" data-sm="' + esc(JSON.stringify(f)) + '">' + esc(txt) + (n != null ? ' <small>' + n + '</small>' : '') + '</button></li>'; }
-    function cnt(fn) { return DATA.productos.filter(fn).length; }
-    var cps = (window.RadarClasif && window.RadarClasif.CAT_PRINCIPALES) || ['Running', 'Training', 'Futbol', 'Moda'];
-    var mc = {}; DATA.productos.forEach(function (p) { if (HOME_MARCAS.indexOf(p.marca) !== -1) mc[p.marca] = (mc[p.marca] || 0) + 1; });
-    var marcas = Object.keys(mc).sort(function (x, y) { return mc[y] - mc[x]; }).slice(0, 14);
-    return '<div class="sm-dest">' +
-        '<button type="button" class="sm-chip sm-sale" data-q="sale">Sale</button>' +
-        '<button type="button" class="sm-chip" data-q="nuevo">Lanzamientos y nuevos</button>' +
-        ['Jordan', 'Adidas', 'Nike'].filter(function (m) { return mc[m]; }).map(function (m) { return '<button type="button" class="sm-chip" data-hmarca="' + m + '">' + m + '</button>'; }).join('') +
-      '</div>' +
-      '<h3>Secciones</h3><ul>' +
-        it('Mujer', { gen: 'Mujer', t: 'Mujer' }, cnt(function (p) { return p.genero === 'Mujer'; })) +
-        it('Hombre', { gen: 'Hombre', t: 'Hombre' }, cnt(function (p) { return p.genero === 'Hombre'; })) +
-        it('Niños', { gen: 'Niños', t: 'Niños' }, cnt(function (p) { return p.genero === 'Niños'; })) +
-        it('Zapatillas', { cat: 'Zapatillas', t: 'Zapatillas' }, cnt(function (p) { return p.categoria === 'Zapatillas'; })) +
-        it('Calzado', { rubro: 'calzado', t: 'Calzado' }, cnt(function (p) { return p.rubro === 'calzado'; })) +
-        it('Indumentaria', { rubro: 'indumentaria', t: 'Indumentaria' }, cnt(function (p) { return p.rubro === 'indumentaria'; })) +
-        it('Accesorios', { rubro: 'accesorios', t: 'Accesorios' }, cnt(function (p) { return p.rubro === 'accesorios'; })) +
-      '</ul><h3>Deportes y estilo</h3><ul>' +
-        cps.map(function (k) { return it(k, { cp: k, t: k }, cnt(function (p) { return p._cp === k; })); }).join('') +
-      '</ul><h3>Marcas</h3><ul class="sm-marcas">' +
-        marcas.map(function (m) { return '<li><button type="button" class="sm-link" data-hmarca="' + esc(m) + '">' + esc(m) + ' <small>' + mc[m] + '</small></button></li>'; }).join('') +
-      '</ul><h3>Más</h3><ul class="sm-util">' +
-        '<li><button type="button" class="sm-link" data-open-cal>💳 Promos por día</button></li>' +
-        '<li><button type="button" class="sm-link" data-sm-click="btnMisAlertas">🔔 Mis alertas</button></li>' +
-        '<li><button type="button" class="sm-link" data-sm-click="btnFavs">♡ Favoritos</button></li>' +
-        '<li><a class="sm-link" href="#tiendas" data-legal="tiendas">Tiendas</a></li>' +
-        '<li><a class="sm-link" href="#como-funciona" data-legal="como">¿Cómo funciona?</a></li>' +
-        '<li><a class="sm-link" href="#faq" data-faq>Preguntas frecuentes</a></li>' +
-        '<li><a class="sm-link" href="#privacidad" data-legal="privacidad">Privacidad</a></li>' +
-      '</ul>';
+  /* ---------- Menú lateral (3 rayas) en celular: navegación por niveles ---------- */
+  var SM_TIPOS = {
+    calzado: [['cal:urbanas', 'Zapatillas urbanas'], ['cal:running', 'Running'], ['cal:training', 'Training'], ['cal:botines', 'Botines'], ['cal:ojotas', 'Ojotas y sandalias']],
+    indumentaria: [['ind:remeras', 'Remeras'], ['ind:chombas', 'Chombas'], ['ind:buzos', 'Buzos'], ['ind:camperas', 'Camperas'], ['ind:pantalones', 'Pantalones'], ['ind:shorts', 'Shorts'], ['ind:calzas', 'Calzas'], ['ind:conjuntos', 'Conjuntos']],
+    accesorios: [['acc:mochilas', 'Mochilas y bolsos'], ['acc:gorras', 'Gorras'], ['acc:medias', 'Medias'], ['acc:otros', 'Otros accesorios']]
+  };
+  var SM_RUBROS = [['calzado', 'Calzado'], ['indumentaria', 'Indumentaria'], ['accesorios', 'Accesorios']];
+  var smPila = [];
+  function smCuenta(f) {
+    return DATA.productos.filter(function (p) {
+      return (!f.gen || p.genero === f.gen) && (!f.rubro || p.rubro === f.rubro) && (!f.tag || (p._t && p._t[f.tag])) &&
+        (!f.cp || p._cp === f.cp) && (!f.marca || p.marca === f.marca) && (!f.tienda || p.ofertas.some(function (o) { return o.tienda === f.tienda; }));
+    }).length;
   }
+  function smItem(txt, f, cls) {
+    var n = smCuenta(f); if (!n) return '';
+    return '<li><button type="button" class="sm-link' + (cls || '') + '" data-sm="' + esc(JSON.stringify(f)) + '">' + esc(txt) + ' <small>' + n + '</small></button></li>';
+  }
+  function smIr(txt, panel, n) {
+    return '<li><button type="button" class="sm-link sm-go" data-smp="' + esc(panel) + '"><span>' + esc(txt) + '</span><span class="sm-r">' + (n != null ? '<small>' + n + '</small>' : '') + '<i aria-hidden="true">›</i></span></button></li>';
+  }
+  function smAcordeon(txt, items, abierto) {
+    var li = items.join(''); if (!li) return '';
+    return '<details class="sm-acc"' + (abierto ? ' open' : '') + '><summary>' + esc(txt) + '<i aria-hidden="true">⌄</i></summary><ul>' + li + '</ul></details>';
+  }
+  function smTipos(rubro, base, pref) {
+    return SM_TIPOS[rubro].map(function (t) { var f = Object.assign({}, base, { rubro: rubro, tag: t[0], t: (pref ? pref + ' · ' : '') + t[1] }); return smItem(t[1], f); });
+  }
+  function smPanelHtml(id) {
+    if (id === 'raiz') {
+      var mc = {}; DATA.productos.forEach(function (p) { mc[p.marca] = (mc[p.marca] || 0) + 1; });
+      return '<div class="sm-dest">' +
+          '<button type="button" class="sm-chip sm-sale" data-q="sale">Sale</button>' +
+          '<button type="button" class="sm-chip" data-q="nuevo">Lanzamientos y nuevos</button>' +
+          ['Jordan', 'Adidas', 'Nike'].filter(function (m) { return mc[m]; }).map(function (m) { return '<button type="button" class="sm-chip" data-hmarca="' + m + '">' + m + '</button>'; }).join('') +
+        '</div><ul class="sm-main">' +
+          ['Hombre', 'Mujer', 'Niños'].map(function (g) { return smIr(g, 'g:' + g, smCuenta({ gen: g })); }).join('') +
+          SM_RUBROS.map(function (r) { return smIr(r[1], 'r:' + r[0], smCuenta({ rubro: r[0] })); }).join('') +
+          smIr('Deportes y Estilo', 'dep') + smIr('Marcas', 'marcas') + smIr('Tiendas', 'tiendas') +
+        '</ul><ul class="sm-util">' +
+          '<li><button type="button" class="sm-link" data-open-cal>💳 Promos por día</button></li>' +
+          '<li><button type="button" class="sm-link" data-sm-click="btnMisAlertas">🔔 Mis alertas</button></li>' +
+          '<li><button type="button" class="sm-link" data-sm-click="btnFavs">♡ Favoritos</button></li>' +
+          '<li><a class="sm-link" href="#como-funciona" data-legal="como">¿Cómo funciona?</a></li>' +
+          '<li><a class="sm-link" href="#faq" data-faq>Preguntas frecuentes</a></li>' +
+          '<li><a class="sm-link" href="#privacidad" data-legal="privacidad">Privacidad</a></li>' +
+        '</ul>';
+    }
+    var tit = '', cuerpo = '';
+    if (id.indexOf('g:') === 0) {
+      var g = id.slice(2); tit = g;
+      cuerpo = '<ul>' + smItem('Ver todo ' + g, { gen: g, t: g }, ' sm-all') + '</ul>' +
+        SM_RUBROS.map(function (r, i) { return smAcordeon(r[1], [smItem('Todo ' + r[1].toLowerCase(), { gen: g, rubro: r[0], t: g + ' · ' + r[1] })].concat(smTipos(r[0], { gen: g }, g + ' · ' + r[1])), i === 0); }).join('');
+    } else if (id.indexOf('r:') === 0) {
+      var r = id.slice(2), nr = (SM_RUBROS.filter(function (x) { return x[0] === r; })[0] || [r, r])[1]; tit = nr;
+      cuerpo = '<ul>' + smItem('Ver todo ' + nr, { rubro: r, t: nr }, ' sm-all') + smTipos(r, {}, nr).join('') + '</ul>' +
+        smAcordeon('Por género', ['Hombre', 'Mujer', 'Niños', 'Unisex'].map(function (g) { return smItem(g, { gen: g, rubro: r, t: g + ' · ' + nr }); }));
+    } else if (id === 'dep') {
+      tit = 'Deportes y Estilo';
+      var cps = ((window.RadarClasif && window.RadarClasif.CAT_PRINCIPALES) || ['Running', 'Training', 'Futbol', 'Moda']).concat(['Otros deportes']);
+      cuerpo = '<ul>' + cps.map(function (k) { return smItem(k, { cp: k, t: k }); }).join('') + '</ul>' +
+        cps.slice(0, 4).map(function (k) { return smAcordeon(k + ' por tipo', SM_RUBROS.map(function (r) { return smItem(r[1], { cp: k, rubro: r[0], t: k + ' · ' + r[1] }); })); }).join('');
+    } else if (id === 'marcas') {
+      tit = 'Marcas';
+      var c = {}; DATA.productos.forEach(function (p) { if (p.marca && p.marca !== 'Otras') c[p.marca] = (c[p.marca] || 0) + 1; });
+      var dep = Object.keys(c).filter(function (m) { return HOME_MARCAS.indexOf(m) !== -1; }).sort(function (x, y) { return c[y] - c[x]; });
+      var otras = Object.keys(c).filter(function (m) { return HOME_MARCAS.indexOf(m) === -1; }).sort(function (x, y) { return x.localeCompare(y); });
+      cuerpo = smAcordeon('Deportivas', dep.map(function (m) { return smItem(m, { marca: m, t: m }); }), true) +
+        smAcordeon('Moda, surf y otras', otras.map(function (m) { return smItem(m, { marca: m, t: m }); }));
+    } else if (id === 'tiendas') {
+      tit = 'Tiendas';
+      var ts = Object.keys(DATA.tiendas).map(function (t) { return [t, smCuenta({ tienda: t })]; }).filter(function (x) { return x[1]; });
+      var dest = ts.filter(function (x) { return HOME_TIENDAS_DEST.indexOf(x[0]) !== -1; }).sort(function (x, y) { return y[1] - x[1]; });
+      var resto = ts.filter(function (x) { return HOME_TIENDAS_DEST.indexOf(x[0]) === -1; }).sort(function (x, y) { return DATA.tiendas[x[0]].nombre.localeCompare(DATA.tiendas[y[0]].nombre); });
+      function ti(x) { return smItem(DATA.tiendas[x[0]].nombre, { tienda: x[0], t: DATA.tiendas[x[0]].nombre }); }
+      cuerpo = smAcordeon('Tiendas deportivas', dest.map(ti), true) + smAcordeon('Más tiendas', resto.map(ti));
+    }
+    return '<button type="button" class="sm-back-btn" data-smback><i aria-hidden="true">‹</i> ' + esc(tit) + '</button><div class="sm-sub">' + cuerpo + '</div>';
+  }
+  function smMostrar(id, dir) {
+    var b = $('smBody'); if (!b) return;
+    b.innerHTML = '<div class="sm-panel' + (dir ? ' entra-' + dir : '') + '">' + smPanelHtml(id) + '</div>';
+    b.scrollTop = 0;
+  }
+  function htmlMenuLateral() { smPila = ['raiz']; return '<div class="sm-panel">' + smPanelHtml('raiz') + '</div>'; }
   function abrirMenuLateral() {
     var m = $('sideMenu'); if (!m) return;
     $('smBody').innerHTML = htmlMenuLateral();
@@ -785,15 +836,19 @@
     $('smBack').addEventListener('click', cerrarMenuLateral);
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') cerrarMenuLateral(); });
     $('sideMenu').addEventListener('click', function (e) {
+      if (e.target.closest('summary')) return;   // abrir/cerrar acordeón
       var b = e.target.closest('button, a'); if (!b || b.id === 'smClose') return;
+      if (b.hasAttribute('data-smp')) { smPila.push(b.getAttribute('data-smp')); smMostrar(smPila[smPila.length - 1], 'der'); return; }
+      if (b.hasAttribute('data-smback')) { if (smPila.length > 1) smPila.pop(); smMostrar(smPila[smPila.length - 1], 'izq'); return; }
       var x = b.getAttribute('data-sm'), c = b.getAttribute('data-sm-click');
       if (x) {
         var f = JSON.parse(x);
-        limpiarFacetas(); S.q = ''; $('q').value = ''; S.cat = f.cat || ''; S.rubro = f.rubro || ''; S.marca = ''; S.gen = f.gen || ''; sincGen(); syncToolbar();
+        limpiarFacetas(); S.q = ''; $('q').value = ''; S.cat = ''; S.rubro = f.rubro || ''; S.marca = f.marca || ''; S.gen = f.gen || ''; sincGen(); syncToolbar();
         if (f.cp) S.fx.cp[f.cp] = 1;
-        irListado({ extra: null, titulo: f.t || 'Productos' });
+        if (f.tienda) S.fx.tienda[f.tienda] = 1;
+        irListado({ extra: f.tag ? { tag: f.tag } : null, titulo: f.t || 'Productos' });
       } else if (c && $(c)) { $(c).click(); }
-      cerrarMenuLateral();   // los demás (Sale, marcas, promos, páginas) los resuelve el manejador general
+      cerrarMenuLateral();   // Sale, lanzamientos, marcas destacadas, promos y páginas los resuelve el manejador general
     });
     // alto del header fijo → la barra Ordenar / FILTROS se pega justo debajo
     var hdr = document.querySelector('header.top');
