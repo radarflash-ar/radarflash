@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/styles.css?v=27" />
+  <link rel="stylesheet" href="assets/styles.css?v=28" />
   <!-- PUBLICIDAD: pegá acá el script de tu red (ej. AdSense) y completá CONFIG.ADS en assets/app.js -->
 </head>
 <body>
@@ -41,7 +41,7 @@
   <!-- Filtros rápidos + medio de pago -->
   <section class="toolbar" aria-label="Filtros rápidos y medio de pago">
     <div class="wrap toolbar-in">
-      <label class="tb"><span>Categoría</span><select id="tbCat"></select></label>
+      <label class="tb"><span>Tipo de producto</span><select id="tbCat"></select></label>
       <label class="tb"><span>Marca</span><select id="tbMarca"></select></label>
       <label class="tb"><span>Talle</span><select id="tbTalle"></select></label>
       <label class="tb tb-pay"><span>Banco / tarjeta</span><select id="selEntidad"></select></label>
@@ -96,7 +96,8 @@
       <div class="f-body" id="fBody">
         <label class="sw"><span>Solo en 2+ tiendas</span><input type="checkbox" id="fMulti" role="switch" /><i aria-hidden="true"></i></label>
         <label class="sw"><span>Solo con descuento</span><input type="checkbox" id="fSale" role="switch" /><i aria-hidden="true"></i></label>
-        <details class="acc" open><summary>Categoría</summary><div class="ck-list" id="fCats"></div></details>
+        <details class="acc" open><summary>Categoría</summary><div class="ck-list" id="fCatP"></div></details>
+        <details class="acc"><summary>Tipo de producto</summary><div class="ck-list" id="fCats"></div></details>
         <details class="acc" open><summary>Género</summary><div class="ck-list" id="fGen"></div></details>
         <details class="acc" open><summary>Marca</summary><div class="ck-list" id="fMarcas"></div></details>
         <details class="acc" open><summary>Color</summary><div class="ck-list" id="fColores"></div><p class="acc-note">Según el color que indica cada tienda.</p></details>
@@ -198,7 +199,7 @@
     <div id="dlgBody"></div>
   </dialog>
 
-  <script src="assets/clasificacion.js?v=3" defer></script>
-  <script src="assets/app.js?v=27" defer></script>
+  <script src="assets/clasificacion.js?v=4" defer></script>
+  <script src="assets/app.js?v=28" defer></script>
 </body>
 </html>

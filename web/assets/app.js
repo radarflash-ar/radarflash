@@ -52,7 +52,7 @@
   var S = {
     vista: 'home', titulo: 'Productos', q: '', cat: '', rubro: '', marca: '', talle: '', gen: '', tiendas: {}, multi: false, sale: false, extra: null,
     sort: store.sort || 'ahorro', entidad: store.entidad != null ? store.entidad : '*', dia: hoy, soloFavs: false, linea: '', filtrosVisibles: true,
-    tienda: '', offMin: 0, soloMin: false, conPromo: false, otroDia: false, pmin: 0, pmax: 0, hc: 'todo', colores: {}, fx: { cat: {}, gen: {}, marca: {}, talle: {}, desc: {}, tienda: {} }, fxExcl: ''
+    tienda: '', offMin: 0, soloMin: false, conPromo: false, otroDia: false, pmin: 0, pmax: 0, hc: 'todo', colores: {}, fx: { cp: {}, cat: {}, gen: {}, marca: {}, talle: {}, desc: {}, tienda: {} }, fxExcl: ''
   };
 
   /* ---------- 3. UTILIDADES ---------- */
@@ -297,6 +297,7 @@
   var RANGOS_DESC = [['10', 'De 10% a 19% OFF', 10, 20], ['20', 'De 20% a 29% OFF', 20, 30], ['30', 'De 30% a 39% OFF', 30, 40], ['40', 'De 40% a 49% OFF', 40, 50], ['50', '50% OFF o más', 50, 101]];
   function pasaFacetas(p, excl) {
     function on(k) { return k !== excl && Object.keys(S.fx[k]).length; }
+    if (on('cp') && !S.fx.cp[p._cp]) return false;   // varias categorías = cualquiera de ellas (OR)
     if (on('cat') && !S.fx.cat[p.categoria]) return false;
     if (on('gen') && !S.fx.gen[p.genero]) return false;
     if (on('marca') && !S.fx.marca[p.marca]) return false;
@@ -304,7 +305,7 @@
     if (excl !== 'color' && Object.keys(S.colores).length && !p._col.some(function (c) { return S.colores[c]; })) return false;
     return true;
   }
-  function limpiarFacetas() { S.fx = { cat: {}, gen: {}, marca: {}, talle: {}, desc: {}, tienda: {} }; S.colores = {}; }
+  function limpiarFacetas() { S.fx = { cp: {}, cat: {}, gen: {}, marca: {}, talle: {}, desc: {}, tienda: {} }; S.colores = {}; }
   function esFutbol(p) { return p.categoria === 'Botines' || /camiseta|futbol|fútbol/i.test(p.nombre); }
   var HIST_INICIO = '0000';
   // Nuevo = apareció después del primer relevamiento y hace menos de 14 días, o la tienda lo marcó como nuevo en la última corrida
@@ -1658,6 +1659,10 @@
       Object.keys(S.fx[k] || {}).forEach(function (v) { if (!c[v]) c[v] = 0; });
       return Object.keys(c).sort(orden || function (a, b) { return c[b] - c[a] || a.localeCompare(b); }).map(function (v) { return [v, c[v]]; });
     }
+    var CPS = (window.RadarClasif && window.RadarClasif.CAT_PRINCIPALES) || ['Running', 'Training', 'Futbol', 'Moda'];
+    var ccp = contar(filtrar('cp'), function (p) { return p._cp; });
+    var cpLista = CPS.concat(ccp['Otros deportes'] || S.fx.cp['Otros deportes'] ? ['Otros deportes'] : []);
+    if ($('fCatP')) $('fCatP').innerHTML = cpLista.map(function (k) { return (k === 'Otros deportes' ? '<hr class="ck-sep">' : '') + ckHtml('cp', k, k, ccp[k], S.fx.cp[k]); }).join('');
     $('fCats').innerHTML = lista('cat', function (p) { return p.categoria; }).map(function (x) { return ckHtml('cat', x[0], x[0], x[1], S.fx.cat[x[0]]); }).join('');
     $('fGen').innerHTML = lista('gen', function (p) { return p.genero; }, function (a, b) { return GENEROS.indexOf(a) - GENEROS.indexOf(b); }).map(function (x) { return ckHtml('gen', x[0], x[0], x[1], S.fx.gen[x[0]]); }).join('');
     mBox.innerHTML = lista('marca', function (p) { return p.marca; }).map(function (x) { return ckHtml('marca', x[0], x[0], x[1], S.fx.marca[x[0]]); }).join('');
@@ -1741,6 +1746,7 @@
       p._busca = norm([p.nombre, p.marca, p.categoria, p.genero].concat(p.ofertas.map(function (o) { return o.producto_tienda + ' ' + tiendaNombre(o); })).join(' '));
       p._linea = lineaDe(p);
       p._t = window.RadarClasif ? window.RadarClasif.clasificar(p) : {};
+      p._cp = p.categoria_principal || (window.RadarClasif && window.RadarClasif.catPrincipal ? window.RadarClasif.catPrincipal(p) : 'Moda');
       p._col = window.RadarClasif && window.RadarClasif.colores ? window.RadarClasif.colores(p) : [];
       p._primera = p.ofertas.reduce(function (m, o) { var s = HIST.series[claveUrl(o.url)]; var f = s && s.puntos && s.puntos[0] ? s.puntos[0].fecha : '9999'; return f < m ? f : m; }, '9999');
       BY_ID[p.id] = p;

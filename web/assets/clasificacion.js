@@ -284,5 +284,29 @@
     return COLORES.filter(function (c) { return c.re.test(texto); }).map(function (c) { return c.n; });
   }
 
-  window.RadarClasif = { clasificar: clasificar, MENU_DEPORTES: MENU_DEPORTES, MENU_MODA: MENU_MODA, MENUS: MENUS, MARCAS_MENU: MARCAS_MENU, COLORES: COLORES, colores: colores, norm: norm };
+
+  /* ---------- Categoría principal única (misma prioridad que categorias.py) ----------
+     Futbol › Running › Training › Moda. Lo que es de otro deporte (básquet, tenis…) va a "Otros deportes". */
+  var CAT_PRINCIPALES = ['Running', 'Training', 'Futbol', 'Moda'];
+  var CP_EXTRA = {
+    Futbol: rx('club atletico|club de futbol|seleccion|botin|botines|futbol 5|futbol 11|futsal'),
+    Running: rx('maraton|marathon|runner'),
+    Training: rx('aerobics?|hiit|cross ?training|funcional|functional|gym|fitness|d4t|primelift|performance|performa|aeroready|dri-?fit|climacool|climalite|heat\\.?rdy|tech ?fit|deportiv[oa]s?'),
+    Moda: rx('moda|lifestyle|urbano|urbana|urbanas|casual|zapatillas urbanas')
+  };
+  var CP_CAMISETA = rx('camiseta|camisetas');
+  var CP_OTROS = rx('ciclismo|bicicleta|bike|boxeo|voley|volley|handball de playa|esqui|snowboard');
+  function catPrincipal(p) {
+    if (p.categoria_principal) return p.categoria_principal;
+    var texto = ' ' + norm([p.nombre, p.marca, p.categoria].concat((p.ofertas || []).map(function (o) { return o.producto_tienda || ''; })).join(' ')) + ' ';
+    var m = norm(p.marca).trim(), mm = MARCAS_MODA.indexOf(m) !== -1;
+    if (KW.botines.test(texto) || KW.futbol.test(texto) || CP_EXTRA.Futbol.test(texto) || (CP_CAMISETA.test(texto) && !mm)) return 'Futbol';
+    if (KW.running.test(texto) || CP_EXTRA.Running.test(texto) || m === 'on running' || m === 'hoka') return 'Running';
+    if (KW.training.test(texto) || CP_EXTRA.Training.test(texto)) return 'Training';
+    if (KW_MODA.test(texto) || CP_EXTRA.Moda.test(texto) || mm) return 'Moda';
+    if (['basquet', 'tenis', 'padel', 'outdoor', 'natacion', 'surf', 'rugby', 'hockey', 'skate'].some(function (k) { return KW[k].test(texto); }) ||
+        CP_OTROS.test(texto) || MARCAS_OUTDOOR.indexOf(m) !== -1 || MARCAS_SKATE.indexOf(m) !== -1) return 'Otros deportes';
+    return 'Moda';
+  }
+  window.RadarClasif = { clasificar: clasificar, catPrincipal: catPrincipal, CAT_PRINCIPALES: CAT_PRINCIPALES, MENU_DEPORTES: MENU_DEPORTES, MENU_MODA: MENU_MODA, MENUS: MENUS, MARCAS_MENU: MARCAS_MENU, COLORES: COLORES, colores: colores, norm: norm };
 })();

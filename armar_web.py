@@ -10,6 +10,7 @@ el robot de GitHub Actions:
 
 Uso:  python armar_web.py [carpeta_salida]      (por defecto: _site)
 """
+from categorias import categoria_principal
 import csv
 import json
 import os
@@ -183,6 +184,8 @@ def main():
         productos.append({
             "id": p.get("id") or slug(nombre), "nombre": nombre, "marca": p.get("marca") or "",
             "categoria": cat, "rubro": rubro, "genero": p.get("genero") or "",
+            "categoria_principal": categoria_principal(nombre, p.get("marca") or "", cat,
+                                                       [o.get("producto_tienda") or "" for o in ofs]),
             "imagen": img, "imagenes": [x for x in (p.get("imagenes") or []) if x] or ([img] if img else []),
             "precio_min": ofs[0]["precio"], "precio_max": ofs[-1]["precio"], "cant_tiendas": len(ofs),
             "talles": talles, "ofertas": ofs, "patrocinado": bool(p.get("patrocinado")),
