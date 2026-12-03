@@ -2,416 +2,6 @@
  {
   "fecha": "2026-12-03 05:20",
   "tipo": "nueva",
-  "producto": "Zapatillas Topper Boris - 25678 - Open Sports",
-  "marca": "Topper",
-  "origen": "Open Sports (Mercado Libre)",
-  "off": 16,
-  "antes": null,
-  "ahora": 74700
- },
- {
-  "fecha": "2026-12-03 05:20",
-  "tipo": "nueva",
-  "producto": "Zapatillas Topper Drive 2 Unisex Running Negro",
-  "marca": "Topper",
-  "origen": "Open Sports (Mercado Libre)",
-  "off": 10,
-  "antes": null,
-  "ahora": 93100
- },
- {
-  "fecha": "2026-12-03 05:20",
-  "tipo": "nueva",
-  "producto": "Zapatillas Puma Flyer Lite 3 Unisex-running Negro",
-  "marca": "Puma",
-  "origen": "Open Sports (Mercado Libre)",
-  "off": 11,
-  "antes": null,
-  "ahora": 92000
- },
- {
-  "fecha": "2026-12-03 05:20",
-  "tipo": "nueva",
-  "producto": "Zapatillas Puma Rebound V6 Low Sportstyle Unisex Moda Blanco",
-  "marca": "Puma",
-  "origen": "Open Sports (Mercado Libre)",
-  "off": 27,
-  "antes": null,
-  "ahora": 92000
- },
- {
-  "fecha": "2026-12-03 05:20",
-  "tipo": "nueva",
-  "producto": "Zapatillas Puma Flyer Lite 3 Mujer Running Violeta Violeta 36.5 Ar",
-  "marca": "Puma",
-  "origen": "Open Sports (Mercado Libre)",
-  "off": 11,
-  "antes": null,
-  "ahora": 92000
- },
- {
-  "fecha": "2026-12-03 05:20",
-  "tipo": "nueva",
-  "producto": "Zapatillas Puma Flyer Lite 3 Unisex Running Negro",
-  "marca": "Puma",
-  "origen": "Open Sports (Mercado Libre)",
-  "off": 11,
-  "antes": null,
-  "ahora": 92000
- },
- {
-  "fecha": "2026-12-03 05:20",
-  "tipo": "nueva",
-  "producto": "Zapatillas Puma St Runner V4 Sportstyle Unisex Moda Blanco",
-  "marca": "Puma",
-  "origen": "Open Sports (Mercado Libre)",
-  "off": 20,
-  "antes": null,
-  "ahora": 110400
- },
- {
-  "fecha": "2026-12-03 05:20",
-  "tipo": "nueva",
-  "producto": "Zapatillas Puma Flyer Lite 3 Unisex Running Gris",
-  "marca": "Puma",
-  "origen": "Open Sports (Mercado Libre)",
-  "off": 12,
-  "antes": null,
-  "ahora": 91100
- },
- {
-  "fecha": "2026-12-03 05:20",
-  "tipo": "nueva",
-  "producto": "Zapatillas Puma Bella Donna Sportstyle Mujer Moda Gris Gris 36,5",
-  "marca": "Puma",
-  "origen": "Open Sports (Mercado Libre)",
-  "off": 24,
-  "antes": null,
-  "ahora": 96600
- },
- {
-  "fecha": "2026-12-03 05:20",
-  "tipo": "nueva",
-  "producto": "Zapatillas Puma Rebound Low Sportstyle Mujer Moda Blanco",
-  "marca": "Puma",
-  "origen": "Open Sports (Mercado Libre)",
-  "off": 20,
-  "antes": null,
-  "ahora": 115000
- },
- {
-  "fecha": "2026-12-03 05:20",
-  "tipo": "nueva",
-  "producto": "Zapatillas Puma Shuffle Downtown Sportstyle-unisex Moda Blan",
-  "marca": "Puma",
-  "origen": "Open Sports (Mercado Libre)",
-  "off": 18,
-  "antes": null,
-  "ahora": 103500
- },
- {
-  "fecha": "2026-12-03 05:20",
-  "tipo": "nueva",
-  "producto": "Zapatillas Hombre Puma Deviate Nitro 3 Verde Verde 40.5 Ar",
-  "marca": "Puma",
-  "origen": "On Sports (Mercado Libre)",
-  "off": 30,
-  "antes": null,
-  "ahora": 185100
- },
- {
-  "fecha": "2026-12-03 05:20",
-  "tipo": "suba",
-  "producto": "Zapatilla Topper Gondor Ii",
-  "marca": "Topper",
-  "origen": "On Sports (Mercado Libre)",
-  "off": 10,
-  "antes": 88000,
-  "ahora": 93100
- },
- {
-  "fecha": "2026-12-03 05:20",
-  "tipo": "nueva",
-  "producto": "Zapatillas Topper Tie Break III Amortiguación Para Hombre",
-  "marca": "Topper",
-  "origen": "On Sports (Mercado Libre)",
-  "off": 30,
-  "antes": null,
-  "ahora": 71600
- },
- {
-  "fecha": "2026-12-03 05:20",
-  "tipo": "suba",
-  "producto": "Zapatillas Mujer Topper Tarsh 27454 Coral Claro 37 Ar",
-  "marca": "Topper",
-  "origen": "On Sports (Mercado Libre)",
-  "off": 10,
-  "antes": 77200,
-  "ahora": 81800
- },
- {
-  "fecha": "2026-12-03 05:20",
-  "tipo": "baja",
-  "producto": "Zapatillas Hombre Puma Majesty Blanco Blanco 41 Ar",
-  "marca": "Puma",
-  "origen": "On Sports (Mercado Libre)",
-  "off": 30,
-  "antes": 142800,
-  "ahora": 128800
- },
- {
-  "fecha": "2026-12-03 05:20",
-  "tipo": "baja",
-  "producto": "Zapatillas Mujer Puma Catch Soleit Ballerina Gris Vlc3 Gris 36 Ar",
-  "marca": "Puma",
-  "origen": "On Sports (Mercado Libre)",
-  "off": 30,
-  "antes": 89200,
-  "ahora": 80500
- },
- {
-  "fecha": "2026-12-03 05:20",
-  "tipo": "suba",
-  "producto": "Zapatillas Hombre Topper Seny Blanco Vlc3 Blanco 42 Ar",
-  "marca": "Topper",
-  "origen": "On Sports (Mercado Libre)",
-  "off": 10,
-  "antes": 97900,
-  "ahora": 98300
- },
- {
-  "fecha": "2026-12-03 05:20",
-  "tipo": "baja",
-  "producto": "Zapatillas Unisex Topper Terre Blanco On Sports",
-  "marca": "Topper",
-  "origen": "On Sports (Mercado Libre)",
-  "off": 30,
-  "antes": 73600,
-  "ahora": 64400
- },
- {
-  "fecha": "2026-12-03 05:20",
-  "tipo": "nueva",
-  "producto": "Zapatillas Hombre Topper Umpire 50594 On Sports Blanco Y Gris Malla Y Gamuza Sin",
-  "marca": "Topper",
-  "origen": "On Sports (Mercado Libre)",
-  "off": 30,
-  "antes": null,
-  "ahora": 84800
- },
- {
-  "fecha": "2026-12-03 05:20",
-  "tipo": "nueva",
-  "producto": "Zapatillas Niños Topper Akron 2mil Blanco 26923 Blanco 32 Ar",
-  "marca": "Topper",
-  "origen": "On Sports (Mercado Libre)",
-  "off": 30,
-  "antes": null,
-  "ahora": 64400
- },
- {
-  "fecha": "2026-12-03 05:20",
-  "tipo": "suba",
-  "producto": "Zapatillas 47 Street Orbit Mujer Gris Liso 37 Ar",
-  "marca": "Otras",
-  "origen": "Punto Deportivo (Mercado Libre)",
-  "off": 10,
-  "antes": 73400,
-  "ahora": 111500
- },
- {
-  "fecha": "2026-12-03 05:20",
-  "tipo": "baja",
-  "producto": "Zapatilla Fila Euro Jogger Sport Ii Lisa",
-  "marca": "Fila",
-  "origen": "Punto Deportivo (Mercado Libre)",
-  "off": 21,
-  "antes": 102700,
-  "ahora": 89500
- },
- {
-  "fecha": "2026-12-03 05:20",
-  "tipo": "baja",
-  "producto": "Zapatillas 47 Street Wind Mujer Blanco 37 Ar",
-  "marca": "Otras",
-  "origen": "Punto Deportivo (Mercado Libre)",
-  "off": 50,
-  "antes": 133900,
-  "ahora": 74700
- },
- {
-  "fecha": "2026-12-03 05:20",
-  "tipo": "baja",
-  "producto": "Zapatillas Fila Court 90 Hombre Negro 42 Ar",
-  "marca": "Fila",
-  "origen": "Punto Deportivo (Mercado Libre)",
-  "off": 35,
-  "antes": 80500,
-  "ahora": 76600
- },
- {
-  "fecha": "2026-12-03 05:20",
-  "tipo": "baja",
-  "producto": "Zapatilla Asics Gel-sonoma 8 M",
-  "marca": "Asics",
-  "origen": "Punto Deportivo (Mercado Libre)",
-  "off": 26,
-  "antes": 191700,
-  "ahora": 188000
- },
- {
-  "fecha": "2026-12-03 05:20",
-  "tipo": "suba",
-  "producto": "Zapatilla Diadora Mujer Lodi De Cuero Urbana En Oferta Blanco Liso 36 Ar",
-  "marca": "Diadora",
-  "origen": "The Trekking Store (Mercado Libre)",
-  "off": 15,
-  "antes": 41100,
-  "ahora": 41500
- },
- {
-  "fecha": "2026-12-03 05:20",
-  "tipo": "suba",
-  "producto": "Zapatilla Topper Stance 3",
-  "marca": "Topper",
-  "origen": "R Sport (Mercado Libre)",
-  "off": 37,
-  "antes": 65100,
-  "ahora": 65100
- },
- {
-  "fecha": "2026-12-03 05:20",
-  "tipo": "nueva",
-  "producto": "Reebok Classic Princess Clasico Mujer Adultos 100000120",
-  "marca": "Reebok",
-  "origen": "R Sport (Mercado Libre)",
-  "off": 45,
-  "antes": null,
-  "ahora": 63200
- },
- {
-  "fecha": "2026-12-03 05:20",
-  "tipo": "suba",
-  "producto": "Fila Vector Hombre F01TR00103",
-  "marca": "Fila",
-  "origen": "R Sport (Mercado Libre)",
-  "off": 15,
-  "antes": 71100,
-  "ahora": 73300
- },
- {
-  "fecha": "2026-12-03 05:20",
-  "tipo": "baja",
-  "producto": "Paleta Padel Elevation Tour adidas Fiber Glass Potencia Cuot Color Gold",
-  "marca": "Adidas",
-  "origen": "DTS Sport (Mercado Libre)",
-  "off": 19,
-  "antes": 184000,
-  "ahora": 184000
- },
- {
-  "fecha": "2026-12-03 05:20",
-  "tipo": "suba",
-  "producto": "Arco de Fútbol 3x2 m Desarmable Hierro con Red para Cancha 5",
-  "marca": "Otras",
-  "origen": "DTS Sport (Mercado Libre)",
-  "off": 13,
-  "antes": 413200,
-  "ahora": 560600
- },
- {
-  "fecha": "2026-12-03 05:20",
-  "tipo": "baja",
-  "producto": "Remera Niño Billabong Shortsands Tee Boys",
-  "marca": "Billabong",
-  "origen": "Billabong (Mercado Libre)",
-  "off": 31,
-  "antes": 24100,
-  "ahora": 23800
- },
- {
-  "fecha": "2026-12-03 05:20",
-  "tipo": "baja",
-  "producto": "Remera Mujer Billabong Seashell Tee",
-  "marca": "Billabong",
-  "origen": "Billabong (Mercado Libre)",
-  "off": 31,
-  "antes": 32200,
-  "ahora": 31800
- },
- {
-  "fecha": "2026-12-03 05:20",
-  "tipo": "baja",
-  "producto": "Remera Mujer Billabong Sunshine Chaser Over Crudo Xl",
-  "marca": "Billabong",
-  "origen": "Billabong (Mercado Libre)",
-  "off": 23,
-  "antes": 41400,
-  "ahora": 40100
- },
- {
-  "fecha": "2026-12-03 05:20",
-  "tipo": "nueva",
-  "producto": "Musculosa Básica Mujer Billabong Pink Tomboy Tank",
-  "marca": "Billabong",
-  "origen": "Billabong (Mercado Libre)",
-  "off": 30,
-  "antes": null,
-  "ahora": 16000
- },
- {
-  "fecha": "2026-12-03 05:20",
-  "tipo": "nueva",
-  "producto": "Remera Billabong Hombre Vision",
-  "marca": "Billabong",
-  "origen": "Billabong (Mercado Libre)",
-  "off": 21,
-  "antes": null,
-  "ahora": 36400
- },
- {
-  "fecha": "2026-12-03 05:20",
-  "tipo": "nueva",
-  "producto": "Remera Manga Corta Billabong New Rockaway Hombre",
-  "marca": "Billabong",
-  "origen": "Billabong (Mercado Libre)",
-  "off": 22,
-  "antes": null,
-  "ahora": 36000
- },
- {
-  "fecha": "2026-12-03 05:20",
-  "tipo": "nueva",
-  "producto": "Remera Billabong Mujer Ranglan View Skinny Verde M",
-  "marca": "Billabong",
-  "origen": "Billabong (Mercado Libre)",
-  "off": 20,
-  "antes": null,
-  "ahora": 36800
- },
- {
-  "fecha": "2026-12-03 05:20",
-  "tipo": "nueva",
-  "producto": "Remera Hombre Billabong Solar Flair Og Negro L",
-  "marca": "Billabong",
-  "origen": "Billabong (Mercado Libre)",
-  "off": 41,
-  "antes": null,
-  "ahora": 37000
- },
- {
-  "fecha": "2026-12-03 05:20",
-  "tipo": "nueva",
-  "producto": "Remera Hombre Billabong Journey Beach",
-  "marca": "Billabong",
-  "origen": "Billabong (Mercado Libre)",
-  "off": 20,
-  "antes": null,
-  "ahora": 30200
- },
- {
-  "fecha": "2026-12-03 05:20",
-  "tipo": "nueva",
   "producto": "Remera Mujer Billabong Unusual Friends Tee",
   "marca": "Billabong",
   "origen": "Billabong (Mercado Libre)",
@@ -2997,6 +2587,416 @@
   "origen": "NBA Store AR",
   "off": 56,
   "antes": 46000,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-03 11:25",
+  "tipo": "nueva",
+  "producto": "Nike Air Max DN",
+  "marca": "Nike",
+  "origen": "Nike AR",
+  "off": 30,
+  "antes": null,
+  "ahora": 297800
+ },
+ {
+  "fecha": "2026-12-03 11:25",
+  "tipo": "nueva",
+  "producto": "Nike SB Dunk Low Pro",
+  "marca": "Nike",
+  "origen": "Nike AR",
+  "off": 35,
+  "antes": null,
+  "ahora": 186900
+ },
+ {
+  "fecha": "2026-12-03 11:25",
+  "tipo": "nueva",
+  "producto": "Nike MD Runner 2",
+  "marca": "Nike",
+  "origen": "Nike AR",
+  "off": 20,
+  "antes": null,
+  "ahora": 156400
+ },
+ {
+  "fecha": "2026-12-03 11:25",
+  "tipo": "nueva",
+  "producto": "Nike Dunk Low Retro",
+  "marca": "Nike",
+  "origen": "Nike AR",
+  "off": 50,
+  "antes": null,
+  "ahora": 149500
+ },
+ {
+  "fecha": "2026-12-03 11:25",
+  "tipo": "nueva",
+  "producto": "Jordan CMFT Era",
+  "marca": "Jordan",
+  "origen": "Nike AR",
+  "off": 40,
+  "antes": null,
+  "ahora": 186300
+ },
+ {
+  "fecha": "2026-12-03 11:25",
+  "tipo": "nueva",
+  "producto": "Zapatillas PUMA x ROSÉ Speedcat para mujer",
+  "marca": "Puma",
+  "origen": "Puma AR",
+  "off": 70,
+  "antes": null,
+  "ahora": 69000
+ },
+ {
+  "fecha": "2026-12-03 11:25",
+  "tipo": "nueva",
+  "producto": "Zapatillas Palermo Gentle Meld para mujer",
+  "marca": "Otras",
+  "origen": "Puma AR",
+  "off": 30,
+  "antes": null,
+  "ahora": 120700
+ },
+ {
+  "fecha": "2026-12-03 11:25",
+  "tipo": "nueva",
+  "producto": "Chatitas Speedcat Gamuza para mujer",
+  "marca": "Otras",
+  "origen": "Puma AR",
+  "off": 70,
+  "antes": null,
+  "ahora": 55200
+ },
+ {
+  "fecha": "2026-12-03 11:25",
+  "tipo": "nueva",
+  "producto": "Buzo con capucha Manchester City KING para hombre",
+  "marca": "Otras",
+  "origen": "Puma AR",
+  "off": 30,
+  "antes": null,
+  "ahora": 104600
+ },
+ {
+  "fecha": "2026-12-03 11:25",
+  "tipo": "nueva",
+  "producto": "REMERA MLB CHICAGO CUBS NIÑOS",
+  "marca": "Otras",
+  "origen": "Dash Deportes",
+  "off": 60,
+  "antes": null,
+  "ahora": 34500
+ },
+ {
+  "fecha": "2026-12-03 11:25",
+  "tipo": "nueva",
+  "producto": "ZAPATILLAS DE RUNNING REEBOK FLOATZIG 1 MUJER CELESTE",
+  "marca": "Reebok",
+  "origen": "Solo Deportes",
+  "off": 29,
+  "antes": null,
+  "ahora": 138000
+ },
+ {
+  "fecha": "2026-12-03 11:25",
+  "tipo": "nueva",
+  "producto": "ZAPATILLAS KAPPA LOGO LINATE NINA BLANCA",
+  "marca": "Kappa",
+  "origen": "Solo Deportes",
+  "off": 20,
+  "antes": null,
+  "ahora": 44800
+ },
+ {
+  "fecha": "2026-12-03 11:25",
+  "tipo": "nueva",
+  "producto": "ZAPATILLAS DE RUNNING ASICS GEL-IMPRESSION 11 AZUL",
+  "marca": "Asics",
+  "origen": "Solo Deportes",
+  "off": 10,
+  "antes": null,
+  "ahora": 113700
+ },
+ {
+  "fecha": "2026-12-03 11:25",
+  "tipo": "nueva",
+  "producto": "ZAPATILLAS REEBOK CAMPIO XT UNISEX BLANCA",
+  "marca": "Reebok",
+  "origen": "Solo Deportes",
+  "off": 31,
+  "antes": null,
+  "ahora": 115000
+ },
+ {
+  "fecha": "2026-12-03 11:25",
+  "tipo": "nueva",
+  "producto": "ZAPATILLAS RUNNING PUMA VELOCITY NITRO 2 MUJER ROSA",
+  "marca": "Puma",
+  "origen": "Solo Deportes",
+  "off": 20,
+  "antes": null,
+  "ahora": 131600
+ },
+ {
+  "fecha": "2026-12-03 11:25",
+  "tipo": "nueva",
+  "producto": "ZAPATILLAS DE TENIS TOPPER SUPERSHOT UNISEX AZUL",
+  "marca": "Topper",
+  "origen": "Solo Deportes",
+  "off": 25,
+  "antes": null,
+  "ahora": 90600
+ },
+ {
+  "fecha": "2026-12-03 11:25",
+  "tipo": "nueva",
+  "producto": "ZAPATILLAS DE RUNNING NIKE QUEST 6 GRIS",
+  "marca": "Nike",
+  "origen": "Solo Deportes",
+  "off": 11,
+  "antes": null,
+  "ahora": 195500
+ },
+ {
+  "fecha": "2026-12-03 11:25",
+  "tipo": "nueva",
+  "producto": "ZAPATILLAS REEBOK GL1100 MUJER CRUDO",
+  "marca": "Reebok",
+  "origen": "Solo Deportes",
+  "off": 15,
+  "antes": null,
+  "ahora": 97700
+ },
+ {
+  "fecha": "2026-12-03 11:25",
+  "tipo": "nueva",
+  "producto": "ZAPATILLAS DE ENTRENAMIENTO FILA TREND 3.0 MUJER ROSA",
+  "marca": "Fila",
+  "origen": "Solo Deportes",
+  "off": 20,
+  "antes": null,
+  "ahora": 64300
+ },
+ {
+  "fecha": "2026-12-03 11:25",
+  "tipo": "nueva",
+  "producto": "ZAPATILLAS KAPPA LOGO MARIBEL VELCRO NINA BLANCA",
+  "marca": "Kappa",
+  "origen": "Solo Deportes",
+  "off": 20,
+  "antes": null,
+  "ahora": 61900
+ },
+ {
+  "fecha": "2026-12-03 11:25",
+  "tipo": "nueva",
+  "producto": "Zapatillas Mujer Nike Promina",
+  "marca": "Nike",
+  "origen": "Seven Sport",
+  "off": 20,
+  "antes": null,
+  "ahora": 138000
+ },
+ {
+  "fecha": "2026-12-03 11:25",
+  "tipo": "suba",
+  "producto": "Vista rápida",
+  "marca": "Otras",
+  "origen": "Seven Sport",
+  "off": 20,
+  "antes": 110300,
+  "ahora": 138000
+ },
+ {
+  "fecha": "2026-12-03 11:25",
+  "tipo": "agotada",
+  "producto": "Campera Rival Rage",
+  "marca": "Otras",
+  "origen": "Puma AR",
+  "off": 40,
+  "antes": 124200,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-03 11:25",
+  "tipo": "agotada",
+  "producto": "Buzo Hoodie Tech Rival Rage",
+  "marca": "Otras",
+  "origen": "Puma AR",
+  "off": 40,
+  "antes": 69000,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-03 11:25",
+  "tipo": "agotada",
+  "producto": "Campera Manchester City ftblARCHIVE juvenil",
+  "marca": "Otras",
+  "origen": "Puma AR",
+  "off": 40,
+  "antes": 65500,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-03 11:25",
+  "tipo": "agotada",
+  "producto": "Camiseta KIDSUPER x MANCHESTER CITY para hombre",
+  "marca": "Otras",
+  "origen": "Puma AR",
+  "off": 40,
+  "antes": 86200,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-03 11:25",
+  "tipo": "agotada",
+  "producto": "ZAPATILLAS PUMA R78 LIGHTWIND ADP HOMBRE",
+  "marca": "Puma",
+  "origen": "Dash Deportes",
+  "off": 45,
+  "antes": 69000,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-03 11:25",
+  "tipo": "agotada",
+  "producto": "PANTALóN ADIDAS PERFORMANCE TIRO 26 COMPETITION HOMBRE",
+  "marca": "Adidas",
+  "origen": "Dash Deportes",
+  "off": 70,
+  "antes": 41400,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-03 11:25",
+  "tipo": "agotada",
+  "producto": "REMERA ADIDAS PERFORMANCE SOFT LUX HOMBRE",
+  "marca": "Adidas",
+  "origen": "Dash Deportes",
+  "off": 64,
+  "antes": 28700,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-03 11:25",
+  "tipo": "agotada",
+  "producto": "ZAPATILLAS LACOSTE L002 EVO 124 MUJER BLANCA",
+  "marca": "Lacoste",
+  "origen": "Solo Deportes",
+  "off": 20,
+  "antes": 179400,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-03 11:25",
+  "tipo": "agotada",
+  "producto": "BOTINES DE FUTBOL PUMA ULTRA MATCH FG/AG NARANJA",
+  "marca": "Puma",
+  "origen": "Solo Deportes",
+  "off": 30,
+  "antes": 128800,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-03 11:25",
+  "tipo": "agotada",
+  "producto": "ZAPATILLAS DE RUNNING REEBOK ENERGEN TECH PLUS 2 MUJER GRIS",
+  "marca": "Reebok",
+  "origen": "Solo Deportes",
+  "off": 20,
+  "antes": 110400,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-03 11:25",
+  "tipo": "agotada",
+  "producto": "ZAPATILLAS ADIDAS LIGHTBLAZE BLANCA",
+  "marca": "Adidas",
+  "origen": "Solo Deportes",
+  "off": 25,
+  "antes": 155200,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-03 11:25",
+  "tipo": "agotada",
+  "producto": "ZAPATILLAS 47 STREET WIND MUJER ROJA",
+  "marca": "Otras",
+  "origen": "Solo Deportes",
+  "off": 42,
+  "antes": 80500,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-03 11:25",
+  "tipo": "agotada",
+  "producto": "ZAPATILLAS JOHN FOOS FLASHBACK GRIS",
+  "marca": "Otras",
+  "origen": "Solo Deportes",
+  "off": 37,
+  "antes": 57500,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-03 11:25",
+  "tipo": "agotada",
+  "producto": "BOTINES DE FUTBOL KAPPA PLAYER BASE",
+  "marca": "Kappa",
+  "origen": "Solo Deportes",
+  "off": 20,
+  "antes": 72400,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-03 11:25",
+  "tipo": "agotada",
+  "producto": "ZAPATILLAS REEBOK SMASH EDGE BLANCA",
+  "marca": "Reebok",
+  "origen": "Solo Deportes",
+  "off": 15,
+  "antes": 117300,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-03 11:25",
+  "tipo": "agotada",
+  "producto": "ZAPATILLAS TOPPER CHALPA II MUJER GRIS",
+  "marca": "Topper",
+  "origen": "Solo Deportes",
+  "off": 24,
+  "antes": 72400,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-03 11:25",
+  "tipo": "agotada",
+  "producto": "Chaleco Vans MTE Hillgate Vest",
+  "marca": "Vans",
+  "origen": "Vans AR",
+  "off": 39,
+  "antes": 148400,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-03 11:25",
+  "tipo": "agotada",
+  "producto": "Zapatilla Topper Stance 3",
+  "marca": "Topper",
+  "origen": "R Sport (Mercado Libre)",
+  "off": 37,
+  "antes": 65100,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-03 11:25",
+  "tipo": "agotada",
+  "producto": "Zapatillas Hombre Vans Caldrone",
+  "marca": "Vans",
+  "origen": "Seven Sport",
+  "off": 40,
+  "antes": 117300,
   "ahora": null
  }
 ]
