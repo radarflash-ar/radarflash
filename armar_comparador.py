@@ -170,15 +170,15 @@ def limpiar_productos(productos):
             if any(norm(q["marca"]).strip() == norm(m).strip() for m in MARCAS_EXCLUIDAS):
                 continue
             # todas las fotos del producto: primero las de la oferta más barata, después las de las otras tiendas
-            fotos = []
-            for o in ofs:
-                for x in o.get("_imgs") or []:
-                    x = arreglar_imagen(x, o["url"])
-                    if x and x not in fotos:
-                        fotos.append(x)
+            fotos, claves = [], set()
+            def clave_foto(u):   # la misma foto con otro "?v=" o tamaño cuenta una sola vez
+                base = u.split("?")[0].split("#")[0]
+                return base.rsplit("/", 1)[-1].lower() if "vteximg" in base or "vtexassets" in base else base.lower()
             principal = arreglar_imagen(p.get("imagen", "") if i == 0 else "", ofs[0]["url"])
-            if principal and principal not in fotos:
-                fotos.insert(0, principal)
+            for x in [principal] + [arreglar_imagen(y, o["url"]) for o in ofs for y in (o.get("_imgs") or [])]:
+                if x and clave_foto(x) not in claves:
+                    claves.add(clave_foto(x))
+                    fotos.append(x)
             q["imagenes"] = fotos[:10]
             q["imagen"] = fotos[0] if fotos else ""
             out.append(q)

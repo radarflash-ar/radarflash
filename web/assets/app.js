@@ -379,6 +379,20 @@
   }
 
   /* ---------- 8. CARD ---------- */
+  // Galería de la ficha: cambia la foto principal sin redibujar toda la ficha
+  function verFoto(btn) {
+    var gal = btn.closest('.ficha-gal'); if (!gal) return;
+    var i = +btn.getAttribute('data-img'), img = btn.querySelector('img'), main = gal.querySelector('.main');
+    if (!img || !main) return;
+    F.img = i;
+    main.innerHTML = imgTag(img.getAttribute('src'), (gal.getAttribute('data-nombre') || '') + ' · foto ' + (i + 1));
+    gal.querySelectorAll('[data-img]').forEach(function (b) { b.setAttribute('aria-current', b === btn ? 'true' : 'false'); });
+  }
+  document.addEventListener('mouseover', function (e) {
+    if (!window.matchMedia || !window.matchMedia('(hover: hover)').matches) return;
+    var b = e.target.closest && e.target.closest('.ficha-gal .thumbs [data-img]');
+    if (b && b.getAttribute('aria-current') !== 'true') verFoto(b);
+  });
   function imgTag(src, alt) {
     var u = safeUrl(src);
     return u ? '<img src="' + esc(u) + '" alt="' + esc(alt) + '" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement(\'span\'),{className:\'noimg\',textContent:\'Sin foto\'}))">' : '<span class="noimg">Sin foto</span>';
@@ -737,7 +751,8 @@
     var cuo = null;
     base.forEach(function (o) { var r = promoOferta(o, p, F.ent && F.ent !== '*' ? F.ent : '', hoy); if (r.cuotas && (!cuo || r.cuotas.n > cuo.n)) cuo = { n: r.cuotas.n, o: o, min: r.cuotas.item && r.cuotas.item.minimo_compra }; });
     var variantes = p.ofertas.map(function (o) { var v = varianteDe(o); return v ? '<span class="var-chip"><b>' + esc(tiendaNombre(o)) + '</b> ' + esc(v) + '</span>' : ''; }).join('');
-    var top = '<div class="ficha-top"><div class="ficha-gal' + (imgs.length > 1 ? ' con-thumbs' : '') + '">' +
+    if (F.img >= imgs.length) F.img = 0;
+    var top = '<div class="ficha-top"><div class="ficha-gal' + (imgs.length > 1 ? ' con-thumbs' : '') + '" data-nombre="' + esc(p.nombre) + '">' +
       (imgs.length > 1 ? '<div class="thumbs" role="group" aria-label="Fotos y variantes">' + imgs.map(function (u, i) { return '<button type="button" data-img="' + i + '" aria-current="' + (i === F.img) + '" aria-label="Foto ' + (i + 1) + '">' + imgTag(u, '') + '</button>'; }).join('') + '</div>' : '') +
       '<div class="main">' + imgTag(imgs[F.img], p.nombre) + '</div></div>' +
       '<div class="ficha-info"><span class="brand">' + esc(p.marca) + (p._linea ? ' · ' + esc(p._linea) : '') + '</span>' +
@@ -1192,7 +1207,7 @@
       var x;
       if ((x = e.target.closest('#fichaClose'))) { cerrarFicha(); return; }
       if ((x = e.target.closest('[data-talle]'))) { F.talle = x.getAttribute('data-talle'); renderFicha(); return; }
-      if ((x = e.target.closest('[data-img]'))) { F.img = +x.getAttribute('data-img'); renderFicha(); return; }
+      if ((x = e.target.closest('[data-img]'))) { verFoto(x); return; }
       if ((x = e.target.closest('[data-anadia]'))) { F.dia = x.getAttribute('data-anadia'); renderFicha(); return; }
       if ((x = e.target.closest('[data-rango]'))) { F.rango = +x.getAttribute('data-rango'); F.desde = F.hasta = ''; renderFicha(); return; }
     });

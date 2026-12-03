@@ -1222,3 +1222,38 @@ table.cmp td:last-child { text-align: right; white-space: nowrap; }
   table.cmp tr.top1 td { background: transparent; }
   table.cmp .n { white-space: nowrap; }
 }
+
+/* v25 · Ficha: foto principal contenida (nunca pisa "Precios por tienda") + miniaturas */
+.pdp .ficha-top { align-items: start; }
+.pdp .ficha-gal { padding: 18px; min-width: 0; overflow: hidden; }
+.pdp .ficha-gal.con-thumbs { display: grid; grid-template-columns: 68px minmax(0, 1fr); gap: 12px; align-items: start; }
+.pdp .ficha-gal .main {
+  position: relative; display: block; width: 100%; height: auto;
+  aspect-ratio: 1 / 1; max-height: 460px; overflow: hidden;
+  background: #F3F4F6; border-radius: 10px; margin: 0;
+}
+.pdp .ficha-gal .main img {
+  position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none;
+  object-fit: contain; padding: 6%; box-sizing: border-box; mix-blend-mode: multiply;
+}
+.pdp .ficha-gal .main .noimg { position: absolute; inset: 0; display: grid; place-items: center; }
+.pdp .ficha-gal .thumbs {
+  display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0 2px 0 0;
+  max-height: 460px; overflow-y: auto; overflow-x: hidden; scrollbar-width: thin;
+}
+.pdp .ficha-gal .thumbs button {
+  flex: none; width: 64px; height: 64px; padding: 3px; overflow: hidden;
+  background: #F3F4F6; border: 2px solid transparent; border-radius: 8px; cursor: pointer;
+  transition: border-color .15s;
+}
+.pdp .ficha-gal .thumbs button:hover { border-color: #9CA3AF; }
+.pdp .ficha-gal .thumbs button[aria-current="true"] { border-color: var(--carbon, #111315); box-shadow: 0 0 0 1px var(--carbon, #111315); }
+.pdp .ficha-gal .thumbs img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; display: block; }
+.pdp #fichaBody > .ficha-sec { position: relative; z-index: 1; }
+@media (max-width: 860px) {
+  .pdp .ficha-gal { padding: 14px; }
+  .pdp .ficha-gal.con-thumbs { grid-template-columns: minmax(0, 1fr); }
+  .pdp .ficha-gal .main { max-height: 380px; order: 1; }
+  .pdp .ficha-gal .thumbs { order: 2; flex-direction: row; max-height: none; overflow-x: auto; overflow-y: hidden; padding: 0 0 4px; }
+  .pdp .ficha-gal .thumbs button { width: 58px; height: 58px; }
+}
