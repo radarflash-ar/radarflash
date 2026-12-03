@@ -1329,3 +1329,16 @@ table.cmp td:last-child { text-align: right; white-space: nowrap; }
 
 /* v28 · Categoría principal */
 .ck-sep { border: 0; border-top: 1px dashed var(--border, #E5E7EB); margin: 6px 0; }
+
+/* v29 · Inicio: tiendas deportivas destacadas */
+.tiendas-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; }
+.tienda-tile { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 4px; min-height: 78px;
+  padding: 14px 16px; background: #111315; color: #fff; border: 0; border-radius: 12px; cursor: pointer; text-align: left;
+  transition: transform .15s, box-shadow .15s; }
+.tienda-tile:hover, .tienda-tile:focus-visible { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,.18); }
+.tienda-tile b { font: 800 17px/1.15 var(--display, Inter, sans-serif); letter-spacing: -.01em; }
+.tienda-tile small { font-size: 13px; color: var(--volt, #C8FF00); font-weight: 700; }
+.sub-tiendas { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
+.sub-tiendas > span { font-size: 14px; font-weight: 700; color: var(--ink-3, #4b5563); margin-right: 4px; }
+.sub-tiendas .hc-chip small { opacity: .65; font-weight: 600; margin-left: 2px; }
+@media (max-width: 600px) { .tiendas-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tienda-tile { min-height: 66px; } }

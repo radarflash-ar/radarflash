@@ -324,6 +324,9 @@
     if (f.max && p.precio_min > f.max) return false;
     if (f.sale && !(maxOff(p) > 0)) return false;
     if (f.nuevo && !esNuevo(p)) return false;
+    if (f.homeSport && !esHomeSport(p)) return false;
+    if (f.cp && p._cp !== f.cp) return false;
+    if (f.tienda && !ofertasVisibles(p).some(function (o) { return o.tienda === f.tienda; })) return false;
     return true;
   }
   function ordenar(lista, orden) {
@@ -479,7 +482,7 @@
   /* ---------- 9. HERO ---------- */
   var hero = { i: 0, n: 0, t: null };
   function renderHero() {
-    var top = ordenar(DATA.productos.filter(function (p) { return p.imagen && maxOff(p) > 0; }), 'off').slice(0, CONFIG.HERO_SLIDES);
+    var top = ordenar(DATA.productos.filter(function (p) { return esHomeSport(p) && maxOff(p) > 0; }), 'off').slice(0, CONFIG.HERO_SLIDES);
     hero.n = top.length;
     $('heroTrack').innerHTML = top.map(function (p) {
       var o = mejorOferta(p);
@@ -508,6 +511,7 @@
   var SECCIONES = [
     { id: 'sale', t: 'Ofertas destacadas / Sale', s: 'Los descuentos más grandes de hoy', f: { sale: true }, o: 'off' },
     { id: 'nuevo', t: 'Nuevos ingresos', s: 'Lo último que detectamos en las tiendas', f: { nuevo: true }, o: 'nuevo' },
+    { tipo: 'tiendas' },
     { tipo: 'marcas' },
     { tipo: 'rubros' },
     { id: 'zap', t: 'Zapatillas', s: 'De menor a mayor precio', f: { cat: 'Zapatillas' }, o: 'precio' },
@@ -519,14 +523,37 @@
     { id: 'bajo', t: 'Menos de $50.000', s: 'Lo más barato que encontramos', f: { max: 50000 }, o: 'precio' }
   ];
   function filaHtml(sec) {
-    var l = DATA.productos.filter(function (p) { return ofertasVisibles(p).length && cumple(p, sec.f) && cumple(p, { cat: S.cat, rubro: S.rubro, marca: S.marca }); });
+    var l = DATA.productos.filter(function (p) { return ofertasVisibles(p).length && esHomeSport(p) && cumple(p, sec.f) && cumple(p, { cat: S.cat, rubro: S.rubro, marca: S.marca }); });
     if (!l.length) return '';
     l = ordenar(l, sec.o).slice(0, 15);
     return '<section class="sec"><div class="sec-head"><h2>' + esc(sec.t) + '</h2><p>' + esc(sec.s) + '</p>' +
       '<div class="sec-tools"><button class="arrow" type="button" data-rail="' + sec.id + '" data-dir="-1" aria-label="Anteriores">‹</button>' +
-      '<button class="see-all" type="button" data-sec="' + sec.id + '">Ver todas (' + DATA.productos.filter(function (p) { return cumple(p, sec.f); }).length + ')</button>' +
+      '<button class="see-all" type="button" data-sec="' + sec.id + '">Ver todas (' + DATA.productos.filter(function (p) { return esHomeSport(p) && cumple(p, sec.f); }).length + ')</button>' +
       '<button class="arrow" type="button" data-rail="' + sec.id + '" data-dir="1" aria-label="Siguientes">›</button></div></div>' +
       '<div class="rail" id="rail-' + sec.id + '">' + l.map(htmlCard).join('') + '</div></section>';
+  }
+  /* ---------- Curaduría del inicio: urbano deportivo / sport-streetwear ----------
+     El inicio muestra solo marcas deportivas y urbanas (o productos de tiendas deportivas), siempre con foto.
+     Las marcas de moda clásica o de vestir siguen en "Moda", el buscador y el filtro de marcas. */
+  var HOME_MARCAS = ['Adidas', 'Nike', 'Jordan', 'Asics', 'Under Armour', 'Puma', 'New Balance', 'Converse', 'Vans', 'Reebok',
+    'Fila', 'Topper', 'Saucony', 'Kappa', 'Umbro', 'Champion', 'Le Coq Sportif', 'Diadora', 'Skechers', 'Mitchell & Ness', 'NBA',
+    'On Running', 'Hoka', 'Salomon', 'Head', 'DC Shoes', 'Atlét', 'Lotto', 'Penalty', 'Joma', 'Mizuno', 'Crocs',
+    'Kamp', 'Olympikus', 'Addnice', 'Athix', 'Wilson', 'Babolat', 'Everlast', 'Merrell', 'The North Face', 'Hi-Tec', 'Gola', 'John Foos'];
+  var HOME_EXCLUIR = ['lacoste', 'tommy hilfiger', 'tommy', 'polo', 'polo ralph lauren', 'ralph lauren', 'la martina', 'kevingston',
+    'zara', 'levi\'s', 'levis', 'wrangler', 'legacy', 'gant', 'calvin klein', 'hush puppies', 'prune', 'mishka', 'paula cahen d\'anvers'];
+  var HOME_TIENDAS = ['digitalsport', 'moov', 'dash', 'grid', 'stockcenter', 'nike', 'puma', 'fila-ar', 'reebok-ar', 'new-balance-ar',
+    'asics-ar', 'vans', 'saucony-ar', 'adidas', 'under-armour', 'sporting', 'vaypol', 'open-sports', 'solo-deportes', 'solo-urbano',
+    'solo-futbol', 'newsport', 'cero26', 'in-store', 'seven-sport', 'templo-del-futbol', 'nba-store-ar', 'dexter', 'champion-ar',
+    'nike-ml', 'moov-ml', 'stock-center-ml', 'open-sports-ml'];
+  var HOME_TIENDAS_DEST = ['digitalsport', 'moov', 'dash', 'grid', 'stockcenter', 'sporting', 'vaypol', 'open-sports', 'solo-deportes',
+    'nike', 'puma', 'reebok-ar', 'new-balance-ar', 'vans', 'fila-ar', 'adidas'];
+  var RX_FUERA_RUBRO = /\b(linga|candado|inflador|casco|botella|termo|vaso|llavero|parlante|auricular|reloj|cubre ?asiento|portabicicleta|luz led|pedal|camara de bici|bicicleta)\b/i;
+  function esMarcaClasica(m) { return HOME_EXCLUIR.indexOf(norm(m).trim()) !== -1; }
+  function esHomeSport(p) {
+    if (!p.imagen || esMarcaClasica(p.marca) || RX_FUERA_RUBRO.test(norm(p.nombre))) return false;
+    if (HOME_MARCAS.indexOf(p.marca) !== -1) return true;
+    return ofertasVisibles(p).some(function (o) { return HOME_TIENDAS.indexOf(o.tienda) !== -1; }) &&
+      !(window.RadarClasif && p._cp === 'Moda' && /zapato|vestido|blazer|camisa de vestir|saco|mocasin/i.test(norm(p.nombre)));
   }
   var HC_CHIPS = [
     { id: 'todo', t: 'Todo', f: {} }, { id: 'zap', t: 'Zapatillas', f: { rubro: 'calzado' } }, { id: 'ropa', t: 'Ropa', f: { rubro: 'indumentaria' } },
@@ -546,27 +573,45 @@
   function renderHomeGrid() {
     var g = $('homeGrid'); if (!g) return;
     var c = hcActual();
-    var l = ordenar(DATA.productos.filter(function (p) { return ofertasVisibles(p).length && cumple(p, c.f) && cumple(p, { cat: S.cat, rubro: S.rubro, marca: S.marca }); }), S.sort || 'ahorro');
+    var l = ordenar(DATA.productos.filter(function (p) { return ofertasVisibles(p).length && esHomeSport(p) && cumple(p, c.f) && cumple(p, { cat: S.cat, rubro: S.rubro, marca: S.marca }); }), S.sort || 'ahorro');
     $('hcCount').textContent = l.length + (l.length === 1 ? ' producto con descuento' : ' productos con descuento') + (c.id !== 'todo' ? ' · ' + c.t : '');
     g.innerHTML = l.length ? l.slice(0, cantHome()).map(htmlCard).join('') : '<div class="empty">No hay ofertas con este filtro hoy.</div>';
     $('btnVerTodo').textContent = 'Ver las ' + l.length + ' ofertas con filtros →';
     $('btnVerTodo').hidden = !l.length;
+  }
+  function htmlTiendasHome() {
+    var c = {};
+    DATA.productos.forEach(function (p) { if (!esHomeSport(p)) return; ofertasVisibles(p).forEach(function (o) { c[o.tienda] = (c[o.tienda] || 0) + 1; }); });
+    var ids = HOME_TIENDAS_DEST.filter(function (id) { return DATA.tiendas[id] && c[id]; });
+    if (!ids.length) return '';
+    var subDS = '';
+    if (c.digitalsport) {
+      var cps = (window.RadarClasif && window.RadarClasif.CAT_PRINCIPALES) || ['Running', 'Training', 'Futbol', 'Moda'];
+      var cc = {}; DATA.productos.forEach(function (p) { if (esHomeSport(p) && ofertasVisibles(p).some(function (o) { return o.tienda === 'digitalsport'; })) cc[p._cp] = (cc[p._cp] || 0) + 1; });
+      subDS = '<div class="sub-tiendas"><span>Digital Sport por sección:</span>' + cps.filter(function (k) { return cc[k]; }).map(function (k) {
+        return '<button type="button" class="hc-chip" data-htienda="digitalsport" data-hcp="' + esc(k) + '">' + esc(k) + ' <small>' + cc[k] + '</small></button>'; }).join('') + '</div>';
+    }
+    return '<section class="sec sec-tiendas"><div class="sec-head"><h2>Tiendas deportivas</h2><p>Entrá directo a las ofertas de cada tienda</p></div>' +
+      '<div class="tiendas-grid">' + ids.map(function (id) {
+        return '<button class="tienda-tile" type="button" data-htienda="' + esc(id) + '"><b>' + esc(DATA.tiendas[id].nombre.replace(/ Argentina$| AR$/, '')) + '</b><small>' + c[id] + (c[id] === 1 ? ' oferta' : ' ofertas') + '</small></button>';
+      }).join('') + '</div>' + subDS + '</section>';
   }
   function renderHome() {
     renderHomeGrid();
     var html = '';
     SECCIONES.forEach(function (sec) {
       if (sec.tipo === 'ad') { html += htmlAd('infeed', 'ad-slot-infeed'); return; }
+      if (sec.tipo === 'tiendas') { html += htmlTiendasHome(); return; }
       if (sec.tipo === 'marcas') {
-        var c = {}; DATA.productos.forEach(function (p) { if (p.marca) c[p.marca] = (c[p.marca] || 0) + 1; });
+        var c = {}; DATA.productos.forEach(function (p) { if (p.marca && HOME_MARCAS.indexOf(p.marca) !== -1 && esHomeSport(p)) c[p.marca] = (c[p.marca] || 0) + 1; });
         var ms = Object.keys(c).sort(function (a, b) { return c[b] - c[a]; }).slice(0, 12);
-        html += '<section class="sec"><div class="sec-head"><h2>Por marca</h2><p>Elegí tu marca y compará entre tiendas</p></div><div class="tiles">' +
-          ms.map(function (m) { return '<button class="tile" type="button" data-marca="' + esc(m) + '"><b>' + esc(m) + '</b><small>' + c[m] + ' productos</small></button>'; }).join('') + '</div></section>';
+        html += '<section class="sec"><div class="sec-head"><h2>Marcas deportivas</h2><p>Elegí tu marca y compará entre tiendas</p></div><div class="tiles">' +
+          ms.map(function (m) { return '<button class="tile" type="button" data-hmarca="' + esc(m) + '"><b>' + esc(m) + '</b><small>' + c[m] + ' productos</small></button>'; }).join('') + '</div></section>';
         return;
       }
       if (sec.tipo === 'rubros') {
         html += '<section class="sec"><div class="sec-head"><h2>Por categoría</h2></div><div class="cats3">' + RUBROS.map(function (r) {
-          var ps = DATA.productos.filter(function (p) { return p.rubro === r.id; });
+          var ps = DATA.productos.filter(function (p) { return p.rubro === r.id && esHomeSport(p); });
           var img = (ordenar(ps.filter(function (p) { return p.imagen; }), 'off')[0] || {}).imagen;
           return '<button class="tile' + (img ? ' has-img' : '') + '" type="button" data-rubro="' + r.id + '">' + (img ? imgTag(img, '') : '') + '<b>' + esc(r.n) + '</b><small>' + ps.length + ' productos</small></button>';
         }).join('') + '</div></section>';
@@ -1202,7 +1247,7 @@
       if ((x = e.target.closest('[data-legal]'))) { e.preventDefault(); abrirLegal(x.getAttribute('data-legal')); return; }
       if ((x = e.target.closest('[data-close-legal]'))) { $('legal').close(); return; }
       if ((x = e.target.closest('[data-hc]'))) { S.hc = x.getAttribute('data-hc'); renderChipsHome(); renderHomeGrid(); return; }
-      if ((x = e.target.closest('#btnVerTodo'))) { var hc = hcActual(); irListado({ extra: Object.keys(hc.f).length ? hc.f : null, titulo: hc.id === 'todo' ? 'Todas las ofertas' : hc.t }); return; }
+      if ((x = e.target.closest('#btnVerTodo'))) { var hc = hcActual(); irListado({ extra: Object.assign({ homeSport: true }, hc.f), titulo: hc.id === 'todo' ? 'Ofertas urbano deportivas' : hc.t }); return; }
       if ((x = e.target.closest('[data-q]'))) {
         var k = x.getAttribute('data-q'); S.cat = S.rubro = S.marca = ''; syncToolbar();
         if (k === 'sale') irListado({ extra: { sale: true }, titulo: 'Sale', sort: 'off' });
@@ -1224,9 +1269,21 @@
         irListado({ titulo: x.textContent.replace('▾', '').trim() });
         return;
       }
+      if ((x = e.target.closest('[data-htienda]'))) {
+        limpiarFacetas(); S.cat = S.rubro = S.marca = ''; S.gen = ''; sincGen(); syncToolbar();
+        var tid = x.getAttribute('data-htienda'), cpx = x.getAttribute('data-hcp') || '';
+        S.fx.tienda[tid] = 1;
+        irListado({ extra: cpx ? { homeSport: true, tienda: tid, cp: cpx } : { homeSport: true, tienda: tid },
+          titulo: (DATA.tiendas[tid] ? DATA.tiendas[tid].nombre : tid) + (cpx ? ' · ' + cpx : ''), sort: 'off' });
+        return;
+      }
+      if ((x = e.target.closest('[data-hmarca]'))) {
+        limpiarFacetas(); S.cat = S.rubro = ''; S.gen = ''; sincGen(); S.marca = x.getAttribute('data-hmarca'); syncToolbar();
+        irListado({ extra: { homeSport: true }, titulo: S.marca }); return;
+      }
       if ((x = e.target.closest('[data-marca]'))) { S.cat = S.rubro = ''; S.marca = x.getAttribute('data-marca'); syncToolbar(); irListado({ titulo: S.marca }); return; }
       if ((x = e.target.closest('[data-rubro]'))) { S.cat = S.marca = ''; S.rubro = x.getAttribute('data-rubro'); syncToolbar(); irListado({ titulo: x.querySelector('b').textContent }); return; }
-      if ((x = e.target.closest('[data-sec]'))) { var sec = SECCIONES.filter(function (s) { return s.id === x.getAttribute('data-sec'); })[0]; irListado({ extra: sec.f, titulo: sec.t, sort: sec.o }); return; }
+      if ((x = e.target.closest('[data-sec]'))) { var sec = SECCIONES.filter(function (s) { return s.id === x.getAttribute('data-sec'); })[0]; irListado({ extra: Object.assign({ homeSport: true }, sec.f), titulo: sec.t, sort: sec.o }); return; }
       if ((x = e.target.closest('[data-rail]'))) { var r = $('rail-' + x.getAttribute('data-rail')); r.scrollBy({ left: +x.getAttribute('data-dir') * r.clientWidth * 0.9, behavior: 'smooth' }); return; }
       if ((x = e.target.closest('[data-open]'))) abrirFicha(x.getAttribute('data-open'));
     });

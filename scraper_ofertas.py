@@ -154,7 +154,7 @@ def cargar_estado_anterior():
 PALABRAS_IMG_RUIDO = re.compile(
     r"(logo|icon|icono|sprite|favicon|banner|placeholder|loading|loader|spinner|badge|"
     r"flag|bandera|payment|tarjeta|medios-de-pago|whatsapp|facebook|instagram|"
-    r"tiktok|youtube|arrow|flecha|star|rating|size-?guide|guia-de-talles|blank|pixel|1x1)",
+    r"tiktok|youtube|arrow|flecha|star|rating|size-?guide|guia-de-talles|blank|pixel|1x1|/brands?/|/marcas?/)",
     re.IGNORECASE,
 )
 
@@ -176,6 +176,9 @@ def normalizar_img(url, base=""):
         return ""
     if PALABRAS_IMG_RUIDO.search(ruta):
         return ""
+    # Digital Sport: la grilla trae 280x280 / 80x80; la ficha usa 500x500
+    if "digitalsport.com.ar/files/products/" in url:
+        url = re.sub(r"-(?:80x80|280x280)(\.\w+)$", r"-500x500\1", url)
     # VTEX: pedimos un tamaño de galería consistente (y sirve para deduplicar)
     if "/arquivos/ids/" in url:
         url = re.sub(r"/arquivos/ids/(\d+)(?:-\d+-(?:\d+|auto))?(?=[/?]|$)",
@@ -543,6 +546,22 @@ def completar_campos_detalle(item):
 
 # Lector genérico: parte de cada imagen y sube hasta el bloque que tiene 2 precios con $.
 # Sirve para tiendas con diseños propios (Tiendanube, Shopify, VTEX viejo, Magento, etc.).
+JS_FOTOS_TARJETA = r"""
+(card) => {
+  const real = (el) => {
+    for (const at of ['big', 'data-src', 'data-original', 'data-lazy', 'data-srcset', 'srcset', 'src']) {
+      let v = (el.getAttribute(at) || '').trim();
+      if (at.includes('srcset')) v = v.split(',')[0].trim().split(' ')[0];
+      if (v && !v.startsWith('data:')) { try { return new URL(v, location.href).href; } catch (e) {} }
+    }
+    return '';
+  };
+  const out = [];
+  for (const im of card.querySelectorAll('img')) { const u = real(im); if (u && !out.includes(u)) out.push(u); }
+  return out;
+}
+"""
+
 JS_GENERICO = r"""
 () => {
   const rx = /\$\s?\d{1,3}(?:[.\s]\d{3})+|\$\s?\d{4,}/g;
@@ -560,11 +579,23 @@ JS_GENERICO = r"""
     vistos.add(ok);
     const a = ok.querySelector('a[href]');
     const h = ok.querySelector('h2,h3,h4,[class*="name"],[class*="title"],[class*="nombre"]');
+    // fotos reales (no el gif vacío de carga diferida) + galería de la tarjeta (atributo "big", data-src, srcset…)
+    const real = (el) => {
+      for (const at of ['big', 'data-src', 'data-original', 'data-lazy', 'data-srcset', 'srcset', 'src']) {
+        let v = (el.getAttribute(at) || '').trim();
+        if (at.includes('srcset')) v = v.split(',')[0].trim().split(' ')[0];
+        if (v && !v.startsWith('data:')) { try { return new URL(v, location.href).href; } catch (e) {} }
+      }
+      return (el.currentSrc && !el.currentSrc.startsWith('data:')) ? el.currentSrc : '';
+    };
+    const fotos = [];
+    for (const im of ok.querySelectorAll('img')) { const u = real(im); if (u && !fotos.includes(u)) fotos.push(u); }
     out.push({
       texto: ok.innerText,
       titulo: (h ? h.innerText : (a.getAttribute('title') || img.getAttribute('alt') || '')).trim(),
       href: a.href,
-      img: img.currentSrc || img.src || img.getAttribute('data-src') || ''
+      img: real(img) || fotos[0] || '',
+      imgs: fotos
     });
   }
   return out;
@@ -1028,6 +1059,15 @@ async def correr_buscador():
                                 "Imagen": img_url, "URL_Compra": href, "Estado": est,
                                 "Ultima_Revision": ahora
                             }
+                            try:   # todas las fotos que ya trae la tarjeta (galería, carga diferida)
+                                fotos_card = deduplicar_imagenes(await card.evaluate(JS_FOTOS_TARJETA), href or u)  # sin logos ni rellenos
+                                if fotos_card:
+                                    if not normalizar_img(item["Imagen"], href or u):   # la 1ª imagen era un logo/relleno
+                                        item["Imagen"] = fotos_card[0]
+                                    if len(fotos_card) > 1:
+                                        item["imagenes"] = fotos_card
+                            except Exception:
+                                pass
                             hallazgos.append(item)
                             estado_actual[clave] = item
                             c += 1
@@ -1060,6 +1100,8 @@ async def correr_buscador():
                             item = {"Origen": tienda, "Producto": nom, "Lista": p_lista, "Costo_Oferta": p_of, "OFF": off,
                                     "Precio_Venta": p_cli, "Ganancia": p_cli - p_of, "Modalidad_Promo": "ENVIO_ESTANDAR",
                                     "Imagen": g["img"], "URL_Compra": g["href"], "Estado": est, "Ultima_Revision": ahora}
+                            if len(g.get("imgs") or []) > 1:   # la tarjeta ya trae su galería (Digital Sport, etc.)
+                                item["imagenes"] = deduplicar_imagenes(g["imgs"], g["href"])
                             hallazgos.append(item)
                             estado_actual[clave] = item
                             c += 1
