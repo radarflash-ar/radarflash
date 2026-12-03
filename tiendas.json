@@ -121,11 +121,11 @@
   },
   {
    "tienda": "Champion AR",
-   "url": "",
-   "tipo": "web",
+   "url": "https://www.championstore.com.ar/228?map=productClusterIds&order=OrderByBestDiscountDESC",
+   "tipo": "vtex_api",
    "rubro": "urbana",
    "activa": true,
-   "url_verificada": false,
+   "url_verificada": true,
    "afiliado": {
     "estado": "si",
     "red": "Affluxo",
@@ -134,7 +134,8 @@
     "fuente": "https://affi.io/m/champion-ar"
    },
    "promos_url": "",
-   "nota": "Falta la URL de su sección sale"
+   "nota": "Falta la URL de su sección sale",
+   "max_productos": 200
   },
   {
    "tienda": "Devre",
