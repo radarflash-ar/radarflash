@@ -1,0 +1,76 @@
+{
+ "_instrucciones": "Ejemplos reales de tiendas.json (sin datos de afiliados). tipo: web | vtex_api | vaypol | zara | mercadolibre.",
+ "tiendas": [
+  {
+   "tienda": "Adidas AR",
+   "url": "https://www.adidas.com.ar/outlet",
+   "tipo": "web",
+   "rubro": "marca",
+   "activa": true,
+   "url_verificada": true,
+   "promos_url": "",
+   "nota": "",
+   "urls_extra": [
+    "https://www.adidas.com.ar/outlet?start=48",
+    "https://www.adidas.com.ar/outlet?start=96",
+    "https://www.adidas.com.ar/outlet?start=144",
+    "https://www.adidas.com.ar/outlet?start=192",
+    "https://www.adidas.com.ar/outlet?start=240",
+    "https://www.adidas.com.ar/outlet?start=288"
+   ]
+  },
+  {
+   "tienda": "Digital Sport",
+   "url": "https://www.digitalsport.com.ar/sale-fin-de-temporada/",
+   "tipo": "web",
+   "rubro": "multimarca deportiva",
+   "activa": true,
+   "url_verificada": false,
+   "promos_url": "https://www.digitalsport.com.ar/sport78/promociones-bancarias/",
+   "nota": "Sale de fin de temporada + Adidas en sale + secciones On Running, Tienda Fútbol 78, Team Sport Argentina, Blast, Dionysos, Fluid y Sport78",
+   "urls_extra": [
+    "https://www.digitalsport.com.ar/sale/prods/?&brand=AD",
+    "https://www.digitalsport.com.ar/on-running/",
+    "https://www.digitalsport.com.ar/tienda-futbol-78/",
+    "https://www.digitalsport.com.ar/team-sport-argentina/",
+    "https://www.digitalsport.com.ar/blast/",
+    "https://www.digitalsport.com.ar/dionysos/",
+    "https://www.digitalsport.com.ar/fluid/",
+    "https://www.digitalsport.com.ar/sport78/",
+    "https://www.digitalsport.com.ar/sale"
+   ]
+  },
+  {
+   "tienda": "Sporting",
+   "url": "https://www.sporting.com.ar/outlet",
+   "tipo": "vtex_api",
+   "rubro": "multimarca deportiva",
+   "activa": true,
+   "url_verificada": true,
+   "promos_url": "",
+   "nota": "",
+   "max_productos": 600
+  },
+  {
+   "tienda": "Vaypol",
+   "url": "https://www.vaypol.com.ar/productos/o/ofertas/p/1",
+   "tipo": "vaypol",
+   "rubro": "multimarca deportiva",
+   "activa": true,
+   "url_verificada": true,
+   "promos_url": "",
+   "nota": "",
+   "max_paginas": 10
+  },
+  {
+   "tienda": "Zara AR",
+   "url": "https://www.zara.com/ar/es/",
+   "tipo": "zara",
+   "rubro": "moda",
+   "activa": true,
+   "url_verificada": true,
+   "promos_url": "",
+   "nota": "Agregada para sumar surf y moda urbana"
+  }
+ ]
+}

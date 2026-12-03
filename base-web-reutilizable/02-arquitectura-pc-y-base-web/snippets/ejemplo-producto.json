@@ -1,0 +1,78 @@
+{
+  "id": "jordan-hombre-brooklyn",
+  "nombre": "Remera Jordan Brooklyn Hombre",
+  "marca": "Jordan",
+  "categoria": "Remeras",
+  "rubro": "indumentaria",
+  "genero": "Hombre",
+  "categoria_principal": "Moda",
+  "imagen": "https://essential.vteximg.com.br/arquivos/ids/2521592-800-auto/302-2705_1.jpg?v=639074405302630000",
+  "imagenes": [
+    "https://essential.vteximg.com.br/arquivos/ids/2521592-800-auto/302-2705_1.jpg?v=639074405302630000",
+    "https://celadasa.vteximg.com.br/arquivos/ids/667095/IF0399-316-1.jpg?v=639178233197800000",
+    "https://celadasa.vteximg.com.br/arquivos/ids/667097/IF0399-316-2.jpg?v=639178233197830000",
+    "https://essential.vteximg.com.br/arquivos/ids/2521594-800-auto/302-2705_2.jpg?v=639074405302630000",
+    "https://essential.vteximg.com.br/arquivos/ids/2521596-800-auto/302-2705_3.jpg?v=639074405302630000",
+    "https://essential.vteximg.com.br/arquivos/ids/2521597-800-auto/302-2705_4.jpg?v=639074405302630000"
+  ],
+  "precio_min": 55999,
+  "precio_max": 71999,
+  "cant_tiendas": 3,
+  "talles": [
+    "M",
+    "S"
+  ],
+  "ofertas": [
+    {
+      "tienda": "in-store",
+      "tienda_nombre": "IN Store",
+      "producto_tienda": "Remera Jordan Brooklyn Hombre",
+      "precio": 55999,
+      "precio_lista": 69999,
+      "off": 20,
+      "precio_anterior": null,
+      "talles_disponibles": [
+        "M"
+      ],
+      "talles_agotados": [],
+      "url": "https://www.instoreweb.com.ar/remera-hombre-jordan-brooklyn-lifestyle-if0399316-1/p",
+      "url_afiliado": "https://www.instoreweb.com.ar/remera-hombre-jordan-brooklyn-lifestyle-if0399316-1/p",
+      "patrocinado": false
+    },
+    {
+      "tienda": "grid",
+      "tienda_nombre": "Grid",
+      "producto_tienda": "Remera Jordan Brooklyn Hombre",
+      "precio": 71999,
+      "precio_lista": 239999,
+      "off": 70,
+      "precio_anterior": null,
+      "talles_disponibles": [
+        "S",
+        "M"
+      ],
+      "talles_agotados": [],
+      "url": "https://www.grid.com.ar/remera-jordan-brooklyn-moda-hombre-3022705/p",
+      "url_afiliado": "https://www.grid.com.ar/remera-jordan-brooklyn-moda-hombre-3022705/p",
+      "patrocinado": false
+    },
+    {
+      "tienda": "nba-store-ar",
+      "tienda_nombre": "NBA Store AR",
+      "producto_tienda": "Remera Jordan Brooklyn Hombre",
+      "precio": 71999,
+      "precio_lista": 239999,
+      "off": 70,
+      "precio_anterior": null,
+      "talles_disponibles": [
+        "S",
+        "M"
+      ],
+      "talles_agotados": [],
+      "url": "https://www.nbastore.com.ar/remera-jordan-brooklyn-moda-hombre-3022705/p?skuId=409302",
+      "url_afiliado": "https://www.nbastore.com.ar/remera-jordan-brooklyn-moda-hombre-3022705/p?skuId=409302",
+      "patrocinado": false
+    }
+  ],
+  "patrocinado": false
+}
