@@ -745,14 +745,24 @@ async def correr_buscador():
     ahora = datetime.now().strftime("%Y-%m-%d %H:%M")
     print(f"Iniciando rastreo ({ahora})...")
     async with async_playwright() as p:
-        browser = await p.chromium.launch(
-            headless=True,
-            args=["--disable-blink-features=AutomationControlled", "--no-sandbox"]
-        )
+        # Navegador completo (no el "headless shell", que Adidas/Lacoste bloquean):
+        # primero Chrome instalado en la PC, si no Chromium completo, si no el de siempre.
+        browser = None
+        for canal in ("chrome", "chromium", None):
+            try:
+                kw = {"channel": canal} if canal else {}
+                browser = await p.chromium.launch(
+                    headless=True,
+                    args=["--disable-blink-features=AutomationControlled", "--no-sandbox"], **kw)
+                print(f"Navegador: {canal or 'por defecto'}")
+                break
+            except Exception as e:
+                print(f" (navegador {canal} no disponible: {str(e)[:80]})")
         context = await browser.new_context(
             user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
             viewport={"width": 1366, "height": 768},
-            locale="es-AR"
+            locale="es-AR",
+            extra_http_headers={"Accept-Language": "es-AR,es;q=0.9,en;q=0.8"}
         )
         await context.add_init_script("Object.defineProperty(navigator, 'webdriver', {get: () => undefined})")
         page = await context.new_page()
@@ -847,6 +857,8 @@ async def correr_buscador():
                             c += 1
                         except Exception:
                             continue
+                    if c == c_ini:
+                        print(f"   0 tarjetas en {u[:70]} · título de la página: {(await page.title())[:70]!r}")
                     if c == c_ini:   # plan B: lector genérico
                         for g in await page.evaluate(JS_GENERICO):
                             nums = extraer_precios_sin_cuotas(g["texto"])
