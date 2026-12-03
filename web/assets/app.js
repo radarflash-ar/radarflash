@@ -464,9 +464,10 @@
       : '<span class="tchip uno">' + esc(tiendaNombre(m)) + '</span>';
     // Cuotas en verde (estilo Moov): el mejor plan sin interés de la tienda más barata
     var ct = cuotasTienda(m, '');
-    var cuotasTxt = ct ? '<span class="cuotas-g">' + ct.n + ' cuotas sin interés de ' + $$(m.precio / ct.n) + '</span>' : '<span class="cuotas-g vacio" aria-hidden="true"></span>';
+    var cuotasTxt = ct ? '<span class="cuotas-g"><span class="t-larga">' + ct.n + ' cuotas sin interés de ' + $$(m.precio / ct.n) + '</span><span class="t-corta">' + ct.n + 'x ' + $$(m.precio / ct.n) + ' sin interés</span></span>' : '<span class="cuotas-g vacio" aria-hidden="true"></span>';
     var promoT = promosTiendaPropias(m.tienda).length ? '<span class="mini-b promo">% Promo de la tienda</span>' : '';
-    var stock = talles.length ? '<span class="mini-b stock">Stock en ' + (talles.length > 1 ? 'talles ' + esc(talles[0]) + ' a ' + esc(talles[talles.length - 1]) : 'talle ' + esc(talles[0])) + '</span>' : '<span class="mini-b stock">En stock</span>';
+    var rango = talles.length > 1 ? esc(talles[0]) + ' a ' + esc(talles[talles.length - 1]) : esc(talles[0] || '');
+    var stock = talles.length ? '<span class="mini-b stock" title="Stock en talles ' + rango + '"><span class="t-larga">Stock en ' + (talles.length > 1 ? 'talles ' : 'talle ') + rango + '</span><span class="t-corta">' + (talles.length > 1 ? 'Talles ' + esc(talles[0]) + '–' + esc(talles[talles.length - 1]) : 'Talle ' + rango) + '</span></span>' : '<span class="mini-b stock">En stock</span>';
     // Líneas de banco (Proyecto X)
     var lineas = '';
     if (S.entidad) {
@@ -487,9 +488,11 @@
           cuotasTxt +
           '<span class="minis">' + stock + promoT + '</span>' +
           '<span class="senal-slot">' + chipSenal(p) + '</span>' + lineas +
-          '<span class="cmp-link"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>' + (v.length > 1 ? 'Comparar precios en ' + v.length + ' tiendas' : 'Ver detalle e historial') + '</span>' +
+          '<span class="cmp-link"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+            (v.length > 1 ? '<span class="t-larga">Comparar precios en ' + v.length + ' tiendas</span><span class="t-corta">Comparar ' + v.length + ' tiendas</span>'
+                          : '<span class="t-larga">Ver detalle e historial</span><span class="t-corta">Ver historial</span>') + '</span>' +
         '</div></button>' +
-      '<div class="card-foot">' + btnIr(m, 'btn-go btn-ir', 'Ir a ' + esc(tiendaNombre(m))) +
+      '<div class="card-foot">' + btnIr(m, 'btn-go btn-ir', '<span class="t-larga">Ir a ' + esc(tiendaNombre(m)) + '</span><span class="t-corta">Ver oferta</span>') +
         '<button class="ico-sq' + (al ? ' on' : '') + '" type="button" data-alerta="' + esc(p.id) + '" aria-label="' + (al ? 'Editar alerta de precio' : 'Avisame cuando baje') + ': ' + esc(p.nombre) + '" title="Avisame cuando baje">' +
           '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15z M10 20a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></button>' +
         '<button class="ico-sq" type="button" data-hist="' + esc(p.id) + '" aria-label="Historial de precios: ' + esc(p.nombre) + '" title="Historial de precios">' +
