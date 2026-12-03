@@ -1327,9 +1327,9 @@
       chartInst = new Chart(cv, {
         type: 'line',
         data: { labels: labels, datasets: [
-          { label: 'Más barato', data: pts.map(function (x) { return x.min; }), borderColor: '#059669', backgroundColor: '#059669', borderWidth: 3, tension: .25, pointRadius: 4 },
-          { label: 'Más caro', data: pts.map(function (x) { return x.max; }), borderColor: '#C2410C', backgroundColor: '#C2410C', borderWidth: 2, tension: .25, pointRadius: 4 },
-          { label: 'Promedio', data: pts.map(function (x) { return Math.round(x.avg); }), borderColor: '#111315', backgroundColor: '#C8FF00', pointBorderColor: '#111315', borderDash: [6, 4], tension: .25, pointRadius: 3 }
+          { label: 'Más barato', data: pts.map(function (x) { return x.min; }), borderColor: '#C8102E', backgroundColor: '#C8102E', borderWidth: 3, tension: .25, pointRadius: 4 },
+          { label: 'Más caro', data: pts.map(function (x) { return x.max; }), borderColor: '#111111', backgroundColor: '#111111', borderWidth: 2, tension: .25, pointRadius: 4 },
+          { label: 'Promedio', data: pts.map(function (x) { return Math.round(x.avg); }), borderColor: '#111111', backgroundColor: '#E10600', pointBorderColor: '#111111', borderDash: [6, 4], tension: .25, pointRadius: 3 }
         ] },
         options: { responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false },
           plugins: { legend: { position: 'bottom' }, tooltip: { callbacks: { label: function (c) { return c.dataset.label + ': ' + $$(c.parsed.y); } } } },
