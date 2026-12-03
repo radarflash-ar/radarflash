@@ -22,6 +22,7 @@ base-web-reutilizable/
 │   ├── 05-grilla-2-columnas-y-tarjetas.md ← tarjeta simétrica, textos largos/cortos, precio en 2 líneas
 │   ├── 06-ficha-de-producto-celular.md    ← foto que no desborda, miniaturas, deslizar, precios por tienda
 │   ├── 07-errores-tipicos-celular.md      ← 14 errores reales + rutina de prueba
+│   ├── 08-rendimiento-celular.md          ← carga rápida y scroll suave (antes/después medido)
 │   └── snippets/                          ← CSS, JS, HTML y scripts de auditoría reales
 └── 02-arquitectura-pc-y-base-web/         ← PC, datos, clasificación, curaduría y playbook
     ├── README.md
@@ -30,6 +31,7 @@ base-web-reutilizable/
     ├── 03-datos-y-normalizacion.md        ← pipeline, tiendas.json, producto, precios, imágenes
     ├── 04-clasificacion-y-curaduria.md    ← Running/Training/Futbol/Moda, portada, vidriera
     ├── 05-playbook-nuevas-webs.md         ← checklist para un proyecto nuevo
+    ├── 06-rendimiento-y-datos.md          ← cuellos de botella, índices precalculados, render rápido
     └── snippets/                          ← ejemplos de datos, CSS, JS y Python reales
 ```
 
@@ -43,6 +45,7 @@ base-web-reutilizable/
 | Arreglar algo que se ve mal en celular | `01-…/07-errores-tipicos-celular.md` (buscá el síntoma) |
 | Sumar una tienda o fuente de datos | `02-…/03-datos-y-normalizacion.md` |
 | Cambiar categorías o qué sale en la portada | `02-…/04-clasificacion-y-curaduria.md` |
+| Que la web cargue y responda más rápido | `01-…/08-rendimiento-celular.md` + `02-…/06-rendimiento-y-datos.md` |
 | Rediseñar la ficha de producto | `02-…/02-ficha-de-producto-pc.md` + `01-…/06-ficha-de-producto-celular.md` |
 
 ---

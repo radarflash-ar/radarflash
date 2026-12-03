@@ -98,6 +98,7 @@ Orden sugerido de componentes: header → grilla y tarjeta → catálogo con fil
 - [ ] Rutina de prueba de celular (carpeta 01, guía 07): 360/375/390/430 px, sin desborde, tarjetas alineadas, nada cortado, lo fijo queda fijo.
 - [ ] PC en 1366 px: nada cambió de lo que no debía.
 - [ ] Consola del navegador sin errores.
+- [ ] Rendimiento: catálogo con lote inicial chico, < 10.000 elementos en el primer dibujo, acciones < 200 ms con CPU 4× más lenta (ver `06-rendimiento-y-datos.md`).
 - [ ] Datos: ningún precio o promo de ejemplo presentado como real.
 - [ ] Ningún dato personal ni secreto (tokens, claves) en el repositorio.
 - [ ] La publicidad intocable sigue en su lugar.

@@ -10,6 +10,7 @@ Estructura de la página en escritorio, la ficha de producto, las reglas de dato
 | `02-ficha-de-producto-pc.md` | Galería unificada entre tiendas, contenedor 1:1 de hasta 440 px que nunca se desborda, miniaturas con respaldo si una foto falla, bloque de precio, talles, tabla de precios por tienda, historial | Al trabajar la página de producto |
 | `03-datos-y-normalizacion.md` | Recorrido de los datos (buscador → armado → web), `tiendas.json` y tipos de lector, estructura del producto, precios, agrupado entre tiendas, marcas, **reglas completas de imágenes** y talles | Al sumar tiendas o tocar el buscador |
 | `04-clasificacion-y-curaduria.md` | Categoría principal única (Futbol › Running › Training › Moda) con fuente única de palabras clave, curaduría "urbano deportivo" de la portada y el algoritmo de la vidriera mezclada | Al tocar categorías, filtros o la portada |
+| `06-rendimiento-y-datos.md` | Cuellos de botella encontrados (con mediciones), campos precalculados, cómo se filtra rápido, ficha rápida, simetría con consultas de contenedor y reglas de rendimiento para webs nuevas | Antes de cargar catálogos grandes o cuando algo tarda |
 | `05-playbook-nuevas-webs.md` | Checklist desde cero: qué definir, estructura del repo, qué copiar y qué adaptar, variables a cambiar, orden de trabajo, consistencia PC/celular, chequeos antes de publicar y operación | Al arrancar un proyecto nuevo |
 
 ## Carpeta `snippets/`
