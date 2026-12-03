@@ -183,7 +183,7 @@ def main():
         productos.append({
             "id": p.get("id") or slug(nombre), "nombre": nombre, "marca": p.get("marca") or "",
             "categoria": cat, "rubro": rubro, "genero": p.get("genero") or "",
-            "imagen": img, "imagenes": [img] if img else [],
+            "imagen": img, "imagenes": [x for x in (p.get("imagenes") or []) if x] or ([img] if img else []),
             "precio_min": ofs[0]["precio"], "precio_max": ofs[-1]["precio"], "cant_tiendas": len(ofs),
             "talles": talles, "ofertas": ofs, "patrocinado": bool(p.get("patrocinado")),
         })

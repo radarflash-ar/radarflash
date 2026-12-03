@@ -169,7 +169,18 @@ def limpiar_productos(productos):
                     q["marca"] = m
             if any(norm(q["marca"]).strip() == norm(m).strip() for m in MARCAS_EXCLUIDAS):
                 continue
-            q["imagen"] = arreglar_imagen(p.get("imagen", "") if i == 0 else "", ofs[0]["url"])
+            # todas las fotos del producto: primero las de la oferta más barata, después las de las otras tiendas
+            fotos = []
+            for o in ofs:
+                for x in o.get("_imgs") or []:
+                    x = arreglar_imagen(x, o["url"])
+                    if x and x not in fotos:
+                        fotos.append(x)
+            principal = arreglar_imagen(p.get("imagen", "") if i == 0 else "", ofs[0]["url"])
+            if principal and principal not in fotos:
+                fotos.insert(0, principal)
+            q["imagenes"] = fotos[:10]
+            q["imagen"] = fotos[0] if fotos else ""
             out.append(q)
     out.sort(key=lambda p: (-len(p["ofertas"]), -p["ofertas"][0]["off"]))
     return out
@@ -238,7 +249,8 @@ def main():
         g["ofertas"].append({
             "tienda": it["Origen"], "precio": precio, "lista": int(round(float(it.get("Lista") or 0))),
             "off": int(round(float(it.get("OFF") or 0))), "url": it.get("URL_Compra", ""),
-            "talles": it.get("talles_disponibles") or [], "actualizado": it.get("Ultima_Revision", "")})
+            "talles": it.get("talles_disponibles") or [], "actualizado": it.get("Ultima_Revision", ""),
+            "_imgs": [x for x in (imgs or [it.get("Imagen", "")]) if x]})
         reg = hist.get(clave_estado)
         if reg:
             g["historial"][it["Origen"]] = [[p[0][:10], int(round(p[1]))] for p in reg["puntos"]]
@@ -266,11 +278,15 @@ def main():
         productos.append({
             "id": re.sub(r"[^a-z0-9]+", "-", norm(k))[:80].strip("-"),
             **{c: g[c] for c in ("nombre", "marca", "genero", "categoria", "imagen")},
+            "imagenes": [],
             "ofertas": g["ofertas"], "historial": g["historial"],
             "stats": {**st, "senal": senal, "dias": dias},
             "patrocinado": norm(g["nombre"]) in patrocinados})
 
     productos = limpiar_productos(productos)
+    for p in productos:            # las fotos por oferta ya se juntaron en p['imagenes']
+        for o in p['ofertas']:
+            o.pop('_imgs', None)
     try:   # programas de afiliados por tienda (definidos en el scraper)
         from scraper_ofertas import AFILIADOS_TIENDAS
     except Exception:
