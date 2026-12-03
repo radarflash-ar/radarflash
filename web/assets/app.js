@@ -385,9 +385,38 @@
     var i = +btn.getAttribute('data-img'), img = btn.querySelector('img'), main = gal.querySelector('.main');
     if (!img || !main) return;
     F.img = i;
-    main.innerHTML = imgTag(img.getAttribute('src'), (gal.getAttribute('data-nombre') || '') + ' · foto ' + (i + 1));
+    main.innerHTML = galImg(img.getAttribute('src'), (gal.getAttribute('data-nombre') || '') + ' · foto ' + (i + 1), 'main');
     gal.querySelectorAll('[data-img]').forEach(function (b) { b.setAttribute('aria-current', b === btn ? 'true' : 'false'); });
   }
+  // Fotos de la galería con respaldo: si una no carga, se saca su miniatura y la principal pasa a la siguiente
+  function galImg(src, alt, tipo) {
+    var u = safeUrl(src);
+    if (!u) return tipo === 'main' ? '<span class="noimg">Sin foto</span>' : '';
+    return '<img src="' + esc(u) + '" alt="' + esc(alt) + '"' + (tipo === 'main' ? ' fetchpriority="high"' : ' loading="lazy"') +
+      ' decoding="async" referrerpolicy="no-referrer" onerror="window.rfFotoFalla&&window.rfFotoFalla(this,\'' + tipo + '\')">';
+  }
+  window.rfFotoFalla = function (img, tipo) {
+    var gal = img.closest('.ficha-gal');
+    if (tipo === 'th') {
+      var b = img.closest('[data-img]'), activa = b && b.getAttribute('aria-current') === 'true';
+      if (b) b.remove();
+      if (gal) {
+        var resto = gal.querySelectorAll('.thumbs [data-img]');
+        if (resto.length < 2) { var t = gal.querySelector('.thumbs'); if (t) t.remove(); gal.classList.remove('con-thumbs'); }
+        if (activa && resto.length) verFoto(resto[0]);
+      }
+      return;
+    }
+    // falló la principal: probamos la próxima miniatura que no sea esta misma foto
+    var malo = img.getAttribute('src'), sig = null;
+    if (gal) gal.querySelectorAll('.thumbs [data-img]').forEach(function (b) {
+      var i2 = b.querySelector('img');
+      if (!sig && i2 && i2.getAttribute('src') !== malo && !(i2.complete && i2.naturalWidth === 0)) sig = b;
+      if (i2 && i2.getAttribute('src') === malo) b.remove();
+    });
+    if (sig) verFoto(sig);
+    else img.replaceWith(Object.assign(document.createElement('span'), { className: 'noimg', textContent: 'Sin foto' }));
+  };
   document.addEventListener('mouseover', function (e) {
     if (!window.matchMedia || !window.matchMedia('(hover: hover)').matches) return;
     var b = e.target.closest && e.target.closest('.ficha-gal .thumbs [data-img]');
@@ -753,8 +782,8 @@
     var variantes = p.ofertas.map(function (o) { var v = varianteDe(o); return v ? '<span class="var-chip"><b>' + esc(tiendaNombre(o)) + '</b> ' + esc(v) + '</span>' : ''; }).join('');
     if (F.img >= imgs.length) F.img = 0;
     var top = '<div class="ficha-top"><div class="ficha-gal' + (imgs.length > 1 ? ' con-thumbs' : '') + '" data-nombre="' + esc(p.nombre) + '">' +
-      (imgs.length > 1 ? '<div class="thumbs" role="group" aria-label="Fotos y variantes">' + imgs.map(function (u, i) { return '<button type="button" data-img="' + i + '" aria-current="' + (i === F.img) + '" aria-label="Foto ' + (i + 1) + '">' + imgTag(u, '') + '</button>'; }).join('') + '</div>' : '') +
-      '<div class="main">' + imgTag(imgs[F.img], p.nombre) + '</div></div>' +
+      (imgs.length > 1 ? '<div class="thumbs" role="group" aria-label="Fotos del producto">' + imgs.map(function (u, i) { return '<button type="button" data-img="' + i + '" aria-current="' + (i === F.img) + '" aria-label="Foto ' + (i + 1) + '">' + galImg(u, '', 'th') + '</button>'; }).join('') + '</div>' : '') +
+      '<div class="main">' + galImg(imgs[F.img], p.nombre, 'main') + '</div></div>' +
       '<div class="ficha-info"><span class="brand">' + esc(p.marca) + (p._linea ? ' · ' + esc(p._linea) : '') + '</span>' +
       '<h2 id="fichaTitle">' + esc(p.nombre) + '</h2>' +
       '<p class="ficha-sub">' + esc([p.categoria, p.genero].filter(Boolean).join(' · ')) + ' · ' + p.ofertas.length + (p.ofertas.length > 1 ? ' tiendas' : ' tienda') + '</p>' +

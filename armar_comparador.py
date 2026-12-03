@@ -99,6 +99,9 @@ def arreglar_imagen(img, url):
     from urllib.parse import urlparse
     if not img or RE_IMG_MALA.search(img):
         return ""
+    img = img.strip()
+    if img.startswith(("data:", "blob:")) or re.search(r"\.(gif|ico)($|\?)|placeholder|no-?image|sin-?foto|spacer|blank\.", img, re.I):
+        return ""   # gif vacío de carga diferida o imagen de relleno
     if img.startswith("//"):
         return "https:" + img
     if img.startswith("/"):
@@ -171,15 +174,18 @@ def limpiar_productos(productos):
                 continue
             # todas las fotos del producto: primero las de la oferta más barata, después las de las otras tiendas
             fotos, claves = [], set()
-            def clave_foto(u):   # la misma foto con otro "?v=" o tamaño cuenta una sola vez
+            def clave_foto(u):   # solo duplicados exactos: misma foto con otro "?v=" o tamaño
                 base = u.split("?")[0].split("#")[0]
-                return base.rsplit("/", 1)[-1].lower() if "vteximg" in base or "vtexassets" in base else base.lower()
+                m = re.search(r"/arquivos/ids/(\d+)", base)
+                if m:   # VTEX: mismo archivo subido con otro id/tamaño → mismo nombre de archivo
+                    return "vtex:" + base.rsplit("/", 1)[-1].lower()
+                return base.lower()
             principal = arreglar_imagen(p.get("imagen", "") if i == 0 else "", ofs[0]["url"])
             for x in [principal] + [arreglar_imagen(y, o["url"]) for o in ofs for y in (o.get("_imgs") or [])]:
                 if x and clave_foto(x) not in claves:
                     claves.add(clave_foto(x))
                     fotos.append(x)
-            q["imagenes"] = fotos[:10]
+            q["imagenes"] = fotos[:24]   # todas las de todas las tiendas (tope de seguridad)
             q["imagen"] = fotos[0] if fotos else ""
             out.append(q)
     out.sort(key=lambda p: (-len(p["ofertas"]), -p["ofertas"][0]["off"]))

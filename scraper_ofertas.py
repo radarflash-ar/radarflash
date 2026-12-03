@@ -16,7 +16,7 @@ ARCHIVO_ESTADO = "estado_stock.json"
 REVISAR_DETALLE = True          # False = no entra a cada producto (más rápido, sin galería ni talles)
 MAX_DETALLES_POR_CORRIDA = 250  # tope de productos a revisar por pasada (prioriza mayor % OFF)
 CONCURRENCIA_DETALLE = 4        # pestañas en paralelo para la 2ª pasada
-MAX_IMAGENES = 10               # fotos máximas por producto
+MAX_IMAGENES = 20               # fotos máximas por producto (frente, dorso, detalles…)
 TAMANIO_VTEX = "800-auto"       # tamaño pedido a las imágenes VTEX (ancho-alto)
 
 # Incluir "Origen" en ofertas_web.json (lo usa el modo interno de la web).
@@ -658,7 +658,7 @@ def _agregar_oferta(tienda, titulo, p_lista, p_of, img, url, ahora, estado_anter
             "Precio_Venta": p_cli, "Ganancia": p_cli - p_of, "Modalidad_Promo": "ENVIO_ESTANDAR",
             "Imagen": img or "", "URL_Compra": url, "Estado": est, "Ultima_Revision": ahora}
     if imagenes:
-        item["imagenes"] = [x for x in imagenes if x][:10]
+        item["imagenes"] = deduplicar_imagenes([x for x in imagenes if x], url)
     if talles:
         item["talles_todos"] = talles
         item["talles_disponibles"] = [t["talle"] for t in talles if t["disponible"]]

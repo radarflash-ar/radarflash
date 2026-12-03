@@ -1257,3 +1257,25 @@ table.cmp td:last-child { text-align: right; white-space: nowrap; }
   .pdp .ficha-gal .thumbs { order: 2; flex-direction: row; max-height: none; overflow-x: auto; overflow-y: hidden; padding: 0 0 4px; }
   .pdp .ficha-gal .thumbs button { width: 58px; height: 58px; }
 }
+
+/* v26 · Ficha: bloque de foto proporcionado y alineado con la columna derecha */
+.pdp .ficha-top { grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); align-items: start; }
+.pdp .ficha-gal { padding: 20px; align-self: start; }
+.pdp .ficha-gal.con-thumbs { grid-template-columns: 64px minmax(0, 1fr); gap: 12px; }
+.pdp .ficha-gal .main {
+  aspect-ratio: 1 / 1; width: 100%; max-width: 440px; max-height: none;
+  justify-self: center; margin: 0 auto;
+}
+.pdp .ficha-gal:not(.con-thumbs) .main { max-width: 460px; }
+.pdp .ficha-gal .main img { padding: 7%; object-fit: contain; object-position: center; }
+.pdp .ficha-gal .thumbs { max-height: 440px; }
+@media (min-width: 861px) and (max-width: 1100px) {
+  .pdp .ficha-top { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+@media (max-width: 860px) {
+  .pdp .ficha-top { grid-template-columns: minmax(0, 1fr); }
+  .pdp .ficha-gal { padding: 14px; }
+  .pdp .ficha-gal.con-thumbs { grid-template-columns: minmax(0, 1fr); }
+  .pdp .ficha-gal .main { max-width: 380px; order: 1; }
+  .pdp .ficha-gal .thumbs { order: 2; flex-direction: row; max-height: none; overflow-x: auto; overflow-y: hidden; }
+}
