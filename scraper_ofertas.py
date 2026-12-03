@@ -759,6 +759,48 @@ async def raspar_vaypol(page, fuente, ahora, estado_anterior, estado_actual, hal
     return c
 
 
+JS_ZARA = r"""
+async () => {
+  const cat = await fetch('/ar/es/categories?ajax=true').then(r => r.json());
+  const ids = [];
+  const walk = cs => { for (const c of cs || []) {
+    const k = (c.name || '') + ' ' + ((c.seo || {}).keyword || '');
+    if (/special prices|precios-especiales|precios especiales|sale|rebajas/i.test(k) && !(c.subcategories || []).length) ids.push(c.id);
+    walk(c.subcategories); } };
+  walk(cat.categories);
+  const out = [];
+  for (const id of [...new Set(ids)]) {
+    const j = await fetch(`/ar/es/category/${id}/products?ajax=true`).then(r => r.json()).catch(() => null);
+    if (!j) continue;
+    for (const g of j.productGroups || []) for (const e of g.elements || []) for (const p of e.commercialComponents || []) {
+      const c = ((p.detail || {}).colors || [])[0] || {};
+      const viejo = p.oldPrice || c.oldPrice || 0, precio = p.price || c.price || 0;
+      if (!viejo || !precio || !p.seo) continue;
+      out.push({
+        titulo: p.name, lista: viejo / 100, oferta: precio / 100,
+        hay: p.availability !== 'out_of_stock',
+        url: `https://www.zara.com/ar/es/${p.seo.keyword}-p${p.seo.seoProductId}.html?v1=${c.productId || p.id}`,
+        imgs: (c.xmedia || p.xmedia || []).map(m => String(m.url || '').replace('{width}', '750')).filter(u => /\.(jpe?g|png|webp)/i.test(u))
+      });
+    }
+  }
+  return out;
+}
+"""
+
+
+async def raspar_zara(page, fuente, ahora, estado_anterior, estado_actual, hallazgos):
+    """Zara: busca sola las secciones 'Special prices' del menú (cambian de código cada temporada)."""
+    tienda, c = fuente["tienda"], 0
+    await page.goto("https://www.zara.com/ar/es/", timeout=55000, wait_until="domcontentloaded")
+    await page.wait_for_timeout(4000)
+    for r in await page.evaluate(JS_ZARA) or []:
+        if r["hay"]:
+            c += _agregar_oferta(tienda, r["titulo"].title(), r["lista"], r["oferta"], (r["imgs"] or [""])[0], r["url"],
+                                 ahora, estado_anterior, estado_actual, hallazgos, r["imgs"])
+    return c
+
+
 async def raspar_dash_directo(page, tienda, ahora, estado_anterior, estado_actual, hallazgos):
     c = 0
     rutas_dash = [
@@ -906,8 +948,8 @@ async def correr_buscador():
                     print(f" -> {c} ofertas reales en {tienda}")
                     conteo[tienda] = c
                     continue
-                if fuente.get("tipo") in ("vtex_api", "vaypol"):
-                    lector = raspar_vtex_api if fuente["tipo"] == "vtex_api" else raspar_vaypol
+                if fuente.get("tipo") in ("vtex_api", "vaypol", "zara"):
+                    lector = {"vtex_api": raspar_vtex_api, "vaypol": raspar_vaypol, "zara": raspar_zara}[fuente["tipo"]]
                     c = await lector(page, fuente, ahora, estado_anterior, estado_actual, hallazgos)
                     print(f" -> {c} ofertas reales en {tienda}")
                     conteo[tienda] = c

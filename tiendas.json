@@ -394,7 +394,7 @@
   {
    "tienda": "IN Store",
    "url": "https://www.instoreweb.com.ar/",
-   "tipo": "web",
+   "tipo": "vtex_api",
    "rubro": "urbana",
    "activa": true,
    "url_verificada": true,
@@ -406,7 +406,8 @@
     "fuente": ""
    },
    "promos_url": "",
-   "nota": ""
+   "nota": "",
+   "max_productos": 600
   },
   {
    "tienda": "Fuencarral",
@@ -937,11 +938,11 @@
   },
   {
    "tienda": "Zara AR",
-   "url": "https://www.zara.com/ar/es/hombre-precios-especiales-l806.html",
-   "tipo": "web",
+   "url": "https://www.zara.com/ar/es/",
+   "tipo": "zara",
    "rubro": "moda",
    "activa": true,
-   "url_verificada": false,
+   "url_verificada": true,
    "afiliado": {
     "estado": "no_encontrado",
     "red": "",
