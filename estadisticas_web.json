@@ -1,19 +1,19 @@
 {
- "actualizado": "2026-12-03 02:21",
+ "actualizado": "2026-12-03 05:20",
  "kpis": {
-  "activas": 852,
-  "off_prom": 33.7,
+  "activas": 742,
+  "off_prom": 35.3,
   "max_off": 72.0,
-  "ahorro_prom": 34400,
-  "nuevas_24h": 182,
-  "bajas_24h": 3,
-  "agotadas_24h": 110,
+  "ahorro_prom": 37200,
+  "nuevas_24h": 63,
+  "bajas_24h": 22,
+  "agotadas_24h": 194,
   "en_minimo": 0
  },
  "por_marca": [
   {
    "nombre": "On Running",
-   "cantidad": 4,
+   "cantidad": 2,
    "off_prom": 62.5
   },
   {
@@ -23,48 +23,48 @@
   },
   {
    "nombre": "Jordan",
-   "cantidad": 23,
-   "off_prom": 56.3
+   "cantidad": 22,
+   "off_prom": 56.1
+  },
+  {
+   "nombre": "New Balance",
+   "cantidad": 3,
+   "off_prom": 51.7
+  },
+  {
+   "nombre": "Crocs",
+   "cantidad": 2,
+   "off_prom": 50.0
   },
   {
    "nombre": "Hurley",
    "cantidad": 19,
-   "off_prom": 47.3
+   "off_prom": 47.2
   },
   {
-   "nombre": "Crocs",
+   "nombre": "Asics",
    "cantidad": 3,
-   "off_prom": 45.0
+   "off_prom": 45.3
   },
   {
    "nombre": "Adidas",
    "cantidad": 98,
-   "off_prom": 43.8
-  },
-  {
-   "nombre": "Asics",
-   "cantidad": 2,
-   "off_prom": 42.0
+   "off_prom": 43.6
   },
   {
    "nombre": "Nike",
-   "cantidad": 95,
-   "off_prom": 38.3
+   "cantidad": 93,
+   "off_prom": 38.2
   },
   {
-   "nombre": "New Balance",
-   "cantidad": 6,
-   "off_prom": 36.8
+   "nombre": "Element",
+   "cantidad": 3,
+   "off_prom": 37.3
   },
   {
    "nombre": "Puma",
-   "cantidad": 66,
-   "off_prom": 36.4
-  },
-  {
-   "nombre": "Volcom",
-   "cantidad": 1,
-   "off_prom": 35.0
+   "cantidad": 57,
+   "off_prom": 36.7
   },
   {
    "nombre": "Vans",
@@ -72,9 +72,19 @@
    "off_prom": 34.5
   },
   {
+   "nombre": "Fila",
+   "cantidad": 9,
+   "off_prom": 34.4
+  },
+  {
    "nombre": "Champion",
    "cantidad": 1,
    "off_prom": 33.0
+  },
+  {
+   "nombre": "Otras",
+   "cantidad": 171,
+   "off_prom": 32.3
   },
   {
    "nombre": "Under Armour",
@@ -82,59 +92,34 @@
    "off_prom": 32.3
   },
   {
-   "nombre": "Fila",
-   "cantidad": 14,
-   "off_prom": 31.4
-  },
-  {
-   "nombre": "Otras",
-   "cantidad": 175,
-   "off_prom": 30.1
-  },
-  {
-   "nombre": "Billabong",
-   "cantidad": 31,
-   "off_prom": 30.0
-  },
-  {
-   "nombre": "Element",
-   "cantidad": 23,
-   "off_prom": 29.7
+   "nombre": "Topper",
+   "cantidad": 54,
+   "off_prom": 27.7
   },
   {
    "nombre": "Rip Curl",
-   "cantidad": 27,
-   "off_prom": 26.9
-  },
-  {
-   "nombre": "Topper",
-   "cantidad": 50,
-   "off_prom": 26.7
-  },
-  {
-   "nombre": "O'Neill",
-   "cantidad": 6,
-   "off_prom": 26.7
-  },
-  {
-   "nombre": "Kappa",
-   "cantidad": 2,
-   "off_prom": 22.5
+   "cantidad": 26,
+   "off_prom": 27.0
   },
   {
    "nombre": "Kevingston",
-   "cantidad": 46,
-   "off_prom": 21.6
+   "cantidad": 14,
+   "off_prom": 26.1
+  },
+  {
+   "nombre": "Billabong",
+   "cantidad": 13,
+   "off_prom": 25.4
+  },
+  {
+   "nombre": "Kappa",
+   "cantidad": 1,
+   "off_prom": 22.0
   },
   {
    "nombre": "Reebok",
-   "cantidad": 39,
-   "off_prom": 19.8
-  },
-  {
-   "nombre": "Diadora",
-   "cantidad": 1,
-   "off_prom": 16.0
+   "cantidad": 36,
+   "off_prom": 18.8
   },
   {
    "nombre": "Converse",
@@ -142,54 +127,39 @@
    "off_prom": 15.8
   },
   {
-   "nombre": "Head",
+   "nombre": "Diadora",
    "cantidad": 1,
    "off_prom": 15.0
-  },
-  {
-   "nombre": "Quiksilver",
-   "cantidad": 2,
-   "off_prom": 15.0
-  },
-  {
-   "nombre": "Le Coq Sportif",
-   "cantidad": 2,
-   "off_prom": 15.0
-  },
-  {
-   "nombre": "Roxy",
-   "cantidad": 1,
-   "off_prom": 10.0
   }
  ],
  "rangos": [
   {
    "rango": "10–19%",
-   "cantidad": 187
+   "cantidad": 151
   },
   {
    "rango": "20–29%",
-   "cantidad": 196
+   "cantidad": 160
   },
   {
    "rango": "30–39%",
-   "cantidad": 201
+   "cantidad": 169
   },
   {
    "rango": "40–49%",
-   "cantidad": 59
+   "cantidad": 60
   },
   {
    "rango": "50–59%",
-   "cantidad": 75
+   "cantidad": 71
   },
   {
    "rango": "60–69%",
-   "cantidad": 99
+   "cantidad": 97
   },
   {
    "rango": "70% o más",
-   "cantidad": 35
+   "cantidad": 34
   }
  ],
  "serie": [
@@ -205,94 +175,13 @@
   },
   {
    "fecha": "2026-12-03",
-   "ofertas": 852,
-   "off_prom": 33.7
+   "ofertas": 742,
+   "off_prom": 35.3
   }
  ],
  "movimientos": [
   {
-   "fecha": "2026-12-03 02:21",
-   "tipo": "agotada",
-   "producto": "ZAPATILLAS JORDAN LUKA 4 WHITE CEMENT HOMBRE",
-   "marca": "Jordan",
-   "off": 60,
-   "antes": 133400,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-03 02:21",
-   "tipo": "agotada",
-   "producto": "SHORT NIKE GIANNIS HOMBRE",
-   "marca": "Nike",
-   "off": 60,
-   "antes": 57500,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-03 02:21",
-   "tipo": "agotada",
-   "producto": "Fresh Foam 520 v9",
-   "marca": "Otras",
-   "off": 25,
-   "antes": 112100,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-03 02:21",
-   "tipo": "agotada",
-   "producto": "Remera Athletics T-Shirt WT41253",
-   "marca": "Otras",
-   "off": 20,
-   "antes": 58000,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-03 02:21",
-   "tipo": "agotada",
-   "producto": "Fresh Foam X Garoé V2",
-   "marca": "Otras",
-   "off": 20,
-   "antes": 151800,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-03 02:21",
-   "tipo": "agotada",
-   "producto": "Fresh Foam RCVRY Slide",
-   "marca": "Otras",
-   "off": 40,
-   "antes": 53100,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-03 02:21",
-   "tipo": "agotada",
-   "producto": "Fresh Foam 680v9",
-   "marca": "Otras",
-   "off": 30,
-   "antes": 124800,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-03 02:21",
-   "tipo": "agotada",
-   "producto": "FuelCell Propel v5",
-   "marca": "Otras",
-   "off": 50,
-   "antes": 106400,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-03 02:21",
-   "tipo": "agotada",
-   "producto": "PANTALóN ADIDAS ORIGINALS SARGA NIÑOS",
-   "marca": "Adidas",
-   "off": 60,
-   "antes": 36800,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-03 02:21",
+   "fecha": "2026-12-03 05:20",
    "tipo": "agotada",
    "producto": "REMERA JORDAN FLIGHT HOMBRE",
    "marca": "Jordan",
@@ -301,105 +190,267 @@
    "ahora": null
   },
   {
-   "fecha": "2026-12-03 02:21",
+   "fecha": "2026-12-03 05:20",
    "tipo": "agotada",
-   "producto": "PANTALóN ADIDAS SPORTSWEAR ESSENTIALS HOMBRE",
-   "marca": "Adidas",
-   "off": 65,
-   "antes": 32200,
+   "producto": "Jean Niño Kevingston Torino V Chupin Negro",
+   "marca": "Kevingston",
+   "off": 67,
+   "antes": 38000,
    "ahora": null
   },
   {
-   "fecha": "2026-12-03 02:21",
+   "fecha": "2026-12-03 05:20",
    "tipo": "agotada",
-   "producto": "PANTALóN ADIDAS SPORTSWEAR AUDI REVOLUT F1 HOMBRE",
-   "marca": "Adidas",
-   "off": 70,
-   "antes": 58600,
+   "producto": "Cap Hombre Kevingston Sparkle Bordada Argentina Azul Azul Marino Único",
+   "marca": "Kevingston",
+   "off": 13,
+   "antes": 35300,
    "ahora": null
   },
   {
-   "fecha": "2026-12-03 02:21",
+   "fecha": "2026-12-03 05:20",
    "tipo": "agotada",
-   "producto": "CAMPERA ADIDAS PERFORMANCE ADI365 HOMBRE",
-   "marca": "Adidas",
-   "off": 70,
-   "antes": 51700,
+   "producto": "Cap Hombre Kevingston Sparkle Bordada Vancouver Beige Beige Unico",
+   "marca": "Kevingston",
+   "off": 13,
+   "antes": 35300,
    "ahora": null
   },
   {
-   "fecha": "2026-12-03 02:21",
+   "fecha": "2026-12-03 05:20",
    "tipo": "agotada",
-   "producto": "REMERA NIKE SPORTSWEAR CLASSICS+ MUJER",
-   "marca": "Nike",
-   "off": 70,
-   "antes": 31000,
+   "producto": "Cap Hombre Kevingston Sparkle Bordada Ireland Verde",
+   "marca": "Kevingston",
+   "off": 13,
+   "antes": 35300,
    "ahora": null
   },
   {
-   "fecha": "2026-12-03 02:21",
+   "fecha": "2026-12-03 05:20",
    "tipo": "agotada",
-   "producto": "ZAPATILLAS ADIDAS PERFORMANCE ADIZERO EVO HOMBRE",
-   "marca": "Adidas",
-   "off": 50,
-   "antes": 143700,
+   "producto": "Cap Kevingston Sparkle Bordada Argentina Chocolate Chocolate Unico",
+   "marca": "Kevingston",
+   "off": 13,
+   "antes": 35300,
    "ahora": null
   },
   {
-   "fecha": "2026-12-03 02:21",
+   "fecha": "2026-12-03 05:20",
    "tipo": "agotada",
-   "producto": "ZAPATILLAS ADIDAS SPORTSWEAR GRAND COURT ALPHA 0 HOMBRE",
-   "marca": "Adidas",
-   "off": 50,
-   "antes": 80500,
+   "producto": "Mochila Outdoor Kevingston Wardner Lisa Negro Unico",
+   "marca": "Kevingston",
+   "off": 23,
+   "antes": 97300,
    "ahora": null
   },
   {
-   "fecha": "2026-12-03 02:21",
+   "fecha": "2026-12-03 05:20",
    "tipo": "agotada",
-   "producto": "ZAPATILLAS ADIDAS SPORTSWEAR GAMECHASER HOMBRE",
-   "marca": "Adidas",
-   "off": 60,
-   "antes": 55200,
+   "producto": "Bolso Kevingston Jumbo Bag Urbano/deportivo Negro Unico",
+   "marca": "Kevingston",
+   "off": 15,
+   "antes": 107400,
    "ahora": null
   },
   {
-   "fecha": "2026-12-03 02:21",
+   "fecha": "2026-12-03 05:20",
    "tipo": "agotada",
-   "producto": "ZAPATILLAS PUMA CELL THRILL HOMBRE",
-   "marca": "Puma",
-   "off": 65,
-   "antes": 48300,
+   "producto": "Mochila Outdoor Kevingston Hombre Wardner",
+   "marca": "Kevingston",
+   "off": 23,
+   "antes": 97300,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-03 05:20",
+   "tipo": "agotada",
+   "producto": "Bolso Kevingston Duffel Bag Ii Urbano/deportivo",
+   "marca": "Kevingston",
+   "off": 11,
+   "antes": 73200,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-03 05:20",
+   "tipo": "agotada",
+   "producto": "Bolso Kevingston Transporter Negro Urbano/deportivo Gris Gris Unico",
+   "marca": "Kevingston",
+   "off": 34,
+   "antes": 53900,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-03 05:20",
+   "tipo": "agotada",
+   "producto": "Mochila Viajero Kevingston Traveller Poliester Verde Verde Oscuro Unico",
+   "marca": "Kevingston",
+   "off": 15,
+   "antes": 106100,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-03 05:20",
+   "tipo": "agotada",
+   "producto": "Chomba Hombre Kevingston Brewery Rugby Verde Verde L",
+   "marca": "Kevingston",
+   "off": 17,
+   "antes": 125100,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-03 05:20",
+   "tipo": "agotada",
+   "producto": "Chomba Hombre Kevingston Brewery Rugby Verde Oscuro",
+   "marca": "Kevingston",
+   "off": 17,
+   "antes": 125100,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-03 05:20",
+   "tipo": "agotada",
+   "producto": "Buzo Hombre Kevingston Rowing Rugby Auckland Beige 2xl Azulino",
+   "marca": "Kevingston",
+   "off": 21,
+   "antes": 136500,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-03 05:20",
+   "tipo": "agotada",
+   "producto": "Chomba Rayada Hombre Kevingston Prescott Rojo-blanco Rojo M",
+   "marca": "Kevingston",
+   "off": 10,
+   "antes": 136500,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-03 05:20",
+   "tipo": "agotada",
+   "producto": "Chomba Hombre Kevingston Foster Rugby Manga Larga Azul Azul M",
+   "marca": "Kevingston",
+   "off": 10,
+   "antes": 136500,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-03 05:20",
+   "tipo": "agotada",
+   "producto": "Zapatillas Kevingston 1978 Gamuza",
+   "marca": "Kevingston",
+   "off": 24,
+   "antes": 95700,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-03 05:20",
+   "tipo": "agotada",
+   "producto": "Zapatillas Kevingston Glasgow Gamuza Genuina",
+   "marca": "Kevingston",
+   "off": 24,
+   "antes": 95700,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-03 05:20",
+   "tipo": "agotada",
+   "producto": "Zapatillas Kevingston Wilmslow Ii Blanco-negro Blanco-negro 44",
+   "marca": "Kevingston",
+   "off": 10,
+   "antes": 101100,
    "ahora": null
   }
  ],
  "top_bajadas_semana": [
   {
-   "fecha": "2026-12-02 17:28",
+   "fecha": "2026-12-03 05:20",
    "tipo": "baja",
-   "producto": "ZAPATILLAS NIKE SPORTSWEAR AVA ROVER UNISEX",
-   "marca": "Nike",
-   "off": 69,
-   "antes": 138000,
-   "ahora": 115000
+   "producto": "Vista rápida",
+   "marca": "Otras",
+   "off": 20,
+   "antes": 186300,
+   "ahora": 110300
   },
   {
-   "fecha": "2026-12-02 19:57",
+   "fecha": "2026-12-03 05:20",
    "tipo": "baja",
-   "producto": "ZAPATILLAS NIKE SPORTSWEAR AVA ROVER UNISEX",
-   "marca": "Nike",
-   "off": 69,
-   "antes": 138000,
-   "ahora": 115000
+   "producto": "Añadir a lista de deseos",
+   "marca": "Otras",
+   "off": 44,
+   "antes": 120700,
+   "ahora": 48300
   },
   {
-   "fecha": "2026-12-02 17:28",
+   "fecha": "2026-12-03 05:20",
    "tipo": "baja",
-   "producto": "ZAPATILLAS FILA FASTNESS HOMBRE",
+   "producto": "Zapatillas 47 Street Wind Mujer Blanco 37 Ar",
+   "marca": "Otras",
+   "off": 50,
+   "antes": 133900,
+   "ahora": 74700
+  },
+  {
+   "fecha": "2026-12-03 05:20",
+   "tipo": "baja",
+   "producto": "Zapatillas Hombre Puma Majesty Blanco Blanco 41 Ar",
+   "marca": "Puma",
+   "off": 30,
+   "antes": 142800,
+   "ahora": 128800
+  },
+  {
+   "fecha": "2026-12-03 05:20",
+   "tipo": "baja",
+   "producto": "Zapatilla Fila Euro Jogger Sport Ii Lisa",
    "marca": "Fila",
-   "off": 60,
-   "antes": 51700,
-   "ahora": 41400
+   "off": 21,
+   "antes": 102700,
+   "ahora": 89500
+  },
+  {
+   "fecha": "2026-12-03 05:20",
+   "tipo": "baja",
+   "producto": "Zapatillas Unisex Topper Terre Blanco On Sports",
+   "marca": "Topper",
+   "off": 30,
+   "antes": 73600,
+   "ahora": 64400
+  },
+  {
+   "fecha": "2026-12-03 05:20",
+   "tipo": "baja",
+   "producto": "Zapatillas Mujer Puma Catch Soleit Ballerina Gris Vlc3 Gris 36 Ar",
+   "marca": "Puma",
+   "off": 30,
+   "antes": 89200,
+   "ahora": 80500
+  },
+  {
+   "fecha": "2026-12-03 05:20",
+   "tipo": "baja",
+   "producto": "Zapatillas Para Hombre Nike Downshifter 13 Negro Fd6454-001",
+   "marca": "Nike",
+   "off": 44,
+   "antes": 103500,
+   "ahora": 96400
+  },
+  {
+   "fecha": "2026-12-03 05:20",
+   "tipo": "baja",
+   "producto": "Mochila Kevingston Juneau Porta Notebook",
+   "marca": "Otras",
+   "off": 49,
+   "antes": 63100,
+   "ahora": 57400
+  },
+  {
+   "fecha": "2026-12-03 05:20",
+   "tipo": "baja",
+   "producto": "Mochila Kevingston Vancouver Gris Unico",
+   "marca": "Otras",
+   "off": 49,
+   "antes": 63100,
+   "ahora": 57400
   }
  ]
 }
