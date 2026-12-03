@@ -427,11 +427,11 @@
   },
   {
    "tienda": "Fila AR",
-   "url": "https://www.fila.com.ar/outlet",
-   "tipo": "web",
+   "url": "https://tienda.fila.com.ar/",
+   "tipo": "vtex_api",
    "rubro": "marca",
    "activa": true,
-   "url_verificada": false,
+   "url_verificada": true,
    "afiliado": {
     "estado": "no_encontrado",
     "red": "",
@@ -440,7 +440,8 @@
     "fuente": ""
    },
    "promos_url": "",
-   "nota": "Tiene outlet online oficial; Fila está en tu lista de marcas excluidas"
+   "nota": "Tiene outlet online oficial; Fila está en tu lista de marcas excluidas",
+   "max_productos": 600
   },
   {
    "tienda": "New Balance AR",
@@ -496,11 +497,11 @@
   },
   {
    "tienda": "Asics AR",
-   "url": "https://www.asics.com.ar/sale",
-   "tipo": "web",
+   "url": "https://www.asics.com.ar/",
+   "tipo": "vtex_api",
    "rubro": "marca",
    "activa": true,
-   "url_verificada": false,
+   "url_verificada": true,
    "afiliado": {
     "estado": "no_encontrado",
     "red": "",
@@ -509,7 +510,8 @@
     "fuente": ""
    },
    "promos_url": "",
-   "nota": ""
+   "nota": "Dic 2026: casi sin descuentos propios en su web (su sección SALE está a precio lleno)",
+   "max_productos": 200
   },
   {
    "tienda": "Vans AR",
