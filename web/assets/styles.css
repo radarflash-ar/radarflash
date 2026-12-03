@@ -720,7 +720,7 @@ table.cmp td:last-child { width: 1%; }
 /* ficha */
 .week .wd{position:relative;overflow:hidden}
 .week .wd>*{position:relative}
-.week .wbar{position:absolute!important;left:0;right:0;bottom:0;background:rgba(200,255,0,.28);border-top:2px solid rgba(17,19,21,.15);pointer-events:none}
+.week .wbar{position:absolute!important;left:0;right:0;bottom:0;background:rgba(225,6,0,.28);border-top:2px solid rgba(17,19,21,.15);pointer-events:none}
 .week .wd.best .wbar{background:rgba(200,16,46,.2);border-top-color:#C8102E}
 .note.ok{color:#9B0A1E;font-weight:600}
 .va-cuotas{margin-top:12px;background:#F6F7F9;border:1px solid #E5E7EB;border-radius:12px;padding:12px 14px;font-size:14px}
@@ -763,7 +763,7 @@ table.cmp td:last-child { width: 1%; }
 .va-cuotas{color:#111111}
 .va-cuotas b{color:#C8102E}
 .avisos-in .btn-go{background:#E10600;color:#FFFFFF;border-color:#E10600}
-.week .wbar{background:rgba(200,255,0,.16)}
+.week .wbar{background:rgba(225,6,0,.16)}
 .week .wd.best .wbar{background:rgba(200,16,46,.14)}
 .week .wd small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
