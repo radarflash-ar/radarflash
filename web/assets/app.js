@@ -421,6 +421,24 @@
     if (sig) verFoto(sig);
     else img.replaceWith(Object.assign(document.createElement('span'), { className: 'noimg', textContent: 'Sin foto' }));
   };
+  // Celular: deslizar la foto principal para pasar a la siguiente/anterior
+  (function () {
+    var x0 = null, y0 = null;
+    document.addEventListener('touchstart', function (e) {
+      var m = e.target.closest && e.target.closest('.ficha-gal .main'); if (!m || e.touches.length !== 1) { x0 = null; return; }
+      x0 = e.touches[0].clientX; y0 = e.touches[0].clientY;
+    }, { passive: true });
+    document.addEventListener('touchend', function (e) {
+      if (x0 === null) return;
+      var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+      if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.3) return;
+      var gal = e.target.closest('.ficha-gal'); if (!gal) return;
+      var bs = [].slice.call(gal.querySelectorAll('.thumbs [data-img]')); if (bs.length < 2) return;
+      var i = bs.findIndex(function (b) { return b.getAttribute('aria-current') === 'true'; });
+      var sig = bs[(Math.max(0, i) + (dx < 0 ? 1 : bs.length - 1)) % bs.length];
+      verFoto(sig); sig.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+    }, { passive: true });
+  })();
   document.addEventListener('mouseover', function (e) {
     if (!window.matchMedia || !window.matchMedia('(hover: hover)').matches) return;
     var b = e.target.closest && e.target.closest('.ficha-gal .thumbs [data-img]');
@@ -637,14 +655,84 @@
       return '<button type="button" class="qchip" data-linea="' + esc(k) + '" aria-pressed="' + (S.linea === k) + '">' + esc(k) + ' <small>' + (c[k] || 0) + '</small></button>';
     }).join('');
   }
+  // Cantidad de filtros activos (para el botón "Filtrar (n)" del celular)
+  function contarFiltros() {
+    var n = 0;
+    Object.keys(S.fx || {}).forEach(function (k) { n += Object.keys(S.fx[k]).length; });
+    n += Object.keys(S.colores || {}).length;
+    if (S.pmin || S.pmax) n++;
+    ['multi', 'sale', 'conPromo', 'soloMin', 'otroDia'].forEach(function (k) { if (S[k]) n++; });
+    if (S.offMin > 0) n++;
+    if (S.tienda) n++;
+    if (S.marca) n++;
+    if (S.cat) n++;
+    if (S.rubro) n++;
+    if (S.talle) n++;
+    return n;
+  }
   function syncBtnFiltros() {
     var b = $('btnFiltros'); if (!b) return;
-    var abierto = esMovil() ? $('filters').classList.contains('open') : S.filtrosVisibles;
+    var movil = esMovil(), n = contarFiltros();
+    var abierto = movil ? $('filters').classList.contains('open') : S.filtrosVisibles;
     b.setAttribute('aria-expanded', abierto);
-    $('btnFiltrosTxt').textContent = abierto ? 'Ocultar filtros' : (esMovil() ? 'Filtros' : 'Mostrar filtros');
+    $('btnFiltrosTxt').innerHTML = movil ? 'Filtrar' + (n ? ' <b class="f-cnt">' + n + '</b>' : '') : (abierto ? 'Ocultar filtros' : 'Mostrar filtros');
+  }
+  /* ---------- Filtros en celular: panel a pantalla completa ---------- */
+  function abrirDrawer() {
+    var f = $('filters'); if (!f) return;
+    montarDrawer();
+    f.classList.add('open'); document.body.classList.add('drawer-open');
+    f.setAttribute('role', 'dialog'); f.setAttribute('aria-modal', 'true');
+    syncBtnFiltros(); actualizarDrawer();
+    var c = $('drwClose'); if (c) c.focus();
+  }
+  function cerrarDrawer() {
+    var f = $('filters'); if (!f) return;
+    f.classList.remove('open'); document.body.classList.remove('drawer-open');
+    f.removeAttribute('role'); f.removeAttribute('aria-modal');
+    syncBtnFiltros();
+  }
+  function actualizarDrawer() {
+    var b = $('drwAplicar'); if (!b) return;
+    var n = filtrar().length;
+    b.textContent = 'Ver ' + n.toLocaleString('es-AR') + (n === 1 ? ' resultado' : ' resultados');
+    b.setAttribute('aria-label', 'Aplicar filtros y ver ' + n + ' resultados');
+  }
+  var _payHome = null;
+  function montarDrawer() {
+    var f = $('filters'); if (!f || $('drwHead')) return;
+    var h = document.createElement('div'); h.className = 'drw-head'; h.id = 'drwHead';
+    h.innerHTML = '<b>Filtros</b><button type="button" id="drwClose" class="drw-x" aria-label="Cerrar filtros">✕</button>';
+    f.insertBefore(h, f.firstChild);
+    var pay = document.createElement('details'); pay.className = 'acc drw-pay'; pay.id = 'drwPay';
+    pay.innerHTML = '<summary>Promos bancarias</summary><div class="drw-pay-in" id="drwPayIn"></div>';
+    $('fBody').insertBefore(pay, $('fBody').children[2] || null);
+    var ft = document.createElement('div'); ft.className = 'drw-foot'; ft.id = 'drwFoot';
+    ft.innerHTML = '<button type="button" class="btn" id="drwLimpiar">Limpiar</button><button type="button" class="btn btn-go" id="drwAplicar">Aplicar filtros</button>';
+    f.appendChild(ft);
+    $('drwClose').addEventListener('click', cerrarDrawer);
+    $('drwAplicar').addEventListener('click', function () { cerrarDrawer(); var g = $('grid'); if (g) window.scrollTo({ top: Math.max(0, g.getBoundingClientRect().top + window.scrollY - 70), behavior: 'smooth' }); });
+    $('drwLimpiar').addEventListener('click', function () { $('btnReset').click(); actualizarDrawer(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && document.body.classList.contains('drawer-open')) cerrarDrawer(); });
+    ubicarPagos();
+  }
+  // En celular, "Banco / tarjeta", "Día" y "Con promo de mi banco" viven dentro del panel de filtros
+  function ubicarPagos() {
+    var dst = $('drwPayIn'); if (!dst) return;
+    var ent = $('selEntidad'), dia = $('selDia'), tg = document.querySelector('.tg-banco');
+    var lEnt = ent && ent.closest('label'), lDia = dia && dia.closest('label');
+    if (!_payHome && lEnt) _payHome = { ent: lEnt, dia: lDia, tg: tg, pEnt: lEnt.parentNode, nEnt: lEnt.nextSibling, pTg: tg && tg.parentNode, nTg: tg && tg.nextSibling };
+    if (!_payHome) return;
+    if (esMovil()) {
+      if (_payHome.ent.parentNode !== dst) { dst.appendChild(_payHome.ent); if (_payHome.dia) dst.appendChild(_payHome.dia); if (_payHome.tg) dst.appendChild(_payHome.tg); }
+    } else if (_payHome.ent.parentNode === dst) {
+      _payHome.pEnt.insertBefore(_payHome.ent, _payHome.nEnt); if (_payHome.dia) _payHome.pEnt.insertBefore(_payHome.dia, _payHome.ent.nextSibling);
+      if (_payHome.tg) _payHome.pTg.insertBefore(_payHome.tg, _payHome.nTg);
+    }
   }
   function renderGrid() {
     syncBtnFiltros();
+    if (document.body.classList.contains('drawer-open')) setTimeout(actualizarDrawer, 0);
     var linea = S.linea; S.linea = ''; var sinLinea = filtrar(); S.linea = linea;
     renderChips(sinLinea);
     var l = linea ? sinLinea.filter(function (p) { return p._linea === linea; }) : sinLinea;
@@ -1319,11 +1407,7 @@
       var v = b.getAttribute('data-linea'); S.linea = S.linea === v ? '' : v; renderGrid();
     });
     $('btnFiltros').addEventListener('click', function () {
-      if (esMovil()) {
-        var o = $('filters').classList.toggle('open');
-        this.setAttribute('aria-expanded', o); $('btnFiltrosTxt').textContent = o ? 'Ocultar filtros' : 'Filtros';
-        return;
-      }
+      if (esMovil()) { if ($('filters').classList.contains('open')) cerrarDrawer(); else abrirDrawer(); return; }
       S.filtrosVisibles = !S.filtrosVisibles;
       $('viewList').classList.toggle('sin-filtros', !S.filtrosVisibles);
       this.setAttribute('aria-expanded', S.filtrosVisibles);
@@ -1332,6 +1416,8 @@
     });
     var rz;
     window.addEventListener('resize', function () {
+      if (!esMovil() && document.body.classList.contains('drawer-open')) cerrarDrawer();
+      if ($('drwPayIn')) ubicarPagos();
       clearTimeout(rz);
       rz = setTimeout(function () {
         if (S.vista !== 'list') return;
@@ -1822,7 +1908,7 @@
     ]).then(function (r) {
       PROMOS = r[1] || PROMOS; HIST = r[2] || HIST; HIST.series = HIST.series || {};
       Object.keys(HIST.series).forEach(function (k) { var f = (HIST.series[k].puntos[0] || {}).fecha; if (f && (HIST_INICIO === '0000' || f < HIST_INICIO)) HIST_INICIO = f; });
-      preparar(r[0]); montarControles(); eventos(); montarX(); eventosX(); eventosSidebar(); eventosInfo(); contarFavs(); revisarAlertas(); renderHero(); renderHome(); desdeHash();
+      preparar(r[0]); montarControles(); eventos(); montarX(); eventosX(); eventosSidebar(); montarDrawer(); eventosInfo(); contarFavs(); revisarAlertas(); renderHero(); renderHome(); desdeHash();
     }).catch(function (e) { console.error(e); $('homeBody').innerHTML = '<div class="empty">No se pudieron cargar las ofertas. Probá recargar.</div>'; });
   }
   iniciar();
