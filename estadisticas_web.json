@@ -1,20 +1,20 @@
 {
- "actualizado": "2026-12-02 23:57",
+ "actualizado": "2026-12-03 02:21",
  "kpis": {
-  "activas": 815,
-  "off_prom": 34.2,
+  "activas": 852,
+  "off_prom": 33.7,
   "max_off": 72.0,
-  "ahorro_prom": 35300,
-  "nuevas_24h": 200,
+  "ahorro_prom": 34400,
+  "nuevas_24h": 182,
   "bajas_24h": 3,
-  "agotadas_24h": 92,
+  "agotadas_24h": 110,
   "en_minimo": 0
  },
  "por_marca": [
   {
    "nombre": "On Running",
-   "cantidad": 1,
-   "off_prom": 60.0
+   "cantidad": 4,
+   "off_prom": 62.5
   },
   {
    "nombre": "Mitchell & Ness",
@@ -23,13 +23,13 @@
   },
   {
    "nombre": "Jordan",
-   "cantidad": 25,
-   "off_prom": 56.6
+   "cantidad": 23,
+   "off_prom": 56.3
   },
   {
-   "nombre": "Adidas",
-   "cantidad": 104,
-   "off_prom": 45.2
+   "nombre": "Hurley",
+   "cantidad": 19,
+   "off_prom": 47.3
   },
   {
    "nombre": "Crocs",
@@ -37,9 +37,9 @@
    "off_prom": 45.0
   },
   {
-   "nombre": "Hurley",
-   "cantidad": 16,
-   "off_prom": 44.4
+   "nombre": "Adidas",
+   "cantidad": 98,
+   "off_prom": 43.8
   },
   {
    "nombre": "Asics",
@@ -48,8 +48,8 @@
   },
   {
    "nombre": "Nike",
-   "cantidad": 96,
-   "off_prom": 39.1
+   "cantidad": 95,
+   "off_prom": 38.3
   },
   {
    "nombre": "New Balance",
@@ -58,8 +58,8 @@
   },
   {
    "nombre": "Puma",
-   "cantidad": 62,
-   "off_prom": 35.3
+   "cantidad": 66,
+   "off_prom": 36.4
   },
   {
    "nombre": "Volcom",
@@ -88,8 +88,8 @@
   },
   {
    "nombre": "Otras",
-   "cantidad": 156,
-   "off_prom": 31.1
+   "cantidad": 175,
+   "off_prom": 30.1
   },
   {
    "nombre": "Billabong",
@@ -107,19 +107,19 @@
    "off_prom": 26.9
   },
   {
+   "nombre": "Topper",
+   "cantidad": 50,
+   "off_prom": 26.7
+  },
+  {
    "nombre": "O'Neill",
    "cantidad": 6,
    "off_prom": 26.7
   },
   {
-   "nombre": "Topper",
-   "cantidad": 37,
-   "off_prom": 25.6
-  },
-  {
    "nombre": "Kappa",
-   "cantidad": 1,
-   "off_prom": 25.0
+   "cantidad": 2,
+   "off_prom": 22.5
   },
   {
    "nombre": "Kevingston",
@@ -128,8 +128,8 @@
   },
   {
    "nombre": "Reebok",
-   "cantidad": 36,
-   "off_prom": 19.5
+   "cantidad": 39,
+   "off_prom": 19.8
   },
   {
    "nombre": "Diadora",
@@ -165,19 +165,19 @@
  "rangos": [
   {
    "rango": "10–19%",
-   "cantidad": 178
+   "cantidad": 187
   },
   {
    "rango": "20–29%",
-   "cantidad": 181
+   "cantidad": 196
   },
   {
    "rango": "30–39%",
-   "cantidad": 189
+   "cantidad": 201
   },
   {
    "rango": "40–49%",
-   "cantidad": 56
+   "cantidad": 59
   },
   {
    "rango": "50–59%",
@@ -185,11 +185,11 @@
   },
   {
    "rango": "60–69%",
-   "cantidad": 100
+   "cantidad": 99
   },
   {
    "rango": "70% o más",
-   "cantidad": 36
+   "cantidad": 35
   }
  ],
  "serie": [
@@ -202,187 +202,174 @@
    "fecha": "2026-12-02",
    "ofertas": 815,
    "off_prom": 34.2
+  },
+  {
+   "fecha": "2026-12-03",
+   "ofertas": 852,
+   "off_prom": 33.7
   }
  ],
  "movimientos": [
   {
-   "fecha": "2026-12-02 23:57",
+   "fecha": "2026-12-03 02:21",
    "tipo": "agotada",
-   "producto": "ZAPATILLAS NIKE SPORTSWEAR AIR FORCE 1 '07 MINI JEW MUJER",
+   "producto": "ZAPATILLAS JORDAN LUKA 4 WHITE CEMENT HOMBRE",
+   "marca": "Jordan",
+   "off": 60,
+   "antes": 133400,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-03 02:21",
+   "tipo": "agotada",
+   "producto": "SHORT NIKE GIANNIS HOMBRE",
    "marca": "Nike",
    "off": 60,
-   "antes": 115000,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-02 23:57",
-   "tipo": "agotada",
-   "producto": "CAMPERA NBA REGULAR FIT SUEDE BOMBER JACKET MIAMI HEAT HOMBRE",
-   "marca": "Otras",
-   "off": 60,
-   "antes": 46000,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-02 23:57",
-   "tipo": "agotada",
-   "producto": "Zapatillas Mujer Puma Catch Soleit Ballerina Gris Vlc3 Gris 37.5 Ar",
-   "marca": "Puma",
-   "off": 22,
-   "antes": 89200,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-02 23:57",
-   "tipo": "agotada",
-   "producto": "Zapatillas Vans M SKATE HALF CAB",
-   "marca": "Vans",
-   "off": 43,
-   "antes": 136800,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-02 23:57",
-   "tipo": "agotada",
-   "producto": "Campera Graphic Woven Jacket WJ53517",
-   "marca": "Otras",
-   "off": 30,
-   "antes": 109500,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-02 23:57",
-   "tipo": "agotada",
-   "producto": "PANTALóN MITCHELL & NESS LOS ANGELES LAKERS HOMBRE",
-   "marca": "Mitchell & Ness",
-   "off": 60,
-   "antes": 43700,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-02 23:57",
-   "tipo": "agotada",
-   "producto": "Sandalias Bagunza Urban-Trek Hombre",
-   "marca": "Otras",
-   "off": 62,
-   "antes": 39100,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-02 23:57",
-   "tipo": "agotada",
-   "producto": "REMERA ADIDAS PERFORMANCE ADI365 CLIMACOOL + HOMBRE",
-   "marca": "Adidas",
-   "off": 65,
-   "antes": 34500,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-02 23:57",
-   "tipo": "agotada",
-   "producto": "CAMPERA NIKE FORM HD HOMBRE",
-   "marca": "Nike",
-   "off": 67,
    "antes": 57500,
    "ahora": null
   },
   {
-   "fecha": "2026-12-02 23:57",
+   "fecha": "2026-12-03 02:21",
    "tipo": "agotada",
-   "producto": "REMERA ADIDAS ORIGINALS MESSI NIÑOS",
+   "producto": "Fresh Foam 520 v9",
+   "marca": "Otras",
+   "off": 25,
+   "antes": 112100,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-03 02:21",
+   "tipo": "agotada",
+   "producto": "Remera Athletics T-Shirt WT41253",
+   "marca": "Otras",
+   "off": 20,
+   "antes": 58000,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-03 02:21",
+   "tipo": "agotada",
+   "producto": "Fresh Foam X Garoé V2",
+   "marca": "Otras",
+   "off": 20,
+   "antes": 151800,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-03 02:21",
+   "tipo": "agotada",
+   "producto": "Fresh Foam RCVRY Slide",
+   "marca": "Otras",
+   "off": 40,
+   "antes": 53100,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-03 02:21",
+   "tipo": "agotada",
+   "producto": "Fresh Foam 680v9",
+   "marca": "Otras",
+   "off": 30,
+   "antes": 124800,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-03 02:21",
+   "tipo": "agotada",
+   "producto": "FuelCell Propel v5",
+   "marca": "Otras",
+   "off": 50,
+   "antes": 106400,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-03 02:21",
+   "tipo": "agotada",
+   "producto": "PANTALóN ADIDAS ORIGINALS SARGA NIÑOS",
+   "marca": "Adidas",
+   "off": 60,
+   "antes": 36800,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-03 02:21",
+   "tipo": "agotada",
+   "producto": "REMERA JORDAN FLIGHT HOMBRE",
+   "marca": "Jordan",
+   "off": 60,
+   "antes": 36800,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-03 02:21",
+   "tipo": "agotada",
+   "producto": "PANTALóN ADIDAS SPORTSWEAR ESSENTIALS HOMBRE",
+   "marca": "Adidas",
+   "off": 65,
+   "antes": 32200,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-03 02:21",
+   "tipo": "agotada",
+   "producto": "PANTALóN ADIDAS SPORTSWEAR AUDI REVOLUT F1 HOMBRE",
    "marca": "Adidas",
    "off": 70,
-   "antes": 69000,
+   "antes": 58600,
    "ahora": null
   },
   {
-   "fecha": "2026-12-02 23:57",
+   "fecha": "2026-12-03 02:21",
    "tipo": "agotada",
-   "producto": "ZAPATILLAS NIKE SPORTSWEAR AIR ZOOM UPTURN SC HOMBRE",
-   "marca": "Nike",
-   "off": 60,
-   "antes": 101200,
+   "producto": "CAMPERA ADIDAS PERFORMANCE ADI365 HOMBRE",
+   "marca": "Adidas",
+   "off": 70,
+   "antes": 51700,
    "ahora": null
   },
   {
-   "fecha": "2026-12-02 23:57",
+   "fecha": "2026-12-03 02:21",
    "tipo": "agotada",
-   "producto": "ZAPATILLAS NIKE DOWNSHIFTER 13 MUJER",
+   "producto": "REMERA NIKE SPORTSWEAR CLASSICS+ MUJER",
    "marca": "Nike",
-   "off": 60,
-   "antes": 69000,
+   "off": 70,
+   "antes": 31000,
    "ahora": null
   },
   {
-   "fecha": "2026-12-02 23:57",
+   "fecha": "2026-12-03 02:21",
    "tipo": "agotada",
-   "producto": "Zapatillas Nike Sportswear V2K RUN MUJER",
-   "marca": "Nike",
-   "off": 64,
-   "antes": 115000,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-02 23:57",
-   "tipo": "suba",
-   "producto": "ZAPATILLAS NIKE SPORTSWEAR AVA ROVER UNISEX",
-   "marca": "Nike",
-   "off": 63,
-   "antes": 115000,
-   "ahora": 138000
-  },
-  {
-   "fecha": "2026-12-02 23:57",
-   "tipo": "suba",
-   "producto": "ZAPATILLAS ADIDAS PERFORMANCE SUPERNOVA RISE 3 MUJER",
+   "producto": "ZAPATILLAS ADIDAS PERFORMANCE ADIZERO EVO HOMBRE",
    "marca": "Adidas",
    "off": 50,
-   "antes": 101200,
-   "ahora": 143700
+   "antes": 143700,
+   "ahora": null
   },
   {
-   "fecha": "2026-12-02 23:57",
-   "tipo": "suba",
-   "producto": "ZAPATILLAS ADIDAS PERFORMANCE SUPERNOVA RISE 3 HOMBRE",
+   "fecha": "2026-12-03 02:21",
+   "tipo": "agotada",
+   "producto": "ZAPATILLAS ADIDAS SPORTSWEAR GRAND COURT ALPHA 0 HOMBRE",
    "marca": "Adidas",
    "off": 50,
-   "antes": 115000,
-   "ahora": 143700
+   "antes": 80500,
+   "ahora": null
   },
   {
-   "fecha": "2026-12-02 22:00",
+   "fecha": "2026-12-03 02:21",
    "tipo": "agotada",
-   "producto": "Zapatillas Mujer Puma Catch Soleit Ballerina Gris Vlc3 Gris 36 Ar",
+   "producto": "ZAPATILLAS ADIDAS SPORTSWEAR GAMECHASER HOMBRE",
+   "marca": "Adidas",
+   "off": 60,
+   "antes": 55200,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-03 02:21",
+   "tipo": "agotada",
+   "producto": "ZAPATILLAS PUMA CELL THRILL HOMBRE",
    "marca": "Puma",
-   "off": 22,
-   "antes": 89200,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-02 22:00",
-   "tipo": "agotada",
-   "producto": "Zapatillas Puma Cc Park Vulc | Moov Marrón 41.5",
-   "marca": "Puma",
-   "off": 21,
-   "antes": 126500,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-02 22:00",
-   "tipo": "agotada",
-   "producto": "REMERA NIKE SPORTSWEAR CLUB MUJER",
-   "marca": "Nike",
-   "off": 64,
-   "antes": 28700,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-02 22:00",
-   "tipo": "agotada",
-   "producto": "ZAPATILLAS ON RUNNING CLOUDRUNNER 3 HOMBRE",
-   "marca": "On Running",
    "off": 65,
-   "antes": 112700,
+   "antes": 48300,
    "ahora": null
   }
  ],

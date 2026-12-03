@@ -2,516 +2,6 @@
  {
   "fecha": "2026-12-02 16:48",
   "tipo": "nueva",
-  "producto": "Zapatillas Under Armour Running Infinite Pro Hombre",
-  "marca": "Under Armour",
-  "origen": "Newsport",
-  "off": 35,
-  "antes": null,
-  "ahora": 149500
- },
- {
-  "fecha": "2026-12-02 16:48",
-  "tipo": "nueva",
-  "producto": "Zapatillas Under Armour Running Infinite Hombre",
-  "marca": "Under Armour",
-  "origen": "Newsport",
-  "off": 25,
-  "antes": null,
-  "ahora": 136800
- },
- {
-  "fecha": "2026-12-02 16:48",
-  "tipo": "nueva",
-  "producto": "Zapatillas Under Armour Basquet Curry 3z 25 Hombre",
-  "marca": "Under Armour",
-  "origen": "Newsport",
-  "off": 30,
-  "antes": null,
-  "ahora": 241500
- },
- {
-  "fecha": "2026-12-02 16:48",
-  "tipo": "nueva",
-  "producto": "Zapatillas Under Armour Running Infinite Pro 2 Storm Unisex",
-  "marca": "Under Armour",
-  "origen": "Newsport",
-  "off": 34,
-  "antes": null,
-  "ahora": 159400
- },
- {
-  "fecha": "2026-12-02 16:48",
-  "tipo": "nueva",
-  "producto": "Zapatillas Under Armour Running Infinite Mujer",
-  "marca": "Under Armour",
-  "origen": "Newsport",
-  "off": 31,
-  "antes": null,
-  "ahora": 126500
- },
- {
-  "fecha": "2026-12-02 16:48",
-  "tipo": "nueva",
-  "producto": "Zapatillas Under Armour Running Infinite Elite 2 Hombre",
-  "marca": "Under Armour",
-  "origen": "Newsport",
-  "off": 34,
-  "antes": null,
-  "ahora": 182800
- },
- {
-  "fecha": "2026-12-02 16:48",
-  "tipo": "nueva",
-  "producto": "Zapatillas Under Armour Running Infinite Pro 2 Hombre",
-  "marca": "Under Armour",
-  "origen": "Newsport",
-  "off": 32,
-  "antes": null,
-  "ahora": 156400
- },
- {
-  "fecha": "2026-12-02 16:48",
-  "tipo": "nueva",
-  "producto": "Zapatillas Under Armour Running Infinite Pro 2 Mujer",
-  "marca": "Under Armour",
-  "origen": "Newsport",
-  "off": 29,
-  "antes": null,
-  "ahora": 171300
- },
- {
-  "fecha": "2026-12-02 16:48",
-  "tipo": "nueva",
-  "producto": "Zapatillas Under Armour Outdoor Maven Trail Hombre",
-  "marca": "Under Armour",
-  "origen": "Newsport",
-  "off": 45,
-  "antes": null,
-  "ahora": 113800
- },
- {
-  "fecha": "2026-12-02 16:48",
-  "tipo": "nueva",
-  "producto": "Zapatllas Under Armour Running Velociti 4 Mujer",
-  "marca": "Under Armour",
-  "origen": "Newsport",
-  "off": 34,
-  "antes": null,
-  "ahora": 143700
- },
- {
-  "fecha": "2026-12-02 16:48",
-  "tipo": "nueva",
-  "producto": "Zapatillas Puma Running Maxstride Lite Mujer",
-  "marca": "Puma",
-  "origen": "Newsport",
-  "off": 25,
-  "antes": null,
-  "ahora": 103500
- },
- {
-  "fecha": "2026-12-02 16:48",
-  "tipo": "nueva",
-  "producto": "Zapatillas Under Armour Running Charged Assert 10 Mujer",
-  "marca": "Under Armour",
-  "origen": "Newsport",
-  "off": 20,
-  "antes": null,
-  "ahora": 91900
- },
- {
-  "fecha": "2026-12-02 16:48",
-  "tipo": "nueva",
-  "producto": "Zapatillas Under Amour Sportstyle Phantom 4 Chrome Mujer",
-  "marca": "Otras",
-  "origen": "Newsport",
-  "off": 34,
-  "antes": null,
-  "ahora": 171300
- },
- {
-  "fecha": "2026-12-02 16:48",
-  "tipo": "nueva",
-  "producto": "Zapatillas Under Armour Running Charged Aurora 2 Mujer",
-  "marca": "Under Armour",
-  "origen": "Newsport",
-  "off": 20,
-  "antes": null,
-  "ahora": 91900
- },
- {
-  "fecha": "2026-12-02 16:48",
-  "tipo": "nueva",
-  "producto": "Campera Nike Woven Hombre",
-  "marca": "Nike",
-  "origen": "Newsport",
-  "off": 15,
-  "antes": null,
-  "ahora": 205300
- },
- {
-  "fecha": "2026-12-02 16:48",
-  "tipo": "nueva",
-  "producto": "Zapatillas Topper T450 Mesh NiÑo/a",
-  "marca": "Topper",
-  "origen": "Newsport",
-  "off": 25,
-  "antes": null,
-  "ahora": 54300
- },
- {
-  "fecha": "2026-12-02 16:48",
-  "tipo": "nueva",
-  "producto": "Zapatillas Topper Running Monclova NiÑo/a",
-  "marca": "Topper",
-  "origen": "Newsport",
-  "off": 25,
-  "antes": null,
-  "ahora": 58600
- },
- {
-  "fecha": "2026-12-02 16:48",
-  "tipo": "nueva",
-  "producto": "Camiseta Racing Nike Stadium Tercera Equipacion 26/27 Hombre",
-  "marca": "Nike",
-  "origen": "Templo del Fútbol",
-  "off": 20,
-  "antes": null,
-  "ahora": 138000
- },
- {
-  "fecha": "2026-12-02 16:48",
-  "tipo": "nueva",
-  "producto": "Short Racing Nike Stadium Tercera Equipacion 26/27 Hombre",
-  "marca": "Nike",
-  "origen": "Templo del Fútbol",
-  "off": 30,
-  "antes": null,
-  "ahora": 68400
- },
- {
-  "fecha": "2026-12-02 16:48",
-  "tipo": "nueva",
-  "producto": "Short Racing Nike Home 2026 NiÑo/a",
-  "marca": "Nike",
-  "origen": "Templo del Fútbol",
-  "off": 30,
-  "antes": null,
-  "ahora": 60400
- },
- {
-  "fecha": "2026-12-02 16:48",
-  "tipo": "nueva",
-  "producto": "Camiseta Racing Nike Arquero 2026 Hombre",
-  "marca": "Nike",
-  "origen": "Templo del Fútbol",
-  "off": 30,
-  "antes": null,
-  "ahora": 136800
- },
- {
-  "fecha": "2026-12-02 16:48",
-  "tipo": "nueva",
-  "producto": "Short Racing Nike Arquero Hombre",
-  "marca": "Nike",
-  "origen": "Templo del Fútbol",
-  "off": 30,
-  "antes": null,
-  "ahora": 72400
- },
- {
-  "fecha": "2026-12-02 16:48",
-  "tipo": "nueva",
-  "producto": "Conjunto Racing Nike Home Stadium 2026 Bebe",
-  "marca": "Nike",
-  "origen": "Templo del Fútbol",
-  "off": 20,
-  "antes": null,
-  "ahora": 50600
- },
- {
-  "fecha": "2026-12-02 16:48",
-  "tipo": "nueva",
-  "producto": "Botines Nike Tiempo Streetgato Futsal Hombre",
-  "marca": "Nike",
-  "origen": "Templo del Fútbol",
-  "off": 20,
-  "antes": null,
-  "ahora": 202400
- },
- {
-  "fecha": "2026-12-02 16:48",
-  "tipo": "nueva",
-  "producto": "Camiseta Brasil Jordan Visitante Stadium 2026 Hombre",
-  "marca": "Jordan",
-  "origen": "Templo del Fútbol",
-  "off": 15,
-  "antes": null,
-  "ahora": 146600
- },
- {
-  "fecha": "2026-12-02 16:48",
-  "tipo": "nueva",
-  "producto": "Camiseta Brasil Jordan Visitante Stadium 2026 Mujer",
-  "marca": "Jordan",
-  "origen": "Templo del Fútbol",
-  "off": 15,
-  "antes": null,
-  "ahora": 136800
- },
- {
-  "fecha": "2026-12-02 16:48",
-  "tipo": "nueva",
-  "producto": "Short Racing Nike Visitante 2026 Hombre",
-  "marca": "Nike",
-  "origen": "Templo del Fútbol",
-  "off": 30,
-  "antes": null,
-  "ahora": 68400
- },
- {
-  "fecha": "2026-12-02 16:48",
-  "tipo": "nueva",
-  "producto": "Medias Brasil Nike Vaporfast Hombre",
-  "marca": "Nike",
-  "origen": "Templo del Fútbol",
-  "off": 30,
-  "antes": null,
-  "ahora": 34600
- },
- {
-  "fecha": "2026-12-02 16:48",
-  "tipo": "nueva",
-  "producto": "Medias Inglaterra Nike Vaporfast Home Hombre",
-  "marca": "Nike",
-  "origen": "Templo del Fútbol",
-  "off": 30,
-  "antes": null,
-  "ahora": 34600
- },
- {
-  "fecha": "2026-12-02 16:48",
-  "tipo": "nueva",
-  "producto": "Medias Uruguay Nike Vaporfast Home Hombre",
-  "marca": "Nike",
-  "origen": "Templo del Fútbol",
-  "off": 30,
-  "antes": null,
-  "ahora": 34600
- },
- {
-  "fecha": "2026-12-02 16:48",
-  "tipo": "nueva",
-  "producto": "Medias Francia Nike Vaporfast Home Hombre",
-  "marca": "Nike",
-  "origen": "Templo del Fútbol",
-  "off": 30,
-  "antes": null,
-  "ahora": 34600
- },
- {
-  "fecha": "2026-12-02 16:48",
-  "tipo": "nueva",
-  "producto": "Camiseta Australia Nike Stadium Home 2026 Hombre",
-  "marca": "Nike",
-  "origen": "Templo del Fútbol",
-  "off": 25,
-  "antes": null,
-  "ahora": 129400
- },
- {
-  "fecha": "2026-12-02 16:48",
-  "tipo": "nueva",
-  "producto": "Camiseta Nigeria Nike Local Stadium 2026 NiÑo/a",
-  "marca": "Nike",
-  "origen": "Templo del Fútbol",
-  "off": 30,
-  "antes": null,
-  "ahora": 96600
- },
- {
-  "fecha": "2026-12-02 16:48",
-  "tipo": "nueva",
-  "producto": "Campera Portugal Puma Entrenamiento Hombre",
-  "marca": "Puma",
-  "origen": "Templo del Fútbol",
-  "off": 50,
-  "antes": null,
-  "ahora": 149500
- },
- {
-  "fecha": "2026-12-02 16:48",
-  "tipo": "nueva",
-  "producto": "Camiseta Inglaterra Nike Stadium Away 2026 Hombre",
-  "marca": "Nike",
-  "origen": "Templo del Fútbol",
-  "off": 15,
-  "antes": null,
-  "ahora": 146600
- },
- {
-  "fecha": "2026-12-02 16:48",
-  "tipo": "nueva",
-  "producto": "Short Francia Nike Strike 2026 Hombre",
-  "marca": "Nike",
-  "origen": "Templo del Fútbol",
-  "off": 15,
-  "antes": null,
-  "ahora": 78200
- },
- {
-  "fecha": "2026-12-02 16:48",
-  "tipo": "nueva",
-  "producto": "Camiseta Estados Unidos Nike Stadium 2026 Hombre",
-  "marca": "Nike",
-  "origen": "Templo del Fútbol",
-  "off": 15,
-  "antes": null,
-  "ahora": 146600
- },
- {
-  "fecha": "2026-12-02 16:48",
-  "tipo": "nueva",
-  "producto": "Camiseta Francia Nike Away Stadium 2026 NiÑo/a",
-  "marca": "Nike",
-  "origen": "Templo del Fútbol",
-  "off": 15,
-  "antes": null,
-  "ahora": 117300
- },
- {
-  "fecha": "2026-12-02 16:48",
-  "tipo": "nueva",
-  "producto": "Camiseta Nigeria Nike Stadium Home 2026 Hombre",
-  "marca": "Nike",
-  "origen": "Templo del Fútbol",
-  "off": 30,
-  "antes": null,
-  "ahora": 120700
- },
- {
-  "fecha": "2026-12-02 16:48",
-  "tipo": "nueva",
-  "producto": "Camiseta Corea Nike Stadium Home 2026 NiÑo/a",
-  "marca": "Nike",
-  "origen": "Templo del Fútbol",
-  "off": 15,
-  "antes": null,
-  "ahora": 117300
- },
- {
-  "fecha": "2026-12-02 16:48",
-  "tipo": "nueva",
-  "producto": "Botines Puma Ibero V Futsal Unisex",
-  "marca": "Puma",
-  "origen": "Templo del Fútbol",
-  "off": 15,
-  "antes": null,
-  "ahora": 136800
- },
- {
-  "fecha": "2026-12-02 16:48",
-  "tipo": "nueva",
-  "producto": "Camiseta Brasil Nike Academy Pro Hombre",
-  "marca": "Nike",
-  "origen": "Templo del Fútbol",
-  "off": 25,
-  "antes": null,
-  "ahora": 112100
- },
- {
-  "fecha": "2026-12-02 16:48",
-  "tipo": "nueva",
-  "producto": "Short Brasil Nike Strike 2026 Hombre",
-  "marca": "Nike",
-  "origen": "Templo del Fútbol",
-  "off": 15,
-  "antes": null,
-  "ahora": 78200
- },
- {
-  "fecha": "2026-12-02 16:48",
-  "tipo": "nueva",
-  "producto": "Camiseta Estados Unidos Nike Visitante Stadium 2026 Hombre",
-  "marca": "Nike",
-  "origen": "Templo del Fútbol",
-  "off": 15,
-  "antes": null,
-  "ahora": 146600
- },
- {
-  "fecha": "2026-12-02 16:48",
-  "tipo": "nueva",
-  "producto": "Camiseta Paises Bajos Nike Energy 2026 Hombre",
-  "marca": "Nike",
-  "origen": "Templo del Fútbol",
-  "off": 15,
-  "antes": null,
-  "ahora": 127100
- },
- {
-  "fecha": "2026-12-02 16:48",
-  "tipo": "nueva",
-  "producto": "Calzas AIR JORDAN MUJER",
-  "marca": "Jordan",
-  "origen": "NBA Store AR",
-  "off": 72,
-  "antes": null,
-  "ahora": 57500
- },
- {
-  "fecha": "2026-12-02 16:48",
-  "tipo": "nueva",
-  "producto": "CAMISETA NIKE LEBRON JAMES LOS ANGELES LAKERS NIÑOS",
-  "marca": "Nike",
-  "origen": "NBA Store AR",
-  "off": 70,
-  "antes": null,
-  "ahora": 51700
- },
- {
-  "fecha": "2026-12-02 16:48",
-  "tipo": "nueva",
-  "producto": "CAMISETA NIKE MITCHELL DONOVAN CLEVELAND CAVALIERS NIÑOS",
-  "marca": "Nike",
-  "origen": "NBA Store AR",
-  "off": 70,
-  "antes": null,
-  "ahora": 51700
- },
- {
-  "fecha": "2026-12-02 16:48",
-  "tipo": "nueva",
-  "producto": "CAMISETA NIKE JOKIC NIKOLA DENVER NUGGETS NIÑOS",
-  "marca": "Nike",
-  "origen": "NBA Store AR",
-  "off": 70,
-  "antes": null,
-  "ahora": 51700
- },
- {
-  "fecha": "2026-12-02 16:48",
-  "tipo": "nueva",
-  "producto": "CHALECO JORDAN FLIGHT MUJER",
-  "marca": "Jordan",
-  "origen": "NBA Store AR",
-  "off": 70,
-  "antes": null,
-  "ahora": 82800
- },
- {
-  "fecha": "2026-12-02 16:48",
-  "tipo": "nueva",
-  "producto": "REMERA JORDAN BROOKLYN HOMBRE",
-  "marca": "Jordan",
-  "origen": "NBA Store AR",
-  "off": 70,
-  "antes": null,
-  "ahora": 82800
- },
- {
-  "fecha": "2026-12-02 16:48",
-  "tipo": "nueva",
   "producto": "PANTALóN JORDAN FLIGHT HOMBRE",
   "marca": "Jordan",
   "origen": "NBA Store AR",
@@ -2997,6 +2487,516 @@
   "origen": "NBA Store AR",
   "off": 60,
   "antes": 115000,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-03 02:21",
+  "tipo": "nueva",
+  "producto": "REMERA HURLEY CALIFORNIA HOMBRE",
+  "marca": "Hurley",
+  "origen": "Dash Deportes",
+  "off": 63,
+  "antes": null,
+  "ahora": 43700
+ },
+ {
+  "fecha": "2026-12-03 02:21",
+  "tipo": "nueva",
+  "producto": "REMERA HURLEY WORKER HOMBRE",
+  "marca": "Hurley",
+  "origen": "Dash Deportes",
+  "off": 63,
+  "antes": null,
+  "ahora": 40200
+ },
+ {
+  "fecha": "2026-12-03 02:21",
+  "tipo": "nueva",
+  "producto": "Zapatillas Topper Monclova Unisex Negra",
+  "marca": "Topper",
+  "origen": "Solo Deportes",
+  "off": 37,
+  "antes": null,
+  "ahora": 49300
+ },
+ {
+  "fecha": "2026-12-03 02:21",
+  "tipo": "nueva",
+  "producto": "ZAPATILLAS TOPPER MONCLOVA UNISEX NEGRA",
+  "marca": "Topper",
+  "origen": "Solo Deportes",
+  "off": 37,
+  "antes": null,
+  "ahora": 49300
+ },
+ {
+  "fecha": "2026-12-03 02:21",
+  "tipo": "nueva",
+  "producto": "ZAPATILLAS ATOMIK MOLO NEGRA",
+  "marca": "Otras",
+  "origen": "Solo Deportes",
+  "off": 16,
+  "antes": null,
+  "ahora": 91900
+ },
+ {
+  "fecha": "2026-12-03 02:21",
+  "tipo": "nueva",
+  "producto": "ZAPATILLAS ON CLOUD 6 PUSH GRIS",
+  "marca": "Otras",
+  "origen": "Solo Deportes",
+  "off": 20,
+  "antes": null,
+  "ahora": 257600
+ },
+ {
+  "fecha": "2026-12-03 02:21",
+  "tipo": "nueva",
+  "producto": "BOTINES DE FUTBOL PUMA FUTURE 7 MATCH TF ROSA",
+  "marca": "Puma",
+  "origen": "Solo Deportes",
+  "off": 30,
+  "antes": null,
+  "ahora": 128800
+ },
+ {
+  "fecha": "2026-12-03 02:21",
+  "tipo": "nueva",
+  "producto": "ZAPATILLAS DE RUNNING ADIDAS SUPERNOVA EASE MUJER ROSA",
+  "marca": "Adidas",
+  "origen": "Solo Deportes",
+  "off": 20,
+  "antes": null,
+  "ahora": 128800
+ },
+ {
+  "fecha": "2026-12-03 02:21",
+  "tipo": "nueva",
+  "producto": "ZAPATILLAS NIKE COURT SHOT BLANCA",
+  "marca": "Nike",
+  "origen": "Solo Deportes",
+  "off": 12,
+  "antes": null,
+  "ahora": 172500
+ },
+ {
+  "fecha": "2026-12-03 02:21",
+  "tipo": "nueva",
+  "producto": "BOTINES DE FUTSAL TOPPER SAN CIRO V NEGRO",
+  "marca": "Topper",
+  "origen": "Solo Deportes",
+  "off": 16,
+  "antes": null,
+  "ahora": 68900
+ },
+ {
+  "fecha": "2026-12-03 02:21",
+  "tipo": "nueva",
+  "producto": "ZAPATILLAS KAPPA LOGO ISABEL NINA ROSA",
+  "marca": "Kappa",
+  "origen": "Solo Deportes",
+  "off": 20,
+  "antes": null,
+  "ahora": 51400
+ },
+ {
+  "fecha": "2026-12-03 02:21",
+  "tipo": "nueva",
+  "producto": "BOTAS ATOMIK SHADE BLANCA",
+  "marca": "Otras",
+  "origen": "Solo Deportes",
+  "off": 22,
+  "antes": null,
+  "ahora": 80400
+ },
+ {
+  "fecha": "2026-12-03 02:21",
+  "tipo": "nueva",
+  "producto": "ZAPATILLAS DE RUNNING REEBOK ENERGEN CH CELESTE",
+  "marca": "Reebok",
+  "origen": "Solo Deportes",
+  "off": 42,
+  "antes": null,
+  "ahora": 73600
+ },
+ {
+  "fecha": "2026-12-03 02:21",
+  "tipo": "nueva",
+  "producto": "Pantalón Trackside French Terry MB62053F",
+  "marca": "Otras",
+  "origen": "New Balance AR",
+  "off": 20,
+  "antes": null,
+  "ahora": 97500
+ },
+ {
+  "fecha": "2026-12-03 02:21",
+  "tipo": "nueva",
+  "producto": "RC Essential Short 3\" WB61J868",
+  "marca": "Otras",
+  "origen": "New Balance AR",
+  "off": 30,
+  "antes": null,
+  "ahora": 72400
+ },
+ {
+  "fecha": "2026-12-03 02:21",
+  "tipo": "nueva",
+  "producto": "Remera Apres Run Shoe T-Shirt WTA53921",
+  "marca": "Otras",
+  "origen": "New Balance AR",
+  "off": 30,
+  "antes": null,
+  "ahora": 37000
+ },
+ {
+  "fecha": "2026-12-03 02:21",
+  "tipo": "nueva",
+  "producto": "Pantalón Trackside French Terry WB62412F",
+  "marca": "Otras",
+  "origen": "New Balance AR",
+  "off": 20,
+  "antes": null,
+  "ahora": 97500
+ },
+ {
+  "fecha": "2026-12-03 02:21",
+  "tipo": "nueva",
+  "producto": "Short Sport Essentials 5\" MS41227",
+  "marca": "Otras",
+  "origen": "New Balance AR",
+  "off": 20,
+  "antes": null,
+  "ahora": 67700
+ },
+ {
+  "fecha": "2026-12-03 02:21",
+  "tipo": "nueva",
+  "producto": "Buzo Athletics French Terry MT41534",
+  "marca": "Otras",
+  "origen": "New Balance AR",
+  "off": 40,
+  "antes": null,
+  "ahora": 126500
+ },
+ {
+  "fecha": "2026-12-03 02:21",
+  "tipo": "nueva",
+  "producto": "Remera Trackside Ringer WT62O4MB",
+  "marca": "Otras",
+  "origen": "New Balance AR",
+  "off": 20,
+  "antes": null,
+  "ahora": 46000
+ },
+ {
+  "fecha": "2026-12-03 02:21",
+  "tipo": "nueva",
+  "producto": "Pantalón Trackside Woven WB62O9UF",
+  "marca": "Otras",
+  "origen": "New Balance AR",
+  "off": 20,
+  "antes": null,
+  "ahora": 115000
+ },
+ {
+  "fecha": "2026-12-03 02:21",
+  "tipo": "nueva",
+  "producto": "Calza AC Legging 25\" WB6160E1",
+  "marca": "Otras",
+  "origen": "New Balance AR",
+  "off": 20,
+  "antes": null,
+  "ahora": 106700
+ },
+ {
+  "fecha": "2026-12-03 02:21",
+  "tipo": "nueva",
+  "producto": "Campera Lightweight Coaches Jacket M",
+  "marca": "Otras",
+  "origen": "New Balance AR",
+  "off": 20,
+  "antes": null,
+  "ahora": 184000
+ },
+ {
+  "fecha": "2026-12-03 02:21",
+  "tipo": "nueva",
+  "producto": "Pantalón Trackside Woven MB62A8LT",
+  "marca": "Otras",
+  "origen": "New Balance AR",
+  "off": 30,
+  "antes": null,
+  "ahora": 100600
+ },
+ {
+  "fecha": "2026-12-03 02:21",
+  "tipo": "nueva",
+  "producto": "Remera Sport Essentials T-Shirt MT41222",
+  "marca": "Otras",
+  "origen": "New Balance AR",
+  "off": 25,
+  "antes": null,
+  "ahora": 40200
+ },
+ {
+  "fecha": "2026-12-03 02:21",
+  "tipo": "nueva",
+  "producto": "Remera Apres Run Bath WTA53928",
+  "marca": "Otras",
+  "origen": "New Balance AR",
+  "off": 40,
+  "antes": null,
+  "ahora": 27600
+ },
+ {
+  "fecha": "2026-12-03 02:21",
+  "tipo": "nueva",
+  "producto": "Bolso Urban Duffel AC8134R",
+  "marca": "Otras",
+  "origen": "New Balance AR",
+  "off": 20,
+  "antes": null,
+  "ahora": 119600
+ },
+ {
+  "fecha": "2026-12-03 02:21",
+  "tipo": "nueva",
+  "producto": "Musculosa Micro-Rib Tank WT43523",
+  "marca": "Otras",
+  "origen": "New Balance AR",
+  "off": 25,
+  "antes": null,
+  "ahora": 49600
+ },
+ {
+  "fecha": "2026-12-03 02:21",
+  "tipo": "nueva",
+  "producto": "Buzo Sport Essentials Hoodie Over WTA0078",
+  "marca": "Otras",
+  "origen": "New Balance AR",
+  "off": 40,
+  "antes": null,
+  "ahora": 56600
+ },
+ {
+  "fecha": "2026-12-03 02:21",
+  "tipo": "nueva",
+  "producto": "Piluso '47 Bucket Hat AC40214",
+  "marca": "Otras",
+  "origen": "New Balance AR",
+  "off": 30,
+  "antes": null,
+  "ahora": 64400
+ },
+ {
+  "fecha": "2026-12-03 02:21",
+  "tipo": "nueva",
+  "producto": "Zapatillas Puma Trinity Ac Infantil | Moov",
+  "marca": "Puma",
+  "origen": "Moov (Mercado Libre)",
+  "off": 70,
+  "antes": null,
+  "ahora": 28700
+ },
+ {
+  "fecha": "2026-12-03 02:21",
+  "tipo": "nueva",
+  "producto": "PANTALóN PUMA LAFRANCE SUPPLY HOMBRE",
+  "marca": "Puma",
+  "origen": "NBA Store AR",
+  "off": 56,
+  "antes": null,
+  "ahora": 126500
+ },
+ {
+  "fecha": "2026-12-03 02:21",
+  "tipo": "nueva",
+  "producto": "REMERA PUMA LAFRANCE SUPPLY HOMBRE",
+  "marca": "Puma",
+  "origen": "NBA Store AR",
+  "off": 56,
+  "antes": null,
+  "ahora": 46000
+ },
+ {
+  "fecha": "2026-12-03 02:21",
+  "tipo": "agotada",
+  "producto": "ZAPATILLAS PUMA CELL THRILL HOMBRE",
+  "marca": "Puma",
+  "origen": "Dash Deportes",
+  "off": 65,
+  "antes": 48300,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-03 02:21",
+  "tipo": "agotada",
+  "producto": "ZAPATILLAS ADIDAS SPORTSWEAR GAMECHASER HOMBRE",
+  "marca": "Adidas",
+  "origen": "Dash Deportes",
+  "off": 60,
+  "antes": 55200,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-03 02:21",
+  "tipo": "agotada",
+  "producto": "ZAPATILLAS ADIDAS SPORTSWEAR GRAND COURT ALPHA 0 HOMBRE",
+  "marca": "Adidas",
+  "origen": "Dash Deportes",
+  "off": 50,
+  "antes": 80500,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-03 02:21",
+  "tipo": "agotada",
+  "producto": "ZAPATILLAS ADIDAS PERFORMANCE ADIZERO EVO HOMBRE",
+  "marca": "Adidas",
+  "origen": "Dash Deportes",
+  "off": 50,
+  "antes": 143700,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-03 02:21",
+  "tipo": "agotada",
+  "producto": "REMERA NIKE SPORTSWEAR CLASSICS+ MUJER",
+  "marca": "Nike",
+  "origen": "Dash Deportes",
+  "off": 70,
+  "antes": 31000,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-03 02:21",
+  "tipo": "agotada",
+  "producto": "CAMPERA ADIDAS PERFORMANCE ADI365 HOMBRE",
+  "marca": "Adidas",
+  "origen": "Dash Deportes",
+  "off": 70,
+  "antes": 51700,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-03 02:21",
+  "tipo": "agotada",
+  "producto": "PANTALóN ADIDAS SPORTSWEAR AUDI REVOLUT F1 HOMBRE",
+  "marca": "Adidas",
+  "origen": "Dash Deportes",
+  "off": 70,
+  "antes": 58600,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-03 02:21",
+  "tipo": "agotada",
+  "producto": "PANTALóN ADIDAS SPORTSWEAR ESSENTIALS HOMBRE",
+  "marca": "Adidas",
+  "origen": "Dash Deportes",
+  "off": 65,
+  "antes": 32200,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-03 02:21",
+  "tipo": "agotada",
+  "producto": "REMERA JORDAN FLIGHT HOMBRE",
+  "marca": "Jordan",
+  "origen": "Grid",
+  "off": 60,
+  "antes": 36800,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-03 02:21",
+  "tipo": "agotada",
+  "producto": "PANTALóN ADIDAS ORIGINALS SARGA NIÑOS",
+  "marca": "Adidas",
+  "origen": "Grid",
+  "off": 60,
+  "antes": 36800,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-03 02:21",
+  "tipo": "agotada",
+  "producto": "FuelCell Propel v5",
+  "marca": "Otras",
+  "origen": "New Balance AR",
+  "off": 50,
+  "antes": 106400,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-03 02:21",
+  "tipo": "agotada",
+  "producto": "Fresh Foam 680v9",
+  "marca": "Otras",
+  "origen": "New Balance AR",
+  "off": 30,
+  "antes": 124800,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-03 02:21",
+  "tipo": "agotada",
+  "producto": "Fresh Foam RCVRY Slide",
+  "marca": "Otras",
+  "origen": "New Balance AR",
+  "off": 40,
+  "antes": 53100,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-03 02:21",
+  "tipo": "agotada",
+  "producto": "Fresh Foam X Garoé V2",
+  "marca": "Otras",
+  "origen": "New Balance AR",
+  "off": 20,
+  "antes": 151800,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-03 02:21",
+  "tipo": "agotada",
+  "producto": "Remera Athletics T-Shirt WT41253",
+  "marca": "Otras",
+  "origen": "New Balance AR",
+  "off": 20,
+  "antes": 58000,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-03 02:21",
+  "tipo": "agotada",
+  "producto": "Fresh Foam 520 v9",
+  "marca": "Otras",
+  "origen": "New Balance AR",
+  "off": 25,
+  "antes": 112100,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-03 02:21",
+  "tipo": "agotada",
+  "producto": "SHORT NIKE GIANNIS HOMBRE",
+  "marca": "Nike",
+  "origen": "NBA Store AR",
+  "off": 60,
+  "antes": 57500,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-03 02:21",
+  "tipo": "agotada",
+  "producto": "ZAPATILLAS JORDAN LUKA 4 WHITE CEMENT HOMBRE",
+  "marca": "Jordan",
+  "origen": "NBA Store AR",
+  "off": 60,
+  "antes": 133400,
   "ahora": null
  }
 ]
