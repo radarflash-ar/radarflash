@@ -441,7 +441,7 @@
       : '<span class="tchip uno">' + esc(tiendaNombre(m)) + '</span>';
     // Cuotas en verde (estilo Moov): el mejor plan sin interés de la tienda más barata
     var ct = cuotasTienda(m, '');
-    var cuotasTxt = ct ? '<span class="cuotas-g">' + ct.n + ' cuotas sin interés de ' + $$(m.precio / ct.n) + '</span>' : '';
+    var cuotasTxt = ct ? '<span class="cuotas-g">' + ct.n + ' cuotas sin interés de ' + $$(m.precio / ct.n) + '</span>' : '<span class="cuotas-g vacio" aria-hidden="true"></span>';
     var promoT = promosTiendaPropias(m.tienda).length ? '<span class="mini-b promo">% Promo de la tienda</span>' : '';
     var stock = talles.length ? '<span class="mini-b stock">Stock en ' + (talles.length > 1 ? 'talles ' + esc(talles[0]) + ' a ' + esc(talles[talles.length - 1]) : 'talle ' + esc(talles[0])) + '</span>' : '<span class="mini-b stock">En stock</span>';
     // Líneas de banco (Proyecto X)
@@ -463,7 +463,7 @@
             (m.precio_lista ? '<span class="list">' + $$(m.precio_lista) + '</span>' : '') + (m.off ? '<span class="offg">' + m.off + '% OFF</span>' : '') + sparkMini(p) + '</div>' +
           cuotasTxt +
           '<span class="minis">' + stock + promoT + '</span>' +
-          chipSenal(p) + lineas +
+          '<span class="senal-slot">' + chipSenal(p) + '</span>' + lineas +
           '<span class="cmp-link"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>' + (v.length > 1 ? 'Comparar precios en ' + v.length + ' tiendas' : 'Ver detalle e historial') + '</span>' +
         '</div></button>' +
       '<div class="card-foot">' + btnIr(m, 'btn-go btn-ir', 'Ir a ' + esc(tiendaNombre(m))) +
