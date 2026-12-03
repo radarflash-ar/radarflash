@@ -535,7 +535,7 @@
    "url": "https://www.converse.com.ar/sale",
    "tipo": "web",
    "rubro": "marca",
-   "activa": true,
+   "activa": false,
    "url_verificada": false,
    "afiliado": {
     "estado": "no_encontrado",
@@ -545,7 +545,7 @@
     "fuente": ""
    },
    "promos_url": "",
-   "nota": ""
+   "nota": "Dic 2026: su web no tiene descuentos propios (deriva a otras tiendas). Converse entra por Moov, Dash, etc."
   },
   {
    "tienda": "Le Coq Sportif AR",
@@ -992,7 +992,7 @@
    "tipo": "web",
    "rubro": "deportes",
    "activa": true,
-   "url_verificada": false,
+   "url_verificada": true,
    "afiliado": {
     "estado": "no_encontrado",
     "red": "",
@@ -1001,7 +1001,13 @@
     "fuente": ""
    },
    "promos_url": "",
-   "nota": "Agregada en diciembre 2026"
+   "nota": "Agregada en diciembre 2026",
+   "urls_extra": [
+    "https://saucony.com.ar/sale/?page=2",
+    "https://saucony.com.ar/sale/?page=3",
+    "https://saucony.com.ar/sale/?page=4",
+    "https://saucony.com.ar/sale/?page=5"
+   ]
   },
   {
    "tienda": "Newsport",

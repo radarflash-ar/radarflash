@@ -888,7 +888,7 @@ async def correr_buscador():
         page = await context.new_page()
 
         selectores_cards = ", ".join([
-            ".product-tile", ".product", ".tile-body",
+            ".product-tile", ".product", ".tile-body", ".js-item-product",
             ".product-item", ".gl-product-card", ".glass-product-card",
             "[data-auto-id='glass-hockeycard-link']", "[data-testid='product-card']",
             ".vtex-product-summary-2-x-container",
@@ -945,7 +945,7 @@ async def correr_buscador():
                             if off < DESCUENTO_MINIMO or off > DESCUENTO_MAXIMO:
                                 continue
 
-                            t_el = await card.query_selector(".pdp-link a, .link, .product-name, .gl-product-card__name, [data-auto-id='product-card-title'], .vtex-product-summary-2-x-productBrand, [class*='productBrand'], h2, h3, a[title]")
+                            t_el = await card.query_selector(".js-item-name, .pdp-link a, .link, .product-name, .gl-product-card__name, [data-auto-id='product-card-title'], .vtex-product-summary-2-x-productBrand, [class*='productBrand'], h2, h3, a[title]")
                             titulo = (await t_el.inner_text()).strip() if t_el else ""
                             if not titulo_valido(titulo):
                                 lineas = [l.strip() for l in texto_card.splitlines() if titulo_valido(l) and "$" not in l and "%" not in l]
@@ -961,7 +961,15 @@ async def correr_buscador():
                                 href = "/".join(u.split("/")[:3]) + href
 
                             i_el = await card.query_selector("img")
-                            img_url = (await i_el.get_attribute("src") or await i_el.get_attribute("data-src") or "") if i_el else ""
+                            img_url = ""
+                            if i_el:   # las fotos diferidas (Tiendanube, etc.) traen un gif vacío en src
+                                for attr in ("src", "data-src", "data-srcset", "srcset"):
+                                    v = (await i_el.get_attribute(attr) or "").strip()
+                                    if v and not v.startswith("data:"):
+                                        img_url = v.split(",")[0].split(" ")[0]
+                                        if img_url.startswith("//"):
+                                            img_url = "https:" + img_url
+                                        break
 
                             p_cli = round(p_of * MARGEN_GANANCIA, -2)
                             nom = re.sub(r"\s+", " ", titulo.splitlines()[0]).strip()[:80]
