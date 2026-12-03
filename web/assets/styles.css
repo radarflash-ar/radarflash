@@ -1671,7 +1671,7 @@ html, body { max-width: 100%; overflow-x: clip; }   /* clip (no hidden): no romp
 .top, header.top { background: #FFFFFF; color: #111; box-shadow: 0 1px 0 #E5E5E5 !important; }
 .logo, .logo span.logo-txt, .sm-head .logo-txt { color: #111 !important; font-family: 'Anton', sans-serif; font-weight: 400; letter-spacing: .01em; text-transform: uppercase; }
 .logo-txt em, .sm-head .logo-txt em { color: #111 !important; }
-.logo-iso circle, .logo-iso path { stroke: #111 !important; }
+.logo-iso circle[fill="none"] { stroke: #111 !important; }
 .logo-iso circle[fill="#C8FF00"] { fill: #111 !important; }
 .search { background: #F5F5F5; border: 1px solid transparent; }
 .search:focus-within { border-color: #111; background: #fff; }
@@ -1738,7 +1738,7 @@ table.cmp tr.top1 td, table.cmp tr.top1 { background: #F5F5F5 !important; }
 /* Pie */
 .foot { background: #111; border-top: 0; }
 .foot .logo, .foot .logo span.logo-txt, .foot .logo-txt em { color: #fff !important; }
-.foot .logo-iso circle, .foot .logo-iso path { stroke: #fff !important; }
+.foot .logo-iso circle[fill="none"] { stroke: #fff !important; }
 .foot .logo-iso circle[fill="#C8FF00"] { fill: #fff !important; }
 
 :focus-visible { outline: 2px solid #111; outline-offset: 2px; box-shadow: none; }
@@ -1769,3 +1769,13 @@ table.cmp tr.top1 td, table.cmp tr.top1 { background: #F5F5F5 !important; }
 .f-cnt, .rh-actions .f-cnt, .hc-bar .f-cnt, header.top .ico-btn small b:not(:empty) { background: var(--rojo) !important; color: #FFFFFF !important; }
 .foot { background: #111111; border-top: 4px solid var(--rojo); }
 .offg, .card .offg { color: var(--rojo-txt, #C8102E) !important; }
+/* Logo con los colores de la tienda: anillos carbón, aguja y centro rojos, "FLASH" en rojo */
+.logo-iso circle[fill="none"] { stroke: #111111 !important; }
+.logo-iso circle:not([fill="none"]) { fill: #E10600 !important; stroke: none !important; }
+.logo-iso path { stroke: #E10600 !important; }
+.logo-iso circle[fill="#C8FF00"] { fill: #E10600 !important; stroke: none !important; }
+.logo-txt em, .sm-head .logo-txt em, .mbar .logo-txt em { color: #E10600 !important; }
+.foot .logo-iso circle[fill="none"] { stroke: #FFFFFF !important; }
+.foot .logo-iso path { stroke: #E10600 !important; }
+.foot .logo-iso circle[fill="#C8FF00"] { fill: #E10600 !important; }
+.foot .logo-txt em { color: #E10600 !important; }
