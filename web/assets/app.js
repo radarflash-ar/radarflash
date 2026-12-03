@@ -80,7 +80,7 @@
   function ordenTalle(a, b) {
     var L = ['XXS', 'XS', 'S', 'M', 'L', 'XL', 'XXL', '2XL', 'XXXL', '3XL'], ia = L.indexOf(a), ib = L.indexOf(b);
     if (ia > -1 && ib > -1) return ia - ib;
-    var na = parseFloat(String(a).replace(/[^\d.]/g, '')), nb = parseFloat(String(b).replace(/[^\d.]/g, ''));
+    var na = parseFloat(String(a).replace(',', '.').replace(/[^\d.]/g, '')), nb = parseFloat(String(b).replace(',', '.').replace(/[^\d.]/g, ''));   // "34,5" = 34.5
     if (!isNaN(na) && !isNaN(nb)) return na - nb;
     return isNaN(na) ? 1 : -1;
   }
@@ -587,11 +587,63 @@
       '<span class="hc-sep" aria-hidden="true"></span><button type="button" class="hc-chip alt" data-q="sale">Hasta <b>' + maxPct + '% OFF</b></button><button type="button" class="hc-chip alt" data-q="nuevo">Nuevos ✨</button>' +
       '<button type="button" class="hc-chip alt" data-q="bajo">Menos de $50.000</button><button type="button" class="hc-chip alt" data-open-cal>Promos por día 💳</button>';
   }
+  /* ---------- Vidriera del inicio (pestaña "Todo" sin filtros) ----------
+     Intercala zapatillas e indumentaria (Z, I, Z, I…), prioriza buen descuento, varios talles, varias fotos
+     y marcas principales, evita repetir marca/modelo/tipo seguidos y deja los botines fuera de los primeros 20
+     (después, como mucho 1 cada 12). Los botines siguen completos en Futbol, filtros y buscador. */
+  var MARCAS_TOP = ['Nike', 'Adidas', 'Jordan', 'Asics', 'Under Armour', 'Puma', 'New Balance', 'Converse', 'Vans', 'Reebok'];
+  var IND_VIDRIERA = /remera|buzo|campera|conjunto|short|pantal|jogger|calza|chomba|musculosa|bermuda|top|camiseta|hoodie|canguro|sweat|polera|chaleco/;
+  function esBotin(p) { return p.categoria === 'Botines' || (p._t && p._t['cal:botines']) || /(^|[^a-z])botin(es)?([^a-z]|$)/.test(norm(p.nombre)); }
+  function tallesDisp(p) { var t = {}; ofertasVisibles(p).forEach(function (o) { (o.talles_disponibles || []).forEach(function (x) { t[x] = 1; }); }); return Object.keys(t).length; }
+  function puntajeVidriera(p) {
+    var off = (mejorOferta(p) || {}).off || 0, t = tallesDisp(p), fotos = (p.imagenes || []).length;
+    var s = Math.min(off, 70) + (off >= 30 ? 15 : off >= 25 ? 8 : -20);
+    s += Math.min(t, 6) * 3 - (t === 1 ? 12 : 0) - (t === 0 ? 4 : 0);
+    s += fotos >= 3 ? 8 : fotos === 2 ? 5 : 0;
+    s += MARCAS_TOP.indexOf(p.marca) !== -1 ? 14 : (p.marca === 'Otras' ? -18 : 0);
+    s += ofertasVisibles(p).length > 1 ? 5 : 0;
+    return s;
+  }
+  function modeloClave(p) { return norm(p.nombre).replace(norm(p.marca), '').replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter(function (w) { return w.length > 2; }).slice(0, 3).join(' '); }
+  function ordenVidriera(lista, n) {
+    var zap = [], ind = [], bot = [], otros = [];
+    lista.forEach(function (p) {
+      var offVis = (mejorOferta(p) || {}).off || 0;   // el % que muestra la tarjeta (tienda más barata)
+      if (!p.imagen || offVis < 25) { otros.push(p); return; }   // vidriera: 25% OFF o más
+      p._pv = puntajeVidriera(p);
+      if (esBotin(p)) bot.push(p);
+      else if (p.rubro === 'calzado') zap.push(p);
+      else if (p.rubro === 'indumentaria' && IND_VIDRIERA.test(norm(p.nombre + ' ' + p.categoria))) ind.push(p);
+      else otros.push(p);
+    });
+    [zap, ind, bot].forEach(function (b) { b.sort(function (x, y) { return y._pv - x._pv; }); });
+    var out = [], usados = {}, modelos = {}, ultCat = { z: '', i: '' };
+    function tomar(bucket, tipo) {
+      var mejor = null, mv = -1e9, ult = out.slice(-3).map(function (p) { return p.marca; });
+      for (var k = 0; k < bucket.length && k < 80; k++) {
+        var p = bucket[k]; if (usados[p.id] || modelos[modeloClave(p)]) continue;
+        var veces = out.filter(function (q) { return q.marca === p.marca; }).length;
+        var v = p._pv - veces * 9 - (ult.indexOf(p.marca) !== -1 ? 18 : 0) - (out.length && out[out.length - 1].marca === p.marca ? 30 : 0) - (ultCat[tipo] === p.categoria ? 10 : 0);
+        if (v > mv) { mv = v; mejor = p; }
+      }
+      if (mejor) { usados[mejor.id] = 1; modelos[modeloClave(mejor)] = 1; ultCat[tipo] = mejor.categoria; out.push(mejor); }
+      return mejor;
+    }
+    var tope = Math.max(n, 24);
+    for (var i = 0; out.length < tope && i < tope * 3; i++) {
+      var pos = out.length;
+      if (pos >= 20 && pos % 12 === 0 && bot.length && tomar(bot, 'b')) continue;   // máx. 1 botín cada 12, después del puesto 20
+      var tipo = pos % 2 === 0 ? 'z' : 'i';
+      if (!tomar(tipo === 'z' ? zap : ind, tipo) && !tomar(tipo === 'z' ? ind : zap, tipo === 'z' ? 'i' : 'z')) break;
+    }
+    return out.concat(lista.filter(function (p) { return !usados[p.id]; }));
+  }
   function cantHome() { var w = window.innerWidth; return w < 700 ? 10 : w < 1200 ? 12 : 16; }
   function renderHomeGrid() {
     var g = $('homeGrid'); if (!g) return;
     var c = hcActual();
     var l = ordenar(DATA.productos.filter(function (p) { return ofertasVisibles(p).length && esHomeSport(p) && cumple(p, c.f) && cumple(p, { cat: S.cat, rubro: S.rubro, marca: S.marca }); }), S.sort || 'ahorro');
+    if (c.id === 'todo' && !S.cat && !S.rubro && !S.marca) l = ordenVidriera(l, cantHome());
     $('hcCount').textContent = l.length + (l.length === 1 ? ' producto con descuento' : ' productos con descuento') + (c.id !== 'todo' ? ' · ' + c.t : '');
     g.innerHTML = l.length ? l.slice(0, cantHome()).map(htmlCard).join('') : '<div class="empty">No hay ofertas con este filtro hoy.</div>';
     $('btnVerTodo').textContent = 'Ver las ' + l.length + ' ofertas con filtros →';
