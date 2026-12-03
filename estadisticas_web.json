@@ -1,13 +1,13 @@
 {
- "actualizado": "2026-12-03 11:25",
+ "actualizado": "2026-12-03 10:48",
  "kpis": {
-  "activas": 767,
-  "off_prom": 35.2,
+  "activas": 1140,
+  "off_prom": 31.6,
   "max_off": 72.0,
-  "ahorro_prom": 37600,
-  "nuevas_24h": 56,
-  "bajas_24h": 6,
-  "agotadas_24h": 230,
+  "ahorro_prom": 31800,
+  "nuevas_24h": 249,
+  "bajas_24h": 1,
+  "agotadas_24h": 50,
   "en_minimo": 0
  },
  "por_marca": [
@@ -18,18 +18,18 @@
   },
   {
    "nombre": "Mitchell & Ness",
-   "cantidad": 7,
+   "cantidad": 8,
    "off_prom": 60.0
-  },
-  {
-   "nombre": "Jordan",
-   "cantidad": 26,
-   "off_prom": 52.6
   },
   {
    "nombre": "New Balance",
    "cantidad": 3,
    "off_prom": 51.7
+  },
+  {
+   "nombre": "Jordan",
+   "cantidad": 31,
+   "off_prom": 50.3
   },
   {
    "nombre": "Crocs",
@@ -42,24 +42,24 @@
    "off_prom": 46.7
   },
   {
+   "nombre": "Asics",
+   "cantidad": 3,
+   "off_prom": 45.3
+  },
+  {
    "nombre": "Adidas",
-   "cantidad": 93,
-   "off_prom": 43.4
+   "cantidad": 101,
+   "off_prom": 43.8
   },
   {
    "nombre": "Fila",
-   "cantidad": 10,
-   "off_prom": 38.4
-  },
-  {
-   "nombre": "Puma",
-   "cantidad": 59,
-   "off_prom": 38.2
+   "cantidad": 9,
+   "off_prom": 41.6
   },
   {
    "nombre": "Nike",
-   "cantidad": 102,
-   "off_prom": 38.1
+   "cantidad": 114,
+   "off_prom": 37.5
   },
   {
    "nombre": "Element",
@@ -67,9 +67,9 @@
    "off_prom": 37.3
   },
   {
-   "nombre": "Asics",
-   "cantidad": 4,
-   "off_prom": 36.5
+   "nombre": "Puma",
+   "cantidad": 59,
+   "off_prom": 36.6
   },
   {
    "nombre": "Vans",
@@ -82,29 +82,34 @@
    "off_prom": 33.0
   },
   {
-   "nombre": "Otras",
-   "cantidad": 176,
-   "off_prom": 32.6
-  },
-  {
    "nombre": "Under Armour",
-   "cantidad": 19,
+   "cantidad": 20,
    "off_prom": 32.3
   },
   {
-   "nombre": "Rip Curl",
-   "cantidad": 36,
-   "off_prom": 28.1
+   "nombre": "Head",
+   "cantidad": 10,
+   "off_prom": 30.4
+  },
+  {
+   "nombre": "Umbro",
+   "cantidad": 1,
+   "off_prom": 30.0
+  },
+  {
+   "nombre": "Otras",
+   "cantidad": 439,
+   "off_prom": 27.7
   },
   {
    "nombre": "Topper",
-   "cantidad": 52,
-   "off_prom": 27.1
+   "cantidad": 81,
+   "off_prom": 27.7
   },
   {
-   "nombre": "Kevingston",
-   "cantidad": 14,
-   "off_prom": 26.1
+   "nombre": "Rip Curl",
+   "cantidad": 26,
+   "off_prom": 27.0
   },
   {
    "nombre": "Billabong",
@@ -112,14 +117,24 @@
    "off_prom": 25.4
   },
   {
-   "nombre": "Kappa",
-   "cantidad": 2,
-   "off_prom": 20.0
+   "nombre": "Kevingston",
+   "cantidad": 15,
+   "off_prom": 25.0
+  },
+  {
+   "nombre": "Lacoste",
+   "cantidad": 5,
+   "off_prom": 24.0
   },
   {
    "nombre": "Reebok",
-   "cantidad": 38,
-   "off_prom": 19.0
+   "cantidad": 61,
+   "off_prom": 17.8
+  },
+  {
+   "nombre": "DC Shoes",
+   "cantidad": 1,
+   "off_prom": 17.0
   },
   {
    "nombre": "Converse",
@@ -130,36 +145,41 @@
    "nombre": "Diadora",
    "cantidad": 1,
    "off_prom": 15.0
+  },
+  {
+   "nombre": "Kappa",
+   "cantidad": 27,
+   "off_prom": 14.2
   }
  ],
  "rangos": [
   {
    "rango": "10–19%",
-   "cantidad": 158
+   "cantidad": 283
   },
   {
    "rango": "20–29%",
-   "cantidad": 167
+   "cantidad": 288
   },
   {
    "rango": "30–39%",
-   "cantidad": 175
+   "cantidad": 270
   },
   {
    "rango": "40–49%",
-   "cantidad": 60
+   "cantidad": 79
   },
   {
    "rango": "50–59%",
-   "cantidad": 71
+   "cantidad": 78
   },
   {
    "rango": "60–69%",
-   "cantidad": 97
+   "cantidad": 102
   },
   {
    "rango": "70% o más",
-   "cantidad": 39
+   "cantidad": 40
   }
  ],
  "serie": [
@@ -175,246 +195,201 @@
   },
   {
    "fecha": "2026-12-03",
-   "ofertas": 767,
-   "off_prom": 35.2
+   "ofertas": 1140,
+   "off_prom": 31.6
   }
  ],
  "movimientos": [
   {
-   "fecha": "2026-12-03 11:25",
+   "fecha": "2026-12-03 10:48",
    "tipo": "agotada",
-   "producto": "Zapatillas Hombre Vans Caldrone",
-   "marca": "Vans",
-   "off": 40,
-   "antes": 117300,
+   "producto": "CAMISA RIP CURL PACIFIC RIDER",
+   "marca": "Rip Curl",
+   "off": 44,
+   "antes": 115000,
    "ahora": null
   },
   {
-   "fecha": "2026-12-03 11:25",
+   "fecha": "2026-12-03 10:48",
    "tipo": "agotada",
-   "producto": "Zapatilla Topper Stance 3",
-   "marca": "Topper",
-   "off": 37,
-   "antes": 65100,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-03 11:25",
-   "tipo": "agotada",
-   "producto": "Chaleco Vans MTE Hillgate Vest",
-   "marca": "Vans",
-   "off": 39,
-   "antes": 148400,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-03 11:25",
-   "tipo": "agotada",
-   "producto": "ZAPATILLAS TOPPER CHALPA II MUJER GRIS",
-   "marca": "Topper",
-   "off": 24,
-   "antes": 72400,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-03 11:25",
-   "tipo": "agotada",
-   "producto": "ZAPATILLAS REEBOK SMASH EDGE BLANCA",
-   "marca": "Reebok",
-   "off": 15,
-   "antes": 117300,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-03 11:25",
-   "tipo": "agotada",
-   "producto": "BOTINES DE FUTBOL KAPPA PLAYER BASE",
-   "marca": "Kappa",
-   "off": 20,
-   "antes": 72400,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-03 11:25",
-   "tipo": "agotada",
-   "producto": "ZAPATILLAS JOHN FOOS FLASHBACK GRIS",
-   "marca": "Otras",
-   "off": 37,
+   "producto": "VESTIDO RIP CURL BOBBI KNIT",
+   "marca": "Rip Curl",
+   "off": 38,
    "antes": 57500,
    "ahora": null
   },
   {
-   "fecha": "2026-12-03 11:25",
+   "fecha": "2026-12-03 10:48",
    "tipo": "agotada",
-   "producto": "ZAPATILLAS 47 STREET WIND MUJER ROJA",
-   "marca": "Otras",
-   "off": 42,
+   "producto": "POLLERA RIP CURL BOARD RIDER",
+   "marca": "Rip Curl",
+   "off": 44,
+   "antes": 57500,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-03 10:48",
+   "tipo": "agotada",
+   "producto": "VESTIDO RIP CURL MIDI TY WILLIAMS",
+   "marca": "Rip Curl",
+   "off": 17,
+   "antes": 57500,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-03 10:48",
+   "tipo": "agotada",
+   "producto": "POLLERA RIP CURL MID BLACK",
+   "marca": "Rip Curl",
+   "off": 38,
+   "antes": 57500,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-03 10:48",
+   "tipo": "agotada",
+   "producto": "POLLERA RIP CURL BLUE 90´S",
+   "marca": "Rip Curl",
+   "off": 29,
+   "antes": 57500,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-03 10:48",
+   "tipo": "agotada",
+   "producto": "VESTIDO RIP CURL PREMIUM SURF",
+   "marca": "Rip Curl",
+   "off": 38,
+   "antes": 57500,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-03 10:48",
+   "tipo": "agotada",
+   "producto": "POLLERA RIP CURL DESTROY",
+   "marca": "Rip Curl",
+   "off": 29,
+   "antes": 57500,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-03 10:48",
+   "tipo": "agotada",
+   "producto": "BUZO RIP CURL HOOD WETTIE",
+   "marca": "Rip Curl",
+   "off": 22,
    "antes": 80500,
    "ahora": null
   },
   {
-   "fecha": "2026-12-03 11:25",
+   "fecha": "2026-12-03 10:48",
    "tipo": "agotada",
-   "producto": "ZAPATILLAS ADIDAS LIGHTBLAZE BLANCA",
-   "marca": "Adidas",
-   "off": 25,
-   "antes": 155200,
+   "producto": "REMERA RIP CURL BABY RINGER",
+   "marca": "Rip Curl",
+   "off": 11,
+   "antes": 46000,
    "ahora": null
   },
   {
-   "fecha": "2026-12-03 11:25",
+   "fecha": "2026-12-03 10:48",
    "tipo": "agotada",
-   "producto": "ZAPATILLAS DE RUNNING REEBOK ENERGEN TECH PLUS 2 MUJER GRIS",
-   "marca": "Reebok",
-   "off": 20,
-   "antes": 110400,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-03 11:25",
-   "tipo": "agotada",
-   "producto": "BOTINES DE FUTBOL PUMA ULTRA MATCH FG/AG NARANJA",
+   "producto": "PANTALóN PUMA LAFRANCE SUPPLY HOMBRE",
    "marca": "Puma",
+   "off": 56,
+   "antes": 126500,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-03 10:48",
+   "tipo": "agotada",
+   "producto": "Lentes Sol Anteojos Kevingston Milo Polarizado Gafas Gris",
+   "marca": "Kevingston",
+   "off": 12,
+   "antes": 122400,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-03 10:48",
+   "tipo": "agotada",
+   "producto": "Zapatillas Gondor Ii Monocromo Hombre Negro On Sports Negro 41 Ar",
+   "marca": "Otras",
+   "off": 10,
+   "antes": 88000,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-03 10:48",
+   "tipo": "agotada",
+   "producto": "Zapatillas Puma Palermo Tongue Mujer | Moov",
+   "marca": "Puma",
+   "off": 50,
+   "antes": 80500,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-03 10:48",
+   "tipo": "agotada",
+   "producto": "Pantalones Vans Authentic Chino Relaxed Pant",
+   "marca": "Vans",
+   "off": 39,
+   "antes": 90800,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-03 10:48",
+   "tipo": "agotada",
+   "producto": "Zuecos Adidas Originals Campus 00s Winter Mujer",
+   "marca": "Adidas",
    "off": 30,
+   "antes": 201200,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-03 10:48",
+   "tipo": "agotada",
+   "producto": "Zapatillas Adidas Originals Superstar Ii Unisex",
+   "marca": "Adidas",
+   "off": 30,
+   "antes": 177100,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-03 10:48",
+   "tipo": "agotada",
+   "producto": "Remera Adidas Originals Panel Hombre",
+   "marca": "Adidas",
+   "off": 20,
    "antes": 128800,
    "ahora": null
   },
   {
-   "fecha": "2026-12-03 11:25",
+   "fecha": "2026-12-03 10:48",
    "tipo": "agotada",
-   "producto": "ZAPATILLAS LACOSTE L002 EVO 124 MUJER BLANCA",
-   "marca": "Lacoste",
-   "off": 20,
-   "antes": 179400,
+   "producto": "Zapatillas Nike Zoom Vomero 5 Hombre",
+   "marca": "Nike",
+   "off": 25,
+   "antes": 301900,
    "ahora": null
   },
   {
-   "fecha": "2026-12-03 11:25",
+   "fecha": "2026-12-03 10:48",
    "tipo": "agotada",
-   "producto": "REMERA ADIDAS PERFORMANCE SOFT LUX HOMBRE",
+   "producto": "Zapatillas Adidas Originals Samba Og Mujer",
    "marca": "Adidas",
-   "off": 64,
-   "antes": 28700,
+   "off": 30,
+   "antes": 177100,
    "ahora": null
-  },
-  {
-   "fecha": "2026-12-03 11:25",
-   "tipo": "agotada",
-   "producto": "PANTALóN ADIDAS PERFORMANCE TIRO 26 COMPETITION HOMBRE",
-   "marca": "Adidas",
-   "off": 70,
-   "antes": 41400,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-03 11:25",
-   "tipo": "agotada",
-   "producto": "ZAPATILLAS PUMA R78 LIGHTWIND ADP HOMBRE",
-   "marca": "Puma",
-   "off": 45,
-   "antes": 69000,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-03 11:25",
-   "tipo": "agotada",
-   "producto": "Camiseta KIDSUPER x MANCHESTER CITY para hombre",
-   "marca": "Otras",
-   "off": 40,
-   "antes": 86200,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-03 11:25",
-   "tipo": "agotada",
-   "producto": "Campera Manchester City ftblARCHIVE juvenil",
-   "marca": "Otras",
-   "off": 40,
-   "antes": 65500,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-03 11:25",
-   "tipo": "agotada",
-   "producto": "Buzo Hoodie Tech Rival Rage",
-   "marca": "Otras",
-   "off": 40,
-   "antes": 69000,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-03 11:25",
-   "tipo": "agotada",
-   "producto": "Campera Rival Rage",
-   "marca": "Otras",
-   "off": 40,
-   "antes": 124200,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-03 11:25",
-   "tipo": "suba",
-   "producto": "Vista rápida",
-   "marca": "Otras",
-   "off": 20,
-   "antes": 110300,
-   "ahora": 138000
   }
  ],
  "top_bajadas_semana": [
   {
-   "fecha": "2026-12-03 05:20",
+   "fecha": "2026-12-03 10:48",
    "tipo": "baja",
-   "producto": "Vista rápida",
-   "marca": "Otras",
-   "off": 20,
-   "antes": 186300,
-   "ahora": 110300
-  },
-  {
-   "fecha": "2026-12-03 05:20",
-   "tipo": "baja",
-   "producto": "Mochila Kevingston Juneau Porta Notebook",
-   "marca": "Otras",
-   "off": 49,
-   "antes": 63100,
-   "ahora": 57400
-  },
-  {
-   "fecha": "2026-12-03 05:20",
-   "tipo": "baja",
-   "producto": "Mochila Kevingston Vancouver Gris Unico",
-   "marca": "Otras",
-   "off": 49,
-   "antes": 63100,
-   "ahora": 57400
-  },
-  {
-   "fecha": "2026-12-03 05:20",
-   "tipo": "baja",
-   "producto": "Zapatilla Hombre Kevingston Wolf Blanco Blanco 41",
-   "marca": "Otras",
-   "off": 38,
-   "antes": 71000,
-   "ahora": 66700
-  },
-  {
-   "fecha": "2026-12-03 05:20",
-   "tipo": "baja",
-   "producto": "Zapatilla Hombre Kevingston Wolf Negro Negro 41",
-   "marca": "Otras",
-   "off": 38,
-   "antes": 68900,
-   "ahora": 66700
-  },
-  {
-   "fecha": "2026-12-03 05:20",
-   "tipo": "baja",
-   "producto": "Bermuda Short Hombre Element Bigger Blue Short",
-   "marca": "Element",
-   "off": 22,
-   "antes": 69000,
-   "ahora": 67400
+   "producto": "Zapatillas Adidas Originals Campus 00s Hombre",
+   "marca": "Adidas",
+   "off": 50,
+   "antes": 165600,
+   "ahora": 103500
   }
  ]
 }
