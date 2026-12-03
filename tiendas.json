@@ -253,10 +253,10 @@
   {
    "tienda": "Sporting",
    "url": "https://www.sporting.com.ar/outlet",
-   "tipo": "web",
+   "tipo": "vtex_api",
    "rubro": "multimarca deportiva",
    "activa": true,
-   "url_verificada": false,
+   "url_verificada": true,
    "afiliado": {
     "estado": "no_encontrado",
     "red": "",
@@ -265,7 +265,8 @@
     "fuente": ""
    },
    "promos_url": "",
-   "nota": ""
+   "nota": "",
+   "max_productos": 600
   },
   {
    "tienda": "Solo Deportes",
@@ -303,11 +304,11 @@
   },
   {
    "tienda": "Vaypol",
-   "url": "https://www.vaypol.com.ar/sale",
-   "tipo": "web",
+   "url": "https://www.vaypol.com.ar/productos/o/ofertas/p/1",
+   "tipo": "vaypol",
    "rubro": "multimarca deportiva",
    "activa": true,
-   "url_verificada": false,
+   "url_verificada": true,
    "afiliado": {
     "estado": "no_encontrado",
     "red": "",
@@ -316,7 +317,8 @@
     "fuente": ""
    },
    "promos_url": "",
-   "nota": ""
+   "nota": "",
+   "max_paginas": 10
   },
   {
    "tienda": "Cero 26",
