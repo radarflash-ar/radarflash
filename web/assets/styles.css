@@ -1768,3 +1768,4 @@ table.cmp tr.top1 td, table.cmp tr.top1 { background: #F5F5F5 !important; }
 .hc-head h1 em, .hc-head h1 b { color: var(--rojo); font-style: normal; }
 .f-cnt, .rh-actions .f-cnt, .hc-bar .f-cnt, header.top .ico-btn small b:not(:empty) { background: var(--rojo) !important; color: #FFFFFF !important; }
 .foot { background: #111111; border-top: 4px solid var(--rojo); }
+.offg, .card .offg { color: var(--rojo-txt, #C8102E) !important; }
