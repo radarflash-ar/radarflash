@@ -15,7 +15,8 @@ Para regenerar solo las estadísticas a partir de la última corrida:
 import json
 import os
 import re
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
+HORA_AR = timezone(timedelta(hours=-3))
 
 ARCHIVO_HISTORIAL = "historial_precios.json"
 ARCHIVO_MOVIMIENTOS = "movimientos.json"
@@ -72,7 +73,7 @@ def _fecha(s):
     try:
         return datetime.fromisoformat(str(s)[:19])
     except ValueError:
-        return datetime.now()
+        return datetime.now(HORA_AR).replace(tzinfo=None)
 
 
 def _publico(costo, margen):
@@ -245,6 +246,6 @@ if __name__ == "__main__":
     for it in items:
         reg = hist["productos"].get(f"{it['Origen']}_{it['Producto']}")
         if reg and reg["puntos"]:
-            _anotar_item(it, reg["puntos"], datetime.now(), MARGEN_GANANCIA)
-    generar_estadisticas(items, hist, _leer(ARCHIVO_MOVIMIENTOS, []), datetime.now().strftime(FMT), MARGEN_GANANCIA)
+            _anotar_item(it, reg["puntos"], datetime.now(HORA_AR).replace(tzinfo=None), MARGEN_GANANCIA)
+    generar_estadisticas(items, hist, _leer(ARCHIVO_MOVIMIENTOS, []), datetime.now(HORA_AR).replace(tzinfo=None).strftime(FMT), MARGEN_GANANCIA)
     print(f"Listo: {ARCHIVO_ESTADISTICAS} con {len(items)} ofertas.")

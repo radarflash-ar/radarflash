@@ -24,6 +24,16 @@ def correr(cmd, obligatorio=True):
     return r.returncode
 
 
+# 0) Dejar el repositorio limpio y con los datos más nuevos.
+#    Si una búsqueda anterior se cortó a mitad de la subida (PC en reposo, conflicto), quedan restos
+#    ("rebase-merge") que traban todas las búsquedas siguientes: se limpian acá.
+correr(["git", "rebase", "--abort"], obligatorio=False)
+correr(["git", "merge", "--abort"], obligatorio=False)
+if correr(["git", "fetch", "--quiet", "origin", "main"], obligatorio=False) == 0:
+    # empezar SIEMPRE desde lo último que hay en GitHub (código y datos de la búsqueda anterior)
+    correr(["git", "checkout", "--quiet", "-B", "main", "origin/main"], obligatorio=False)
+    correr(["git", "reset", "--quiet", "--hard", "origin/main"], obligatorio=False)
+
 # 1) Dependencias (en la compu de casa quedan instaladas; las siguientes veces es rápido)
 correr([PY, "-m", "pip", "install", "--quiet", "--disable-pip-version-check", "-r", "requirements.txt"])
 navegador = [PY, "-m", "playwright", "install", "chromium"]
@@ -46,7 +56,19 @@ if subprocess.run(["git", "diff", "--cached", "--quiet"]).returncode != 0:
     equipo = "GitHub" if EN_GITHUB else os.environ.get("RUNNER_NAME", "compu")
     ahora = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M")
     correr(["git", "commit", "-m", f"Ofertas actualizadas {ahora} UTC ({equipo})"])
-    correr(["git", "pull", "--rebase", "--autostash"])
-    correr(["git", "push"])
+    # Subir. Si mientras tanto otra búsqueda subió datos, los archivos de datos de ESTA búsqueda
+    # (los más nuevos) ganan el conflicto ("-X theirs" en un rebase = el commit que se está aplicando).
+    subido = False
+    for intento in range(3):
+        if correr(["git", "pull", "--rebase", "-X", "theirs", "--autostash", "origin", "main"], obligatorio=False) != 0:
+            correr(["git", "rebase", "--abort"], obligatorio=False)
+            continue
+        if correr(["git", "push", "origin", "HEAD:main"], obligatorio=False) == 0:
+            subido = True
+            break
+    if not subido:
+        correr(["git", "rebase", "--abort"], obligatorio=False)
+        print("No se pudieron subir los datos después de 3 intentos.", flush=True)
+        sys.exit(1)
 else:
     print("Sin cambios en los datos.")

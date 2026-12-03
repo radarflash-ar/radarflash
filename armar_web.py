@@ -111,7 +111,9 @@ def hora_argentina(txt):
         d = datetime.strptime(txt[:16], "%Y-%m-%d %H:%M")
     except Exception:
         return txt
-    if os.environ.get("GITHUB_ACTIONS") or os.environ.get("RADAR_HORA_UTC"):
+    # Desde dic-2026 el buscador guarda la hora ya en Argentina (UTC-3), corra en la PC o en GitHub.
+    # Solo se convierte si se pide explícitamente (datos viejos guardados en UTC).
+    if os.environ.get("RADAR_HORA_UTC"):
         d = d.replace(tzinfo=timezone.utc).astimezone(timezone(timedelta(hours=-3)))
     return d.strftime("%Y-%m-%d %H:%M")
 
@@ -192,7 +194,7 @@ def main():
         })
 
     os.makedirs(SALIDA, exist_ok=True)
-    gen = hora_argentina(comp.get("actualizado") or datetime.now().strftime("%Y-%m-%d %H:%M"))
+    gen = hora_argentina(comp.get("actualizado") or datetime.now(timezone(timedelta(hours=-3))).strftime("%Y-%m-%d %H:%M"))
     with open(os.path.join(SALIDA, "ofertas_web.json"), "w", encoding="utf-8") as f:
         json.dump({"version": 2, "generado": gen, "moneda": "ARS",
                    "aviso": "Precios relevados automáticamente de cada tienda. El precio final es el de la tienda al comprar.",

@@ -55,6 +55,8 @@ jobs:
     timeout-minutes: 80
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main            # siempre lo último (no la versión de cuando se pidió la búsqueda)
 
       - uses: actions/setup-python@v5
         if: runner.environment == 'github-hosted'

@@ -1,5 +1,6 @@
 import asyncio, json, os, re, sys
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
+HORA_AR = timezone(timedelta(hours=-3))   # Argentina: UTC-3 todo el año
 from urllib.parse import urljoin, urlparse, quote
 from playwright.async_api import async_playwright
 import pandas as pd
@@ -935,7 +936,7 @@ async def raspar_dash_directo(page, tienda, ahora, estado_anterior, estado_actua
 async def correr_buscador():
     estado_anterior = cargar_estado_anterior()
     hallazgos, estado_actual = [], {}
-    ahora = datetime.now().strftime("%Y-%m-%d %H:%M")
+    ahora = datetime.now(HORA_AR).strftime("%Y-%m-%d %H:%M")   # hora argentina, corra en la PC o en GitHub
     print(f"Iniciando rastreo ({ahora})...")
     async with async_playwright() as p:
         # Navegador completo (no el "headless shell", que Adidas/Lacoste bloquean):

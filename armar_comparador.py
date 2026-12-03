@@ -12,7 +12,7 @@ Uso (después de cada corrida del scraper, o al final de correr_buscador):
 import json
 import re
 import unicodedata
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 
 from historial_precios import detectar_marca, _leer, _guardar
 
@@ -227,7 +227,7 @@ def stats_serie(puntos_por_tienda, hoy):
 
 
 def main():
-    hoy = datetime.now()
+    hoy = datetime.now(timezone(timedelta(hours=-3))).replace(tzinfo=None)
     estado = _leer(ARCHIVO_ESTADO, {})
     hist = _leer(ARCHIVO_HISTORIAL, {"productos": {}}).get("productos", {})
     patrocinados = {norm(x) for x in _leer(ARCHIVO_PATROCINADOS, [])}
