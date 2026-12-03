@@ -37,7 +37,7 @@
   },
   {
    "tienda": "Adidas AR",
-   "url": "https://www.adidas.com.ar/zapatillas-outlet",
+   "url": "https://www.adidas.com.ar/outlet",
    "tipo": "web",
    "rubro": "marca",
    "activa": true,
@@ -50,11 +50,19 @@
     "fuente": "https://affi.io/m/adidas"
    },
    "promos_url": "",
-   "nota": ""
+   "nota": "",
+   "urls_extra": [
+    "https://www.adidas.com.ar/outlet?start=48",
+    "https://www.adidas.com.ar/outlet?start=96",
+    "https://www.adidas.com.ar/outlet?start=144",
+    "https://www.adidas.com.ar/outlet?start=192",
+    "https://www.adidas.com.ar/outlet?start=240",
+    "https://www.adidas.com.ar/outlet?start=288"
+   ]
   },
   {
    "tienda": "Lacoste AR",
-   "url": "https://www.lacoste.com/ar/lacoste/sale/",
+   "url": "https://www.lacoste.com/ar/lacoste/oportunidades/",
    "tipo": "web",
    "rubro": "marca",
    "activa": true,
@@ -67,15 +75,29 @@
     "fuente": "https://affi.io/m/lacoste"
    },
    "promos_url": "",
-   "nota": ""
+   "nota": "",
+   "urls_extra": [
+    "https://www.lacoste.com/ar/lacoste/oportunidades/?page=2",
+    "https://www.lacoste.com/ar/lacoste/oportunidades/?page=3",
+    "https://www.lacoste.com/ar/lacoste/oportunidades/?page=4",
+    "https://www.lacoste.com/ar/lacoste/oportunidades/?page=5",
+    "https://www.lacoste.com/ar/lacoste/oportunidades/?page=6",
+    "https://www.lacoste.com/ar/lacoste/oportunidades/?page=7",
+    "https://www.lacoste.com/ar/lacoste/oportunidades/?page=8",
+    "https://www.lacoste.com/ar/lacoste/oportunidades/?page=9",
+    "https://www.lacoste.com/ar/lacoste/oportunidades/?page=10",
+    "https://www.lacoste.com/ar/lacoste/oportunidades/?page=11",
+    "https://www.lacoste.com/ar/lacoste/oportunidades/?page=12",
+    "https://www.lacoste.com/ar/lacoste/oportunidades/?page=13"
+   ]
   },
   {
    "tienda": "Stock Center",
-   "url": "https://www.stockcenter.com.ar/sale",
+   "url": "https://www.stockcenter.com.ar/ofertas?start=0&sz=48",
    "tipo": "web",
    "rubro": "multimarca deportiva",
    "activa": true,
-   "url_verificada": false,
+   "url_verificada": true,
    "afiliado": {
     "estado": "si",
     "red": "Indoleads",
@@ -84,7 +106,18 @@
     "fuente": "https://affi.io/m/stock-center"
    },
    "promos_url": "",
-   "nota": ""
+   "nota": "",
+   "urls_extra": [
+    "https://www.stockcenter.com.ar/ofertas?start=48&sz=48",
+    "https://www.stockcenter.com.ar/ofertas?start=96&sz=48",
+    "https://www.stockcenter.com.ar/ofertas?start=144&sz=48",
+    "https://www.stockcenter.com.ar/ofertas?start=192&sz=48",
+    "https://www.stockcenter.com.ar/ofertas?start=240&sz=48",
+    "https://www.stockcenter.com.ar/ofertas?start=288&sz=48",
+    "https://www.stockcenter.com.ar/ofertas?start=336&sz=48",
+    "https://www.stockcenter.com.ar/ofertas?start=384&sz=48",
+    "https://www.stockcenter.com.ar/ofertas?start=432&sz=48"
+   ]
   },
   {
    "tienda": "Champion AR",

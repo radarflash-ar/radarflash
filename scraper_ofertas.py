@@ -136,7 +136,7 @@ def extraer_precios_sin_cuotas(texto_card):
     texto_limpio = "\n".join(lineas_validas)
     montos = re.findall(r"\$\s*[\d\.]+(?:,\d{2})?", texto_limpio)
     # Filtramos montos muy chicos que suelen ser restos de cuotas o impuestos
-    return [limpiar_precio(m) for m in montos if limpiar_precio(m) >= 22000]
+    return [limpiar_precio(m) for m in montos if limpiar_precio(m) >= 4000]
 
 def cargar_estado_anterior():
     if os.path.exists(ARCHIVO_ESTADO):
