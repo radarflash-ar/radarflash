@@ -1344,7 +1344,7 @@ table.cmp td:last-child { text-align: right; white-space: nowrap; }
 @media (max-width: 600px) { .tiendas-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tienda-tile { min-height: 66px; } }
 
 /* ================= v30 · Mobile-first (360–430 px) ================= */
-html, body { max-width: 100%; overflow-x: hidden; }
+html, body { max-width: 100%; overflow-x: clip; }   /* clip (no hidden): no rompe los elementos fijos (sticky) */
 @media (min-width: 992px) { .drw-head, .drw-foot, .drw-pay { display: none !important; } }
 
 /* Header compacto: logo + accesos en una fila, buscador abajo a todo el ancho */
@@ -1439,4 +1439,59 @@ html, body { max-width: 100%; overflow-x: hidden; }
   .rh-actions .sort select { border: 0; background: transparent; font-weight: 700; font-size: 15px; width: 100%; padding: 0 4px; }
   .drw-foot .btn { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .results-head h1 { font-size: 24px; }
+}
+
+/* ================= v31 · Celular estilo tienda deportiva: header fijo, 3 rayas, Ordenar + FILTROS ================= */
+.burger, .side-menu, .sm-back { display: none; }
+@media (max-width: 600px) {
+  header.top { position: sticky; top: 0; z-index: 40; box-shadow: 0 1px 0 rgba(255,255,255,.06); }
+  header.top .top-in { grid-template-columns: 44px 1fr auto; grid-template-areas: "burger logo act" "search search search"; gap: 6px 4px; transition: padding .2s; }
+  .burger { grid-area: burger; display: inline-flex; flex-direction: column; justify-content: center; gap: 5px; width: 44px; height: 44px; padding: 0 10px; border: 0; background: none; cursor: pointer; border-radius: 10px; }
+  .burger span { display: block; height: 2.5px; border-radius: 2px; background: #fff; }
+  .burger:focus-visible { outline: 2px solid var(--volt, #C8FF00); }
+  header.top .logo { justify-self: center; }
+  header.top .ico-btn { min-width: 40px; position: relative; }
+  header.top .ico-btn small { font-size: 0; margin: 0; }
+  header.top .ico-btn small b:not(:empty) { position: absolute; top: 3px; right: 2px; font-size: 10px; min-width: 16px; height: 16px; line-height: 16px; padding: 0 4px; border-radius: 999px; background: var(--volt, #C8FF00); color: #111315; }
+  #btnCal { display: none; }   /* Promos sigue en el menú y en "¿Con qué pagás?" */
+  body.scrolled header.top .top-in { padding: 4px 0 8px; }
+  body.scrolled header.top .search, body.scrolled header.top .search input { min-height: 42px; }
+  body.scrolled header.top .logo-iso { width: 24px; height: 24px; }
+  body.scrolled header.top .logo-txt { font-size: 19px; }
+  /* El menú de categorías pasa a las 3 rayas */
+  nav.menu { display: none; }
+  /* Barra Ordenar (izq.) + FILTROS (der.), pegada debajo del header */
+  .rh-actions { top: var(--hdr-h, 110px); z-index: 35; box-shadow: 0 6px 10px -8px rgba(0,0,0,.25); }
+  .rh-actions .sort { order: 1; }
+  .rh-actions #btnFiltros { order: 2; background: #111315; color: #fff; border-color: #111315; text-transform: uppercase; letter-spacing: .04em; }
+  .rh-actions #btnFiltros svg { stroke: currentColor; }
+  .rh-actions .f-cnt { background: var(--volt, #C8FF00); color: #111315; }
+  /* Menú lateral */
+  .sm-back { display: block; position: fixed; inset: 0; z-index: 1290; background: rgba(17,19,21,.45); opacity: 0; transition: opacity .2s; }
+  .sm-back.open { opacity: 1; }
+  .side-menu { display: flex; flex-direction: column; position: fixed; top: 0; left: 0; bottom: 0; z-index: 1300; width: min(86vw, 340px); background: #fff; transform: translateX(-100%); transition: transform .22s ease; box-shadow: 4px 0 24px rgba(0,0,0,.18); }
+  .side-menu.open { transform: none; }
+  .side-menu[hidden], .sm-back[hidden] { display: none; }
+  .sm-head { flex: none; display: flex; align-items: center; justify-content: space-between; padding: 10px 8px 10px 18px; background: #111315; }
+  .sm-head .logo-txt { font: 800 21px/1 var(--display, Inter, sans-serif); color: #fff; }
+  .sm-head .logo-txt em { font-style: normal; color: var(--volt, #C8FF00); }
+  .sm-head .drw-x { color: #fff; }
+  .sm-body { flex: 1 1 auto; overflow-y: auto; overscroll-behavior: contain; padding: 12px 0 28px; }
+  .sm-body h3 { margin: 16px 18px 4px; font: 700 12px/1 Inter, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3, #6b7280); }
+  .sm-body ul { list-style: none; margin: 0; padding: 0; }
+  .sm-link { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 48px; padding: 0 18px; border: 0; background: none; font: 600 16px/1.2 var(--display, Inter, sans-serif); color: #111315; text-align: left; text-decoration: none; cursor: pointer; border-bottom: 1px solid #F1F2F4; }
+  .sm-link:active, .sm-link:hover { background: #F6F7F8; }
+  .sm-link small { font: 600 12px Inter, sans-serif; color: #9ca3af; }
+  .sm-util .sm-link { font-size: 15px; font-weight: 500; }
+  .sm-dest { display: flex; flex-wrap: wrap; gap: 8px; padding: 4px 18px 6px; }
+  .sm-chip { min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1.5px solid #111315; background: #fff; font: 700 14px Inter, sans-serif; cursor: pointer; }
+  .sm-chip.sm-sale { background: #111315; color: var(--volt, #C8FF00); }
+  body.menu-open { overflow: hidden; }
+  /* Grilla: recuadros de imagen uniformes */
+  .grid .card .thumb, .hc-grid .card .thumb { aspect-ratio: 1 / 1; }
+}
+@media (max-width: 991.98px) {
+  /* La barra Ordenar / FILTROS queda fija durante todo el listado (no solo dentro del bloque del título) */
+  .results-head { display: contents; }
+  .results-head > div:first-child { margin-bottom: 4px; }
 }

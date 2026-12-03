@@ -51,7 +51,7 @@
   var HOY_ISO = isoHoy();
   var S = {
     vista: 'home', titulo: 'Productos', q: '', cat: '', rubro: '', marca: '', talle: '', gen: '', tiendas: {}, multi: false, sale: false, extra: null,
-    sort: store.sort || 'ahorro', entidad: store.entidad != null ? store.entidad : '*', dia: hoy, soloFavs: false, linea: '', filtrosVisibles: true,
+    sort: store.sort || 'relevantes', entidad: store.entidad != null ? store.entidad : '*', dia: hoy, soloFavs: false, linea: '', filtrosVisibles: true,
     tienda: '', offMin: 0, soloMin: false, conPromo: false, otroDia: false, pmin: 0, pmax: 0, hc: 'todo', colores: {}, fx: { cp: {}, cat: {}, gen: {}, marca: {}, talle: {}, desc: {}, tienda: {} }, fxExcl: ''
   };
 
@@ -334,6 +334,7 @@
       precio: function (p) { return Math.min.apply(null, ofertasVisibles(p).map(function (o) { return o.precio; })); },
       final: function (p) { var r = mejorDelProducto(p, ofertasVisibles(p), S.entidad || '*', S.dia); return r ? r.final : p.precio_min; },
       off: function (p) { return -maxOff(p); },
+      relevantes: function (p) { return -puntajeVidriera(p) + (esBotin(p) ? 6 : 0); },
       tiendas: function (p) { return -ofertasVisibles(p).length * 1e9 + p.precio_min; },
       nuevo: function (p) { return (esNuevo(p) ? 0 : 1e12) + p.precio_min; },
       // Mayor ahorro: diferencia entre el precio de referencia más alto y tu precio final (con tu banco)
@@ -727,7 +728,83 @@
     var movil = esMovil(), n = contarFiltros();
     var abierto = movil ? $('filters').classList.contains('open') : S.filtrosVisibles;
     b.setAttribute('aria-expanded', abierto);
-    $('btnFiltrosTxt').innerHTML = movil ? 'Filtrar' + (n ? ' <b class="f-cnt">' + n + '</b>' : '') : (abierto ? 'Ocultar filtros' : 'Mostrar filtros');
+    $('btnFiltrosTxt').innerHTML = movil ? 'Filtros' + (n ? ' <b class="f-cnt">' + n + '</b>' : '') : (abierto ? 'Ocultar filtros' : 'Mostrar filtros');
+  }
+  /* ---------- Menú lateral (3 rayas) en celular ---------- */
+  function htmlMenuLateral() {
+    function it(txt, f, n) { return '<li><button type="button" class="sm-link" data-sm="' + esc(JSON.stringify(f)) + '">' + esc(txt) + (n != null ? ' <small>' + n + '</small>' : '') + '</button></li>'; }
+    function cnt(fn) { return DATA.productos.filter(fn).length; }
+    var cps = (window.RadarClasif && window.RadarClasif.CAT_PRINCIPALES) || ['Running', 'Training', 'Futbol', 'Moda'];
+    var mc = {}; DATA.productos.forEach(function (p) { if (HOME_MARCAS.indexOf(p.marca) !== -1) mc[p.marca] = (mc[p.marca] || 0) + 1; });
+    var marcas = Object.keys(mc).sort(function (x, y) { return mc[y] - mc[x]; }).slice(0, 14);
+    return '<div class="sm-dest">' +
+        '<button type="button" class="sm-chip sm-sale" data-q="sale">Sale</button>' +
+        '<button type="button" class="sm-chip" data-q="nuevo">Lanzamientos y nuevos</button>' +
+        ['Jordan', 'Adidas', 'Nike'].filter(function (m) { return mc[m]; }).map(function (m) { return '<button type="button" class="sm-chip" data-hmarca="' + m + '">' + m + '</button>'; }).join('') +
+      '</div>' +
+      '<h3>Secciones</h3><ul>' +
+        it('Mujer', { gen: 'Mujer', t: 'Mujer' }, cnt(function (p) { return p.genero === 'Mujer'; })) +
+        it('Hombre', { gen: 'Hombre', t: 'Hombre' }, cnt(function (p) { return p.genero === 'Hombre'; })) +
+        it('Niños', { gen: 'Niños', t: 'Niños' }, cnt(function (p) { return p.genero === 'Niños'; })) +
+        it('Zapatillas', { cat: 'Zapatillas', t: 'Zapatillas' }, cnt(function (p) { return p.categoria === 'Zapatillas'; })) +
+        it('Calzado', { rubro: 'calzado', t: 'Calzado' }, cnt(function (p) { return p.rubro === 'calzado'; })) +
+        it('Indumentaria', { rubro: 'indumentaria', t: 'Indumentaria' }, cnt(function (p) { return p.rubro === 'indumentaria'; })) +
+        it('Accesorios', { rubro: 'accesorios', t: 'Accesorios' }, cnt(function (p) { return p.rubro === 'accesorios'; })) +
+      '</ul><h3>Deportes y estilo</h3><ul>' +
+        cps.map(function (k) { return it(k, { cp: k, t: k }, cnt(function (p) { return p._cp === k; })); }).join('') +
+      '</ul><h3>Marcas</h3><ul class="sm-marcas">' +
+        marcas.map(function (m) { return '<li><button type="button" class="sm-link" data-hmarca="' + esc(m) + '">' + esc(m) + ' <small>' + mc[m] + '</small></button></li>'; }).join('') +
+      '</ul><h3>Más</h3><ul class="sm-util">' +
+        '<li><button type="button" class="sm-link" data-open-cal>💳 Promos por día</button></li>' +
+        '<li><button type="button" class="sm-link" data-sm-click="btnMisAlertas">🔔 Mis alertas</button></li>' +
+        '<li><button type="button" class="sm-link" data-sm-click="btnFavs">♡ Favoritos</button></li>' +
+        '<li><a class="sm-link" href="#tiendas" data-legal="tiendas">Tiendas</a></li>' +
+        '<li><a class="sm-link" href="#como-funciona" data-legal="como">¿Cómo funciona?</a></li>' +
+        '<li><a class="sm-link" href="#faq" data-faq>Preguntas frecuentes</a></li>' +
+        '<li><a class="sm-link" href="#privacidad" data-legal="privacidad">Privacidad</a></li>' +
+      '</ul>';
+  }
+  function abrirMenuLateral() {
+    var m = $('sideMenu'); if (!m) return;
+    $('smBody').innerHTML = htmlMenuLateral();
+    m.hidden = false; $('smBack').hidden = false;
+    requestAnimationFrame(function () { m.classList.add('open'); $('smBack').classList.add('open'); });
+    document.body.classList.add('menu-open'); $('btnMenu').setAttribute('aria-expanded', 'true');
+    $('smClose').focus();
+  }
+  function cerrarMenuLateral() {
+    var m = $('sideMenu'); if (!m || m.hidden) return;
+    m.classList.remove('open'); $('smBack').classList.remove('open');
+    document.body.classList.remove('menu-open'); $('btnMenu').setAttribute('aria-expanded', 'false');
+    setTimeout(function () { m.hidden = true; $('smBack').hidden = true; }, 220);
+  }
+  function eventosMenuLateral() {
+    if (!$('btnMenu')) return;
+    $('btnMenu').addEventListener('click', abrirMenuLateral);
+    $('smClose').addEventListener('click', cerrarMenuLateral);
+    $('smBack').addEventListener('click', cerrarMenuLateral);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') cerrarMenuLateral(); });
+    $('sideMenu').addEventListener('click', function (e) {
+      var b = e.target.closest('button, a'); if (!b || b.id === 'smClose') return;
+      var x = b.getAttribute('data-sm'), c = b.getAttribute('data-sm-click');
+      if (x) {
+        var f = JSON.parse(x);
+        limpiarFacetas(); S.q = ''; $('q').value = ''; S.cat = f.cat || ''; S.rubro = f.rubro || ''; S.marca = ''; S.gen = f.gen || ''; sincGen(); syncToolbar();
+        if (f.cp) S.fx.cp[f.cp] = 1;
+        irListado({ extra: null, titulo: f.t || 'Productos' });
+      } else if (c && $(c)) { $(c).click(); }
+      cerrarMenuLateral();   // los demás (Sale, marcas, promos, páginas) los resuelve el manejador general
+    });
+    // alto del header fijo → la barra Ordenar / FILTROS se pega justo debajo
+    var hdr = document.querySelector('header.top');
+    function medir() { document.documentElement.style.setProperty('--hdr-h', (hdr ? hdr.offsetHeight : 0) + 'px'); }
+    medir(); window.addEventListener('resize', medir);
+    if (window.ResizeObserver && hdr) new ResizeObserver(medir).observe(hdr);
+    var ult = 0;
+    window.addEventListener('scroll', function () {
+      var y = window.scrollY; document.body.classList.toggle('scrolled', y > 60);
+      ult = y;
+    }, { passive: true });
   }
   /* ---------- Filtros en celular: panel a pantalla completa ---------- */
   function abrirDrawer() {
@@ -1626,7 +1703,7 @@
   }
   function contarAlertas() {
     var n = Object.keys(store.alertas).filter(function (id) { return BY_ID[id]; }).length + (store.avisos || []).length;
-    var c = $('alertCount'); if (c) c.textContent = n;
+    var c = $('alertCount'); if (c) c.textContent = n || '';
   }
   function bancosForm(sel) {
     return '<div class="ttl">¿Con qué bancos o billeteras pagás?</div><p class="meta">Elegí todos los que tengas: calculamos tu precio final y te avisamos los días que tengan promo.</p><div class="chips bancos-form">' +
@@ -1960,7 +2037,7 @@
     ]).then(function (r) {
       PROMOS = r[1] || PROMOS; HIST = r[2] || HIST; HIST.series = HIST.series || {};
       Object.keys(HIST.series).forEach(function (k) { var f = (HIST.series[k].puntos[0] || {}).fecha; if (f && (HIST_INICIO === '0000' || f < HIST_INICIO)) HIST_INICIO = f; });
-      preparar(r[0]); montarControles(); eventos(); montarX(); eventosX(); eventosSidebar(); montarDrawer(); eventosInfo(); contarFavs(); revisarAlertas(); renderHero(); renderHome(); desdeHash();
+      preparar(r[0]); montarControles(); eventos(); montarX(); eventosX(); eventosSidebar(); montarDrawer(); eventosMenuLateral(); eventosInfo(); contarFavs(); revisarAlertas(); renderHero(); renderHome(); desdeHash();
     }).catch(function (e) { console.error(e); $('homeBody').innerHTML = '<div class="empty">No se pudieron cargar las ofertas. Probá recargar.</div>'; });
   }
   iniciar();
