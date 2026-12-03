@@ -1746,3 +1746,25 @@ table.cmp tr.top1 td, table.cmp tr.top1 { background: #F5F5F5 !important; }
 .cb.cb-sale { border-radius: 0 !important; width: auto !important; height: auto !important; padding: 5px 7px !important; font: 600 10.5px/1 Inter, sans-serif !important; letter-spacing: .1em; box-shadow: none !important; border: 0 !important; outline: 0 !important; }
 .cb.cb-off { font: 600 12px/1 Inter, sans-serif !important; padding: 5px 7px !important; }
 .strip-links a, .strip-links button { text-transform: none; letter-spacing: 0; font-size: 12px; }
+
+/* =========================================================
+   v38 · Colores definitivos "Carbón y rojo deportivo" (opción 01, elegida el 03/12/2026)
+   Carbón #111 (franja, chips, SALE), blanco y gris foto #F3F3F3,
+   rojo #E10600 SOLO para lo que se toca o se compra: botón "Ver oferta"/"Ir a la tienda"
+   y la etiqueta de % OFF sobre la foto. % OFF en texto: rojo #C8102E (se lee sobre blanco).
+   El verde queda únicamente para ahorros bancarios / mejor precio neto.
+   No toca el anuncio de arriba (data-ad="top").
+   ========================================================= */
+:root { --rojo: #E10600; --rojo-dk: #B80500; --rojo-txt: #C8102E; --soft: #F3F3F3; --off: #C8102E; }
+.strip { background: #111111 !important; color: #FFFFFF !important; }
+.strip b, .strip a, .strip-links a, .strip-links button { color: #FFFFFF !important; }
+.thumb { background: #F3F3F3 !important; }
+.btn-go, .best .btn-go, .slide .btn-go, .card-foot .btn-ir { background: var(--rojo) !important; border-color: var(--rojo) !important; color: #FFFFFF !important; }
+.btn-go:hover, .card-foot .btn-ir:hover { background: var(--rojo-dk) !important; border-color: var(--rojo-dk) !important; color: #FFFFFF !important; }
+.cb.cb-off { background: var(--rojo) !important; color: #FFFFFF !important; }
+.cb.cb-sale { background: #111111 !important; color: #FFFFFF !important; }
+.pct, .card .pct, .slide .s-price .pct { color: var(--rojo-txt) !important; }
+.menu-in .sale, .mi > .top.sale { color: var(--rojo-txt) !important; }
+.hc-head h1 em, .hc-head h1 b { color: var(--rojo); font-style: normal; }
+.f-cnt, .rh-actions .f-cnt, .hc-bar .f-cnt, header.top .ico-btn small b:not(:empty) { background: var(--rojo) !important; color: #FFFFFF !important; }
+.foot { background: #111111; border-top: 4px solid var(--rojo); }
