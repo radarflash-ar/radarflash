@@ -1,585 +1,5 @@
 [
  {
-  "fecha": "2026-12-03 02:21",
-  "tipo": "agotada",
-  "producto": "PANTALóN ADIDAS SPORTSWEAR ESSENTIALS HOMBRE",
-  "marca": "Adidas",
-  "origen": "Dash Deportes",
-  "off": 65,
-  "antes": 32200,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-03 02:21",
-  "tipo": "agotada",
-  "producto": "REMERA JORDAN FLIGHT HOMBRE",
-  "marca": "Jordan",
-  "origen": "Grid",
-  "off": 60,
-  "antes": 36800,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-03 02:21",
-  "tipo": "agotada",
-  "producto": "PANTALóN ADIDAS ORIGINALS SARGA NIÑOS",
-  "marca": "Adidas",
-  "origen": "Grid",
-  "off": 60,
-  "antes": 36800,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-03 02:21",
-  "tipo": "agotada",
-  "producto": "FuelCell Propel v5",
-  "marca": "Otras",
-  "origen": "New Balance AR",
-  "off": 50,
-  "antes": 106400,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-03 02:21",
-  "tipo": "agotada",
-  "producto": "Fresh Foam 680v9",
-  "marca": "Otras",
-  "origen": "New Balance AR",
-  "off": 30,
-  "antes": 124800,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-03 02:21",
-  "tipo": "agotada",
-  "producto": "Fresh Foam RCVRY Slide",
-  "marca": "Otras",
-  "origen": "New Balance AR",
-  "off": 40,
-  "antes": 53100,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-03 02:21",
-  "tipo": "agotada",
-  "producto": "Fresh Foam X Garoé V2",
-  "marca": "Otras",
-  "origen": "New Balance AR",
-  "off": 20,
-  "antes": 151800,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-03 02:21",
-  "tipo": "agotada",
-  "producto": "Remera Athletics T-Shirt WT41253",
-  "marca": "Otras",
-  "origen": "New Balance AR",
-  "off": 20,
-  "antes": 58000,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-03 02:21",
-  "tipo": "agotada",
-  "producto": "Fresh Foam 520 v9",
-  "marca": "Otras",
-  "origen": "New Balance AR",
-  "off": 25,
-  "antes": 112100,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-03 02:21",
-  "tipo": "agotada",
-  "producto": "SHORT NIKE GIANNIS HOMBRE",
-  "marca": "Nike",
-  "origen": "NBA Store AR",
-  "off": 60,
-  "antes": 57500,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-03 02:21",
-  "tipo": "agotada",
-  "producto": "ZAPATILLAS JORDAN LUKA 4 WHITE CEMENT HOMBRE",
-  "marca": "Jordan",
-  "origen": "NBA Store AR",
-  "off": 60,
-  "antes": 133400,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-03 05:20",
-  "tipo": "nueva",
-  "producto": "Botines de fútbol juveniles KING MATCH FG/AG",
-  "marca": "Otras",
-  "origen": "Puma AR",
-  "off": 50,
-  "antes": null,
-  "ahora": 66100
- },
- {
-  "fecha": "2026-12-03 05:20",
-  "tipo": "nueva",
-  "producto": "Botines de fútbol FUTURE 8 MATCH FG/AG juveniles",
-  "marca": "Otras",
-  "origen": "Puma AR",
-  "off": 70,
-  "antes": null,
-  "ahora": 39700
- },
- {
-  "fecha": "2026-12-03 05:20",
-  "tipo": "nueva",
-  "producto": "Camiseta AC Milan 25/26 Visitante para hombre",
-  "marca": "Otras",
-  "origen": "Puma AR",
-  "off": 40,
-  "antes": null,
-  "ahora": 82800
- },
- {
-  "fecha": "2026-12-03 05:20",
-  "tipo": "nueva",
-  "producto": "Zapatillas Porsche Legacy Palermo League unisex",
-  "marca": "Otras",
-  "origen": "Puma AR",
-  "off": 20,
-  "antes": null,
-  "ahora": 147200
- },
- {
-  "fecha": "2026-12-03 05:20",
-  "tipo": "nueva",
-  "producto": "Zapatillas de running Deviate NITRO™ 3 para mujer",
-  "marca": "Otras",
-  "origen": "Puma AR",
-  "off": 50,
-  "antes": null,
-  "ahora": 132200
- },
- {
-  "fecha": "2026-12-03 05:20",
-  "tipo": "nueva",
-  "producto": "Camiseta pre-partido Manchester City para hombre",
-  "marca": "Otras",
-  "origen": "Puma AR",
-  "off": 40,
-  "antes": null,
-  "ahora": 55200
- },
- {
-  "fecha": "2026-12-03 05:20",
-  "tipo": "nueva",
-  "producto": "Zapatillas de running FAST-R NITRO™ Elite 2 para mujer",
-  "marca": "Otras",
-  "origen": "Puma AR",
-  "off": 10,
-  "antes": null,
-  "ahora": 393300
- },
- {
-  "fecha": "2026-12-03 05:20",
-  "tipo": "nueva",
-  "producto": "Zapatillas Speedcat Go para mujer",
-  "marca": "Otras",
-  "origen": "Puma AR",
-  "off": 30,
-  "antes": null,
-  "ahora": 120700
- },
- {
-  "fecha": "2026-12-03 05:20",
-  "tipo": "nueva",
-  "producto": "Zapatillas Cali Animal Print OG para mujer",
-  "marca": "Otras",
-  "origen": "Puma AR",
-  "off": 40,
-  "antes": null,
-  "ahora": 103500
- },
- {
-  "fecha": "2026-12-03 05:20",
-  "tipo": "nueva",
-  "producto": "Campera Rival Rage",
-  "marca": "Otras",
-  "origen": "Puma AR",
-  "off": 40,
-  "antes": null,
-  "ahora": 124200
- },
- {
-  "fecha": "2026-12-03 05:20",
-  "tipo": "nueva",
-  "producto": "Buzo Hoodie Tech Rival Rage",
-  "marca": "Otras",
-  "origen": "Puma AR",
-  "off": 40,
-  "antes": null,
-  "ahora": 69000
- },
- {
-  "fecha": "2026-12-03 05:20",
-  "tipo": "nueva",
-  "producto": "Campera Manchester City ftblARCHIVE juvenil",
-  "marca": "Otras",
-  "origen": "Puma AR",
-  "off": 40,
-  "antes": null,
-  "ahora": 65500
- },
- {
-  "fecha": "2026-12-03 05:20",
-  "tipo": "nueva",
-  "producto": "Camiseta KIDSUPER x MANCHESTER CITY para hombre",
-  "marca": "Otras",
-  "origen": "Puma AR",
-  "off": 40,
-  "antes": null,
-  "ahora": 86200
- },
- {
-  "fecha": "2026-12-03 05:20",
-  "tipo": "nueva",
-  "producto": "ZAPATILLAS ASICS GEL-HYPERSONIC 5 HOMBRE",
-  "marca": "Asics",
-  "origen": "Dash Deportes",
-  "off": 50,
-  "antes": null,
-  "ahora": 80500
- },
- {
-  "fecha": "2026-12-03 05:20",
-  "tipo": "nueva",
-  "producto": "ZAPATILLAS TOPPER ROD II",
-  "marca": "Topper",
-  "origen": "Dash Deportes",
-  "off": 49,
-  "antes": null,
-  "ahora": 46000
- },
- {
-  "fecha": "2026-12-03 05:20",
-  "tipo": "nueva",
-  "producto": "REMERA MLB NEW YORK YANKEES MUJER",
-  "marca": "Otras",
-  "origen": "Dash Deportes",
-  "off": 60,
-  "antes": null,
-  "ahora": 34500
- },
- {
-  "fecha": "2026-12-03 05:20",
-  "tipo": "nueva",
-  "producto": "OJOTAS BAGUNZA CHIC MUJER CRUDO",
-  "marca": "Otras",
-  "origen": "Solo Deportes",
-  "off": 40,
-  "antes": null,
-  "ahora": 35100
- },
- {
-  "fecha": "2026-12-03 05:20",
-  "tipo": "nueva",
-  "producto": "ZAPATILLAS DE ENTRENAMIENTO REEBOK NANO GYM NEGRA",
-  "marca": "Reebok",
-  "origen": "Solo Deportes",
-  "off": 28,
-  "antes": null,
-  "ahora": 172500
- },
- {
-  "fecha": "2026-12-03 05:20",
-  "tipo": "nueva",
-  "producto": "ZAPATILLAS ADIDAS RACER TR 23 VERDE",
-  "marca": "Adidas",
-  "origen": "Solo Deportes",
-  "off": 20,
-  "antes": null,
-  "ahora": 105800
- },
- {
-  "fecha": "2026-12-03 05:20",
-  "tipo": "nueva",
-  "producto": "ZAPATILLAS DE RUNNING ADIDAS ULTRABOUNCE MUJER BORDO",
-  "marca": "Adidas",
-  "origen": "Solo Deportes",
-  "off": 40,
-  "antes": null,
-  "ahora": 79300
- },
- {
-  "fecha": "2026-12-03 05:20",
-  "tipo": "nueva",
-  "producto": "ZAPATILLAS DE BASQUET 361DEG AG3 PRO-REFLECTION PLATA",
-  "marca": "Otras",
-  "origen": "Solo Deportes",
-  "off": 44,
-  "antes": null,
-  "ahora": 128800
- },
- {
-  "fecha": "2026-12-03 05:20",
-  "tipo": "nueva",
-  "producto": "ZAPATILLAS FILA ACD CLASSIC MUJER CRUDO",
-  "marca": "Fila",
-  "origen": "Solo Deportes",
-  "off": 17,
-  "antes": null,
-  "ahora": 86100
- },
- {
-  "fecha": "2026-12-03 05:20",
-  "tipo": "nueva",
-  "producto": "ZAPATILLAS KAPPA LOGO CALABRIA MUJER ROSA",
-  "marca": "Kappa",
-  "origen": "Solo Deportes",
-  "off": 22,
-  "antes": null,
-  "ahora": 71800
- },
- {
-  "fecha": "2026-12-03 05:20",
-  "tipo": "nueva",
-  "producto": "BOTINES DE FUTBOL PUMA ULTRA PLAY FG/AG NINO NINA AZUL",
-  "marca": "Puma",
-  "origen": "Solo Deportes",
-  "off": 30,
-  "antes": null,
-  "ahora": 68400
- },
- {
-  "fecha": "2026-12-03 05:20",
-  "tipo": "baja",
-  "producto": "Añadir a lista de deseos",
-  "marca": "Otras",
-  "origen": "Open Sports",
-  "off": 44,
-  "antes": 120700,
-  "ahora": 48300
- },
- {
-  "fecha": "2026-12-03 05:20",
-  "tipo": "suba",
-  "producto": "Añadir a lista de deseos",
-  "marca": "Otras",
-  "origen": "Tripstore",
-  "off": 30,
-  "antes": 158700,
-  "ahora": 185100
- },
- {
-  "fecha": "2026-12-03 05:20",
-  "tipo": "suba",
-  "producto": "Zapatillas Nike Killshot 2 Leather Hombre Gris Hm9431-001",
-  "marca": "Nike",
-  "origen": "Nike (Mercado Libre)",
-  "off": 35,
-  "antes": 112900,
-  "ahora": 149500
- },
- {
-  "fecha": "2026-12-03 05:20",
-  "tipo": "baja",
-  "producto": "Zapatillas Hombre Nike Charge Suede Negro Ib2750-001",
-  "marca": "Nike",
-  "origen": "Nike (Mercado Libre)",
-  "off": 28,
-  "antes": 112900,
-  "ahora": 107900
- },
- {
-  "fecha": "2026-12-03 05:20",
-  "tipo": "baja",
-  "producto": "Zapatillas Nike Air Max Excee Para Hombre Negro 010",
-  "marca": "Nike",
-  "origen": "Nike (Mercado Libre)",
-  "off": 30,
-  "antes": 185100,
-  "ahora": 184000
- },
- {
-  "fecha": "2026-12-03 05:20",
-  "tipo": "suba",
-  "producto": "Zapatilla De Hombre Nike Court Vision Low Dh2987-100",
-  "marca": "Nike",
-  "origen": "Nike (Mercado Libre)",
-  "off": 15,
-  "antes": 160300,
-  "ahora": 166200
- },
- {
-  "fecha": "2026-12-03 05:20",
-  "tipo": "baja",
-  "producto": "Bolso Nike Academy Team Negro M CU8090-010",
-  "marca": "Nike",
-  "origen": "Nike (Mercado Libre)",
-  "off": 34,
-  "antes": 84300,
-  "ahora": 83300
- },
- {
-  "fecha": "2026-12-03 05:20",
-  "tipo": "suba",
-  "producto": "Botines Nike Tiempo Legend 10 Club Pasto Natural Dv4344-800",
-  "marca": "Nike",
-  "origen": "Nike (Mercado Libre)",
-  "off": 42,
-  "antes": 67800,
-  "ahora": 80500
- },
- {
-  "fecha": "2026-12-03 05:20",
-  "tipo": "baja",
-  "producto": "Zapatillas Para Hombre Nike Downshifter 13 Negro Fd6454-001",
-  "marca": "Nike",
-  "origen": "Nike (Mercado Libre)",
-  "off": 44,
-  "antes": 103500,
-  "ahora": 96400
- },
- {
-  "fecha": "2026-12-03 05:20",
-  "tipo": "suba",
-  "producto": "Botines Nike Tiempo Legend 10 Academy Dv4337-401",
-  "marca": "Nike",
-  "origen": "Nike (Mercado Libre)",
-  "off": 50,
-  "antes": 103500,
-  "ahora": 109200
- },
- {
-  "fecha": "2026-12-03 05:20",
-  "tipo": "suba",
-  "producto": "Botines Nike Mercurial Vapor 16 Academy Fq8449-301",
-  "marca": "Nike",
-  "origen": "Nike (Mercado Libre)",
-  "off": 50,
-  "antes": 112900,
-  "ahora": 115000
- },
- {
-  "fecha": "2026-12-03 05:20",
-  "tipo": "nueva",
-  "producto": "Zapatillas Topper T-450 Cs Unisex Moda Beige Beige 42",
-  "marca": "Topper",
-  "origen": "Open Sports (Mercado Libre)",
-  "off": 20,
-  "antes": null,
-  "ahora": 72400
- },
- {
-  "fecha": "2026-12-03 05:20",
-  "tipo": "nueva",
-  "producto": "Zapatillas Topper Stance 3 Unisex Training Negro",
-  "marca": "Topper",
-  "origen": "Open Sports (Mercado Libre)",
-  "off": 19,
-  "antes": null,
-  "ahora": 83900
- },
- {
-  "fecha": "2026-12-03 05:20",
-  "tipo": "nueva",
-  "producto": "Zapatillas Topper Nova Low Kids-83682- Open Sports",
-  "marca": "Topper",
-  "origen": "Open Sports (Mercado Libre)",
-  "off": 25,
-  "antes": null,
-  "ahora": 49200
- },
- {
-  "fecha": "2026-12-03 05:20",
-  "tipo": "nueva",
-  "producto": "Zapatillas Topper Capitan Tt - 24357 - Open Sports",
-  "marca": "Topper",
-  "origen": "Open Sports (Mercado Libre)",
-  "off": 25,
-  "antes": null,
-  "ahora": 72400
- },
- {
-  "fecha": "2026-12-03 05:20",
-  "tipo": "nueva",
-  "producto": "Zapatillas Topper Mamba Ii Unisex Moda Negro",
-  "marca": "Topper",
-  "origen": "Open Sports (Mercado Libre)",
-  "off": 29,
-  "antes": null,
-  "ahora": 54000
- },
- {
-  "fecha": "2026-12-03 05:20",
-  "tipo": "nueva",
-  "producto": "Zapatillas Topper Tie Break Iii-29700- Open Sports",
-  "marca": "Topper",
-  "origen": "Open Sports (Mercado Libre)",
-  "off": 29,
-  "antes": null,
-  "ahora": 75500
- },
- {
-  "fecha": "2026-12-03 05:20",
-  "tipo": "nueva",
-  "producto": "Zapatillas Topper Tie Break Iii-29701- Open Sports",
-  "marca": "Topper",
-  "origen": "Open Sports (Mercado Libre)",
-  "off": 29,
-  "antes": null,
-  "ahora": 75500
- },
- {
-  "fecha": "2026-12-03 05:20",
-  "tipo": "nueva",
-  "producto": "Zapatillas Topper Rail R3 Unisex Moda Negro",
-  "marca": "Topper",
-  "origen": "Open Sports (Mercado Libre)",
-  "off": 39,
-  "antes": null,
-  "ahora": 46000
- },
- {
-  "fecha": "2026-12-03 05:20",
-  "tipo": "nueva",
-  "producto": "Zapatillas Topper Gondor Ii Unisex Adventure Negro",
-  "marca": "Topper",
-  "origen": "Open Sports (Mercado Libre)",
-  "off": 13,
-  "antes": null,
-  "ahora": 89700
- },
- {
-  "fecha": "2026-12-03 05:20",
-  "tipo": "nueva",
-  "producto": "Zapatillas Topper Retro Pacer Unisex Moda Bordó",
-  "marca": "Topper",
-  "origen": "Open Sports (Mercado Libre)",
-  "off": 31,
-  "antes": null,
-  "ahora": 63200
- },
- {
-  "fecha": "2026-12-03 05:20",
-  "tipo": "nueva",
-  "producto": "Zapatillas Topper Rocket Unisex Moda Blanco Blanco 38 Ar",
-  "marca": "Topper",
-  "origen": "Open Sports (Mercado Libre)",
-  "off": 37,
-  "antes": null,
-  "ahora": 72400
- },
- {
-  "fecha": "2026-12-03 05:20",
-  "tipo": "nueva",
-  "producto": "Zapatillas Topper Squat Ii Unisex Training Negro Negro 45 Ar",
-  "marca": "Topper",
-  "origen": "Open Sports (Mercado Libre)",
-  "off": 25,
-  "antes": null,
-  "ahora": 77600
- },
- {
   "fecha": "2026-12-03 05:20",
   "tipo": "nueva",
   "producto": "Zapatillas Topper Boris - 25678 - Open Sports",
@@ -2997,6 +2417,586 @@
   "origen": "NBA Store AR",
   "off": 60,
   "antes": 36800,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-03 08:31",
+  "tipo": "nueva",
+  "producto": "Zapatillas adidas Superstar II Hombre cuero",
+  "marca": "Adidas",
+  "origen": "Moov",
+  "off": 14,
+  "antes": null,
+  "ahora": 218500
+ },
+ {
+  "fecha": "2026-12-03 08:31",
+  "tipo": "nueva",
+  "producto": "Zapatillas Puma Rs-x Efekt",
+  "marca": "Puma",
+  "origen": "Moov",
+  "off": 70,
+  "antes": null,
+  "ahora": 51700
+ },
+ {
+  "fecha": "2026-12-03 08:31",
+  "tipo": "nueva",
+  "producto": "Zapatillas Fila Tormo Mujer",
+  "marca": "Fila",
+  "origen": "Moov",
+  "off": 71,
+  "antes": null,
+  "ahora": 46000
+ },
+ {
+  "fecha": "2026-12-03 08:31",
+  "tipo": "nueva",
+  "producto": "Zapatillas adidas Superstar II Hombre Sintético",
+  "marca": "Adidas",
+  "origen": "Moov",
+  "off": 14,
+  "antes": null,
+  "ahora": 218500
+ },
+ {
+  "fecha": "2026-12-03 08:31",
+  "tipo": "nueva",
+  "producto": "Zapatillas Puma Palermo Elevata Mujer",
+  "marca": "Puma",
+  "origen": "Moov",
+  "off": 71,
+  "antes": null,
+  "ahora": 46000
+ },
+ {
+  "fecha": "2026-12-03 08:31",
+  "tipo": "nueva",
+  "producto": "Zapatillas Jordan Cmft Era Hombre",
+  "marca": "Jordan",
+  "origen": "Moov",
+  "off": 33,
+  "antes": null,
+  "ahora": 207000
+ },
+ {
+  "fecha": "2026-12-03 08:31",
+  "tipo": "nueva",
+  "producto": "Zapatillas Topper Segovia",
+  "marca": "Topper",
+  "origen": "Dexter",
+  "off": 13,
+  "antes": null,
+  "ahora": 74700
+ },
+ {
+  "fecha": "2026-12-03 08:31",
+  "tipo": "nueva",
+  "producto": "Remera Training Nike Dri-FIT Hombre",
+  "marca": "Nike",
+  "origen": "Dexter",
+  "off": 50,
+  "antes": null,
+  "ahora": 46000
+ },
+ {
+  "fecha": "2026-12-03 08:31",
+  "tipo": "nueva",
+  "producto": "Ojotas Bagunza Buckle Hombre sintético",
+  "marca": "Otras",
+  "origen": "Dexter",
+  "off": 62,
+  "antes": null,
+  "ahora": 26400
+ },
+ {
+  "fecha": "2026-12-03 08:31",
+  "tipo": "nueva",
+  "producto": "ZAPATILLAS LACOSTE L002 EVO 124 MUJER BLANCA",
+  "marca": "Lacoste",
+  "origen": "Solo Deportes",
+  "off": 20,
+  "antes": null,
+  "ahora": 179400
+ },
+ {
+  "fecha": "2026-12-03 08:31",
+  "tipo": "nueva",
+  "producto": "BOTINES DE FUTBOL PUMA ULTRA MATCH FG/AG NARANJA",
+  "marca": "Puma",
+  "origen": "Solo Deportes",
+  "off": 30,
+  "antes": null,
+  "ahora": 128800
+ },
+ {
+  "fecha": "2026-12-03 08:31",
+  "tipo": "nueva",
+  "producto": "ZAPATILLAS DE RUNNING REEBOK ENERGEN TECH PLUS 2 MUJER GRIS",
+  "marca": "Reebok",
+  "origen": "Solo Deportes",
+  "off": 20,
+  "antes": null,
+  "ahora": 110400
+ },
+ {
+  "fecha": "2026-12-03 08:31",
+  "tipo": "nueva",
+  "producto": "ZAPATILLAS ADIDAS LIGHTBLAZE BLANCA",
+  "marca": "Adidas",
+  "origen": "Solo Deportes",
+  "off": 25,
+  "antes": null,
+  "ahora": 155200
+ },
+ {
+  "fecha": "2026-12-03 08:31",
+  "tipo": "nueva",
+  "producto": "ZAPATILLAS 47 STREET WIND MUJER ROJA",
+  "marca": "Otras",
+  "origen": "Solo Deportes",
+  "off": 42,
+  "antes": null,
+  "ahora": 80500
+ },
+ {
+  "fecha": "2026-12-03 08:31",
+  "tipo": "nueva",
+  "producto": "ZAPATILLAS JOHN FOOS FLASHBACK GRIS",
+  "marca": "Otras",
+  "origen": "Solo Deportes",
+  "off": 37,
+  "antes": null,
+  "ahora": 57500
+ },
+ {
+  "fecha": "2026-12-03 08:31",
+  "tipo": "nueva",
+  "producto": "BOTINES DE FUTBOL KAPPA PLAYER BASE",
+  "marca": "Kappa",
+  "origen": "Solo Deportes",
+  "off": 20,
+  "antes": null,
+  "ahora": 72400
+ },
+ {
+  "fecha": "2026-12-03 08:31",
+  "tipo": "nueva",
+  "producto": "ZAPATILLAS REEBOK SMASH EDGE BLANCA",
+  "marca": "Reebok",
+  "origen": "Solo Deportes",
+  "off": 15,
+  "antes": null,
+  "ahora": 117300
+ },
+ {
+  "fecha": "2026-12-03 08:31",
+  "tipo": "nueva",
+  "producto": "ZAPATILLAS TOPPER CHALPA II MUJER GRIS",
+  "marca": "Topper",
+  "origen": "Solo Deportes",
+  "off": 24,
+  "antes": null,
+  "ahora": 72400
+ },
+ {
+  "fecha": "2026-12-03 08:31",
+  "tipo": "nueva",
+  "producto": "PANTALóN ADIDAS ORIGINALS HOMBRE",
+  "marca": "Adidas",
+  "origen": "Grid",
+  "off": 65,
+  "antes": null,
+  "ahora": 64400
+ },
+ {
+  "fecha": "2026-12-03 08:31",
+  "tipo": "nueva",
+  "producto": "Zapatillas Puma Suede Xl | Moov Gris 39",
+  "marca": "Puma",
+  "origen": "Moov (Mercado Libre)",
+  "off": 40,
+  "antes": null,
+  "ahora": 124200
+ },
+ {
+  "fecha": "2026-12-03 08:31",
+  "tipo": "nueva",
+  "producto": "REMERA RIP CURL BABY RINGER",
+  "marca": "Rip Curl",
+  "origen": "Rip Curl AR",
+  "off": 11,
+  "antes": null,
+  "ahora": 46000
+ },
+ {
+  "fecha": "2026-12-03 08:31",
+  "tipo": "nueva",
+  "producto": "BUZO RIP CURL HOOD WETTIE",
+  "marca": "Rip Curl",
+  "origen": "Rip Curl AR",
+  "off": 22,
+  "antes": null,
+  "ahora": 80500
+ },
+ {
+  "fecha": "2026-12-03 08:31",
+  "tipo": "nueva",
+  "producto": "POLLERA RIP CURL DESTROY",
+  "marca": "Rip Curl",
+  "origen": "Rip Curl AR",
+  "off": 29,
+  "antes": null,
+  "ahora": 57500
+ },
+ {
+  "fecha": "2026-12-03 08:31",
+  "tipo": "nueva",
+  "producto": "VESTIDO RIP CURL PREMIUM SURF",
+  "marca": "Rip Curl",
+  "origen": "Rip Curl AR",
+  "off": 38,
+  "antes": null,
+  "ahora": 57500
+ },
+ {
+  "fecha": "2026-12-03 08:31",
+  "tipo": "nueva",
+  "producto": "POLLERA RIP CURL BLUE 90´S",
+  "marca": "Rip Curl",
+  "origen": "Rip Curl AR",
+  "off": 29,
+  "antes": null,
+  "ahora": 57500
+ },
+ {
+  "fecha": "2026-12-03 08:31",
+  "tipo": "nueva",
+  "producto": "POLLERA RIP CURL MID BLACK",
+  "marca": "Rip Curl",
+  "origen": "Rip Curl AR",
+  "off": 38,
+  "antes": null,
+  "ahora": 57500
+ },
+ {
+  "fecha": "2026-12-03 08:31",
+  "tipo": "nueva",
+  "producto": "VESTIDO RIP CURL MIDI TY WILLIAMS",
+  "marca": "Rip Curl",
+  "origen": "Rip Curl AR",
+  "off": 17,
+  "antes": null,
+  "ahora": 57500
+ },
+ {
+  "fecha": "2026-12-03 08:31",
+  "tipo": "nueva",
+  "producto": "POLLERA RIP CURL BOARD RIDER",
+  "marca": "Rip Curl",
+  "origen": "Rip Curl AR",
+  "off": 44,
+  "antes": null,
+  "ahora": 57500
+ },
+ {
+  "fecha": "2026-12-03 08:31",
+  "tipo": "nueva",
+  "producto": "VESTIDO RIP CURL BOBBI KNIT",
+  "marca": "Rip Curl",
+  "origen": "Rip Curl AR",
+  "off": 38,
+  "antes": null,
+  "ahora": 57500
+ },
+ {
+  "fecha": "2026-12-03 08:31",
+  "tipo": "nueva",
+  "producto": "CAMISA RIP CURL PACIFIC RIDER",
+  "marca": "Rip Curl",
+  "origen": "Rip Curl AR",
+  "off": 44,
+  "antes": null,
+  "ahora": 115000
+ },
+ {
+  "fecha": "2026-12-03 08:31",
+  "tipo": "agotada",
+  "producto": "Zuecos Crocs Classic Mega Crush Crosslite",
+  "marca": "Crocs",
+  "origen": "Moov",
+  "off": 50,
+  "antes": 51700,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-03 08:31",
+  "tipo": "agotada",
+  "producto": "Short Nike Club Flow Hombre",
+  "marca": "Nike",
+  "origen": "Moov",
+  "off": 32,
+  "antes": 86200,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-03 08:31",
+  "tipo": "agotada",
+  "producto": "Pantalón adidas Firebird Demin Mujer",
+  "marca": "Adidas",
+  "origen": "Moov",
+  "off": 23,
+  "antes": 195500,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-03 08:31",
+  "tipo": "agotada",
+  "producto": "Zapatillas Nike Air Max Muse Sintético Mujer",
+  "marca": "Nike",
+  "origen": "Moov",
+  "off": 30,
+  "antes": 264500,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-03 08:31",
+  "tipo": "agotada",
+  "producto": "Zapatillas Topper Bangle King of the Kongo",
+  "marca": "Topper",
+  "origen": "Moov",
+  "off": 32,
+  "antes": 86200,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-03 08:31",
+  "tipo": "agotada",
+  "producto": "Pantalón adidas Firebird 3 Tiras Mujer",
+  "marca": "Adidas",
+  "origen": "Moov",
+  "off": 14,
+  "antes": 218500,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-03 08:31",
+  "tipo": "agotada",
+  "producto": "REMERA MLB NEW YORK YANKEES MUJER",
+  "marca": "Otras",
+  "origen": "Dash Deportes",
+  "off": 60,
+  "antes": 34500,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-03 08:31",
+  "tipo": "agotada",
+  "producto": "Zapatillas Olympikus Pride 4 Malla",
+  "marca": "Otras",
+  "origen": "Dexter",
+  "off": 21,
+  "antes": 86200,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-03 08:31",
+  "tipo": "agotada",
+  "producto": "Remera Nike Dri-FIT para Hombre",
+  "marca": "Nike",
+  "origen": "Dexter",
+  "off": 50,
+  "antes": 46000,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-03 08:31",
+  "tipo": "agotada",
+  "producto": "Short Running Topper Zeal II Hombre",
+  "marca": "Topper",
+  "origen": "Dexter",
+  "off": 30,
+  "antes": 40200,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-03 08:31",
+  "tipo": "agotada",
+  "producto": "Traje De Baño Topper Básico Natación Hombre",
+  "marca": "Topper",
+  "origen": "Dexter",
+  "off": 25,
+  "antes": 34500,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-03 08:31",
+  "tipo": "agotada",
+  "producto": "Sandalias adidas Adilette Unisex",
+  "marca": "Adidas",
+  "origen": "Dexter",
+  "off": 47,
+  "antes": 34500,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-03 08:31",
+  "tipo": "agotada",
+  "producto": "Ojotas Bagunza Tradi Hombre",
+  "marca": "Otras",
+  "origen": "Dexter",
+  "off": 62,
+  "antes": 28700,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-03 08:31",
+  "tipo": "agotada",
+  "producto": "OJOTAS BAGUNZA CHIC MUJER CRUDO",
+  "marca": "Otras",
+  "origen": "Solo Deportes",
+  "off": 40,
+  "antes": 35100,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-03 08:31",
+  "tipo": "agotada",
+  "producto": "ZAPATILLAS DE ENTRENAMIENTO REEBOK NANO GYM NEGRA",
+  "marca": "Reebok",
+  "origen": "Solo Deportes",
+  "off": 28,
+  "antes": 172500,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-03 08:31",
+  "tipo": "agotada",
+  "producto": "ZAPATILLAS ADIDAS RACER TR 23 VERDE",
+  "marca": "Adidas",
+  "origen": "Solo Deportes",
+  "off": 20,
+  "antes": 105800,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-03 08:31",
+  "tipo": "agotada",
+  "producto": "ZAPATILLAS DE RUNNING ADIDAS ULTRABOUNCE MUJER BORDO",
+  "marca": "Adidas",
+  "origen": "Solo Deportes",
+  "off": 40,
+  "antes": 79300,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-03 08:31",
+  "tipo": "agotada",
+  "producto": "ZAPATILLAS DE BASQUET 361DEG AG3 PRO-REFLECTION PLATA",
+  "marca": "Otras",
+  "origen": "Solo Deportes",
+  "off": 44,
+  "antes": 128800,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-03 08:31",
+  "tipo": "agotada",
+  "producto": "ZAPATILLAS FILA ACD CLASSIC MUJER CRUDO",
+  "marca": "Fila",
+  "origen": "Solo Deportes",
+  "off": 17,
+  "antes": 86100,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-03 08:31",
+  "tipo": "agotada",
+  "producto": "ZAPATILLAS KAPPA LOGO CALABRIA MUJER ROSA",
+  "marca": "Kappa",
+  "origen": "Solo Deportes",
+  "off": 22,
+  "antes": 71800,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-03 08:31",
+  "tipo": "agotada",
+  "producto": "BOTINES DE FUTBOL PUMA ULTRA PLAY FG/AG NINO NINA AZUL",
+  "marca": "Puma",
+  "origen": "Solo Deportes",
+  "off": 30,
+  "antes": 68400,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-03 08:31",
+  "tipo": "agotada",
+  "producto": "ZAPATILLAS ON RUNNING CLOUDRUNNER 3 HOMBRE",
+  "marca": "On Running",
+  "origen": "Grid",
+  "off": 65,
+  "antes": 112700,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-03 08:31",
+  "tipo": "agotada",
+  "producto": "PANTALóN ADIDAS ORIGINALS SARGA NIÑOS",
+  "marca": "Adidas",
+  "origen": "Grid",
+  "off": 60,
+  "antes": 36800,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-03 08:31",
+  "tipo": "agotada",
+  "producto": "converse x Dragon ball z",
+  "marca": "Converse",
+  "origen": "Aurelius",
+  "off": 13,
+  "antes": 230000,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-03 08:31",
+  "tipo": "agotada",
+  "producto": "Zapatillas Converse Chuck 70 Dragon Ball Z Unisex",
+  "marca": "Converse",
+  "origen": "Aurelius",
+  "off": 13,
+  "antes": 230000,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-03 08:31",
+  "tipo": "agotada",
+  "producto": "Zapatillas Topper Bangle King Of The Kongo | Moov Gris 45",
+  "marca": "Topper",
+  "origen": "Moov (Mercado Libre)",
+  "off": 32,
+  "antes": 86200,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-03 08:31",
+  "tipo": "agotada",
+  "producto": "Zapatillas Puma Cc Park Vulc Gamuza | Moov Negro 35",
+  "marca": "Puma",
+  "origen": "Moov (Mercado Libre)",
+  "off": 21,
+  "antes": 126500,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-03 08:31",
+  "tipo": "agotada",
+  "producto": "REMERA PUMA LAFRANCE SUPPLY HOMBRE",
+  "marca": "Puma",
+  "origen": "NBA Store AR",
+  "off": 56,
+  "antes": 46000,
   "ahora": null
  }
 ]
