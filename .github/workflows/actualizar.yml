@@ -64,7 +64,10 @@ jobs:
       - name: Buscar ofertas y guardar (Windows)
         if: runner.os == 'Windows'
         shell: cmd
-        run: python .github\scripts\ciclo_busqueda.py
+        # usa Python 3.12 si está (las librerías todavía no son compatibles con versiones más nuevas)
+        run: |
+          py -3.12 -c "1" >nul 2>&1
+          if %errorlevel%==0 (py -3.12 .github\scripts\ciclo_busqueda.py) else (python .github\scripts\ciclo_busqueda.py)
 
       - name: Buscar ofertas y guardar (Mac / Linux)
         if: runner.os != 'Windows'
