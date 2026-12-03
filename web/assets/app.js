@@ -643,8 +643,10 @@
   function renderHomeGrid() {
     var g = $('homeGrid'); if (!g) return;
     var c = hcActual();
-    var l = ordenar(DATA.productos.filter(function (p) { return ofertasVisibles(p).length && esHomeSport(p) && cumple(p, c.f) && cumple(p, { cat: S.cat, rubro: S.rubro, marca: S.marca }); }), S.sort || 'ahorro');
-    if (c.id === 'todo' && !S.cat && !S.rubro && !S.marca) l = ordenVidriera(l, cantHome());
+    var srt = S.sort || 'relevantes';
+    var l = ordenar(DATA.productos.filter(function (p) { return ofertasVisibles(p).length && esHomeSport(p) && cumple(p, c.f) && cumple(p, { cat: S.cat, rubro: S.rubro, marca: S.marca }); }), srt);
+    if (c.id === 'todo' && !S.cat && !S.rubro && !S.marca && srt === 'relevantes') l = ordenVidriera(l, cantHome());
+    if ($('hcSort')) $('hcSort').value = srt;
     $('hcCount').textContent = l.length + (l.length === 1 ? ' producto con descuento' : ' productos con descuento') + (c.id !== 'todo' ? ' · ' + c.t : '');
     g.innerHTML = l.length ? l.slice(0, cantHome()).map(htmlCard).join('') : '<div class="empty">No hay ofertas con este filtro hoy.</div>';
     $('btnVerTodo').textContent = 'Ver las ' + l.length + ' ofertas con filtros →';
@@ -828,6 +830,39 @@
     m.classList.remove('open'); $('smBack').classList.remove('open');
     document.body.classList.remove('menu-open'); $('btnMenu').setAttribute('aria-expanded', 'false');
     setTimeout(function () { m.hidden = true; $('smBack').hidden = true; }, 220);
+  }
+  /* ---------- Celular: barra compacta fija al deslizar + Orden/FILTROS del inicio ---------- */
+  function eventosBarrasMoviles() {
+    var mb = $('mbar'), hdr = document.querySelector('header.top');
+    if (mb) {
+      mb.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-mbar]'); if (!b) return;
+        var k = b.getAttribute('data-mbar');
+        if (k === 'menu') abrirMenuLateral();
+        if (k === 'favs') $('btnFavs').click();
+        if (k === 'buscar') { window.scrollTo({ top: 0, behavior: 'smooth' }); setTimeout(function () { $('q').focus(); }, 350); }
+      });
+      var on = false, pend = false;
+      var revisar = function () {
+        pend = false;
+        var lim = hdr ? hdr.offsetTop + hdr.offsetHeight : 120;
+        var ahora = window.innerWidth <= 600 && window.scrollY > lim;
+        if (ahora === on) return;
+        on = ahora; document.body.classList.toggle('mbar-on', on); mb.setAttribute('aria-hidden', String(!on));
+        [].forEach.call(mb.querySelectorAll('[tabindex]'), function (x) { x.tabIndex = on ? 0 : -1; });
+      };
+      window.addEventListener('scroll', function () { if (!pend) { pend = true; requestAnimationFrame(revisar); } }, { passive: true });
+      window.addEventListener('resize', revisar);
+      revisar();
+    }
+    var hs = $('hcSort');
+    if (hs) hs.addEventListener('change', function () { S.sort = hs.value; if ($('sort')) $('sort').value = hs.value; guardarLocal(); renderHomeGrid(); });
+    var hf = $('hcFiltros');
+    if (hf) hf.addEventListener('click', function () {
+      var hc = hcActual();
+      irListado({ extra: Object.assign({ homeSport: true }, hc.f), titulo: hc.id === 'todo' ? 'Ofertas urbano deportivas' : hc.t });
+      setTimeout(abrirDrawer, 60);
+    });
   }
   function eventosMenuLateral() {
     if (!$('btnMenu')) return;
@@ -2092,7 +2127,7 @@
     ]).then(function (r) {
       PROMOS = r[1] || PROMOS; HIST = r[2] || HIST; HIST.series = HIST.series || {};
       Object.keys(HIST.series).forEach(function (k) { var f = (HIST.series[k].puntos[0] || {}).fecha; if (f && (HIST_INICIO === '0000' || f < HIST_INICIO)) HIST_INICIO = f; });
-      preparar(r[0]); montarControles(); eventos(); montarX(); eventosX(); eventosSidebar(); montarDrawer(); eventosMenuLateral(); eventosInfo(); contarFavs(); revisarAlertas(); renderHero(); renderHome(); desdeHash();
+      preparar(r[0]); montarControles(); eventos(); montarX(); eventosX(); eventosSidebar(); montarDrawer(); eventosMenuLateral(); eventosBarrasMoviles(); eventosInfo(); contarFavs(); revisarAlertas(); renderHero(); renderHome(); desdeHash();
     }).catch(function (e) { console.error(e); $('homeBody').innerHTML = '<div class="empty">No se pudieron cargar las ofertas. Probá recargar.</div>'; });
   }
   iniciar();

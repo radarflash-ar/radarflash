@@ -1520,3 +1520,48 @@ html, body { max-width: 100%; overflow-x: clip; }   /* clip (no hidden): no romp
   .sm-acc[open] > summary i { transform: rotate(180deg); }
   .sm-acc ul .sm-link { padding-left: 30px; font-weight: 500; font-size: 15px; min-height: 46px; background: #FCFCFD; }
 }
+
+/* v33 · Celular: header normal arriba; al deslizar, barra compacta fija (52 px) + Orden/FILTROS pegada debajo */
+.mbar, .hc-bar { display: none; }
+@media (max-width: 600px) {
+  header.top { position: relative; top: auto; }          /* ya no es sticky: la barra compacta lo reemplaza al bajar */
+  body.scrolled header.top .top-in { padding: 8px 0 10px; }  /* sin "achicarse": evita saltos */
+  body.scrolled header.top .search, body.scrolled header.top .search input { min-height: 46px; }
+  body.scrolled header.top .logo-iso { width: 28px; height: 28px; }
+  body.scrolled header.top .logo-txt { font-size: 21px; }
+  .mbar {
+    display: grid; grid-template-columns: 44px 1fr 44px 44px; align-items: center; gap: 2px;
+    position: fixed; top: 0; left: 0; right: 0; z-index: 45; height: 52px; padding: 0 6px 0 4px;
+    background: #111315; box-shadow: 0 2px 8px rgba(0,0,0,.25);
+    transform: translateY(-110%); transition: transform .18s ease; will-change: transform;
+  }
+  body.mbar-on .mbar { transform: none; }
+  .mbar .burger { display: inline-flex; }
+  .mbar .logo { justify-self: center; display: inline-flex; align-items: center; gap: 6px; }
+  .mbar .logo-iso { width: 24px; height: 24px; }
+  .mbar .logo-txt { font-size: 19px; }
+  .mb-ico { width: 44px; height: 44px; border: 0; background: none; color: #fff; font-size: 21px; display: grid; place-items: center; cursor: pointer; border-radius: 10px; }
+  /* Barra Orden + FILTROS: inicio y listado, pegada debajo de la barra compacta */
+  .hc-bar, .rh-actions {
+    position: sticky; top: 52px; z-index: 35; display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+    padding: 8px 0; margin: 6px 0 10px; background: #fff;
+    /* fondo blanco de borde a borde sin agregar ancho (no genera scroll horizontal) */
+    box-shadow: 0 0 0 100vmax #fff, 0 1px 0 100vmax #E5E7EB; clip-path: inset(0 -100vmax -1px -100vmax);
+  }
+  .hcb-sort { display: block; position: relative; }
+  .hcb-sort select, .rh-actions .sort select { width: 100%; min-height: 44px; border: 1.5px solid #111315; border-radius: 12px; background: #fff; font: 700 15px Inter, sans-serif; padding: 0 12px; color: #111315; }
+  .rh-actions .sort.rh-btn { border: 0; padding: 0; background: none; }
+  .hcb-filtros, .rh-actions #btnFiltros {
+    min-height: 44px; display: flex; align-items: center; justify-content: center; gap: 8px; border-radius: 12px;
+    background: #111315; color: #fff; border: 1.5px solid #111315; font: 800 15px Inter, sans-serif; text-transform: uppercase; letter-spacing: .04em; cursor: pointer;
+  }
+  .hc-bar .f-cnt { background: var(--volt, #C8FF00); color: #111315; }
+}
+@media (max-width: 600px) {
+  .mbar { grid-template-areas: "mb-b mb-l mb-s mb-f"; }
+  .mbar .burger { grid-area: mb-b; }
+  .mbar .logo { grid-area: mb-l; min-width: 0; }
+  .mbar [data-mbar="buscar"] { grid-area: mb-s; }
+  .mbar [data-mbar="favs"] { grid-area: mb-f; }
+  .mbar .logo-txt { color: #fff; white-space: nowrap; }
+}
