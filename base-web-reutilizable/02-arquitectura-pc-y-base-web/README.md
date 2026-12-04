@@ -18,13 +18,13 @@ Estructura de la página en escritorio, la ficha de producto, las reglas de dato
 | Archivo | Contenido |
 |---|---|
 | `ejemplo-producto.json` | Un producto real tal como lo lee la web (varias tiendas, fotos, talles, categoría principal) |
-| `ejemplo-tiendas.json` | Tiendas reales de cada tipo de lector (web, urls_extra, vtex_api, vaypol, zara) |
+| `ejemplo-tiendas.json` | Tiendas reales de cada tipo de lector (web, urls_extra, vtex_api, zara) |
 | `layout-pc.css` | CSS real del catálogo de 3 columnas, filtros fijos con scroll propio, ficha con foto contenida y tarjetas simétricas |
 | `galeria-ficha.js` | Cambio de foto sin redibujar, respaldo cuando una foto no carga, hover y deslizar |
 | `curaduria-y-vidriera.js` | `esHomeSport()` (qué entra a la portada) y `ordenVidriera()` (mezcla zapatillas/prendas, sin botines arriba, variedad de marcas) |
 | `categorias.py` | Categoría principal única, leyendo las palabras clave de `clasificacion.js` |
 | `imagenes.py` | Normalización, filtro de logos/rellenos, duplicados y extracción de todas las fotos de una tarjeta |
-| `lectores-api.py` | Lectores por API: VTEX, Vaypol (Next.js) y Zara, con el armado estándar de cada oferta |
+| `lectores-api.py` | Lectores por API: VTEX y Zara, con el armado estándar de cada oferta |
 
 ## Cómo usarlo
 

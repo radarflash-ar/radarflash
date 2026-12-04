@@ -16,6 +16,8 @@ import json
 import os
 import re
 from datetime import datetime, timedelta, timezone
+
+from exclusiones import motivo_baja
 HORA_AR = timezone(timedelta(hours=-3))
 
 ARCHIVO_HISTORIAL = "historial_precios.json"
@@ -34,7 +36,7 @@ MARCAS = ["New Balance", "Under Armour", "Jordan", "Nike", "Adidas", "Puma", "As
           "Converse", "Vans", "Fila", "Topper", "Le Coq Sportif", "Salomon", "Mizuno", "Saucony",
           "Hoka", "On Running", "Umbro", "Kappa", "Head", "Diadora", "Skechers", "Columbia",
           "Billabong", "Quiksilver", "Roxy", "O'Neill", "Element", "Volcom", "Rip Curl", "Hurley", "DC Shoes",
-          "Rusty", "Kevingston", "Saucony", "Zara", "Levi's", "Wrangler", "Lacoste", "Tommy Hilfiger", "Champion", "Mitchell & Ness", "Crocs",
+          "Rusty", "Kevingston", "Saucony", "Zara", "Levi's", "Wrangler", "Tommy Hilfiger", "Champion", "Mitchell & Ness", "Crocs",
           "Lotto", "Kamp", "Olympikus", "Kickers", "Reef", "Marcel", "Addnice", "Penalty", "Joma", "Athix", "Wilson",
           "Babolat", "Everlast", "Gola", "John Foos", "Atlét", "Merrell", "The North Face", "Hi-Tec"]
 ALIAS_MARCAS = {"levis": "Levi's", "levi s": "Levi's", "oneill": "O'Neill", "o neill": "O'Neill", "dc": "DC Shoes",
@@ -90,6 +92,11 @@ def actualizar_historial(hallazgos, estado_anterior, ahora, margen=1.15):
     movs = _leer(ARCHIVO_MOVIMIENTOS, [])
     nuevos_movs = []
     limite = (t_ahora - timedelta(days=DIAS_A_GUARDAR)).strftime("%Y-%m-%d")
+
+    # lo dado de baja o fuera de rubro se borra también del historial (exclusiones.py)
+    for k in [k for k, r in hist["productos"].items() if motivo_baja(r.get("origen"), r.get("producto"), r.get("url"))]:
+        del hist["productos"][k]
+    movs = [m for m in movs if not motivo_baja(m.get("origen") or m.get("tienda"), m.get("producto"), m.get("url"))]
 
     claves_actuales = set()
     for it in hallazgos:

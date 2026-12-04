@@ -19,7 +19,7 @@ on:
         default: ""
   push:
     branches: [main]
-    paths: ["web/**", "armar_web.py", "categorias.py", "comparador.html", "privacidad.html", "promos_bancarias.json", "tiendas.json", "tiendas_comercial.csv"]
+    paths: ["web/**", "armar_web.py", "categorias.py", "exclusiones.py", "armar_comparador.py", "comparador.html", "privacidad.html", "promos_bancarias.json", "tiendas.json", "tiendas_comercial.csv"]
 
 permissions:
   contents: write
@@ -93,6 +93,7 @@ jobs:
           mkdir -p _site
           # Sitio nuevo (carpeta web/) + datos convertidos desde comparador.json
           cp -r web/. _site/
+          python exclusiones.py      # saca de los datos las tiendas y marcas dadas de baja y lo fuera de rubro
           python armar_web.py _site
           # Versión anterior (Proyecto X) queda disponible en /anterior.html
           cp comparador.html _site/anterior.html

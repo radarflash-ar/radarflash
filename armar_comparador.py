@@ -15,6 +15,7 @@ import unicodedata
 from datetime import datetime, timedelta, timezone
 
 from historial_precios import detectar_marca, _leer, _guardar
+from exclusiones import motivo_baja
 
 ARCHIVO_ESTADO = "estado_stock.json"
 ARCHIVO_HISTORIAL = "historial_precios.json"
@@ -112,7 +113,7 @@ def arreglar_imagen(img, url):
 
 TIENDA_MARCA = {"Nike AR": "Nike", "Puma AR": "Puma", "Adidas AR": "Adidas", "New Balance AR": "New Balance",
                 "Vans AR": "Vans", "Under Armour AR": "Under Armour", "Le Coq Sportif AR": "Le Coq Sportif",
-                "Reebok AR": "Reebok", "Asics AR": "Asics", "Converse AR": "Converse", "Lacoste AR": "Lacoste",
+                "Reebok AR": "Reebok", "Asics AR": "Asics", "Converse AR": "Converse",
                 "Montagne": "Montagne", "Nike (Mercado Libre)": "Nike", "Billabong (Mercado Libre)": "Billabong",
                 "O'Neill (Mercado Libre)": "O'Neill", "Element (Mercado Libre)": "Element", "Zara AR": "Zara", "Kevingston (Mercado Libre)": "Kevingston", "Rusty (Mercado Libre)": "Rusty", "Saucony AR": "Saucony",
                 "NBA Store AR": "NBA", "Rip Curl AR": "Rip Curl", "Quiksilver AR": "Quiksilver", "Rusty AR": "Rusty"}
@@ -236,6 +237,8 @@ def main():
     for clave_estado, it in estado.items():
         if float(it.get("OFF") or 0) < MIN_OFF:
             continue
+        if motivo_baja(it.get("Origen"), it.get("Producto"), it.get("URL_Compra")):
+            continue                  # dado de baja / fuera de rubro (exclusiones.py)
         nombre = it["Producto"]
         n = norm(nombre)
         if any(re.search(r"\b" + norm(w), n) for w in PALABRAS_EXCLUIDAS) or \
@@ -249,14 +252,16 @@ def main():
             "nombre": nombre, "marca": marca, "genero": genero,
             "categoria": detectar(CATEGORIAS, n, "Zapatillas" if RE_MODELO_ZAPATILLA.search(nombre) else "Otros"),
             "imagen": "", "ofertas": [], "historial": {}})
-        imgs = it.get("imagenes") or []
-        g["imagen"] = g["imagen"] or (imgs[0] if imgs else it.get("Imagen", ""))
+        # galería del detalle + la foto de la tarjeta como respaldo (si la galería trajo solo el logo
+        # de la marca, la foto de la tarjeta sigue sirviendo)
+        imgs = [x for x in (it.get("imagenes") or []) + [it.get("Imagen", "")] if x and not RE_IMG_MALA.search(x)]
+        g["imagen"] = g["imagen"] or (imgs[0] if imgs else "")
         precio = int(round(float(it["Costo_Oferta"])))
         g["ofertas"].append({
             "tienda": it["Origen"], "precio": precio, "lista": int(round(float(it.get("Lista") or 0))),
             "off": int(round(float(it.get("OFF") or 0))), "url": it.get("URL_Compra", ""),
             "talles": it.get("talles_disponibles") or [], "talles_agotados": it.get("talles_agotados") or [], "actualizado": it.get("Ultima_Revision", ""),
-            "_imgs": [x for x in (imgs or [it.get("Imagen", "")]) if x]})
+            "_imgs": imgs})
         reg = hist.get(clave_estado)
         if reg:
             g["historial"][it["Origen"]] = [[p[0][:10], int(round(p[1]))] for p in reg["puntos"]]

@@ -46,9 +46,8 @@ tiendas.json ──► scraper_ofertas.py ──► estado_stock.json + historia
 | `tipo` | Cómo se lee | Ejemplos |
 |---|---|---|
 | `web` (por defecto) | Abre la página con un navegador real, lee las tarjetas por selectores conocidos; si no encuentra, usa un lector genérico que sube desde cada imagen hasta el bloque con 2 precios | Moov, Grid, Saucony (Tiendanube), Stock Center |
-| `web` + `urls_extra` | Igual, pero recorre varias páginas o secciones | Adidas (7 páginas), Lacoste (13), Digital Sport (9 secciones) |
+| `web` + `urls_extra` | Igual, pero recorre varias páginas o secciones | Adidas (7 páginas), Stock Center (10), Digital Sport (9 secciones) |
 | `vtex_api` | Catálogo público de VTEX ordenado por mayor descuento, de a 50; corta cuando una página entera queda bajo el 10 % | Sporting, Fila, IN Store, Champion, Asics |
-| `vaypol` | JSON interno de Next.js de su sección de ofertas, por páginas | Vaypol |
 | `zara` | Busca sola las secciones "Special prices" del menú (cambian de código cada temporada) | Zara |
 | `mercadolibre` | Listado de la tienda oficial con filtro de descuento mínimo | Nike, Moov, O'Neill… en Mercado Libre |
 
@@ -115,7 +114,7 @@ Separación pública / interna: la web pública **nunca** recibe costos internos
 ### 7.2 De dónde se sacan
 - Tarjetas con carga diferida: la foto real está en `data-src`, `data-srcset`, `srcset` o atributos propios (`big` en Digital Sport); `src` tiene un gif vacío. Se revisan **todos** esos atributos y se descartan los `data:`.
 - Galerías dentro de la tarjeta: se juntan todas las `<img>` de la tarjeta.
-- APIs (VTEX, Vaypol, Zara): se usan todas las imágenes del SKU disponible.
+- APIs (VTEX, Zara): se usan todas las imágenes del SKU disponible.
 - Tamaño: se pide la versión grande cuando la URL lo permite (VTEX `-800-auto`, Digital Sport `-500x500`, Zara `w=750`).
 
 ### 7.3 Qué se descarta

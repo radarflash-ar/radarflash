@@ -10,7 +10,7 @@ La tarjeta de producto es la pieza que más se repite y la que más problemas di
 ┌──────────────────────────┐
 │ [SALE 70% OFF]       (♡) │  ← insignias + favorito (sobre la foto)
 │        FOTO 1:1          │  ← recuadro uniforme, object-fit: contain
-│ [Vaypol]                 │  ← chip de tienda o "2 tiendas"
+│ [Sporting]               │  ← chip de tienda o "2 tiendas"
 ├──────────────────────────┤
 │ Adidas · Botines · Unis… │  ← categoría: 1 línea con "…"        (alto fijo)
 │ Botines adidas X         │  ← título: máx. 2 líneas              (alto fijo 2,6em)

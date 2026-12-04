@@ -61,37 +61,6 @@
    ]
   },
   {
-   "tienda": "Lacoste AR",
-   "url": "https://www.lacoste.com/ar/lacoste/oportunidades/",
-   "tipo": "web",
-   "rubro": "marca",
-   "activa": true,
-   "url_verificada": true,
-   "afiliado": {
-    "estado": "si",
-    "red": "Soicos",
-    "comision": "a confirmar",
-    "cookie": "a confirmar",
-    "fuente": "https://affi.io/m/lacoste"
-   },
-   "promos_url": "",
-   "nota": "",
-   "urls_extra": [
-    "https://www.lacoste.com/ar/lacoste/oportunidades/?page=2",
-    "https://www.lacoste.com/ar/lacoste/oportunidades/?page=3",
-    "https://www.lacoste.com/ar/lacoste/oportunidades/?page=4",
-    "https://www.lacoste.com/ar/lacoste/oportunidades/?page=5",
-    "https://www.lacoste.com/ar/lacoste/oportunidades/?page=6",
-    "https://www.lacoste.com/ar/lacoste/oportunidades/?page=7",
-    "https://www.lacoste.com/ar/lacoste/oportunidades/?page=8",
-    "https://www.lacoste.com/ar/lacoste/oportunidades/?page=9",
-    "https://www.lacoste.com/ar/lacoste/oportunidades/?page=10",
-    "https://www.lacoste.com/ar/lacoste/oportunidades/?page=11",
-    "https://www.lacoste.com/ar/lacoste/oportunidades/?page=12",
-    "https://www.lacoste.com/ar/lacoste/oportunidades/?page=13"
-   ]
-  },
-  {
    "tienda": "Stock Center",
    "url": "https://www.stockcenter.com.ar/ofertas?start=0&sz=48",
    "tipo": "web",
@@ -302,24 +271,6 @@
    },
    "promos_url": "",
    "nota": "Link de ofertas actualizado (diciembre 2026)"
-  },
-  {
-   "tienda": "Vaypol",
-   "url": "https://www.vaypol.com.ar/productos/o/ofertas/p/1",
-   "tipo": "vaypol",
-   "rubro": "multimarca deportiva",
-   "activa": true,
-   "url_verificada": true,
-   "afiliado": {
-    "estado": "no_encontrado",
-    "red": "",
-    "comision": "",
-    "cookie": "",
-    "fuente": ""
-   },
-   "promos_url": "",
-   "nota": "",
-   "max_paginas": 10
   },
   {
    "tienda": "Cero 26",

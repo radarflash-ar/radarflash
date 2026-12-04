@@ -11,6 +11,7 @@ el robot de GitHub Actions:
 Uso:  python armar_web.py [carpeta_salida]      (por defecto: _site)
 """
 from categorias import categoria_principal
+from exclusiones import motivo_baja, menciona_baja
 import csv
 import json
 import os
@@ -29,10 +30,35 @@ DIAS = ["lunes", "martes", "miercoles", "jueves", "viernes", "sabado", "domingo"
 # Nombres de tienda del robot -> id corto que usan las promos de web/promos_bancos.json
 IDS = {"Moov": "moov", "Dash Deportes": "dash", "Puma AR": "puma", "Nike AR": "nike", "Adidas AR": "adidas",
        "Cero 26": "cero26", "Digital Sport": "digitalsport", "Dexter": "dexter", "Montagne": "montagne",
-       "Vans AR": "vans", "Stock Center": "stockcenter", "Grid": "grid", "Lacoste AR": "lacoste"}
+       "Vans AR": "vans", "Stock Center": "stockcenter", "Grid": "grid"}
 NOMBRES = {"Puma AR": "Puma Argentina", "Nike AR": "Nike Argentina", "Adidas AR": "adidas Argentina",
-           "Vans AR": "Vans Argentina", "Dash Deportes": "Dash", "Lacoste AR": "Lacoste Argentina"}
-CALZADO = {"Zapatillas", "Botines", "Ojotas", "Sandalias", "Botas", "Pantuflas"}
+           "Vans AR": "Vans Argentina", "Dash Deportes": "Dash"}
+CALZADO = {"Zapatillas", "Botines", "Ojotas", "Sandalias", "Botas", "Pantuflas", "Zapatos"}
+# Productos que llegan como "Otros": se ubican por palabras del título (primera coincidencia gana)
+RECLASIFICAR = [
+    ("Zapatillas", r"^deportivos? |\b(zapatillas?|zapatllas|zapaitllas|sneakers?|bambas?)\b"),
+    ("Zapatos", r"\b(zapatos?|zuecos?|crocs|mocas(i|í)n(es)?|bailarinas?|guillerminas?|n(a|á)uticos?|loafers?|clogs?)\b"),
+    ("Botas", r"\b(borcegos?|botas?|botinetas?)\b"),
+    ("Ojotas", r"\b(ojotas?|chinelas?|sandalias?)\b"),
+    ("Tops", r"\b(tops?|bra|corpi(n|ñ)o|bralette|crop top|tubetop)\b"),
+    ("Mallas", r"\b(bikinis?|one piece|enteriza|malla|trikini|lycra uv|steamer|bombacha)\b"),
+    ("Conjuntos", r"\b(conjuntos?|set|track ?suit|tracksuit|jogging con|enterito|catsuit|peto|pichi)\b"),
+    ("Camperas", r"\b(camperas?|camper(o|ó)n|cazadoras?|chaquetas?|bombers?|parkas?|rompevientos?|sobrecamisa|piloto)\b"),
+    ("Buzos", r"\b(buzos?|sudaderas?|hoodies?|jerseys?|sweaters?|sweter|canguros?|polar)\b"),
+    ("Calzas", r"\b(calzas?|leggings?|leggins?|piernas t(e|é)rmicas)\b"),
+    ("Pantalones", r"\b(pantal(o|ó)n(es)?|panrtal(o|ó)n|joggers?|jogging|babuchas?|faldas?|polleras?)\b"),
+    ("Remeras", r"\b(remer(o|ó)n|remeras?|camisetas?|blusas?|stadium|match)\b"),
+    ("Accesorios", r"\b(viseras?|vicera|piluso|bucket|beanie|gorros?|gorras?|lentes|anteojos|gafas|morral|bolsas?|tote|carteras?|clutch|monedero|"
+                   r"cuello t(e|é)rmico|neck warmer|canilleras?|tobilleras?|musleras?|mochilas?|bolsos?|saco)\b"),
+]
+RECLASIFICAR = [(c, re.compile(rx, re.I)) for c, rx in RECLASIFICAR]
+
+
+def reclasificar(nombre):
+    for cat, rx in RECLASIFICAR:
+        if rx.search(nombre):
+            return cat
+    return "Otros"
 ACCESORIOS = re.compile(r"\b(mochila|bolso|gorra|gorro|medias?|soquetes?|riñonera|botella|guantes|pelota|cinturon|cinturón|billetera|bandolera|vincha|munequera|muñequera|toalla)\b", re.I)
 CALZADO_RX = re.compile(r"\b(ojotas?|sandalias?|botas?|botines?|zapatillas?|pantuflas?|chinelas?)\b", re.I)
 MINUS = {"de", "del", "la", "las", "el", "los", "y", "con", "para", "en", "sin", "a"}
@@ -136,12 +162,19 @@ def main():
             tiendas[tid] = {"nombre": NOMBRES.get(nom, nom), "web": base}
         return tid
 
+    descartes = {}
     for p in comp.get("productos", []):
         ofs = []
         nombre = nombre_lindo(p.get("nombre", ""))
+        motivo = motivo_baja("", nombre, "", p.get("marca"))
+        if motivo:                                  # marca dada de baja / fuera de rubro / publicación rota
+            descartes[motivo] = descartes.get(motivo, 0) + 1
+            continue
         for o in p.get("ofertas", []):
             if not o.get("url") or not o.get("precio"):
                 continue
+            if menciona_baja(o.get("tienda", "")) or menciona_baja(urlparse(o.get("url", "")).netloc.replace(".", " ")):
+                continue                            # tienda dada de baja: se quita solo esa tienda del producto
             nom = o.get("tienda", "")
             tid = tienda_id(nom)
             lista = o.get("lista") or None
@@ -169,11 +202,16 @@ def main():
             if pts:
                 series[clave_url(o["url"])] = {"tienda": tid, "producto": nombre, "puntos": sorted(pts, key=lambda x: x["fecha"])}
         if not ofs:
+            descartes["solo_en_tienda_baja"] = descartes.get("solo_en_tienda_baja", 0) + 1
             continue
         ofs.sort(key=lambda x: x["precio"])
         cat = p.get("categoria") or "Otros"
-        if CALZADO_RX.search(nombre) and cat == "Otros":
-            cat = "Zapatillas"
+        if cat == "Otros":
+            cat = reclasificar(nombre)
+        if cat == "Otros" and (p.get("marca") or "Otras") == "Otras":
+            # validación estricta: sin categoría reconocible y sin marca conocida no se puede confirmar el rubro
+            descartes["rubro_sin_confirmar"] = descartes.get("rubro_sin_confirmar", 0) + 1
+            continue
         if cat in CALZADO:
             rubro = "calzado"
         elif ACCESORIOS.search(nombre) or cat == "Accesorios":
@@ -185,18 +223,27 @@ def main():
             for t in o["talles_disponibles"]:
                 if t not in talles:
                     talles.append(t)
+        # fotos alojadas en una tienda dada de baja no se usan (el producto sigue con las de las otras tiendas)
+        fotos = [x for x in (p.get("imagenes") or []) if x and not menciona_baja(urlparse(x).netloc.replace(".", " "))]
         img = p.get("imagen") or ""
+        if img and menciona_baja(urlparse(img).netloc.replace(".", " ")):
+            img = fotos[0] if fotos else ""
+        if not img:
+            descartes["sin_foto_valida"] = descartes.get("sin_foto_valida", 0) + 1
+            continue
         productos.append({
             "id": p.get("id") or slug(nombre), "nombre": nombre, "marca": p.get("marca") or "",
             "categoria": cat, "rubro": rubro, "genero": p.get("genero") or "",
             "categoria_principal": categoria_principal(nombre, p.get("marca") or "", cat,
                                                        [o.get("producto_tienda") or "" for o in ofs]),
-            "imagen": img, "imagenes": [x for x in (p.get("imagenes") or []) if x] or ([img] if img else []),
+            "imagen": img, "imagenes": fotos or [img],
             "precio_min": ofs[0]["precio"], "precio_max": ofs[-1]["precio"], "cant_tiendas": len(ofs),
             "talles": talles, "sin_talles_informados": all(o["sin_talles_informados"] for o in ofs),
             "ofertas": ofs, "patrocinado": bool(p.get("patrocinado")),
         })
 
+    if descartes:
+        print(f"Limpieza del catálogo (exclusiones.py): {descartes}")
     os.makedirs(SALIDA, exist_ok=True)
     gen = hora_argentina(comp.get("actualizado") or datetime.now(timezone(timedelta(hours=-3))).strftime("%Y-%m-%d %H:%M"))
     with open(os.path.join(SALIDA, "ofertas_web.json"), "w", encoding="utf-8") as f:

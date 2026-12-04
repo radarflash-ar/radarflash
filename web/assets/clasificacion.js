@@ -60,7 +60,7 @@
   /* ---------- 2. MODA ---------- */
   var KW_MODA = rx('originals|sportswear|lifestyle|urban|urbana|urbanas|urbano|casual|retro|vintage|samba|gazelle|campus|spezial|sl ?72|handball|forum|superstar|stan smith|continental|ozweego|niteball|grand court|court vision|dunk|air force|af-?1|air max|jordan|blazer|cortez|p-?6000|tech hera|killshot|waffle|v2k|vomero 5|530|9060|550|574|327|2002r|1906|990|480|suede|palermo|speedcat|carina|mayze|rebound|caven|smash|rs-?x|cali|club c|classic leather|old skool|sk8-?hi|authentic|slip-?on|knu skool|chuck|all star|run star|plataforma|platform|chunky|bota|botas|borcego|borcegos|chelsea|sandalia|sandalias|ojota|ojotas|chinela|chinelas|slide|crocs|clog|mocasin|nautico|alpargata|jean|jeans|denim');
   /* Marcas urbanas / lifestyle: todo lo que no es claramente deportivo va a Moda */
-  var MARCAS_MODA = ['converse', 'vans', 'lacoste', 'levi\'s', 'levis', 'zara', 'kevingston', 'billabong', 'quiksilver', 'roxy', 'o\'neill',
+  var MARCAS_MODA = ['converse', 'vans', 'levi\'s', 'levis', 'zara', 'kevingston', 'billabong', 'quiksilver', 'roxy', 'o\'neill',
     'oneill', 'volcom', 'rusty', 'hurley', 'element', 'dc shoes', 'tommy hilfiger', 'wrangler', 'crocs', 'champion', 'rip curl', 'kappa'];
 
   var MODA_SUB = {
@@ -205,7 +205,7 @@
       { t: 'Calzado urbano / Retro', tag: 'moda:cal', items: [['Zapatillas clásicas', 'moda:cal:clasicas'], ['Plataforma', 'moda:cal:plataforma'], ['Botas / Borcegos', 'moda:cal:botas'], ['Sandalias / Ojotas', 'moda:cal:sandalias']] },
       { t: 'Indumentaria', tag: 'moda:ind', items: [['Remeras y chombas', 'moda:ind:remeras'], ['Buzos y camperas', 'moda:ind:buzos'], ['Pantalones y joggers', 'moda:ind:pantalones'], ['Jeans', 'moda:ind:jeans'], ['Conjuntos', 'moda:ind:conjuntos']] },
       { t: 'Accesorios', tag: 'moda:acc', items: [['Gorras y pilusos', 'moda:acc:gorras'], ['Mochilas y riñoneras', 'moda:acc:mochilas'], ['Medias', 'moda:acc:medias'], ['Lentes', 'moda:acc:lentes']] },
-      { t: 'Marcas de moda y streetwear', marcas: [['Adidas Originals', 'Adidas'], ['Nike Sportswear', 'Nike'], ['Puma', 'Puma'], ['New Balance', 'New Balance'], ['Converse', 'Converse'], ['Vans', 'Vans'], ['Fila', 'Fila'], ['Topper', 'Topper'], ['Lacoste', 'Lacoste'], ['Levi\'s', 'Levi\'s']] },
+      { t: 'Marcas de moda y streetwear', marcas: [['Adidas Originals', 'Adidas'], ['Nike Sportswear', 'Nike'], ['Puma', 'Puma'], ['New Balance', 'New Balance'], ['Converse', 'Converse'], ['Vans', 'Vans'], ['Fila', 'Fila'], ['Topper', 'Topper'], ['Levi\'s', 'Levi\'s']] },
       { t: 'Colecciones / Tendencias', items: [['Retro & Terrace', 'moda:tend:retro', 'Samba, Gazelle, Campus, Spezial'], ['Chunky / Dad shoes', 'moda:tend:chunky', '9060, Vomero 5, 2002R'], ['Básicos diarios', 'moda:tend:basicos', 'Remeras, buzos y joggers lisos']] }
     ]
   };
@@ -257,7 +257,7 @@
     ]
   };
   var MARCAS_MENU = ['Adidas', 'Nike', 'Puma', 'New Balance', 'Vans', 'Fila', 'Topper', 'On Running', 'Converse', 'Reebok', 'Asics', 'Under Armour', 'Jordan',
-    'Kevingston', 'Billabong', 'Element', 'Hurley', 'O\'Neill', 'Montagne', 'Lacoste', 'Levi\'s', 'Le Coq Sportif', 'Diadora', 'Kappa'];
+    'Kevingston', 'Billabong', 'Element', 'Hurley', 'O\'Neill', 'Montagne', 'Levi\'s', 'Le Coq Sportif', 'Diadora', 'Kappa'];
 
   /* ---------- 6. COLORES (filtro "Color" del catálogo) ----------
      Se detectan en el nombre del producto, el título de cada tienda y el link (muchas tiendas

@@ -1,4 +1,4 @@
-"""RadarFlash · Lectores por API: VTEX (catálogo por mayor descuento), Vaypol (Next.js) y Zara (Special prices)
+"""RadarFlash · Lectores por API: VTEX (catálogo por mayor descuento) y Zara (Special prices)
 Código real copiado de scraper_ofertas.py. Requiere: re, urllib.parse (urlparse, urljoin),
 Playwright (page.evaluate) y las constantes del scraper (DESCUENTO_MINIMO, MAX_IMAGENES…)."""
 
@@ -80,47 +80,6 @@ async def raspar_vtex_api(page, fuente, ahora, estado_anterior, estado_actual, h
     return c
 
 
-JS_VAYPOL = r"""
-async (pag) => {
-  const b = window.__NEXT_DATA__ && window.__NEXT_DATA__.buildId;
-  if (!b) return null;
-  const r = await fetch(`/_next/data/${b}/productos/o/ofertas/p/${pag}.json`);
-  if (!r.ok) return null;
-  const j = await r.json();
-  const buscar = (o, d) => {
-    if (!o || typeof o !== 'object' || d > 9) return null;
-    if (Array.isArray(o) && o.length && o[0] && o[0].all_prices) return o;
-    for (const k in o) { const x = buscar(o[k], d + 1); if (x) return x; }
-    return null;
-  };
-  const a = buscar(j, 0) || [];
-  return a.map(p => ({
-    titulo: p.name, lista: (p.all_prices||{}).original || 0, oferta: (p.all_prices||{}).sale_price || 0,
-    hay: (p.sizes_on_stock||0) > 0,
-    url: 'https://www.vaypol.com.ar/' + String(p.url||'').replace(/-\d+$/, ''),
-    imgs: (p.dummy_images||[]).map(i => i.url)
-  }));
-}
-"""
-
-
-async def raspar_vaypol(page, fuente, ahora, estado_anterior, estado_actual, hallazgos):
-    """Vaypol (Next.js): lee /productos/o/ofertas, ordenado de mayor a menor descuento."""
-    tienda, c = fuente["tienda"], 0
-    await page.goto("https://www.vaypol.com.ar/productos/o/ofertas/p/1", timeout=55000, wait_until="domcontentloaded")
-    await page.wait_for_timeout(3000)
-    for pag in range(1, int(fuente.get("max_paginas") or 10) + 1):
-        filas = await page.evaluate(JS_VAYPOL, pag)
-        if not filas:
-            break
-        for r in filas:
-            if r["hay"]:
-                c += _agregar_oferta(tienda, r["titulo"], r["lista"], r["oferta"], (r["imgs"] or [""])[0], r["url"],
-                                     ahora, estado_anterior, estado_actual, hallazgos, r["imgs"])
-        await page.wait_for_timeout(400)
-    return c
-
-
 JS_ZARA = r"""
 async () => {
   const cat = await fetch('/ar/es/categories?ajax=true').then(r => r.json());
@@ -149,7 +108,6 @@ async () => {
   return out;
 }
 """
-
 
 async def raspar_zara(page, fuente, ahora, estado_anterior, estado_actual, hallazgos):
     """Zara: busca sola las secciones 'Special prices' del menú (cambian de código cada temporada)."""

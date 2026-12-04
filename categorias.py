@@ -60,7 +60,7 @@ def categoria_principal(nombre="", marca="", categoria="", textos=()):
     m = norm(marca).strip()
     marca_moda = m in MARCAS_MODA
     if (KW["botines"].search(texto) or KW["futbol"].search(texto) or EXTRA["Futbol"].search(texto)
-            or (_CAMISETA.search(texto) and not marca_moda)):   # "camiseta" en Zara/Lacoste es una remera
+            or (_CAMISETA.search(texto) and not marca_moda)):   # "camiseta" en marcas de moda es una remera
         return "Futbol"
     if KW["running"].search(texto) or EXTRA["Running"].search(texto) or m in ("on running", "hoka"):
         return "Running"

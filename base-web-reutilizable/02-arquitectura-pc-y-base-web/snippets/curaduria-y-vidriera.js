@@ -11,13 +11,13 @@
     'Fila', 'Topper', 'Saucony', 'Kappa', 'Umbro', 'Champion', 'Le Coq Sportif', 'Diadora', 'Skechers', 'Mitchell & Ness', 'NBA',
     'On Running', 'Hoka', 'Salomon', 'Head', 'DC Shoes', 'Atlét', 'Lotto', 'Penalty', 'Joma', 'Mizuno', 'Crocs',
     'Kamp', 'Olympikus', 'Addnice', 'Athix', 'Wilson', 'Babolat', 'Everlast', 'Merrell', 'The North Face', 'Hi-Tec', 'Gola', 'John Foos'];
-  var HOME_EXCLUIR = ['lacoste', 'tommy hilfiger', 'tommy', 'polo', 'polo ralph lauren', 'ralph lauren', 'la martina', 'kevingston',
+  var HOME_EXCLUIR = ['tommy hilfiger', 'tommy', 'polo', 'polo ralph lauren', 'ralph lauren', 'la martina', 'kevingston',
     'zara', 'levi\'s', 'levis', 'wrangler', 'legacy', 'gant', 'calvin klein', 'hush puppies', 'prune', 'mishka', 'paula cahen d\'anvers'];
   var HOME_TIENDAS = ['digitalsport', 'moov', 'dash', 'grid', 'stockcenter', 'nike', 'puma', 'fila-ar', 'reebok-ar', 'new-balance-ar',
-    'asics-ar', 'vans', 'saucony-ar', 'adidas', 'under-armour', 'sporting', 'vaypol', 'open-sports', 'solo-deportes', 'solo-urbano',
+    'asics-ar', 'vans', 'saucony-ar', 'adidas', 'under-armour', 'sporting', 'open-sports', 'solo-deportes', 'solo-urbano',
     'solo-futbol', 'newsport', 'cero26', 'in-store', 'seven-sport', 'templo-del-futbol', 'nba-store-ar', 'dexter', 'champion-ar',
     'nike-ml', 'moov-ml', 'stock-center-ml', 'open-sports-ml'];
-  var HOME_TIENDAS_DEST = ['digitalsport', 'moov', 'dash', 'grid', 'stockcenter', 'sporting', 'vaypol', 'open-sports', 'solo-deportes',
+  var HOME_TIENDAS_DEST = ['digitalsport', 'moov', 'dash', 'grid', 'stockcenter', 'sporting', 'open-sports', 'solo-deportes',
     'nike', 'puma', 'reebok-ar', 'new-balance-ar', 'vans', 'fila-ar', 'adidas'];
   var RX_FUERA_RUBRO = /\b(linga|candado|inflador|casco|botella|termo|vaso|llavero|parlante|auricular|reloj|cubre ?asiento|portabicicleta|luz led|pedal|camara de bici|bicicleta)\b/i;
   function esMarcaClasica(m) { return HOME_EXCLUIR.indexOf(norm(m).trim()) !== -1; }

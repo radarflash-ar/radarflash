@@ -1,5 +1,5 @@
 {
- "_instrucciones": "Ejemplos reales de tiendas.json (sin datos de afiliados). tipo: web | vtex_api | vaypol | zara | mercadolibre.",
+ "_instrucciones": "Ejemplos reales de tiendas.json (sin datos de afiliados). tipo: web | vtex_api | zara | mercadolibre.",
  "tiendas": [
   {
    "tienda": "Adidas AR",
@@ -50,17 +50,6 @@
    "promos_url": "",
    "nota": "",
    "max_productos": 600
-  },
-  {
-   "tienda": "Vaypol",
-   "url": "https://www.vaypol.com.ar/productos/o/ofertas/p/1",
-   "tipo": "vaypol",
-   "rubro": "multimarca deportiva",
-   "activa": true,
-   "url_verificada": true,
-   "promos_url": "",
-   "nota": "",
-   "max_paginas": 10
   },
   {
    "tienda": "Zara AR",

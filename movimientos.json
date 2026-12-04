@@ -882,16 +882,6 @@
  {
   "fecha": "2026-12-03 14:26",
   "tipo": "agotada",
-  "producto": "ZAPATILLAS LACOSTE ELITE ACTIVE MUJER ROSA",
-  "marca": "Lacoste",
-  "origen": "Solo Deportes",
-  "off": 30,
-  "antes": 193200,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-03 14:26",
-  "tipo": "agotada",
   "producto": "ZAPATILLAS KAPPA AUTHENTIC PARKER UNISEX GRIS",
   "marca": "Kappa",
   "origen": "Solo Deportes",
@@ -1322,102 +1312,12 @@
  {
   "fecha": "2026-12-03 14:26",
   "tipo": "agotada",
-  "producto": "REMERA LACOSTE NARANJA",
-  "marca": "Lacoste",
-  "origen": "Solo Urbano",
-  "off": 30,
-  "antes": 104600,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-03 14:26",
-  "tipo": "agotada",
   "producto": "Zapatillas Adidas Campus 00S Mujer Roja",
   "marca": "Adidas",
   "origen": "Zeus Shoes",
   "off": 20,
   "antes": 322000,
   "ahora": null
- },
- {
-  "fecha": "2026-12-03 16:46",
-  "tipo": "nueva",
-  "producto": "Tote Bag Con Cierre Anna",
-  "marca": "Otras",
-  "origen": "Lacoste AR",
-  "off": 50,
-  "antes": null,
-  "ahora": 212700
- },
- {
-  "fecha": "2026-12-03 16:46",
-  "tipo": "nueva",
-  "producto": "Polo profesional Lacoste Tennis x Novak Djokovic Camisa",
-  "marca": "Lacoste",
-  "origen": "Lacoste AR",
-  "off": 50,
-  "antes": null,
-  "ahora": 161000
- },
- {
-  "fecha": "2026-12-03 16:46",
-  "tipo": "nueva",
-  "producto": "Camisa oversized con motivos de jacquard",
-  "marca": "Otras",
-  "origen": "Lacoste AR",
-  "off": 60,
-  "antes": null,
-  "ahora": 151800
- },
- {
-  "fecha": "2026-12-03 16:46",
-  "tipo": "nueva",
-  "producto": "Pantalón oversized de satén elástico",
-  "marca": "Otras",
-  "origen": "Lacoste AR",
-  "off": 50,
-  "antes": null,
-  "ahora": 155200
- },
- {
-  "fecha": "2026-12-03 16:46",
-  "tipo": "nueva",
-  "producto": "Sweater De Cashmere Con Cuello Tejido En 3D",
-  "marca": "Otras",
-  "origen": "Lacoste AR",
-  "off": 40,
-  "antes": null,
-  "ahora": 345000
- },
- {
-  "fecha": "2026-12-03 16:46",
-  "tipo": "nueva",
-  "producto": "Blazer De Lana Con Logo Bordado Al Cuerpo",
-  "marca": "Otras",
-  "origen": "Lacoste AR",
-  "off": 40,
-  "antes": null,
-  "ahora": 683100
- },
- {
-  "fecha": "2026-12-03 16:46",
-  "tipo": "nueva",
-  "producto": "Pollera corta plisada de mesh",
-  "marca": "Otras",
-  "origen": "Lacoste AR",
-  "off": 50,
-  "antes": null,
-  "ahora": 201200
- },
- {
-  "fecha": "2026-12-03 16:46",
-  "tipo": "nueva",
-  "producto": "Pantalón vaporoso de corte amplio",
-  "marca": "Otras",
-  "origen": "Lacoste AR",
-  "off": 50,
-  "antes": null,
-  "ahora": 201200
  },
  {
   "fecha": "2026-12-03 16:46",
@@ -2072,16 +1972,6 @@
  {
   "fecha": "2026-12-03 16:46",
   "tipo": "nueva",
-  "producto": "Shorts Champion Rustico",
-  "marca": "Champion",
-  "origen": "Vaypol",
-  "off": 60,
-  "antes": null,
-  "ahora": 13800
- },
- {
-  "fecha": "2026-12-03 16:46",
-  "tipo": "nueva",
   "producto": "Pantalon Puma Wardrobe Ess Oversized Parachute Hombre",
   "marca": "Puma",
   "origen": "Cero 26",
@@ -2128,16 +2018,6 @@
   "off": 55,
   "antes": null,
   "ahora": 181700
- },
- {
-  "fecha": "2026-12-03 16:46",
-  "tipo": "suba",
-  "producto": "Vista rápida",
-  "marca": "Otras",
-  "origen": "Seven Sport",
-  "off": 20,
-  "antes": 110300,
-  "ahora": 138000
  },
  {
   "fecha": "2026-12-03 16:46",
@@ -2797,16 +2677,6 @@
   "origen": "Solo Deportes",
   "off": 14,
   "antes": 138000,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-03 16:46",
-  "tipo": "agotada",
-  "producto": "Buzo Mitre Blake San Martín 24",
-  "marca": "Otras",
-  "origen": "Vaypol",
-  "off": 45,
-  "antes": 44300,
   "ahora": null
  },
  {

@@ -32,7 +32,7 @@ Ejemplos de palabras (resumido):
 - **Futbol:** botin, futbol, futsal, camiseta titular/alternativa, seleccion, afa, predator, copa pure, mercurial, tiempo, phantom, canillera, arquero, club atletico.
 - **Running:** running, trail, maraton, pegasus, vomero, adizero, ultraboost, supernova, kayano, nimbus, novablast, fresh foam, cloudmonster, endorphin, kinvara…
 - **Training:** training, gym, fitness, crossfit, metcon, calza, top deportivo, yoga, d4t, primelift, aeroready, dri-fit, climacool…
-- **Moda:** originals, sportswear, lifestyle, urbano, casual, retro, samba, gazelle, campus, dunk, air force, jordan, 530, 9060, 550, palermo, club c, old skool, chuck… + marcas de moda (Lacoste, Zara, Levi's, Tommy, Vans, Converse…).
+- **Moda:** originals, sportswear, lifestyle, urbano, casual, retro, samba, gazelle, campus, dunk, air force, jordan, 530, 9060, 550, palermo, club c, old skool, chuck… + marcas de moda (Zara, Levi's, Tommy, Vans, Converse…).
 
 ---
 
@@ -68,7 +68,7 @@ function esHomeSport(p) {
 }
 ```
 
-- **Fuera de la portada** (pero disponibles en Moda, buscador y filtro de marcas): Lacoste, Tommy Hilfiger, Polo/Ralph Lauren, La Martina, Kevingston, Zara, Levi's, Wrangler, Gant, Calvin Klein…
+- **Fuera de la portada** (pero disponibles en Moda, buscador y filtro de marcas): Tommy Hilfiger, Polo/Ralph Lauren, La Martina, Kevingston, Zara, Levi's, Wrangler, Gant, Calvin Klein…
 - **Fuera de rubro**: lingas, candados, infladores, cascos, botellas, termos, relojes…
 - **Sin foto**: nunca en portada.
 

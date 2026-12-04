@@ -6,6 +6,7 @@ from urllib.parse import urljoin, urlparse, quote
 from playwright.async_api import async_playwright
 import pandas as pd
 from historial_precios import actualizar_historial
+from exclusiones import motivo_baja
 
 DESCUENTO_MINIMO = 10   # se muestran todas las ofertas desde 10% OFF; la web filtra por % y por marca
 DESCUENTO_MAXIMO = 75
@@ -17,7 +18,7 @@ ARCHIVO_ESTADO = "estado_stock.json"
 # hay que entrar a la página de cada producto. Esto se hace en una 2ª pasada.
 REVISAR_DETALLE = True          # False = no entra a cada producto (más rápido, sin galería ni talles)
 MAX_DETALLES_POR_CORRIDA = 300  # tope de páginas de producto a abrir por pasada (prioriza nunca revisados)
-MAX_DETALLES_API = 400          # tope aparte para tiendas con API rápida (VTEX, Vaypol, Zara, adidas)
+MAX_DETALLES_API = 400          # tope aparte para tiendas con API rápida (VTEX, Zara, adidas)
 DETALLE_MAX_MINUTOS = 18        # la pasada de detalle no puede pasar de esto (la búsqueda entera tiene 80 min)
 DETALLE_MAX_SEG_PRODUCTO = 45   # un producto que se cuelga no frena al resto
 HORAS_REUSO_DETALLE = 20        # lo revisado hace menos de esto (con datos) se reutiliza
@@ -148,9 +149,11 @@ def cargar_estado_anterior():
     if os.path.exists(ARCHIVO_ESTADO):
         try:
             with open(ARCHIVO_ESTADO, "r", encoding="utf-8") as f:
-                return json.load(f)
+                est = json.load(f)
         except Exception:
             return {}
+        # lo dado de baja o fuera de rubro no se arrastra de corridas anteriores (exclusiones.py)
+        return {k: v for k, v in est.items() if not motivo_baja(v.get("Origen"), v.get("Producto"), v.get("URL_Compra"))}
     return {}
 
 
@@ -365,44 +368,6 @@ async def detalle_adidas(context, url):
     res["imagenes"] = deduplicar_imagenes(imgs, url)
     return res
 
-async def detalle_vaypol(context, url):
-    """vaypol.com.ar (Next.js): la página trae en __NEXT_DATA__ todas las variantes
-    con talle argentino y stock (count_on_hand), y la galería completa."""
-    r = await context.request.get(url, timeout=25000)
-    if not r.ok:
-        return None
-    m = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', await r.text(), re.S)
-    if not m:
-        return None
-    def buscar(o, d=0):
-        if isinstance(o, dict):
-            if isinstance(o.get("variants"), list) and "images" in o:
-                return o
-            o = list(o.values())
-        if isinstance(o, list) and d < 10:
-            for x in o:
-                y = buscar(x, d + 1)
-                if y:
-                    return y
-        return None
-    prod = buscar(json.loads(m.group(1)))
-    if not prod:
-        return None
-    lista = []
-    for v in prod.get("variants") or []:
-        eq = v.get("equivalence_table") or {}
-        lista.append((v.get("size") or eq.get("ar_size") or "", (v.get("count_on_hand") or 0) > 0))
-    res = armar_talles(lista)
-    res["talles_fuente"] = "vaypol_api" if res["talles_todos"] else "sin_datos"
-    imgs = []
-    for im in prod.get("images") or []:
-        if isinstance(im, dict):
-            imgs.append(((im.get("zoom") or {}).get("url")) or ((im.get("large") or {}).get("url")) or "")
-        elif isinstance(im, str):
-            imgs.append(im)
-    res["imagenes"] = deduplicar_imagenes(imgs, url)
-    return res
-
 _ZARA_PAGE = {}
 JS_ZARA_DET = r"""
 async (u) => {
@@ -473,7 +438,7 @@ JS_DETALLE = r"""
   // 2) Galería: imágenes del área de producto, sin recomendados/header/footer
   const fuera = '[class*="related" i],[class*="recommend" i],[class*="similar" i],[class*="shelf" i],[class*="upsell" i],[class*="crosssell" i],[class*="cross-sell" i],[class*="you-may" i],[class*="also" i],[id*="recommend" i],header,footer,nav,[class*="header" i],[class*="footer" i],[class*="minicart" i],[class*="mini-cart" i]';
   const cont = '[class*="gallery" i],[class*="carousel" i],[class*="slider" i],[class*="swiper" i],[class*="product-image" i],[class*="productImage" i],[class*="primary-images" i],[class*="pdp" i],[class*="zoom" i],[data-testid*="image" i]';
-  // closest() que ignora <html>/<body>: Lacoste pone "light-header" en <html> y se descartaba toda la galería
+  // closest() que ignora <html>/<body>: hay tiendas que ponen "light-header" en <html> y se descartaba toda la galería
   const dentro = (el, q) => { const c = el.closest(q); return !!c && c !== document.documentElement && c !== document.body; };
   const seen = new Set();
   document.querySelectorAll(`:is(${cont}) img, :is(${cont}) source`).forEach(el => {
@@ -510,11 +475,11 @@ JS_DETALLE = r"""
   const malo = /unavailable|unselectable|not-?selectable|disabled|out-?of-?stock|outofstock|sin-?stock|agotad|crossed|strike|not-?available|nostock|no-stock|soldout|sold-out|is-empty/i;
   document.querySelectorAll(sel).forEach(el => {
     if (dentro(el, noEsGrilla)) return;
-    // oculto -> se descarta, salvo opciones de un desplegable cerrado (Lacoste) o selects
+    // oculto -> se descarta, salvo opciones de un desplegable cerrado o selects
     const desplegable = el.matches('[class*="dropdown-option" i],[role="option"],[variation-available]');
     if (el.tagName !== 'OPTION' && !desplegable && !el.getClientRects().length) return;
     const visible = (el.textContent || '').trim().replace(/\s+/g, ' ');
-    // Lacoste: data-value="6" es el talle UK; el texto visible "AR 39 | UK 6" trae el argentino
+    // algunas tiendas: data-value="6" es el talle UK; el texto visible "AR 39 | UK 6" trae el argentino
     let txt = /\bAR\s?\d/i.test(visible) && visible.length <= 24 ? visible
       : (el.getAttribute('data-attr-value') || el.getAttribute('option-label') || el.getAttribute('data-option-value') || el.getAttribute('data-value') || el.getAttribute('aria-label') || visible || '').trim();
     // Digital Sport: <label class="sizeLbl nostock">38<div class="bubble">SIN STOCK…</div></label>
@@ -569,7 +534,7 @@ async def detalle_dom(context, url, img_card=""):
     if m:
         cod = m.group(1).lower()
         propias = []
-        # Lacoste: la URL dice 46SMA0065BR y las fotos 46SMA0065 -> probamos recortando el final
+        # a veces la URL dice ABC1234BR y las fotos ABC1234 -> probamos recortando el final
         for n in range(len(cod), 5, -1):
             propias = [u for u in candidatas if u and cod[:n] in u.lower()]
             if propias or n <= len(cod) - 3:
@@ -620,8 +585,6 @@ async def obtener_detalle(context, item):
             res = await detalle_vtex(context, url)
         elif "adidas.com.ar" in host:
             res = await detalle_adidas(context, url)
-        elif "vaypol.com.ar" in host:
-            res = await detalle_vaypol(context, url)
         elif "zara.com" in host:
             res = await detalle_zara(context, url)
     except Exception:
@@ -656,8 +619,8 @@ async def enriquecer_detalles(context, hallazgos, estado_anterior, ahora):
     candidatos = [x for x in hallazgos if x.get("talles_fuente") != "api_tienda"
                   and not (antiguedad(x) < HORAS_REUSO_DETALLE and not prioridad(x)[0] < 2)]
     candidatos.sort(key=prioridad)
-    # los lectores por API (VTEX, Vaypol, Zara, adidas) son rápidos: tienen tope propio
-    rapido = lambda x: bool(re.search(r"/p/?$|vaypol\.com|zara\.com|adidas\.com\.ar", x.get("URL_Compra") or ""))
+    # los lectores por API (VTEX, Zara, adidas) son rápidos: tienen tope propio
+    rapido = lambda x: bool(re.search(r"/p/?$|zara\.com|adidas\.com\.ar", x.get("URL_Compra") or ""))
     a_revisar = [x for x in candidatos if rapido(x)][:MAX_DETALLES_API] + \
                 [x for x in candidatos if not rapido(x)][:MAX_DETALLES_POR_CORRIDA]
     a_revisar.sort(key=prioridad)            # mezcla rápidos y páginas, por prioridad
@@ -924,47 +887,6 @@ async def raspar_vtex_api(page, fuente, ahora, estado_anterior, estado_actual, h
     return c
 
 
-JS_VAYPOL = r"""
-async (pag) => {
-  const b = window.__NEXT_DATA__ && window.__NEXT_DATA__.buildId;
-  if (!b) return null;
-  const r = await fetch(`/_next/data/${b}/productos/o/ofertas/p/${pag}.json`);
-  if (!r.ok) return null;
-  const j = await r.json();
-  const buscar = (o, d) => {
-    if (!o || typeof o !== 'object' || d > 9) return null;
-    if (Array.isArray(o) && o.length && o[0] && o[0].all_prices) return o;
-    for (const k in o) { const x = buscar(o[k], d + 1); if (x) return x; }
-    return null;
-  };
-  const a = buscar(j, 0) || [];
-  return a.map(p => ({
-    titulo: p.name, lista: (p.all_prices||{}).original || 0, oferta: (p.all_prices||{}).sale_price || 0,
-    hay: (p.sizes_on_stock||0) > 0,
-    url: 'https://www.vaypol.com.ar/' + String(p.url||'').replace(/-\d+$/, ''),
-    imgs: (p.dummy_images||[]).map(i => i.url)
-  }));
-}
-"""
-
-
-async def raspar_vaypol(page, fuente, ahora, estado_anterior, estado_actual, hallazgos):
-    """Vaypol (Next.js): lee /productos/o/ofertas, ordenado de mayor a menor descuento."""
-    tienda, c = fuente["tienda"], 0
-    await page.goto("https://www.vaypol.com.ar/productos/o/ofertas/p/1", timeout=55000, wait_until="domcontentloaded")
-    await page.wait_for_timeout(3000)
-    for pag in range(1, int(fuente.get("max_paginas") or 10) + 1):
-        filas = await page.evaluate(JS_VAYPOL, pag)
-        if not filas:
-            break
-        for r in filas:
-            if r["hay"]:
-                c += _agregar_oferta(tienda, r["titulo"], r["lista"], r["oferta"], (r["imgs"] or [""])[0], r["url"],
-                                     ahora, estado_anterior, estado_actual, hallazgos, r["imgs"])
-        await page.wait_for_timeout(400)
-    return c
-
-
 JS_ZARA = r"""
 async () => {
   const cat = await fetch('/ar/es/categories?ajax=true').then(r => r.json());
@@ -1113,7 +1035,7 @@ async def correr_buscador():
     ahora = datetime.now(HORA_AR).strftime("%Y-%m-%d %H:%M")   # hora argentina, corra en la PC o en GitHub
     print(f"Iniciando rastreo ({ahora})...")
     async with async_playwright() as p:
-        # Navegador completo (no el "headless shell", que Adidas/Lacoste bloquean):
+        # Navegador completo (no el "headless shell", que algunas tiendas como Adidas bloquean):
         # primero Chrome instalado en la PC, si no Chromium completo, si no el de siempre.
         browser = None
         for canal in ("chrome", "chromium", None):
@@ -1154,8 +1076,8 @@ async def correr_buscador():
                     print(f" -> {c} ofertas reales en {tienda}")
                     conteo[tienda] = c
                     continue
-                if fuente.get("tipo") in ("vtex_api", "vaypol", "zara"):
-                    lector = {"vtex_api": raspar_vtex_api, "vaypol": raspar_vaypol, "zara": raspar_zara}[fuente["tipo"]]
+                if fuente.get("tipo") in ("vtex_api", "zara"):
+                    lector = {"vtex_api": raspar_vtex_api, "zara": raspar_zara}[fuente["tipo"]]
                     c = await lector(page, fuente, ahora, estado_anterior, estado_actual, hallazgos)
                     print(f" -> {c} ofertas reales en {tienda}")
                     conteo[tienda] = c
@@ -1306,6 +1228,18 @@ async def correr_buscador():
         if REVISAR_DETALLE and hallazgos:
             await enriquecer_detalles(context, hallazgos, estado_anterior, ahora)
         await browser.close()
+
+    # Filtro final del catálogo (exclusiones.py): tiendas/marcas dadas de baja, fuera de rubro, publicaciones rotas
+    descartes = {}
+    for item in list(hallazgos):
+        m = motivo_baja(item.get("Origen"), item.get("Producto"), item.get("URL_Compra"))
+        if m:
+            descartes[m] = descartes.get(m, 0) + 1
+            hallazgos.remove(item)
+    for k in [k for k, v in estado_actual.items() if motivo_baja(v.get("Origen"), v.get("Producto"), v.get("URL_Compra"))]:
+        del estado_actual[k]
+    if descartes:
+        print(f"Descartados del catálogo: {descartes}")
 
     for item in hallazgos:
         completar_campos_detalle(item)

@@ -616,13 +616,13 @@
     'Fila', 'Topper', 'Saucony', 'Kappa', 'Umbro', 'Champion', 'Le Coq Sportif', 'Diadora', 'Skechers', 'Mitchell & Ness', 'NBA',
     'On Running', 'Hoka', 'Salomon', 'Head', 'DC Shoes', 'Atlét', 'Lotto', 'Penalty', 'Joma', 'Mizuno', 'Crocs',
     'Kamp', 'Olympikus', 'Addnice', 'Athix', 'Wilson', 'Babolat', 'Everlast', 'Merrell', 'The North Face', 'Hi-Tec', 'Gola', 'John Foos'];
-  var HOME_EXCLUIR = ['lacoste', 'tommy hilfiger', 'tommy', 'polo', 'polo ralph lauren', 'ralph lauren', 'la martina', 'kevingston',
+  var HOME_EXCLUIR = ['tommy hilfiger', 'tommy', 'polo', 'polo ralph lauren', 'ralph lauren', 'la martina', 'kevingston',
     'zara', 'levi\'s', 'levis', 'wrangler', 'legacy', 'gant', 'calvin klein', 'hush puppies', 'prune', 'mishka', 'paula cahen d\'anvers'];
   var HOME_TIENDAS = ['digitalsport', 'moov', 'dash', 'grid', 'stockcenter', 'nike', 'puma', 'fila-ar', 'reebok-ar', 'new-balance-ar',
-    'asics-ar', 'vans', 'saucony-ar', 'adidas', 'under-armour', 'sporting', 'vaypol', 'open-sports', 'solo-deportes', 'solo-urbano',
+    'asics-ar', 'vans', 'saucony-ar', 'adidas', 'under-armour', 'sporting', 'open-sports', 'solo-deportes', 'solo-urbano',
     'solo-futbol', 'newsport', 'cero26', 'in-store', 'seven-sport', 'templo-del-futbol', 'nba-store-ar', 'dexter', 'champion-ar',
     'nike-ml', 'moov-ml', 'stock-center-ml', 'open-sports-ml'];
-  var HOME_TIENDAS_DEST = ['digitalsport', 'moov', 'dash', 'grid', 'stockcenter', 'sporting', 'vaypol', 'open-sports', 'solo-deportes',
+  var HOME_TIENDAS_DEST = ['digitalsport', 'moov', 'dash', 'grid', 'stockcenter', 'sporting', 'open-sports', 'solo-deportes',
     'nike', 'puma', 'reebok-ar', 'new-balance-ar', 'vans', 'fila-ar', 'adidas'];
   var RX_FUERA_RUBRO = /\b(linga|candado|inflador|casco|botella|termo|vaso|llavero|parlante|auricular|reloj|cubre ?asiento|portabicicleta|luz led|pedal|camara de bici|bicicleta)\b/i;
   function esMarcaClasica(m) { return HOME_EXCLUIR.indexOf(norm(m).trim()) !== -1; }
@@ -2229,10 +2229,18 @@
   }
 
   /* ---------- 14. CARGA ---------- */
+  var FUERA_RUBRO = /\b(mesas?|sillas?|sillon(es)?|banquetas?|desayunador|muebles?|decoracion|bazar|vajilla|vasos?|tazas?|colchon(es)?|colchonetas?|carpas?|shelter|bolsa de dormir|conservadoras?|heladeras?|mat (de )?(yoga|pilates)|piso (de )?goma|goma eva|rolos?|rodillos?|foam roller|bandas? elasticas?|mancuernas?|pesas?|kettlebells?|arcos? de futbol|paletas?|raquetas?|palos? de hockey|bicicletas?|timbres?|manubrio|pastillas? de (cambio|freno)|adaptador(es)?|cascos?|infladores?|luz (led|bicicleta)|mini led|soportes? (para )?(celular|bicicleta|bajo)|snowboard|patinetas?|monopatin(es)?|auriculares?|parlantes?|porta ?celular(es)?|linternas?|herramientas?|repuestos?|ventiladores?|termos?|protector bucal|jibbitz)\b/;
+  var PRENDA_RX = /\b(remeras?|buzos?|camperas?|camisetas?|chombas?|camisas?|pantalon(es)?|joggers?|shorts?|bermudas?|calzas?|leggings?|musculosas?|tops?|vestidos?|polleras?|sudaderas?|zapatillas?|botines|ojotas|sandalias?|botas|zapatos?|mochilas?|bolsos?|gorras?|gorros?|medias)\b/;
   function getJSON(u) { return fetch(u + '?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); }); }
   function preparar(d) {
     DATA = d; DATA.tiendas = DATA.tiendas || {};
-    DATA.productos = (DATA.productos || []).filter(function (p) { return p.ofertas && p.ofertas.length; });
+    // Validación de rubro también al cargar (espejo de exclusiones.py): solo calzado, indumentaria y accesorios
+    DATA.productos = (DATA.productos || []).filter(function (p) {
+      if (!p.ofertas || !p.ofertas.length) return false;
+      if (['calzado', 'indumentaria', 'accesorios'].indexOf(p.rubro) === -1) return false;
+      var n = norm(p.nombre);
+      return !(FUERA_RUBRO.test(n) && !PRENDA_RX.test(n));
+    });
     DATA.productos.forEach(function (p) {
       p.ofertas.sort(function (a, b) { return a.precio - b.precio; });
       p.ofertas.forEach(function (o) { if (!DATA.tiendas[o.tienda]) DATA.tiendas[o.tienda] = { nombre: o.tienda_nombre || o.tienda }; });
