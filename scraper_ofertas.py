@@ -1,4 +1,5 @@
-import asyncio, json, os, re, sys
+import asyncio
+import time, json, os, re, sys
 from datetime import datetime, timedelta, timezone
 HORA_AR = timezone(timedelta(hours=-3))   # Argentina: UTC-3 todo el año
 from urllib.parse import urljoin, urlparse, quote
@@ -15,8 +16,10 @@ ARCHIVO_ESTADO = "estado_stock.json"
 # Las fotos extra y los talles casi nunca están en el listado del outlet:
 # hay que entrar a la página de cada producto. Esto se hace en una 2ª pasada.
 REVISAR_DETALLE = True          # False = no entra a cada producto (más rápido, sin galería ni talles)
-MAX_DETALLES_POR_CORRIDA = 400  # tope de páginas de producto a abrir por pasada (prioriza nunca revisados)
-MAX_DETALLES_API = 700          # tope aparte para tiendas con API rápida (VTEX, Vaypol, Zara, adidas)
+MAX_DETALLES_POR_CORRIDA = 300  # tope de páginas de producto a abrir por pasada (prioriza nunca revisados)
+MAX_DETALLES_API = 400          # tope aparte para tiendas con API rápida (VTEX, Vaypol, Zara, adidas)
+DETALLE_MAX_MINUTOS = 18        # la pasada de detalle no puede pasar de esto (la búsqueda entera tiene 80 min)
+DETALLE_MAX_SEG_PRODUCTO = 45   # un producto que se cuelga no frena al resto
 HORAS_REUSO_DETALLE = 20        # lo revisado hace menos de esto (con datos) se reutiliza
 CONCURRENCIA_DETALLE = 4        # pestañas en paralelo para la 2ª pasada
 MAX_IMAGENES = 20               # fotos máximas por producto (frente, dorso, detalles…)
@@ -657,12 +660,20 @@ async def enriquecer_detalles(context, hallazgos, estado_anterior, ahora):
     rapido = lambda x: bool(re.search(r"/p/?$|vaypol\.com|zara\.com|adidas\.com\.ar", x.get("URL_Compra") or ""))
     a_revisar = [x for x in candidatos if rapido(x)][:MAX_DETALLES_API] + \
                 [x for x in candidatos if not rapido(x)][:MAX_DETALLES_POR_CORRIDA]
+    a_revisar.sort(key=prioridad)            # mezcla rápidos y páginas, por prioridad
     sem = asyncio.Semaphore(CONCURRENCIA_DETALLE)
-    hechos = {"ok": 0, "fallo": 0}
+    hechos = {"ok": 0, "fallo": 0, "sin_tiempo": 0}
+    t0 = time.monotonic()
 
     async def una(item):
         async with sem:
-            res = await obtener_detalle(context, item)
+            if time.monotonic() - t0 > DETALLE_MAX_MINUTOS * 60:
+                hechos["sin_tiempo"] += 1       # quedan para la próxima corrida (siguen primeros en la fila)
+                return
+            try:
+                res = await asyncio.wait_for(obtener_detalle(context, item), DETALLE_MAX_SEG_PRODUCTO)
+            except Exception:
+                res = None
             if res:
                 aplicar_detalle(item, res, ahora)
                 hechos["ok"] += 1
@@ -683,7 +694,7 @@ async def enriquecer_detalles(context, hallazgos, estado_anterior, ahora):
                     item[k] = prev[k]
             if item.get("talles_fuente") and item["talles_fuente"] != "sin_datos":
                 item["talles_fuente"] = item["talles_fuente"].replace("_anterior", "") + "_anterior"
-    print(f" -> detalle OK en {hechos['ok']} productos, sin datos en {hechos['fallo']}")
+    print(f" -> detalle OK en {hechos['ok']} productos, sin datos en {hechos['fallo']}, para la próxima corrida {hechos['sin_tiempo']} ({(time.monotonic() - t0) / 60:.1f} min)")
 
 def aplicar_detalle(item, res, ahora):
     imgs = deduplicar_imagenes([item.get("Imagen", "")] + res.get("imagenes", []), item.get("URL_Compra", ""))
