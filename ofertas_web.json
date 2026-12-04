@@ -48018,51 +48018,6 @@
   },
   {
     "Origen": "Sporting",
-    "Producto": "Bicicleta Trek Top Fuel 9.8 XT Rodado 29 Talle L",
-    "Lista": 16420899.0,
-    "OFF": 40,
-    "Precio_Venta": 11339000.0,
-    "Modalidad_Promo": "ENVIO_ESTANDAR",
-    "Imagen": "https://sporting.vteximg.com.br/arquivos/ids/849263/1501473-000-1.jpg?v=638240750863300000",
-    "imagen": "https://sporting.vteximg.com.br/arquivos/ids/849263/1501473-000-1.jpg?v=638240750863300000",
-    "imagenes": [
-      "https://sporting.vteximg.com.br/arquivos/ids/849263-800-auto/1501473-000-1.jpg?v=638240750863300000",
-      "https://sporting.vteximg.com.br/arquivos/ids/849264-800-auto/1501473-000-2.jpg?v=639301808289300000",
-      "https://sporting.vteximg.com.br/arquivos/ids/849265-800-auto/1501473-000-3.jpg?v=639301808289430000",
-      "https://sporting.vteximg.com.br/arquivos/ids/849266-800-auto/1501473-000-4.jpg?v=639301808289600000",
-      "https://sporting.vteximg.com.br/arquivos/ids/849267-800-auto/1501473-000-5.jpg?v=639301808289600000",
-      "https://sporting.vteximg.com.br/arquivos/ids/849268-800-auto/1501473-000-6.jpg?v=639301808289600000",
-      "https://sporting.vteximg.com.br/arquivos/ids/849269-800-auto/1501473-000-7.jpg?v=639301808289600000",
-      "https://sporting.vteximg.com.br/arquivos/ids/849270-800-auto/1501473-000-8.jpg?v=639301808289600000",
-      "https://sporting.vteximg.com.br/arquivos/ids/849271-800-auto/1501473-000-9.jpg?v=639301808289730000",
-      "https://sporting.vteximg.com.br/arquivos/ids/849272-800-auto/1501473-000-10.jpg?v=639301808289730000",
-      "https://sporting.vteximg.com.br/arquivos/ids/849273-800-auto/1501473-000-11.jpg?v=639301808289730000"
-    ],
-    "talles_disponibles": [
-      "L"
-    ],
-    "talles_agotados": [],
-    "talles_todos": [
-      {
-        "talle": "L",
-        "disponible": true
-      }
-    ],
-    "talles_fuente": "api_tienda",
-    "Estado": "ACTIVA",
-    "Ultima_Revision": "2026-12-03 16:46",
-    "historial": [
-      [
-        "2026-12-03",
-        11339000
-      ]
-    ],
-    "min_60d": 11339000,
-    "dias_historial": 0,
-    "semaforo": "sin_datos"
-  },
-  {
-    "Origen": "Sporting",
     "Producto": "Botines adidas F50 Elite FG Unisex",
     "Lista": 519999.0,
     "OFF": 40,

@@ -52,7 +52,7 @@ FUERA_DE_RUBRO_RX = re.compile(r"\b(" + "|".join([
 # Si el título dice claramente qué prenda o calzado es, nunca se descarta por rubro
 # (evita falsos positivos como "Remera Pin-Up" o "Buzo Vans Mesa")
 PRENDA_RX = re.compile(r"\b(remeras?|buzos?|camperas?|camperon|camisetas?|chombas?|camisas?|pantalon(es)?|joggers?|shorts?|bermudas?|"
-                       r"calzas?|leggings?|musculosas?|tops?|vestidos?|polleras?|faldas?|sweaters?|sudaderas?|cazadoras?|chaquetas?|"
+                       r"calzas?|leggings?|musculosas?|vestidos?|polleras?|faldas?|sweaters?|sudaderas?|cazadoras?|chaquetas?|"
                        r"zapatillas?|botines|ojotas|sandalias?|botas|borcegos?|zapatos?|mochilas?|bolsos?|gorras?|gorros?|medias)\b")
 
 # Títulos que son textos de la tienda, no nombres de producto

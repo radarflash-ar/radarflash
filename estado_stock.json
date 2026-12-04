@@ -58485,55 +58485,6 @@
     "dias_historial": 0,
     "semaforo": "sin_datos"
   },
-  "Sporting_Bicicleta Trek Top Fuel 9.8 XT Rodado 29 Talle L": {
-    "Origen": "Sporting",
-    "Producto": "Bicicleta Trek Top Fuel 9.8 XT Rodado 29 Talle L",
-    "Lista": 16420899,
-    "Costo_Oferta": 9859999,
-    "OFF": 40,
-    "Precio_Venta": 11339000.0,
-    "Ganancia": 1479001.0,
-    "Modalidad_Promo": "ENVIO_ESTANDAR",
-    "Imagen": "https://sporting.vteximg.com.br/arquivos/ids/849263/1501473-000-1.jpg?v=638240750863300000",
-    "URL_Compra": "https://www.sporting.com.ar/bicicleta-trek-top-fuel-9-8-xt-rodado-29-talle-l-1501473-000/p",
-    "Estado": "ACTIVA",
-    "Ultima_Revision": "2026-12-03 16:46",
-    "imagenes": [
-      "https://sporting.vteximg.com.br/arquivos/ids/849263-800-auto/1501473-000-1.jpg?v=638240750863300000",
-      "https://sporting.vteximg.com.br/arquivos/ids/849264-800-auto/1501473-000-2.jpg?v=639301808289300000",
-      "https://sporting.vteximg.com.br/arquivos/ids/849265-800-auto/1501473-000-3.jpg?v=639301808289430000",
-      "https://sporting.vteximg.com.br/arquivos/ids/849266-800-auto/1501473-000-4.jpg?v=639301808289600000",
-      "https://sporting.vteximg.com.br/arquivos/ids/849267-800-auto/1501473-000-5.jpg?v=639301808289600000",
-      "https://sporting.vteximg.com.br/arquivos/ids/849268-800-auto/1501473-000-6.jpg?v=639301808289600000",
-      "https://sporting.vteximg.com.br/arquivos/ids/849269-800-auto/1501473-000-7.jpg?v=639301808289600000",
-      "https://sporting.vteximg.com.br/arquivos/ids/849270-800-auto/1501473-000-8.jpg?v=639301808289600000",
-      "https://sporting.vteximg.com.br/arquivos/ids/849271-800-auto/1501473-000-9.jpg?v=639301808289730000",
-      "https://sporting.vteximg.com.br/arquivos/ids/849272-800-auto/1501473-000-10.jpg?v=639301808289730000",
-      "https://sporting.vteximg.com.br/arquivos/ids/849273-800-auto/1501473-000-11.jpg?v=639301808289730000"
-    ],
-    "talles_todos": [
-      {
-        "talle": "L",
-        "disponible": true
-      }
-    ],
-    "talles_disponibles": [
-      "L"
-    ],
-    "talles_agotados": [],
-    "talles_fuente": "api_tienda",
-    "talles_revisado": "2026-12-03 16:46",
-    "imagen": "https://sporting.vteximg.com.br/arquivos/ids/849263/1501473-000-1.jpg?v=638240750863300000",
-    "historial": [
-      [
-        "2026-12-03",
-        11339000
-      ]
-    ],
-    "min_60d": 11339000,
-    "dias_historial": 0,
-    "semaforo": "sin_datos"
-  },
   "Sporting_Zapatillas Colegiales Fila Lugano 7.0 de Niños": {
     "Origen": "Sporting",
     "Producto": "Zapatillas Colegiales Fila Lugano 7.0 de Niños",

@@ -2230,7 +2230,7 @@
 
   /* ---------- 14. CARGA ---------- */
   var FUERA_RUBRO = /\b(mesas?|sillas?|sillon(es)?|banquetas?|desayunador|muebles?|decoracion|bazar|vajilla|vasos?|tazas?|colchon(es)?|colchonetas?|carpas?|shelter|bolsa de dormir|conservadoras?|heladeras?|mat (de )?(yoga|pilates)|piso (de )?goma|goma eva|rolos?|rodillos?|foam roller|bandas? elasticas?|mancuernas?|pesas?|kettlebells?|arcos? de futbol|paletas?|raquetas?|palos? de hockey|bicicletas?|timbres?|manubrio|pastillas? de (cambio|freno)|adaptador(es)?|cascos?|infladores?|luz (led|bicicleta)|mini led|soportes? (para )?(celular|bicicleta|bajo)|snowboard|patinetas?|monopatin(es)?|auriculares?|parlantes?|porta ?celular(es)?|linternas?|herramientas?|repuestos?|ventiladores?|termos?|protector bucal|jibbitz)\b/;
-  var PRENDA_RX = /\b(remeras?|buzos?|camperas?|camisetas?|chombas?|camisas?|pantalon(es)?|joggers?|shorts?|bermudas?|calzas?|leggings?|musculosas?|tops?|vestidos?|polleras?|sudaderas?|zapatillas?|botines|ojotas|sandalias?|botas|zapatos?|mochilas?|bolsos?|gorras?|gorros?|medias)\b/;
+  var PRENDA_RX = /\b(remeras?|buzos?|camperas?|camisetas?|chombas?|camisas?|pantalon(es)?|joggers?|shorts?|bermudas?|calzas?|leggings?|musculosas?|vestidos?|polleras?|sudaderas?|zapatillas?|botines|ojotas|sandalias?|botas|zapatos?|mochilas?|bolsos?|gorras?|gorros?|medias)\b/;
   function getJSON(u) { return fetch(u + '?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); }); }
   function preparar(d) {
     DATA = d; DATA.tiendas = DATA.tiendas || {};
