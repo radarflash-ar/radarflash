@@ -1782,3 +1782,18 @@ table.cmp tr.top1 td, table.cmp tr.top1 { background: #F5F5F5 !important; }
 /* v41 · todo en carbón + rojo: lo que antes era lima/verde con texto oscuro ahora es rojo con texto blanco */
 .tg[aria-pressed="true"], .ico-sq.on, #viewList .tg-banco[aria-pressed="true"], .pp-off, .pb-hoy { background: #E10600 !important; border-color: #E10600 !important; color: #FFFFFF !important; }
 .upd-pill i { background: #E10600 !important; box-shadow: 0 0 0 3px rgba(225,6,0,.2) !important; }
+
+/* v43 · Barra de píldoras deslizable con flechas y degradado */
+.hc-scroller { position: relative; }
+.hc-scroller .hc-chips { overflow-x: auto; scroll-behavior: smooth; scrollbar-width: none; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+.hc-scroller .hc-chips::-webkit-scrollbar { display: none; }
+.hc-scroller::before, .hc-scroller::after { content: ""; position: absolute; top: 0; bottom: 14px; width: 72px; pointer-events: none; opacity: 0; transition: opacity .2s; z-index: 1; }
+.hc-scroller::before { left: 0; background: linear-gradient(90deg, #fff 30%, rgba(255,255,255,0)); }
+.hc-scroller::after { right: 0; background: linear-gradient(270deg, #fff 30%, rgba(255,255,255,0)); }
+.hc-scroller.can-left::before, .hc-scroller.can-right::after { opacity: 1; }
+.hc-arrow { position: absolute; top: calc(50% - 7px); transform: translateY(-50%); z-index: 2; width: 38px; height: 38px; border-radius: 50%; border: 1px solid #E5E5E5; background: #fff; color: #111; display: grid; place-items: center; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,.12); padding: 0; }
+.hc-arrow:hover { background: #111; color: #fff; border-color: #111; }
+.hc-arrow.prev { left: 0; } .hc-arrow.next { right: 0; }
+.hc-arrow[hidden] { display: none; }
+/* celular / pantallas táctiles: sin flechas, se desliza con el dedo; queda el degradado como pista */
+@media (hover: none), (pointer: coarse) { .hc-arrow { display: none !important; } .hc-scroller::before, .hc-scroller::after { width: 36px; } }

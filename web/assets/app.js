@@ -13,7 +13,7 @@
     HIST_URL: 'historial_precios.json',
     CHART_JS: 'https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js',
     STORAGE_KEY: 'radarflash_v3',
-    HERO_SLIDES: 6,
+    HERO_SLIDES: 8,
     HERO_SEGUNDOS: 6,
     AD_FILAS_INFEED: 4,       // escritorio: banner horizontal cada 4 filas de productos
     AD_MOVIL_CADA: 6,         // móvil (< 992px): bloque adaptable cada 6 productos
@@ -512,8 +512,54 @@
 
   /* ---------- 9. HERO ---------- */
   var hero = { i: 0, n: 0, t: null };
+  /* Destacados: streetwear / urbano deportivo de marcas top.
+     Puntaje = marca top + perfil urbano (lo que más pesa) + descuento real (25%+, sin precios rotos)
+     + fotos. Quedan afuera botines, rugby y calzado técnico de cancha. Después se ordena con variedad:
+     alterna zapatilla urbana / indumentaria streetwear y no repite marca, tienda ni modelo seguidos. */
+  var HERO_MARCAS = { 'Jordan': 34, 'Nike': 30, 'Adidas': 28, 'New Balance': 28, 'Asics': 24, 'Puma': 20, 'Under Armour': 16 };
+  var HERO_URB = /air ?jordan|jordan|retro|air ?max|air ?force|af1|dunk|blazer|cortez|killshot|p-?6000|v2k|gazelle|samba|campus|forum|superstar|stan ?smith|handball ?spezial|spezial|sl ?72|adi ?2000|rivalry|ozweego|\b(550|9060|327|530|2002r?|574|480|1906r?|740)\b|gel-?1130|gel-?nyc|ex ?89|japan ?s|gel-?lyte|suede|palermo|speedcat|rs-?x|cali|carina|mayze|slipstream|lifestyle|sportswear|originals|urban|street|court/;
+  var HERO_ROPA = /buzo|campera|hoodie|canguro|oversize|boxy|conjunto|jogger|rompeviento|chaqueta|sweat|track ?top|polera|remera|pantal(o|ó)n|chaleco|puffer/;
+  var HERO_TECNICO = /botin|rugby|futsal|indoor|f(u|ú)tbol|padel|p(a|á)del|tenis\b|voley|v(o|ó)ley|clavos|spikes|trail|crampon|arquero|canillera|pelota|medias|calza|short de ba(n|ñ)o|malla/;
+  function puntajeHero(p) {
+    var o = mejorOferta(p) || {}, off = o.off || 0, t = norm(p.nombre + ' ' + (p.categoria || ''));
+    if (!(p.marca in HERO_MARCAS) || !p.imagen || off < 25 || off > 85 || !(o.precio > 4000)) return -1;   // precio roto o sin foto: afuera
+    if (HERO_TECNICO.test(t) || esBotin(p)) return -1;
+    var urb = HERO_URB.test(t), ropa = p.rubro === 'indumentaria' && HERO_ROPA.test(t);
+    if (p.rubro === 'calzado' && !urb && /running|training/i.test(p.categoria_principal || '')) return -1;   // zapatilla técnica de correr/entrenar
+    if (p.rubro !== 'calzado' && !ropa) return -1;
+    var s = HERO_MARCAS[p.marca] + (urb ? 34 : 0) + (ropa ? 24 : 0);
+    s += Math.min(off, 70) * 0.6 + (off >= 30 ? 6 : 0);
+    s += Math.min((p.imagenes || []).length, 4) * 2 + (ofertasVisibles(p).length > 1 ? 4 : 0);
+    return s;
+  }
+  function elegirHero(n) {
+    var cands = DATA.productos.filter(function (p) { return esHomeSport(p) || p.marca in HERO_MARCAS; })
+      .map(function (p) { return { p: p, s: puntajeHero(p) }; }).filter(function (x) { return x.s > 0; })
+      .sort(function (a, b) { return b.s - a.s; });
+    var out = [], usados = {}, modelos = {}, porMarca = {};
+    function tienda(p) { return (mejorOferta(p) || {}).tienda || ''; }
+    for (var i = 0; i < n; i++) {
+      var quiero = i % 2 === 0 ? 'calzado' : 'indumentaria', prev = out[out.length - 1];
+      var elegido = null;
+      // de más exigente a menos: tipo alternado + marca/tienda distinta + máx 2 por marca → sin tipo → cualquiera
+      for (var nivel = 0; nivel < 4 && !elegido; nivel++) {
+        for (var k = 0; k < cands.length; k++) {
+          var p = cands[k].p, mod = modeloClave(p);
+          if (usados[p.id] || modelos[mod]) continue;
+          if (nivel < 2 && (p.rubro === 'calzado' ? 'calzado' : 'indumentaria') !== quiero) continue;
+          if (nivel < 3 && prev && (p.marca === prev.marca || tienda(p) === tienda(prev))) continue;
+          if (nivel < 1 && (porMarca[p.marca] || 0) >= 2) continue;
+          elegido = p; break;
+        }
+      }
+      if (!elegido) break;
+      out.push(elegido); usados[elegido.id] = 1; modelos[modeloClave(elegido)] = 1; porMarca[elegido.marca] = (porMarca[elegido.marca] || 0) + 1;
+    }
+    if (out.length < 3) out = ordenar(DATA.productos.filter(function (p) { return esHomeSport(p) && p.imagen && maxOff(p) > 0; }), 'off').slice(0, n);
+    return out;
+  }
   function renderHero() {
-    var top = ordenar(DATA.productos.filter(function (p) { return esHomeSport(p) && maxOff(p) > 0; }), 'off').slice(0, CONFIG.HERO_SLIDES);
+    var top = elegirHero(CONFIG.HERO_SLIDES);
     hero.n = top.length;
     $('heroTrack').innerHTML = top.map(function (p) {
       var o = mejorOferta(p);
@@ -521,7 +567,7 @@
         '<div class="s-store">' + esc(p.marca) + ' · en ' + esc(tiendaNombre(o)) + (p.ofertas.length > 1 ? ' y ' + (p.ofertas.length - 1) + ' tienda(s) más' : '') + '</div>' +
         '<div class="s-price"><b>' + $$(o.precio) + '</b>' + (o.precio_lista ? '<s>' + $$(o.precio_lista) + '</s>' : '') + '<span class="pct">' + o.off + '% OFF</span></div>' +
         '<div class="s-actions"><button class="btn btn-go" type="button" data-open="' + esc(p.id) + '">Comparar precios</button>' + btnIr(o, '', 'Ir a ' + esc(tiendaNombre(o))) + '</div></div>' +
-        '<div class="s-img">' + imgTag(p.imagen, p.nombre) + '</div></article>';
+        '<div class="s-img">' + imgTag(p.imagen, p.nombre, p === top[0], p.imagenes) + '</div></article>';
     }).join('');
     $('heroDots').innerHTML = top.map(function (p, i) { return '<button type="button" aria-label="Oferta ' + (i + 1) + '" aria-selected="' + (i === 0) + '" data-dot="' + i + '"></button>'; }).join('');
     irSlide(0); autoHero();
@@ -605,6 +651,25 @@
     box.innerHTML = HC_CHIPS.map(function (c) { return '<button type="button" class="hc-chip" data-hc="' + c.id + '" aria-pressed="' + (S.hc === c.id) + '">' + esc(c.t) + '</button>'; }).join('') +
       '<span class="hc-sep" aria-hidden="true"></span><button type="button" class="hc-chip alt" data-q="sale">Hasta <b>' + maxPct + '% OFF</b></button><button type="button" class="hc-chip alt" data-q="nuevo">Nuevos ✨</button>' +
       '<button type="button" class="hc-chip alt" data-q="bajo">Menos de $50.000</button><button type="button" class="hc-chip alt" data-open-cal>Promos por día 💳</button>';
+    chipsFlechas();
+  }
+  /* Barra de píldoras deslizable: flechas ‹ › en PC, degradado donde hay más píldoras, swipe en celular */
+  function chipsFlechas() {
+    var el = $('quick'), w = $('quickWrap'); if (!el || !w) return;
+    var izq = el.scrollLeft > 4, der = el.scrollLeft + el.clientWidth < el.scrollWidth - 4;
+    w.classList.toggle('can-left', izq); w.classList.toggle('can-right', der);
+    $('quickPrev').hidden = !izq; $('quickNext').hidden = !der;
+  }
+  function eventosChipsFlechas() {
+    var el = $('quick'); if (!el || !$('quickWrap')) return;
+    var raf = 0, upd = function () { if (!raf) raf = requestAnimationFrame(function () { raf = 0; chipsFlechas(); }); };
+    el.addEventListener('scroll', upd, { passive: true });
+    window.addEventListener('resize', upd, { passive: true });
+    $('quickPrev').addEventListener('click', function () { el.scrollBy({ left: -Math.max(160, el.clientWidth * 0.7), behavior: 'smooth' }); });
+    $('quickNext').addEventListener('click', function () { el.scrollBy({ left: Math.max(160, el.clientWidth * 0.7), behavior: 'smooth' }); });
+    // rueda vertical del mouse sobre la barra -> desplazamiento horizontal
+    el.addEventListener('wheel', function (e) { if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && el.scrollWidth > el.clientWidth) { el.scrollLeft += e.deltaY; e.preventDefault(); } }, { passive: false });
+    upd();
   }
   /* ---------- Vidriera del inicio (pestaña "Todo" sin filtros) ----------
      Intercala zapatillas e indumentaria (Z, I, Z, I…), prioriza buen descuento, varios talles, varias fotos
@@ -1593,6 +1658,7 @@
     $('fToggle').addEventListener('click', function () { var o = $('filters').classList.toggle('open'); this.setAttribute('aria-expanded', o); });
     $('btnFavs').addEventListener('click', function () { S.soloFavs = !S.soloFavs; this.setAttribute('aria-pressed', S.soloFavs); if (S.soloFavs) irListado({ titulo: 'Tus favoritos' }); else irInicio(); });
     $('btnCal').addEventListener('click', toggleCal);
+    eventosChipsFlechas();
     $('heroPrev').addEventListener('click', function () { irSlide(hero.i - 1); autoHero(); });
     $('heroNext').addEventListener('click', function () { irSlide(hero.i + 1); autoHero(); });
     $('heroDots').addEventListener('click', function (e) { var d = e.target.closest('[data-dot]'); if (d) { irSlide(+d.getAttribute('data-dot')); autoHero(); } });
