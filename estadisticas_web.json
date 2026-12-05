@@ -1,13 +1,13 @@
 {
- "actualizado": "2026-12-05 14:22",
+ "actualizado": "2026-12-05 15:00",
  "kpis": {
-  "activas": 2899,
+  "activas": 2886,
   "off_prom": 36.9,
   "max_off": 75.0,
-  "ahorro_prom": 33300,
-  "nuevas_24h": 42,
-  "bajas_24h": 14,
-  "agotadas_24h": 242,
+  "ahorro_prom": 33400,
+  "nuevas_24h": 21,
+  "bajas_24h": 4,
+  "agotadas_24h": 273,
   "en_minimo": 0
  },
  "por_marca": [
@@ -87,8 +87,13 @@
    "off_prom": 44.5
   },
   {
+   "nombre": "Head",
+   "cantidad": 11,
+   "off_prom": 42.5
+  },
+  {
    "nombre": "Puma",
-   "cantidad": 285,
+   "cantidad": 293,
    "off_prom": 42.0
   },
   {
@@ -102,24 +107,19 @@
    "off_prom": 41.7
   },
   {
-   "nombre": "Head",
-   "cantidad": 12,
-   "off_prom": 40.5
-  },
-  {
    "nombre": "Jordan",
-   "cantidad": 60,
-   "off_prom": 40.3
+   "cantidad": 59,
+   "off_prom": 40.1
   },
   {
    "nombre": "Adidas",
-   "cantidad": 520,
-   "off_prom": 40.2
+   "cantidad": 523,
+   "off_prom": 40.1
   },
   {
    "nombre": "Nike",
-   "cantidad": 299,
-   "off_prom": 39.3
+   "cantidad": 298,
+   "off_prom": 39.1
   },
   {
    "nombre": "Joma",
@@ -129,7 +129,12 @@
   {
    "nombre": "Topper",
    "cantidad": 114,
-   "off_prom": 35.2
+   "off_prom": 35.4
+  },
+  {
+   "nombre": "Salomon",
+   "cantidad": 1,
+   "off_prom": 35.0
   },
   {
    "nombre": "Volcom",
@@ -138,18 +143,13 @@
   },
   {
    "nombre": "Otras",
-   "cantidad": 815,
-   "off_prom": 33.9
+   "cantidad": 809,
+   "off_prom": 33.7
   },
   {
    "nombre": "Vans",
    "cantidad": 85,
    "off_prom": 32.4
-  },
-  {
-   "nombre": "Billabong",
-   "cantidad": 10,
-   "off_prom": 30.5
   },
   {
    "nombre": "Le Coq Sportif",
@@ -178,8 +178,8 @@
   },
   {
    "nombre": "Kappa",
-   "cantidad": 53,
-   "off_prom": 26.1
+   "cantidad": 51,
+   "off_prom": 26.2
   },
   {
    "nombre": "John Foos",
@@ -197,19 +197,14 @@
    "off_prom": 24.4
   },
   {
-   "nombre": "Salomon",
-   "cantidad": 2,
-   "off_prom": 22.5
-  },
-  {
    "nombre": "Fila",
    "cantidad": 156,
    "off_prom": 22.2
   },
   {
    "nombre": "Reebok",
-   "cantidad": 90,
-   "off_prom": 20.4
+   "cantidad": 88,
+   "off_prom": 20.3
   },
   {
    "nombre": "DC Shoes",
@@ -240,31 +235,31 @@
  "rangos": [
   {
    "rango": "10–19%",
-   "cantidad": 329
+   "cantidad": 338
   },
   {
    "rango": "20–29%",
-   "cantidad": 740
+   "cantidad": 729
   },
   {
    "rango": "30–39%",
-   "cantidad": 597
+   "cantidad": 587
   },
   {
    "rango": "40–49%",
-   "cantidad": 504
+   "cantidad": 502
   },
   {
    "rango": "50–59%",
-   "cantidad": 375
+   "cantidad": 379
   },
   {
    "rango": "60–69%",
-   "cantidad": 238
+   "cantidad": 237
   },
   {
    "rango": "70% o más",
-   "cantidad": 116
+   "cantidad": 114
   }
  ],
  "serie": [
@@ -290,282 +285,228 @@
   },
   {
    "fecha": "2026-12-05",
-   "ofertas": 2899,
+   "ofertas": 2886,
    "off_prom": 36.9
   }
  ],
  "movimientos": [
   {
-   "fecha": "2026-12-05 14:22",
+   "fecha": "2026-12-05 15:00",
    "tipo": "agotada",
-   "producto": "Pollera Athens Mid Rise Black",
-   "marca": "Otras",
-   "off": 50,
-   "antes": 51700,
+   "producto": "Zapatillas Adidas Campus 00S Mujer Azul",
+   "marca": "Adidas",
+   "off": 34,
+   "antes": 264500,
    "ahora": null
   },
   {
-   "fecha": "2026-12-05 14:22",
+   "fecha": "2026-12-05 15:00",
    "tipo": "agotada",
-   "producto": "Bermuda Unbox Heather Blue",
-   "marca": "Otras",
-   "off": 50,
-   "antes": 51700,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-05 14:22",
-   "tipo": "agotada",
-   "producto": "Musculosa Red Raw Archival Racer Salsa",
-   "marca": "Otras",
-   "off": 50,
-   "antes": 34500,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-05 14:22",
-   "tipo": "agotada",
-   "producto": "Short Sport Mitten Teal",
-   "marca": "Otras",
-   "off": 57,
-   "antes": 34500,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-05 14:22",
-   "tipo": "agotada",
-   "producto": "Bermuda Wilner Black",
-   "marca": "Otras",
-   "off": 50,
-   "antes": 51700,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-05 14:22",
-   "tipo": "agotada",
-   "producto": "Ojotas Alyssa Square Sandal Black",
-   "marca": "Otras",
+   "producto": "REMERA KAPPA AUTHENTIC RUNIS CELESTE",
+   "marca": "Kappa",
    "off": 20,
-   "antes": 46000,
+   "antes": 31500,
    "ahora": null
   },
   {
-   "fecha": "2026-12-05 14:22",
+   "fecha": "2026-12-05 15:00",
    "tipo": "agotada",
-   "producto": "Bikini Pant Hit Color Brazilian",
-   "marca": "Otras",
-   "off": 50,
-   "antes": 11500,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-05 14:22",
-   "tipo": "agotada",
-   "producto": "Musculosa Mirror Tank Jr Black",
-   "marca": "Otras",
-   "off": 25,
-   "antes": 34500,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-05 14:22",
-   "tipo": "agotada",
-   "producto": "Bermuda Rotten Thyme",
-   "marca": "Otras",
-   "off": 50,
-   "antes": 51700,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-05 14:22",
-   "tipo": "agotada",
-   "producto": "Remera Delphie Devil Ringer Baby White",
-   "marca": "Otras",
-   "off": 25,
-   "antes": 34500,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-05 14:22",
-   "tipo": "agotada",
-   "producto": "Ojotas Rusty Sea Skin Slide Ld Yonder Blue",
-   "marca": "Rusty",
+   "producto": "CAMPERA CON CAPUCHA REEBOK MULTI BADGE NEGRA",
+   "marca": "Reebok",
    "off": 20,
-   "antes": 46000,
+   "antes": 91100,
    "ahora": null
   },
   {
-   "fecha": "2026-12-05 14:22",
+   "fecha": "2026-12-05 15:00",
    "tipo": "agotada",
-   "producto": "Fashion Top Ciao Bella Off Black",
-   "marca": "Otras",
-   "off": 25,
-   "antes": 34500,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-05 14:22",
-   "tipo": "agotada",
-   "producto": "Short Melrose Multi",
-   "marca": "Otras",
-   "off": 33,
-   "antes": 46000,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-05 14:22",
-   "tipo": "agotada",
-   "producto": "Bikini Heidi Floral Tie One Piece Black",
-   "marca": "Otras",
-   "off": 33,
-   "antes": 69000,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-05 14:22",
-   "tipo": "agotada",
-   "producto": "Bikini Pant 2 Dye 4 Ties Midi Fuchsia",
-   "marca": "Otras",
-   "off": 50,
-   "antes": 34500,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-05 14:22",
-   "tipo": "agotada",
-   "producto": "Musculosa Dead Ringer Navy Blue",
-   "marca": "Otras",
-   "off": 50,
-   "antes": 34500,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-05 14:22",
-   "tipo": "agotada",
-   "producto": "Camisa Mc Balnear Ld Mellow Peach",
-   "marca": "Otras",
-   "off": 33,
-   "antes": 23000,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-05 14:22",
-   "tipo": "agotada",
-   "producto": "Musculosa Dead Ringer White",
-   "marca": "Otras",
+   "producto": "BOTINES DE FUTBOL ADIDAS COPA PURE II CLUB TF BLANCO",
+   "marca": "Adidas",
    "off": 40,
-   "antes": 34500,
+   "antes": 75900,
    "ahora": null
   },
   {
-   "fecha": "2026-12-05 14:22",
+   "fecha": "2026-12-05 15:00",
    "tipo": "agotada",
-   "producto": "Vestido 2 Dye 4 MINI Racer Fuchsia",
-   "marca": "Otras",
-   "off": 45,
-   "antes": 34500,
+   "producto": "BOTINES DE FUTSAL NIKE MERCURIAL VAPOR 16 ACADEMY ROSA",
+   "marca": "Nike",
+   "off": 20,
+   "antes": 184000,
    "ahora": null
   },
   {
-   "fecha": "2026-12-05 14:22",
+   "fecha": "2026-12-05 15:00",
    "tipo": "agotada",
-   "producto": "Bikini Alto 2 Dye 4 Bralette Fuchsia",
+   "producto": "BOTINES DE FUTSAL ADIDAS X CRAZYFAST LEAGUE AMARILLO",
+   "marca": "Adidas",
+   "off": 40,
+   "antes": 103500,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-05 15:00",
+   "tipo": "agotada",
+   "producto": "BOTINES DE FUTBOL HEAD CLASSIC TF NEGRO",
+   "marca": "Head",
+   "off": 19,
+   "antes": 74700,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-05 15:00",
+   "tipo": "agotada",
+   "producto": "CAMISETA DE SAN LORENZO ATOMIK OFICIAL ROJA",
    "marca": "Otras",
-   "off": 67,
-   "antes": 23000,
+   "off": 30,
+   "antes": 96900,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-05 15:00",
+   "tipo": "agotada",
+   "producto": "BOTINES DE FUTBOL ADIDAS PREDATOR LEAGUE TF NINO NINA NEGRO",
+   "marca": "Adidas",
+   "off": 40,
+   "antes": 79300,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-05 15:00",
+   "tipo": "agotada",
+   "producto": "BOTINES DE FUTBOL ADIDAS COPA PURE 2 CLUB TF NINO NINA CRUDO",
+   "marca": "Adidas",
+   "off": 40,
+   "antes": 65500,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-05 15:00",
+   "tipo": "agotada",
+   "producto": "CAMISETA DE SAN LORENZO ATOMIK ALTERNATIVA BLANCA",
+   "marca": "Otras",
+   "off": 30,
+   "antes": 96900,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-05 15:00",
+   "tipo": "agotada",
+   "producto": "CHOMBA DE RACING KAPPA SALIDA PETROLEO",
+   "marca": "Kappa",
+   "off": 30,
+   "antes": 64400,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-05 15:00",
+   "tipo": "agotada",
+   "producto": "BOTINES DE FUTBOL UMBRO SCORE TF AMARILLO",
+   "marca": "Umbro",
+   "off": 30,
+   "antes": 49100,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-05 15:00",
+   "tipo": "agotada",
+   "producto": "ZAPATILLAS JORDAN FLIGHT HOMBRE",
+   "marca": "Jordan",
+   "off": 55,
+   "antes": 113800,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-05 15:00",
+   "tipo": "agotada",
+   "producto": "CAMISETA NIKE CURRY STEPHEN GOLDEN STATE WARRIORS NIÑOS",
+   "marca": "Nike",
+   "off": 70,
+   "antes": 55200,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-05 15:00",
+   "tipo": "agotada",
+   "producto": "Traje De Neoprene Superflex Billabong 22 Absolute Fl B Niño",
+   "marca": "Billabong",
+   "off": 32,
+   "antes": 155400,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-05 15:00",
+   "tipo": "agotada",
+   "producto": "Mochila Billabong Norfolk Pack 27 L Notebook Color Bmro",
+   "marca": "Billabong",
+   "off": 33,
+   "antes": 76600,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-05 15:00",
+   "tipo": "agotada",
+   "producto": "Mochila Billabong Norfolk Pack 27 L Notebook Color RAV",
+   "marca": "Billabong",
+   "off": 33,
+   "antes": 76600,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-05 15:00",
+   "tipo": "agotada",
+   "producto": "Mochila Billabong Norfolk Pack 27 L Notebook Color Grh",
+   "marca": "Billabong",
+   "off": 33,
+   "antes": 76600,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-05 15:00",
+   "tipo": "agotada",
+   "producto": "Remera Wide Floral Billabong Hombre",
+   "marca": "Billabong",
+   "off": 21,
+   "antes": 30000,
    "ahora": null
   }
  ],
  "top_bajadas_semana": [
   {
-   "fecha": "2026-12-05 14:22",
+   "fecha": "2026-12-05 15:00",
    "tipo": "baja",
-   "producto": "Pantalon Puma Wardrobe Ess Oversized Parachute Hombre",
-   "marca": "Puma",
-   "off": 50,
-   "antes": 86200,
-   "ahora": 57500
+   "producto": "ZAPATILLAS JAPAN",
+   "marca": "Otras",
+   "off": 29,
+   "antes": 182800,
+   "ahora": 171300
   },
   {
-   "fecha": "2026-12-05 14:22",
+   "fecha": "2026-12-05 15:00",
    "tipo": "baja",
-   "producto": "Zapatilla De Hombre Nike Court Vision Low Dh2987-100",
+   "producto": "MUSCULOSA ADIZERO PRO CLIMACOOL+ 3D",
+   "marca": "Otras",
+   "off": 16,
+   "antes": 205800,
+   "ahora": 194300
+  },
+  {
+   "fecha": "2026-12-05 15:00",
+   "tipo": "baja",
+   "producto": "Nike Air Force 1 '07 LV8",
    "marca": "Nike",
-   "off": 19,
-   "antes": 166200,
-   "ahora": 158300
+   "off": 40,
+   "antes": 207000,
+   "ahora": 200100
   },
   {
-   "fecha": "2026-12-05 14:22",
+   "fecha": "2026-12-05 15:00",
    "tipo": "baja",
-   "producto": "Traje De Neoprene Superflex Billabong 22 Absolute Fl B Niño",
-   "marca": "Billabong",
-   "off": 32,
-   "antes": 161000,
-   "ahora": 155400
-  },
-  {
-   "fecha": "2026-12-05 14:22",
-   "tipo": "baja",
-   "producto": "Mochila Billabong Norfolk Pack 27 L Notebook Color Grh",
-   "marca": "Billabong",
-   "off": 33,
-   "antes": 80500,
-   "ahora": 76600
-  },
-  {
-   "fecha": "2026-12-05 14:22",
-   "tipo": "baja",
-   "producto": "Mochila Billabong Norfolk Pack 27 L Notebook Color RAV",
-   "marca": "Billabong",
-   "off": 33,
-   "antes": 80500,
-   "ahora": 76600
-  },
-  {
-   "fecha": "2026-12-05 14:22",
-   "tipo": "baja",
-   "producto": "Mochila Billabong Norfolk Pack 27 L Notebook Color Bmro",
-   "marca": "Billabong",
-   "off": 33,
-   "antes": 80500,
-   "ahora": 76600
-  },
-  {
-   "fecha": "2026-12-05 14:22",
-   "tipo": "baja",
-   "producto": "Riñonera Element Hombre Riñonera By Way Belt Bag Negro",
-   "marca": "Element",
-   "off": 23,
-   "antes": 46000,
-   "ahora": 44100
-  },
-  {
-   "fecha": "2026-12-05 14:22",
-   "tipo": "baja",
-   "producto": "Bermuda Hombre Element Howland Elastic Short",
-   "marca": "Element",
-   "off": 31,
-   "antes": 56300,
-   "ahora": 55200
-  },
-  {
-   "fecha": "2026-12-05 14:22",
-   "tipo": "baja",
-   "producto": "Bermuda Short Hombre Element Chillin Cargo",
-   "marca": "Element",
-   "off": 21,
-   "antes": 69000,
-   "ahora": 68000
-  },
-  {
-   "fecha": "2026-12-05 14:22",
-   "tipo": "baja",
-   "producto": "Riñonera Element Hombre Pit Pouch Bag Color Negro",
-   "marca": "Element",
-   "off": 21,
-   "antes": 46000,
-   "ahora": 45200
+   "producto": "Camiseta Puma Platense Train De Hombre",
+   "marca": "Puma",
+   "off": 52,
+   "antes": 53400,
+   "ahora": 49700
   }
  ]
 }
