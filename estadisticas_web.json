@@ -1,13 +1,13 @@
 {
- "actualizado": "2026-12-05 15:00",
+ "actualizado": "2026-12-07 11:44",
  "kpis": {
-  "activas": 2886,
-  "off_prom": 36.9,
+  "activas": 2843,
+  "off_prom": 36.0,
   "max_off": 75.0,
-  "ahorro_prom": 33400,
-  "nuevas_24h": 21,
-  "bajas_24h": 4,
-  "agotadas_24h": 273,
+  "ahorro_prom": 32900,
+  "nuevas_24h": 0,
+  "bajas_24h": 0,
+  "agotadas_24h": 300,
   "en_minimo": 0
  },
  "por_marca": [
@@ -18,38 +18,23 @@
   },
   {
    "nombre": "Columbia",
-   "cantidad": 7,
+   "cantidad": 6,
    "off_prom": 69.0
   },
   {
-   "nombre": "Kickers",
-   "cantidad": 1,
-   "off_prom": 62.0
-  },
-  {
-   "nombre": "Wilson",
-   "cantidad": 1,
-   "off_prom": 60.0
-  },
-  {
-   "nombre": "Mitchell & Ness",
-   "cantidad": 7,
+   "nombre": "Lotto",
+   "cantidad": 67,
    "off_prom": 58.6
   },
   {
-   "nombre": "Lotto",
-   "cantidad": 65,
-   "off_prom": 57.9
-  },
-  {
    "nombre": "Umbro",
-   "cantidad": 22,
-   "off_prom": 57.2
+   "cantidad": 21,
+   "off_prom": 56.8
   },
   {
    "nombre": "Asics",
-   "cantidad": 65,
-   "off_prom": 55.5
+   "cantidad": 56,
+   "off_prom": 54.7
   },
   {
    "nombre": "Skechers",
@@ -57,9 +42,9 @@
    "off_prom": 52.4
   },
   {
-   "nombre": "Hurley",
-   "cantidad": 27,
-   "off_prom": 50.2
+   "nombre": "Marcel",
+   "cantidad": 5,
+   "off_prom": 50.6
   },
   {
    "nombre": "Levi's",
@@ -67,14 +52,19 @@
    "off_prom": 50.0
   },
   {
-   "nombre": "Marcel",
-   "cantidad": 6,
-   "off_prom": 48.8
+   "nombre": "Babolat",
+   "cantidad": 3,
+   "off_prom": 45.7
   },
   {
-   "nombre": "Atlét",
-   "cantidad": 13,
-   "off_prom": 47.5
+   "nombre": "Mitchell & Ness",
+   "cantidad": 2,
+   "off_prom": 45.0
+  },
+  {
+   "nombre": "Saucony",
+   "cantidad": 10,
+   "off_prom": 44.9
   },
   {
    "nombre": "Diadora",
@@ -82,59 +72,54 @@
    "off_prom": 44.5
   },
   {
-   "nombre": "Saucony",
-   "cantidad": 13,
-   "off_prom": 44.5
+   "nombre": "Atlét",
+   "cantidad": 16,
+   "off_prom": 44.3
   },
   {
    "nombre": "Head",
-   "cantidad": 11,
-   "off_prom": 42.5
+   "cantidad": 13,
+   "off_prom": 43.6
   },
   {
    "nombre": "Puma",
-   "cantidad": 293,
-   "off_prom": 42.0
-  },
-  {
-   "nombre": "Babolat",
-   "cantidad": 6,
-   "off_prom": 41.8
+   "cantidad": 321,
+   "off_prom": 41.4
   },
   {
    "nombre": "Under Armour",
-   "cantidad": 41,
-   "off_prom": 41.7
+   "cantidad": 34,
+   "off_prom": 40.7
   },
   {
-   "nombre": "Jordan",
-   "cantidad": 59,
-   "off_prom": 40.1
-  },
-  {
-   "nombre": "Adidas",
-   "cantidad": 523,
-   "off_prom": 40.1
+   "nombre": "Athix",
+   "cantidad": 1,
+   "off_prom": 40.0
   },
   {
    "nombre": "Nike",
-   "cantidad": 298,
-   "off_prom": 39.1
+   "cantidad": 329,
+   "off_prom": 39.7
+  },
+  {
+   "nombre": "Adidas",
+   "cantidad": 491,
+   "off_prom": 37.3
+  },
+  {
+   "nombre": "Jordan",
+   "cantidad": 58,
+   "off_prom": 36.8
   },
   {
    "nombre": "Joma",
-   "cantidad": 6,
-   "off_prom": 37.0
+   "cantidad": 5,
+   "off_prom": 36.4
   },
   {
    "nombre": "Topper",
-   "cantidad": 114,
-   "off_prom": 35.4
-  },
-  {
-   "nombre": "Salomon",
-   "cantidad": 1,
-   "off_prom": 35.0
+   "cantidad": 118,
+   "off_prom": 35.5
   },
   {
    "nombre": "Volcom",
@@ -143,28 +128,38 @@
   },
   {
    "nombre": "Otras",
-   "cantidad": 809,
-   "off_prom": 33.7
+   "cantidad": 779,
+   "off_prom": 33.2
+  },
+  {
+   "nombre": "Hurley",
+   "cantidad": 13,
+   "off_prom": 32.4
   },
   {
    "nombre": "Vans",
    "cantidad": 85,
-   "off_prom": 32.4
+   "off_prom": 32.3
   },
   {
-   "nombre": "Le Coq Sportif",
-   "cantidad": 5,
-   "off_prom": 29.6
+   "nombre": "New Balance",
+   "cantidad": 6,
+   "off_prom": 30.0
   },
   {
    "nombre": "Crocs",
    "cantidad": 7,
-   "off_prom": 28.9
+   "off_prom": 29.6
   },
   {
-   "nombre": "New Balance",
-   "cantidad": 8,
-   "off_prom": 28.8
+   "nombre": "Kappa",
+   "cantidad": 50,
+   "off_prom": 27.5
+  },
+  {
+   "nombre": "Element",
+   "cantidad": 2,
+   "off_prom": 27.5
   },
   {
    "nombre": "Rip Curl",
@@ -172,17 +167,17 @@
    "off_prom": 26.8
   },
   {
-   "nombre": "Element",
-   "cantidad": 10,
-   "off_prom": 26.6
-  },
-  {
-   "nombre": "Kappa",
-   "cantidad": 51,
-   "off_prom": 26.2
+   "nombre": "Le Coq Sportif",
+   "cantidad": 4,
+   "off_prom": 25.8
   },
   {
    "nombre": "John Foos",
+   "cantidad": 1,
+   "off_prom": 25.0
+  },
+  {
+   "nombre": "DC Shoes",
    "cantidad": 1,
    "off_prom": 25.0
   },
@@ -197,19 +192,24 @@
    "off_prom": 24.4
   },
   {
+   "nombre": "Salomon",
+   "cantidad": 2,
+   "off_prom": 22.5
+  },
+  {
    "nombre": "Fila",
-   "cantidad": 156,
-   "off_prom": 22.2
+   "cantidad": 153,
+   "off_prom": 21.8
   },
   {
    "nombre": "Reebok",
-   "cantidad": 88,
-   "off_prom": 20.3
+   "cantidad": 94,
+   "off_prom": 20.5
   },
   {
-   "nombre": "DC Shoes",
-   "cantidad": 1,
-   "off_prom": 17.0
+   "nombre": "Billabong",
+   "cantidad": 4,
+   "off_prom": 20.5
   },
   {
    "nombre": "Olympikus",
@@ -235,31 +235,31 @@
  "rangos": [
   {
    "rango": "10–19%",
-   "cantidad": 338
+   "cantidad": 332
   },
   {
    "rango": "20–29%",
-   "cantidad": 729
+   "cantidad": 722
   },
   {
    "rango": "30–39%",
-   "cantidad": 587
+   "cantidad": 630
   },
   {
    "rango": "40–49%",
-   "cantidad": 502
+   "cantidad": 519
   },
   {
    "rango": "50–59%",
-   "cantidad": 379
+   "cantidad": 406
   },
   {
    "rango": "60–69%",
-   "cantidad": 237
+   "cantidad": 146
   },
   {
    "rango": "70% o más",
-   "cantidad": 114
+   "cantidad": 88
   }
  ],
  "serie": [
@@ -287,226 +287,194 @@
    "fecha": "2026-12-05",
    "ofertas": 2886,
    "off_prom": 36.9
+  },
+  {
+   "fecha": "2026-12-07",
+   "ofertas": 2843,
+   "off_prom": 36.0
   }
  ],
  "movimientos": [
   {
-   "fecha": "2026-12-05 15:00",
+   "fecha": "2026-12-07 11:44",
    "tipo": "agotada",
-   "producto": "Zapatillas Adidas Campus 00S Mujer Azul",
-   "marca": "Adidas",
-   "off": 34,
-   "antes": 264500,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-05 15:00",
-   "tipo": "agotada",
-   "producto": "REMERA KAPPA AUTHENTIC RUNIS CELESTE",
-   "marca": "Kappa",
-   "off": 20,
-   "antes": 31500,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-05 15:00",
-   "tipo": "agotada",
-   "producto": "CAMPERA CON CAPUCHA REEBOK MULTI BADGE NEGRA",
-   "marca": "Reebok",
-   "off": 20,
-   "antes": 91100,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-05 15:00",
-   "tipo": "agotada",
-   "producto": "BOTINES DE FUTBOL ADIDAS COPA PURE II CLUB TF BLANCO",
-   "marca": "Adidas",
-   "off": 40,
-   "antes": 75900,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-05 15:00",
-   "tipo": "agotada",
-   "producto": "BOTINES DE FUTSAL NIKE MERCURIAL VAPOR 16 ACADEMY ROSA",
-   "marca": "Nike",
-   "off": 20,
-   "antes": 184000,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-05 15:00",
-   "tipo": "agotada",
-   "producto": "BOTINES DE FUTSAL ADIDAS X CRAZYFAST LEAGUE AMARILLO",
-   "marca": "Adidas",
-   "off": 40,
-   "antes": 103500,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-05 15:00",
-   "tipo": "agotada",
-   "producto": "BOTINES DE FUTBOL HEAD CLASSIC TF NEGRO",
-   "marca": "Head",
-   "off": 19,
-   "antes": 74700,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-05 15:00",
-   "tipo": "agotada",
-   "producto": "CAMISETA DE SAN LORENZO ATOMIK OFICIAL ROJA",
+   "producto": "Remera MC Feel The Outside",
    "marca": "Otras",
-   "off": 30,
-   "antes": 96900,
+   "off": 20,
+   "antes": 50600,
    "ahora": null
   },
   {
-   "fecha": "2026-12-05 15:00",
+   "fecha": "2026-12-07 11:44",
    "tipo": "agotada",
-   "producto": "BOTINES DE FUTBOL ADIDAS PREDATOR LEAGUE TF NINO NINA NEGRO",
-   "marca": "Adidas",
-   "off": 40,
-   "antes": 79300,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-05 15:00",
-   "tipo": "agotada",
-   "producto": "BOTINES DE FUTBOL ADIDAS COPA PURE 2 CLUB TF NINO NINA CRUDO",
-   "marca": "Adidas",
-   "off": 40,
-   "antes": 65500,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-05 15:00",
-   "tipo": "agotada",
-   "producto": "CAMISETA DE SAN LORENZO ATOMIK ALTERNATIVA BLANCA",
+   "producto": "Remera MC Lap Time",
    "marca": "Otras",
-   "off": 30,
-   "antes": 96900,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-05 15:00",
-   "tipo": "agotada",
-   "producto": "CHOMBA DE RACING KAPPA SALIDA PETROLEO",
-   "marca": "Kappa",
-   "off": 30,
+   "off": 20,
    "antes": 64400,
    "ahora": null
   },
   {
-   "fecha": "2026-12-05 15:00",
+   "fecha": "2026-12-07 11:44",
    "tipo": "agotada",
-   "producto": "BOTINES DE FUTBOL UMBRO SCORE TF AMARILLO",
+   "producto": "Remera MC Global Heat Color Block",
+   "marca": "Otras",
+   "off": 20,
+   "antes": 73600,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-07 11:44",
+   "tipo": "agotada",
+   "producto": "Jean Aqua Cult Blue Regular Fit",
+   "marca": "Otras",
+   "off": 38,
+   "antes": 86200,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-07 11:44",
+   "tipo": "agotada",
+   "producto": "Jean Aqua Cult Rinse",
+   "marca": "Otras",
+   "off": 38,
+   "antes": 86200,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-07 11:44",
+   "tipo": "agotada",
+   "producto": "Boxer Logo Seamless Niños",
+   "marca": "Otras",
+   "off": 50,
+   "antes": 9800,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-07 11:44",
+   "tipo": "agotada",
+   "producto": "Zapatillas Adidas Superstar Lux Unisex Negra",
+   "marca": "Adidas",
+   "off": 20,
+   "antes": 322000,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-07 11:44",
+   "tipo": "agotada",
+   "producto": "SHORT DE RUNNING GRIS",
+   "marca": "Otras",
+   "off": 30,
+   "antes": 29900,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-07 11:44",
+   "tipo": "agotada",
+   "producto": "BUZO CON CAPUCHA REEBOK TRENT 2 COL LOGO GRIS",
+   "marca": "Reebok",
+   "off": 20,
+   "antes": 64400,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-07 11:44",
+   "tipo": "agotada",
+   "producto": "BOTINES DE FUTBOL NIKE TIEMPO LEGEND 10 PRO TF PLATEADO",
+   "marca": "Nike",
+   "off": 20,
+   "antes": 266800,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-07 11:44",
+   "tipo": "agotada",
+   "producto": "BOTINERO TIFOX NEGRO",
+   "marca": "Otras",
+   "off": 26,
+   "antes": 23000,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-07 11:44",
+   "tipo": "agotada",
+   "producto": "BOTINES DE FUTSAL UMBRO WARSKIN ROJO",
    "marca": "Umbro",
    "off": 30,
    "antes": 49100,
    "ahora": null
   },
   {
-   "fecha": "2026-12-05 15:00",
+   "fecha": "2026-12-07 11:44",
    "tipo": "agotada",
-   "producto": "ZAPATILLAS JORDAN FLIGHT HOMBRE",
-   "marca": "Jordan",
-   "off": 55,
-   "antes": 113800,
+   "producto": "BOTINES DE FUTBOL ADIDAS COPA 20.3 FG NINO NINA BLANCO",
+   "marca": "Adidas",
+   "off": 50,
+   "antes": 46000,
    "ahora": null
   },
   {
-   "fecha": "2026-12-05 15:00",
+   "fecha": "2026-12-07 11:44",
    "tipo": "agotada",
-   "producto": "CAMISETA NIKE CURRY STEPHEN GOLDEN STATE WARRIORS NIÑOS",
-   "marca": "Nike",
-   "off": 70,
-   "antes": 55200,
+   "producto": "BOTINES DE FUTBOL PUMA ULTRA 5 MATCH FG/AG BLANCO",
+   "marca": "Puma",
+   "off": 20,
+   "antes": 138000,
    "ahora": null
   },
   {
-   "fecha": "2026-12-05 15:00",
+   "fecha": "2026-12-07 11:44",
    "tipo": "agotada",
-   "producto": "Traje De Neoprene Superflex Billabong 22 Absolute Fl B Niño",
-   "marca": "Billabong",
+   "producto": "ZAPATILLAS DE MESSI ADIDAS SAMBA BLANCO",
+   "marca": "Adidas",
+   "off": 40,
+   "antes": 138000,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-07 11:44",
+   "tipo": "agotada",
+   "producto": "BOTINES DE FUTBOL ADIDAS PREDATOR CLUB FXG NINO NINA NEGRO",
+   "marca": "Adidas",
+   "off": 40,
+   "antes": 65500,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-07 11:44",
+   "tipo": "agotada",
+   "producto": "BOTINES DE FUTBOL ADIDAS PREDATOR ACCURACY. 3 FG NINO NINA BLANCO",
+   "marca": "Adidas",
+   "off": 40,
+   "antes": 79300,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-07 11:44",
+   "tipo": "agotada",
+   "producto": "CAMPERON DE ARGENTINA ADIDAS PARKA STADIUM AZUL",
+   "marca": "Adidas",
+   "off": 20,
+   "antes": 322000,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-07 11:44",
+   "tipo": "agotada",
+   "producto": "CAMISETA DE ITALIA ADIDAS OFICIAL NINO NINA AZUL",
+   "marca": "Adidas",
    "off": 32,
-   "antes": 155400,
+   "antes": 86200,
    "ahora": null
   },
   {
-   "fecha": "2026-12-05 15:00",
+   "fecha": "2026-12-07 11:44",
    "tipo": "agotada",
-   "producto": "Mochila Billabong Norfolk Pack 27 L Notebook Color Bmro",
-   "marca": "Billabong",
-   "off": 33,
-   "antes": 76600,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-05 15:00",
-   "tipo": "agotada",
-   "producto": "Mochila Billabong Norfolk Pack 27 L Notebook Color RAV",
-   "marca": "Billabong",
-   "off": 33,
-   "antes": 76600,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-05 15:00",
-   "tipo": "agotada",
-   "producto": "Mochila Billabong Norfolk Pack 27 L Notebook Color Grh",
-   "marca": "Billabong",
-   "off": 33,
-   "antes": 76600,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-05 15:00",
-   "tipo": "agotada",
-   "producto": "Remera Wide Floral Billabong Hombre",
-   "marca": "Billabong",
-   "off": 21,
-   "antes": 30000,
+   "producto": "ZAPATILLAS ADIDAS ORIGINALS JABBAR LO HOMBRE",
+   "marca": "Adidas",
+   "off": 50,
+   "antes": 92000,
    "ahora": null
   }
  ],
- "top_bajadas_semana": [
-  {
-   "fecha": "2026-12-05 15:00",
-   "tipo": "baja",
-   "producto": "ZAPATILLAS JAPAN",
-   "marca": "Otras",
-   "off": 29,
-   "antes": 182800,
-   "ahora": 171300
-  },
-  {
-   "fecha": "2026-12-05 15:00",
-   "tipo": "baja",
-   "producto": "MUSCULOSA ADIZERO PRO CLIMACOOL+ 3D",
-   "marca": "Otras",
-   "off": 16,
-   "antes": 205800,
-   "ahora": 194300
-  },
-  {
-   "fecha": "2026-12-05 15:00",
-   "tipo": "baja",
-   "producto": "Nike Air Force 1 '07 LV8",
-   "marca": "Nike",
-   "off": 40,
-   "antes": 207000,
-   "ahora": 200100
-  },
-  {
-   "fecha": "2026-12-05 15:00",
-   "tipo": "baja",
-   "producto": "Camiseta Puma Platense Train De Hombre",
-   "marca": "Puma",
-   "off": 52,
-   "antes": 53400,
-   "ahora": 49700
-  }
- ]
+ "top_bajadas_semana": []
 }
