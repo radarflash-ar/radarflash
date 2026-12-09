@@ -1,13 +1,13 @@
 {
- "actualizado": "2026-12-08 20:15",
+ "actualizado": "2026-12-08 21:04",
  "kpis": {
-  "activas": 2872,
-  "off_prom": 36.1,
+  "activas": 2859,
+  "off_prom": 36.2,
   "max_off": 75.0,
-  "ahorro_prom": 31700,
-  "nuevas_24h": 55,
-  "bajas_24h": 6,
-  "agotadas_24h": 236,
+  "ahorro_prom": 32000,
+  "nuevas_24h": 52,
+  "bajas_24h": 7,
+  "agotadas_24h": 238,
   "en_minimo": 0
  },
  "por_marca": [
@@ -32,14 +32,14 @@
    "off_prom": 58.9
   },
   {
-   "nombre": "Asics",
-   "cantidad": 56,
-   "off_prom": 55.7
+   "nombre": "Umbro",
+   "cantidad": 20,
+   "off_prom": 57.6
   },
   {
-   "nombre": "Umbro",
-   "cantidad": 21,
-   "off_prom": 55.6
+   "nombre": "Asics",
+   "cantidad": 58,
+   "off_prom": 54.6
   },
   {
    "nombre": "Mitchell & Ness",
@@ -87,13 +87,13 @@
    "off_prom": 42.7
   },
   {
-   "nombre": "Puma",
-   "cantidad": 282,
-   "off_prom": 40.9
+   "nombre": "Head",
+   "cantidad": 17,
+   "off_prom": 41.8
   },
   {
-   "nombre": "Head",
-   "cantidad": 18,
+   "nombre": "Puma",
+   "cantidad": 283,
    "off_prom": 40.9
   },
   {
@@ -102,24 +102,29 @@
    "off_prom": 40.9
   },
   {
+   "nombre": "Athix",
+   "cantidad": 1,
+   "off_prom": 40.0
+  },
+  {
    "nombre": "Nike",
-   "cantidad": 287,
+   "cantidad": 288,
    "off_prom": 38.6
   },
   {
    "nombre": "Adidas",
-   "cantidad": 529,
-   "off_prom": 37.8
-  },
-  {
-   "nombre": "Topper",
-   "cantidad": 127,
-   "off_prom": 36.5
+   "cantidad": 520,
+   "off_prom": 37.9
   },
   {
    "nombre": "Joma",
    "cantidad": 5,
    "off_prom": 36.4
+  },
+  {
+   "nombre": "Topper",
+   "cantidad": 127,
+   "off_prom": 36.2
   },
   {
    "nombre": "Volcom",
@@ -133,8 +138,8 @@
   },
   {
    "nombre": "Otras",
-   "cantidad": 837,
-   "off_prom": 33.7
+   "cantidad": 825,
+   "off_prom": 34.1
   },
   {
    "nombre": "Vans",
@@ -158,8 +163,8 @@
   },
   {
    "nombre": "Kappa",
-   "cantidad": 43,
-   "off_prom": 28.9
+   "cantidad": 46,
+   "off_prom": 28.3
   },
   {
    "nombre": "Element",
@@ -197,14 +202,14 @@
    "off_prom": 21.0
   },
   {
-   "nombre": "Le Coq Sportif",
-   "cantidad": 3,
+   "nombre": "Reebok",
+   "cantidad": 100,
    "off_prom": 20.3
   },
   {
-   "nombre": "Reebok",
-   "cantidad": 98,
-   "off_prom": 20.0
+   "nombre": "Le Coq Sportif",
+   "cantidad": 3,
+   "off_prom": 20.3
   },
   {
    "nombre": "Billabong",
@@ -240,19 +245,19 @@
  "rangos": [
   {
    "rango": "10–19%",
-   "cantidad": 350
+   "cantidad": 344
   },
   {
    "rango": "20–29%",
-   "cantidad": 736
+   "cantidad": 728
   },
   {
    "rango": "30–39%",
-   "cantidad": 627
+   "cantidad": 630
   },
   {
    "rango": "40–49%",
-   "cantidad": 492
+   "cantidad": 490
   },
   {
    "rango": "50–59%",
@@ -300,189 +305,189 @@
   },
   {
    "fecha": "2026-12-08",
-   "ofertas": 2872,
-   "off_prom": 36.1
+   "ofertas": 2859,
+   "off_prom": 36.2
   }
  ],
  "movimientos": [
   {
-   "fecha": "2026-12-08 20:15",
+   "fecha": "2026-12-08 21:04",
    "tipo": "agotada",
-   "producto": "Zapatillas Adidas Gazelle Indoor Roja",
+   "producto": "Zapatillas Adidas Campus 00S Mujer Azul",
    "marca": "Adidas",
-   "off": 32,
-   "antes": 218500,
+   "off": 21,
+   "antes": 253000,
    "ahora": null
   },
   {
-   "fecha": "2026-12-08 20:15",
+   "fecha": "2026-12-08 21:04",
    "tipo": "agotada",
-   "producto": "CAMPERA PUFFER DE ABRIGO CON CAPUCHA SHORT VERDE",
+   "producto": "CHALECO PUFFER DE ABRIGO VEST AZUL",
    "marca": "Otras",
    "off": 20,
-   "antes": 78200,
+   "antes": 60400,
    "ahora": null
   },
   {
-   "fecha": "2026-12-08 20:15",
+   "fecha": "2026-12-08 21:04",
    "tipo": "agotada",
-   "producto": "BUZO CON CAPUCHA REEBOK FRESHMAN CRUDO",
+   "producto": "REMERA REEBOK PHOTO TATTOO MUJER NEGRA",
    "marca": "Reebok",
    "off": 20,
-   "antes": 82800,
+   "antes": 47600,
    "ahora": null
   },
   {
-   "fecha": "2026-12-08 20:15",
+   "fecha": "2026-12-08 21:04",
    "tipo": "agotada",
-   "producto": "BUZO CON CAPUCHA REEBOK LOGO TRENT 2 ROJO",
-   "marca": "Reebok",
-   "off": 20,
-   "antes": 71800,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-08 20:15",
-   "tipo": "agotada",
-   "producto": "REMERA REEBOK NO MATTER THE TEST GFX NARANJA",
-   "marca": "Reebok",
-   "off": 20,
-   "antes": 40900,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-08 20:15",
-   "tipo": "agotada",
-   "producto": "BOTINES DE FUTBOL ADIDAS X SPEEDFLOW 4 FXG NINO NINA ROJO",
+   "producto": "BOTINES DE FUTBOL ADIDAS PREDATOR LEAGUE FT FG NINO NINA ROJO",
    "marca": "Adidas",
-   "off": 20,
-   "antes": 80000,
+   "off": 15,
+   "antes": 127100,
    "ahora": null
   },
   {
-   "fecha": "2026-12-08 20:15",
+   "fecha": "2026-12-08 21:04",
    "tipo": "agotada",
-   "producto": "CAMISETA DE ARGELIA ADIDAS OFICIAL AUTHENTIC 26 CRUDO",
-   "marca": "Adidas",
-   "off": 30,
-   "antes": 178200,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-08 20:15",
-   "tipo": "agotada",
-   "producto": "BOTINES DE FUTBOL HEAD CLASSIC TF NEGRO",
+   "producto": "BOTINES DE FUTBOL HEAD SPRINT TF BLANCO",
    "marca": "Head",
    "off": 25,
    "antes": 69000,
    "ahora": null
   },
   {
-   "fecha": "2026-12-08 20:15",
+   "fecha": "2026-12-08 21:04",
    "tipo": "agotada",
-   "producto": "BOTINES DE FUTBOL PUMA FUTURE 7 PLAY FG/AG NINO NINA AZUL",
-   "marca": "Puma",
-   "off": 30,
-   "antes": 72400,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-08 20:15",
-   "tipo": "agotada",
-   "producto": "BOTINES DE FUTBOL ADIDAS F50 LEAGUE FG/MG FUCSIA",
+   "producto": "CAMISETA DE ARGENTINA ADIDAS ARQUERO NEGRA",
    "marca": "Adidas",
    "off": 40,
-   "antes": 110400,
+   "antes": 82800,
    "ahora": null
   },
   {
-   "fecha": "2026-12-08 20:15",
+   "fecha": "2026-12-08 21:04",
    "tipo": "agotada",
-   "producto": "BUZO DE MILAN PUMA FTBLCULTURE NEGRO",
+   "producto": "BOTINES DE FUTSAL NIKE PHANTOM GX II ACADEMY CELESTE",
+   "marca": "Nike",
+   "off": 20,
+   "antes": 184000,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-08 21:04",
+   "tipo": "agotada",
+   "producto": "BOTINES DE FUTBOL UMBRO ADAMANT MASTER CLASS PREMIER TF NEGRO",
+   "marca": "Umbro",
+   "off": 15,
+   "antes": 136800,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-08 21:04",
+   "tipo": "agotada",
+   "producto": "BOTINES DE FUTBOL ADIDAS GOLETTO VIII TF NINO NINA NEGRO",
+   "marca": "Adidas",
+   "off": 40,
+   "antes": 44800,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-08 21:04",
+   "tipo": "agotada",
+   "producto": "CAMISETA DE SAN LORENZO ATOMIK OFICIAL ROJA",
+   "marca": "Otras",
+   "off": 30,
+   "antes": 96900,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-08 21:04",
+   "tipo": "agotada",
+   "producto": "BOTINES DE FUTBOL HEAD CLASSIC FG NINO NINA NEGRO",
+   "marca": "Head",
+   "off": 34,
+   "antes": 57500,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-08 21:04",
+   "tipo": "agotada",
+   "producto": "PANTALON MANCHESTER CITY PUMA ENTRENAMIENTO BORDO",
    "marca": "Puma",
    "off": 20,
    "antes": 101200,
    "ahora": null
   },
   {
-   "fecha": "2026-12-08 20:15",
+   "fecha": "2026-12-08 21:04",
    "tipo": "agotada",
-   "producto": "BOTINES DE FUTBOL KAPPA VELOCE FG NEGRO",
-   "marca": "Kappa",
-   "off": 20,
-   "antes": 61900,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-08 20:15",
-   "tipo": "agotada",
-   "producto": "BUZO DE INDEPENDIENTE PUMA ENTRENAMIENTO AZUL",
-   "marca": "Puma",
-   "off": 20,
-   "antes": 92000,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-08 20:15",
-   "tipo": "agotada",
-   "producto": "Camisa Elástica Estructura",
-   "marca": "Otras",
-   "off": 45,
-   "antes": 75900,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-08 20:15",
-   "tipo": "agotada",
-   "producto": "Zapatilla Reebok Floatzig Hombre Deportiva En Oferta Negro Liso 43 Ar",
+   "producto": "Zapatillas Reebok Prime Serve",
    "marca": "Reebok",
-   "off": 24,
-   "antes": 115000,
+   "off": 17,
+   "antes": 85500,
    "ahora": null
   },
   {
-   "fecha": "2026-12-08 20:15",
+   "fecha": "2026-12-08 21:04",
    "tipo": "agotada",
-   "producto": "Zapatillas Puma Cali Court Lth Mujer En Blanco Y Negro | Moo",
-   "marca": "Puma",
-   "off": 50,
-   "antes": 92000,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-08 20:15",
-   "tipo": "agotada",
-   "producto": "ZAPATILLAS FILA EURO JOGGER SPORT AZUL",
-   "marca": "Fila",
-   "off": 10,
-   "antes": 87900,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-08 20:15",
-   "tipo": "agotada",
-   "producto": "BOTINES DE FUTBOL KAPPA SORANO TF BLANCO",
-   "marca": "Kappa",
-   "off": 20,
-   "antes": 88300,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-08 20:15",
-   "tipo": "agotada",
-   "producto": "ZAPATILLAS DE RUNNING PUMA SOFTRIDE ENZO 5 MUJER NEGRA",
+   "producto": "BOTINES DE FUTBOL PUMA FUTURE 7 MATCH FG/AG NINO NINA ROSA",
    "marca": "Puma",
    "off": 30,
-   "antes": 80500,
+   "antes": 88500,
    "ahora": null
   },
   {
-   "fecha": "2026-12-08 20:15",
+   "fecha": "2026-12-08 21:04",
    "tipo": "agotada",
-   "producto": "ZAPATILLAS KAPPA LOGO ADENIS 2 NINO NINA BLANCA",
-   "marca": "Kappa",
-   "off": 10,
-   "antes": 57800,
+   "producto": "BOTINES DE FUTBOL ADIDAS PREDATOR ACCURACY. 3 FG NINO NINA NEGRO",
+   "marca": "Adidas",
+   "off": 40,
+   "antes": 72400,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-08 21:04",
+   "tipo": "agotada",
+   "producto": "ZAPATILLAS ADIDAS COURT REVIVAL BLANCA",
+   "marca": "Adidas",
+   "off": 40,
+   "antes": 96600,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-08 21:04",
+   "tipo": "agotada",
+   "producto": "ZAPATILLAS DE ENTRENAMIENTO REEBOK NANOFLEX TR 2 NEGRA",
+   "marca": "Reebok",
+   "off": 15,
+   "antes": 141700,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-08 21:04",
+   "tipo": "agotada",
+   "producto": "ZAPATILLAS ATOMIK SHADE LOW BLANCA",
+   "marca": "Otras",
+   "off": 20,
+   "antes": 55100,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-08 21:04",
+   "tipo": "agotada",
+   "producto": "ZAPATILLAS DE RUNNING ADIDAS PUREBOOST 23 MUJER NEGRA",
+   "marca": "Adidas",
+   "off": 40,
+   "antes": 131100,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-08 21:04",
+   "tipo": "agotada",
+   "producto": "ZAPATILLAS DE RUNNING ADIDAS QUESTAR 3 MUJER LILA",
+   "marca": "Adidas",
+   "off": 20,
+   "antes": 128800,
    "ahora": null
   }
  ],
@@ -531,6 +536,15 @@
    "off": 10,
    "antes": 72400,
    "ahora": 62100
+  },
+  {
+   "fecha": "2026-12-08 21:04",
+   "tipo": "baja",
+   "producto": "Zapatillas Running adidas Galaxy 7 de Mujer",
+   "marca": "Adidas",
+   "off": 49,
+   "antes": 80200,
+   "ahora": 70400
   },
   {
    "fecha": "2026-12-08 20:15",
