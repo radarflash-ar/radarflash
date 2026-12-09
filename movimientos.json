@@ -1,1595 +1,5 @@
 [
  {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "REMERA TERMICA COMPRESSION",
-  "marca": "Otras",
-  "origen": "Digital Sport",
-  "off": 48,
-  "antes": 44800,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "BOTINES LIGA 5 INDOOR",
-  "marca": "Otras",
-  "origen": "Digital Sport",
-  "off": 30,
-  "antes": 79300,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "PANTALON UNSTOPPABLE VENTED CARGO",
-  "marca": "Otras",
-  "origen": "Digital Sport",
-  "off": 51,
-  "antes": 85100,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "BUZO CANGURO CLASSIC",
-  "marca": "Otras",
-  "origen": "Digital Sport",
-  "off": 25,
-  "antes": 56300,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "BUZO CANGURO LETTERS",
-  "marca": "Otras",
-  "origen": "Digital Sport",
-  "off": 25,
-  "antes": 56300,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "CARDIGAN CARDI",
-  "marca": "Otras",
-  "origen": "Digital Sport",
-  "off": 17,
-  "antes": 90800,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "SWEATER LINES",
-  "marca": "Otras",
-  "origen": "Digital Sport",
-  "off": 14,
-  "antes": 79300,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "BUZO CANGURO SOLIS",
-  "marca": "Otras",
-  "origen": "Digital Sport",
-  "off": 19,
-  "antes": 79300,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "CAMISA TIME BOX",
-  "marca": "Otras",
-  "origen": "Digital Sport",
-  "off": 14,
-  "antes": 79300,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "BERMUDA UNION HEATHER",
-  "marca": "Otras",
-  "origen": "Digital Sport",
-  "off": 21,
-  "antes": 67800,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "BERMUDA BAGGY",
-  "marca": "Otras",
-  "origen": "Digital Sport",
-  "off": 21,
-  "antes": 90800,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "REMERA DC OMEGA SS KIDS",
-  "marca": "DC Shoes",
-  "origen": "Digital Sport",
-  "off": 17,
-  "antes": 33300,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "CALZA TERMICA VIEDMA",
-  "marca": "Otras",
-  "origen": "Digital Sport",
-  "off": 33,
-  "antes": 33300,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "PANTALON JOGGING FLARE",
-  "marca": "Otras",
-  "origen": "Digital Sport",
-  "off": 19,
-  "antes": 62100,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "PANTALON JOGGING COLLAGE",
-  "marca": "Otras",
-  "origen": "Digital Sport",
-  "off": 13,
-  "antes": 67800,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "BUZO LESSON KIDS",
-  "marca": "Otras",
-  "origen": "Digital Sport",
-  "off": 40,
-  "antes": 33300,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "CHOMBA PINES",
-  "marca": "Otras",
-  "origen": "Digital Sport",
-  "off": 13,
-  "antes": 39100,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "CAMPERA JACKET SHALLOW PUFFER KIDS",
-  "marca": "Otras",
-  "origen": "Digital Sport",
-  "off": 24,
-  "antes": 113800,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "CAMPERA SHALLOW PUFFER KIDS",
-  "marca": "Otras",
-  "origen": "Digital Sport",
-  "off": 32,
-  "antes": 102300,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "ZAPATILLAS PRIME SERVE",
-  "marca": "Otras",
-  "origen": "Digital Sport",
-  "off": 23,
-  "antes": 79300,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "CAMPERA ICON",
-  "marca": "Otras",
-  "origen": "Digital Sport",
-  "off": 32,
-  "antes": 125300,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "PANTALON ICON WOVEN",
-  "marca": "Otras",
-  "origen": "Digital Sport",
-  "off": 30,
-  "antes": 88500,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "CONJUNTO JOGGER",
-  "marca": "Otras",
-  "origen": "Digital Sport",
-  "off": 14,
-  "antes": 102300,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "BUZO ICON TERRY VARSITY",
-  "marca": "Otras",
-  "origen": "Digital Sport",
-  "off": 15,
-  "antes": 97700,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "BUZO CANGURO COLLEGE",
-  "marca": "Otras",
-  "origen": "Digital Sport",
-  "off": 19,
-  "antes": 79300,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "BUZO CANGURO CLARK",
-  "marca": "Otras",
-  "origen": "Digital Sport",
-  "off": 15,
-  "antes": 73600,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "ZAPATILLAS SPLIT FLEX",
-  "marca": "Otras",
-  "origen": "Digital Sport",
-  "off": 31,
-  "antes": 79300,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "ZAPATILLAS VECTOR",
-  "marca": "Otras",
-  "origen": "Digital Sport",
-  "off": 21,
-  "antes": 67800,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "POLLERA SIA MID",
-  "marca": "Otras",
-  "origen": "Digital Sport",
-  "off": 45,
-  "antes": 56300,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "BUZO CANGURO MOMENTUM TOP",
-  "marca": "Otras",
-  "origen": "Digital Sport",
-  "off": 26,
-  "antes": 44800,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "REMERA SUPPLY CONTRAST",
-  "marca": "Otras",
-  "origen": "Digital Sport",
-  "off": 17,
-  "antes": 33300,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "PANTALON FINANCE LOW RISE",
-  "marca": "Otras",
-  "origen": "Digital Sport",
-  "off": 21,
-  "antes": 113800,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "PANTALON DELINEZ TRACK",
-  "marca": "Otras",
-  "origen": "Digital Sport",
-  "off": 23,
-  "antes": 62100,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "PANTALON FELL ESSENTIALS",
-  "marca": "Otras",
-  "origen": "Digital Sport",
-  "off": 34,
-  "antes": 67800,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "CAMPERA MARRY ON PUFFER",
-  "marca": "Otras",
-  "origen": "Digital Sport",
-  "off": 30,
-  "antes": 194300,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "BUZO CANGURO PUMP IT UP",
-  "marca": "Otras",
-  "origen": "Digital Sport",
-  "off": 26,
-  "antes": 67800,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "REMERA SHADOW KNIT",
-  "marca": "Otras",
-  "origen": "Digital Sport",
-  "off": 35,
-  "antes": 44800,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "REMERA KICK TEXTURED TOP",
-  "marca": "Otras",
-  "origen": "Digital Sport",
-  "off": 14,
-  "antes": 79300,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "CAMPERA PRUFFEN SERIE 2",
-  "marca": "Otras",
-  "origen": "Digital Sport",
-  "off": 36,
-  "antes": 125300,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "BUZO CANGURO COMPETITION 2.0",
-  "marca": "Otras",
-  "origen": "Digital Sport",
-  "off": 30,
-  "antes": 56300,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "BUZO TURBO SERIE 2",
-  "marca": "Otras",
-  "origen": "Digital Sport",
-  "off": 18,
-  "antes": 56300,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "REMERA COMPETITION 2.0",
-  "marca": "Otras",
-  "origen": "Digital Sport",
-  "off": 17,
-  "antes": 33300,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "CAMPERA JACKET PRUFFEN SERIE 2",
-  "marca": "Otras",
-  "origen": "Digital Sport",
-  "off": 13,
-  "antes": 194300,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "PANTALON CARGO JONESTONE",
-  "marca": "Otras",
-  "origen": "Digital Sport",
-  "off": 19,
-  "antes": 102300,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "PANTALON CARGO JONESTOWN TWILL",
-  "marca": "Otras",
-  "origen": "Digital Sport",
-  "off": 19,
-  "antes": 102300,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "PANTALON JEAN STEVEN 4 BLACK",
-  "marca": "Otras",
-  "origen": "Digital Sport",
-  "off": 19,
-  "antes": 102300,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "PANTALON JEAN SABBATH",
-  "marca": "Otras",
-  "origen": "Digital Sport",
-  "off": 11,
-  "antes": 102300,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "PANTALON JEAN CHILLKAT WORKER",
-  "marca": "Otras",
-  "origen": "Digital Sport",
-  "off": 21,
-  "antes": 113800,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "PANTALON JEAN CHILLKAT WORKER DUSTY",
-  "marca": "Otras",
-  "origen": "Digital Sport",
-  "off": 21,
-  "antes": 113800,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "BUZO CANGURO HOODY SCREAM",
-  "marca": "Otras",
-  "origen": "Digital Sport",
-  "off": 27,
-  "antes": 79300,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "BUZO GLOBAL CONFUSSION",
-  "marca": "Otras",
-  "origen": "Digital Sport",
-  "off": 16,
-  "antes": 67800,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "BUZO MISSION",
-  "marca": "Otras",
-  "origen": "Digital Sport",
-  "off": 29,
-  "antes": 73600,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "Campera adidas Windweave Clima365 Terrex De Mujer",
-  "marca": "Adidas",
-  "origen": "Sporting",
-  "off": 57,
-  "antes": 124100,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "Guantes De Arquero adidas Pred GL de Hombre",
-  "marca": "Adidas",
-  "origen": "Sporting",
-  "off": 56,
-  "antes": 25300,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "Camiseta adidas Titular Alemania 1994 De Hombre",
-  "marca": "Adidas",
-  "origen": "Sporting",
-  "off": 55,
-  "antes": 93400,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "Zapatillas Urbanas adidas Bareeda de Mujer",
-  "marca": "Adidas",
-  "origen": "Sporting",
-  "off": 53,
-  "antes": 54000,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "Campera Puma Run Favorite De Hombre",
-  "marca": "Puma",
-  "origen": "Sporting",
-  "off": 53,
-  "antes": 70100,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "Campera adidas House Of Tiro De Hombre",
-  "marca": "Adidas",
-  "origen": "Sporting",
-  "off": 52,
-  "antes": 71800,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "Campera adidas Terrex Multi de Mujer",
-  "marca": "Adidas",
-  "origen": "Sporting",
-  "off": 52,
-  "antes": 82800,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "Campera adidas Windweave Clima365 Terrex De Hombre",
-  "marca": "Adidas",
-  "origen": "Sporting",
-  "off": 52,
-  "antes": 138000,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "Zapatillas Básquet adidas Dame X Unisex",
-  "marca": "Adidas",
-  "origen": "Sporting",
-  "off": 50,
-  "antes": 138000,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "Zapatillas Running adidas Galaxy 7 de Mujer",
-  "marca": "Adidas",
-  "origen": "Sporting",
-  "off": 49,
-  "antes": 70400,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "Camiseta adidas Boca Juniors 25/26 Alternativa De Hombre",
-  "marca": "Adidas",
-  "origen": "Sporting",
-  "off": 49,
-  "antes": 88000,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "Pantalón Topper Rtc Básico De Mujer",
-  "marca": "Topper",
-  "origen": "Sporting",
-  "off": 48,
-  "antes": 35600,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "Camiseta Nike Inglaterra Titular 2026 De Hombre",
-  "marca": "Nike",
-  "origen": "Sporting",
-  "off": 47,
-  "antes": 91100,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "Campera adidas Essentials Climawarm De Mujer",
-  "marca": "Adidas",
-  "origen": "Sporting",
-  "off": 45,
-  "antes": 140300,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "Buzo adidas Selección Argentina Tiro Pro Warm 26 de Hombre",
-  "marca": "Adidas",
-  "origen": "Sporting",
-  "off": 42,
-  "antes": 146000,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "Pantalón adidas Selección Argentina De Hombre",
-  "marca": "Adidas",
-  "origen": "Sporting",
-  "off": 42,
-  "antes": 99700,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "Campera adidas DNA Audi Revolut F1 Team De Hombre",
-  "marca": "Adidas",
-  "origen": "Sporting",
-  "off": 41,
-  "antes": 107500,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "Campera Atlét Rompeviento De Hombre",
-  "marca": "Atlét",
-  "origen": "Sporting",
-  "off": 41,
-  "antes": 41100,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "Campera Babolat Drive De Mujer",
-  "marca": "Babolat",
-  "origen": "Sporting",
-  "off": 39,
-  "antes": 90800,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "Camiseta adidas Seleccion Argentina 26 Arquero De Niños",
-  "marca": "Adidas",
-  "origen": "Sporting",
-  "off": 37,
-  "antes": 79300,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "Remera adidas Adi365 Climacool De Mujer",
-  "marca": "Adidas",
-  "origen": "Sporting",
-  "off": 36,
-  "antes": 51500,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "Campera Kappa Mikeli Club San Martin De Hombre",
-  "marca": "Kappa",
-  "origen": "Sporting",
-  "off": 35,
-  "antes": 117300,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "Buzo adidas de Entrenamiento de Boca Juniors Tiro 25 Competition de Niños",
-  "marca": "Adidas",
-  "origen": "Sporting",
-  "off": 35,
-  "antes": 82800,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "Camperón Kappa Helium Migolo Pro San Martín De Hombre",
-  "marca": "Kappa",
-  "origen": "Sporting",
-  "off": 35,
-  "antes": 121900,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "Zapatillas Urbanas adidas Lightshift 2.0 de Hombre",
-  "marca": "Adidas",
-  "origen": "Sporting",
-  "off": 33,
-  "antes": 100000,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "Campera adidas Tiro26 League De Hombre",
-  "marca": "Adidas",
-  "origen": "Sporting",
-  "off": 32,
-  "antes": 101200,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "Campera adidas adi365 Cheering De Hombre",
-  "marca": "Adidas",
-  "origen": "Sporting",
-  "off": 32,
-  "antes": 109200,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "Camiseta adidas Originals Bob Marley de Hombre",
-  "marca": "Adidas",
-  "origen": "Sporting",
-  "off": 31,
-  "antes": 143700,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "ZAPATILLAS DE RUNNING REEBOK FLOATZIG 1 MUJER CELESTE",
-  "marca": "Reebok",
-  "origen": "Solo Deportes",
-  "off": 29,
-  "antes": 138000,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "ZAPATILLAS KAPPA LOGO LINATE NINA BLANCA",
-  "marca": "Kappa",
-  "origen": "Solo Deportes",
-  "off": 20,
-  "antes": 44800,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "ZAPATILLAS DE RUNNING ASICS GEL-IMPRESSION 11 AZUL",
-  "marca": "Asics",
-  "origen": "Solo Deportes",
-  "off": 10,
-  "antes": 113700,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "ZAPATILLAS REEBOK CAMPIO XT UNISEX BLANCA",
-  "marca": "Reebok",
-  "origen": "Solo Deportes",
-  "off": 31,
-  "antes": 115000,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "ZAPATILLAS RUNNING PUMA VELOCITY NITRO 2 MUJER ROSA",
-  "marca": "Puma",
-  "origen": "Solo Deportes",
-  "off": 20,
-  "antes": 131600,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "ZAPATILLAS DE TENIS TOPPER SUPERSHOT UNISEX AZUL",
-  "marca": "Topper",
-  "origen": "Solo Deportes",
-  "off": 25,
-  "antes": 90600,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "ZAPATILLAS DE RUNNING NIKE QUEST 6 GRIS",
-  "marca": "Nike",
-  "origen": "Solo Deportes",
-  "off": 11,
-  "antes": 195500,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "ZAPATILLAS REEBOK GL1100 MUJER CRUDO",
-  "marca": "Reebok",
-  "origen": "Solo Deportes",
-  "off": 15,
-  "antes": 97700,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "ZAPATILLAS KAPPA LOGO MARIBEL VELCRO NINA BLANCA",
-  "marca": "Kappa",
-  "origen": "Solo Deportes",
-  "off": 20,
-  "antes": 61900,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "Campera Adidas Originals Firebird Hombre",
-  "marca": "Adidas",
-  "origen": "Cero 26",
-  "off": 30,
-  "antes": 128800,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "REMERA JORDAN BROOKLYN HOMBRE",
-  "marca": "Jordan",
-  "origen": "Grid",
-  "off": 70,
-  "antes": 82800,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "MUSCULOSA ADIDAS PERFORMANCE ADIZERO HOMBRE",
-  "marca": "Adidas",
-  "origen": "Grid",
-  "off": 65,
-  "antes": 48300,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "REMERA MITCHELL & NESS TRACY MCGRADY HOMBRE",
-  "marca": "Mitchell & Ness",
-  "origen": "Grid",
-  "off": 60,
-  "antes": 27600,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "REMERA MITCHELL & NESS CARMELO ANTHONY HOMBRE",
-  "marca": "Mitchell & Ness",
-  "origen": "Grid",
-  "off": 60,
-  "antes": 27600,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "BUZO MLB LOS ANGELES DODGERS MUJER",
-  "marca": "Otras",
-  "origen": "Grid",
-  "off": 60,
-  "antes": 29900,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "Ojotas Havaianas You Malta Mujer",
-  "marca": "Otras",
-  "origen": "IN Store",
-  "off": 25,
-  "antes": 21600,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "Short Nike Flow Ftbl Latam Hombre",
-  "marca": "Nike",
-  "origen": "Fuencarral",
-  "off": 25,
-  "antes": 90600,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "REMERA MUSCULOSA FEMENINA FILA TWIST SMART COTTON",
-  "marca": "Fila",
-  "origen": "Fila AR",
-  "off": 30,
-  "antes": 28100,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "Zapatillas Classic Leather",
-  "marca": "Otras",
-  "origen": "Reebok AR",
-  "off": 17,
-  "antes": 95000,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "Pollera Vans Authentic Chino Denim Skirt",
-  "marca": "Vans",
-  "origen": "Vans AR",
-  "off": 36,
-  "antes": 125300,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "Zapatillas Puma Suede Xl | Moov Gris 39",
-  "marca": "Puma",
-  "origen": "Moov (Mercado Libre)",
-  "off": 40,
-  "antes": 124200,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "Zapatillas Unisex Topper Capitan Tt Blanco On Sports",
-  "marca": "Topper",
-  "origen": "On Sports (Mercado Libre)",
-  "off": 30,
-  "antes": 67600,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "Mochila Multi Posición",
-  "marca": "Otras",
-  "origen": "Zara AR",
-  "off": 37,
-  "antes": 108100,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "Bamba Graffiti",
-  "marca": "Otras",
-  "origen": "Zara AR",
-  "off": 42,
-  "antes": 66700,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "REMERA JORDAN BROOKLYN HOMBRE",
-  "marca": "Jordan",
-  "origen": "NBA Store AR",
-  "off": 70,
-  "antes": 82800,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "REMERA MITCHELL & NESS TRACY MCGRADY HOMBRE",
-  "marca": "Mitchell & Ness",
-  "origen": "NBA Store AR",
-  "off": 60,
-  "antes": 27600,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "REMERA MITCHELL & NESS CARMELO ANTHONY HOMBRE",
-  "marca": "Mitchell & Ness",
-  "origen": "NBA Store AR",
-  "off": 60,
-  "antes": 27600,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "PANTALóN NBA CHICAGO BULLS NIÑOS",
-  "marca": "Otras",
-  "origen": "NBA Store AR",
-  "off": 49,
-  "antes": 33300,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "CAMISETA DE RIVER ADIDAS ALTERNATIVA NINO NINA NEGRA",
-  "marca": "Adidas",
-  "origen": "Solo Fútbol",
-  "off": 30,
-  "antes": 88500,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "PANTALON DE MANCHESTER CITY PUMA ENTRENAMIENTO AZULINO",
-  "marca": "Puma",
-  "origen": "Solo Fútbol",
-  "off": 30,
-  "antes": 88500,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "BOTINES DE FUTBOL HEAD SPRINT FG NEGRO",
-  "marca": "Head",
-  "origen": "Solo Fútbol",
-  "off": 34,
-  "antes": 57500,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "REMERA KAPPA DE FUTBOL GIOVO AZUL",
-  "marca": "Kappa",
-  "origen": "Solo Fútbol",
-  "off": 20,
-  "antes": 38100,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "BOTINES DE FUTSAL TOPPER SAN CIRO V UNISEX BLANCO",
-  "marca": "Topper",
-  "origen": "Solo Fútbol",
-  "off": 16,
-  "antes": 68900,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "BOTINES DE FUTBOL ATHIX WING FG UNISEX AMARILLO",
-  "marca": "Athix",
-  "origen": "Solo Fútbol",
-  "off": 40,
-  "antes": 34500,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "CAMISETA DE CABRAL DE INDEPENDIENTE PUMA ALTERNATIVA 10 NEGRA",
-  "marca": "Puma",
-  "origen": "Solo Fútbol",
-  "off": 20,
-  "antes": 128800,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "BUZO MEDIO CIERRE REEBOK DE FUTBOL SOCCER TRACK NEGRO",
-  "marca": "Reebok",
-  "origen": "Solo Fútbol",
-  "off": 32,
-  "antes": 80500,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "CAMISETA DE VELEZ MACRON ALTERNATIVA AZUL",
-  "marca": "Otras",
-  "origen": "Solo Fútbol",
-  "off": 10,
-  "antes": 114300,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "SHORT CON CALZA DE RUNNING AZUL",
-  "marca": "Otras",
-  "origen": "Solo Urbano",
-  "off": 29,
-  "antes": 33300,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "Zapatillas Adidas Superstar II Unisex Negra",
-  "marca": "Adidas",
-  "origen": "Zeus Shoes",
-  "off": 18,
-  "antes": 264500,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 10:24",
-  "tipo": "agotada",
-  "producto": "CAMISA RIP CURL ASSORT",
-  "marca": "Rip Curl",
-  "origen": "Rip Curl AR",
-  "off": 29,
-  "antes": 57500,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-09 11:02",
-  "tipo": "nueva",
-  "producto": "CAMPERA ZUMM HOMBRE",
-  "marca": "Otras",
-  "origen": "Dash Deportes",
-  "off": 60,
-  "antes": null,
-  "ahora": 13800
- },
- {
-  "fecha": "2026-12-09 11:02",
-  "tipo": "baja",
-  "producto": "ZAPATILLAS SKATE URBAN",
-  "marca": "Otras",
-  "origen": "Digital Sport",
-  "off": 13,
-  "antes": 67800,
-  "ahora": 63200
- },
- {
-  "fecha": "2026-12-09 11:02",
-  "tipo": "suba",
-  "producto": "ZAPATILLAS OSAKA",
-  "marca": "Otras",
-  "origen": "Digital Sport",
-  "off": 11,
-  "antes": 44800,
-  "ahora": 55200
- },
- {
-  "fecha": "2026-12-09 11:02",
-  "tipo": "suba",
-  "producto": "ZAPATILLAS ENTRENAMIENTO 2.0",
-  "marca": "Otras",
-  "origen": "Digital Sport",
-  "off": 14,
-  "antes": 67800,
-  "ahora": 79300
- },
- {
-  "fecha": "2026-12-09 11:02",
-  "tipo": "baja",
-  "producto": "ZAPATILLAS SKATE MAX",
-  "marca": "Otras",
-  "origen": "Digital Sport",
-  "off": 18,
-  "antes": 72400,
-  "ahora": 56300
- },
- {
-  "fecha": "2026-12-09 11:02",
-  "tipo": "nueva",
-  "producto": "VESTIDO MINI SURF HOLIDAY",
-  "marca": "Otras",
-  "origen": "Digital Sport",
-  "off": 51,
-  "antes": null,
-  "ahora": 39100
- },
- {
-  "fecha": "2026-12-09 11:02",
-  "tipo": "nueva",
-  "producto": "MEDIAS COOPER II",
-  "marca": "Otras",
-  "origen": "Digital Sport",
-  "off": 24,
-  "antes": null,
-  "ahora": 21800
- },
- {
-  "fecha": "2026-12-09 11:02",
-  "tipo": "nueva",
-  "producto": "MORRAL SMALL MESSENGER",
-  "marca": "Otras",
-  "origen": "Digital Sport",
-  "off": 25,
-  "antes": null,
-  "ahora": 67800
- },
- {
-  "fecha": "2026-12-09 11:02",
-  "tipo": "nueva",
-  "producto": "ZAPATILLAS NIKE SB FORCE 58",
-  "marca": "Nike",
-  "origen": "Digital Sport",
-  "off": 24,
-  "antes": null,
-  "ahora": 148300
- },
- {
-  "fecha": "2026-12-09 11:02",
-  "tipo": "nueva",
-  "producto": "ZAPATILLAS NIKE SB DUNK LOW PRO SOM TUM",
-  "marca": "Nike",
-  "origen": "Digital Sport",
-  "off": 50,
-  "antes": null,
-  "ahora": 159800
- },
- {
-  "fecha": "2026-12-09 11:02",
-  "tipo": "nueva",
-  "producto": "GORRA COLLEGIATE",
-  "marca": "Otras",
-  "origen": "Digital Sport",
-  "off": 19,
-  "antes": null,
-  "ahora": 55200
- },
- {
-  "fecha": "2026-12-09 11:02",
-  "tipo": "nueva",
-  "producto": "GORRA ICON EYES",
-  "marca": "Otras",
-  "origen": "Digital Sport",
-  "off": 19,
-  "antes": null,
-  "ahora": 55200
- },
- {
-  "fecha": "2026-12-09 11:02",
-  "tipo": "nueva",
-  "producto": "REMERA PRECISION",
-  "marca": "Otras",
-  "origen": "Digital Sport",
-  "off": 20,
-  "antes": null,
-  "ahora": 63200
- },
- {
-  "fecha": "2026-12-09 11:02",
-  "tipo": "nueva",
-  "producto": "REMERA ULTRAS",
-  "marca": "Otras",
-  "origen": "Digital Sport",
-  "off": 20,
-  "antes": null,
-  "ahora": 63200
- },
- {
-  "fecha": "2026-12-09 11:02",
-  "tipo": "nueva",
-  "producto": "REMERA COLLEGIATE",
-  "marca": "Otras",
-  "origen": "Digital Sport",
-  "off": 20,
-  "antes": null,
-  "ahora": 63200
- },
- {
-  "fecha": "2026-12-09 11:02",
-  "tipo": "nueva",
-  "producto": "REMERA BLINDFOLD",
-  "marca": "Otras",
-  "origen": "Digital Sport",
-  "off": 24,
-  "antes": null,
-  "ahora": 51700
- },
- {
-  "fecha": "2026-12-09 11:02",
-  "tipo": "nueva",
-  "producto": "CAMPERA JEAN WORKMAN",
-  "marca": "Otras",
-  "origen": "Digital Sport",
-  "off": 50,
-  "antes": null,
-  "ahora": 148300
- },
- {
-  "fecha": "2026-12-09 11:02",
-  "tipo": "suba",
-  "producto": "ZAPATILLAS ADIZERO EVO SL ZIP-UP",
-  "marca": "Otras",
-  "origen": "Digital Sport",
-  "off": 22,
-  "antes": 240300,
-  "ahora": 297800
- },
- {
-  "fecha": "2026-12-09 11:02",
-  "tipo": "nueva",
-  "producto": "ZAPATILLAS SOUTH",
-  "marca": "Otras",
-  "origen": "Digital Sport",
-  "off": 19,
-  "antes": null,
-  "ahora": 67800
- },
- {
-  "fecha": "2026-12-09 11:02",
-  "tipo": "nueva",
-  "producto": "CAMPERA NBA CHICAGO BULLS EMB LOGO",
-  "marca": "Otras",
-  "origen": "Digital Sport",
-  "off": 20,
-  "antes": null,
-  "ahora": 90800
- },
- {
-  "fecha": "2026-12-09 11:02",
-  "tipo": "nueva",
-  "producto": "CARTERA DUBRA",
-  "marca": "Otras",
-  "origen": "Digital Sport",
-  "off": 11,
-  "antes": null,
-  "ahora": 56300
- },
- {
-  "fecha": "2026-12-09 11:02",
-  "tipo": "nueva",
-  "producto": "Zapatillas Running adidas Runfalcon 5 de Hombre",
-  "marca": "Adidas",
-  "origen": "Sporting",
-  "off": 43,
-  "antes": null,
-  "ahora": 78200
- },
- {
-  "fecha": "2026-12-09 11:02",
-  "tipo": "nueva",
-  "producto": "Zapatillas Trekking Salomon Outscape de Hombre",
-  "marca": "Salomon",
-  "origen": "Sporting",
-  "off": 40,
-  "antes": null,
-  "ahora": 110400
- },
- {
-  "fecha": "2026-12-09 11:02",
-  "tipo": "baja",
-  "producto": "Buzo adidas Essentials de Hombre",
-  "marca": "Adidas",
-  "origen": "Sporting",
-  "off": 34,
-  "antes": 70100,
-  "ahora": 67800
- },
- {
-  "fecha": "2026-12-09 11:02",
-  "tipo": "nueva",
-  "producto": "Botines adidas F50 Pro para Pasto Artificial Unisex",
-  "marca": "Adidas",
-  "origen": "Sporting",
-  "off": 30,
-  "antes": null,
-  "ahora": 241500
- },
- {
-  "fecha": "2026-12-09 11:02",
-  "tipo": "nueva",
-  "producto": "Pelota adidas Fútbol World Cup 26™ Trionda Pro",
-  "marca": "Adidas",
-  "origen": "Sporting",
-  "off": 30,
-  "antes": null,
-  "ahora": 241500
- },
- {
-  "fecha": "2026-12-09 11:02",
-  "tipo": "nueva",
-  "producto": "Pelota AFA25 PRO adidas Unisex",
-  "marca": "Adidas",
-  "origen": "Sporting",
-  "off": 30,
-  "antes": null,
-  "ahora": 241500
- },
- {
-  "fecha": "2026-12-09 11:02",
-  "tipo": "nueva",
-  "producto": "Pelota De Básquet Spalding Tf-1000 Legacy N°7",
-  "marca": "Otras",
-  "origen": "Sporting",
-  "off": 30,
-  "antes": null,
-  "ahora": 185200
- },
- {
-  "fecha": "2026-12-09 11:02",
-  "tipo": "nueva",
-  "producto": "Zapatillas Urbanas adidas Grand Court 3.0 de Niños",
-  "marca": "Adidas",
-  "origen": "Sporting",
-  "off": 30,
-  "antes": null,
-  "ahora": 67800
- },
- {
-  "fecha": "2026-12-09 11:02",
-  "tipo": "nueva",
-  "producto": "Botines Joma Aguila 24 FG de Hombre",
-  "marca": "Joma",
-  "origen": "Sporting",
-  "off": 30,
-  "antes": null,
-  "ahora": 40500
- },
- {
-  "fecha": "2026-12-09 11:02",
-  "tipo": "nueva",
-  "producto": "Camiseta adidas Tercera Selección México 26 Versión Jugador de Hombre",
-  "marca": "Adidas",
-  "origen": "Sporting",
-  "off": 30,
-  "antes": null,
-  "ahora": 178200
- },
- {
-  "fecha": "2026-12-09 11:02",
-  "tipo": "nueva",
-  "producto": "Mochila adidas Mercedes AMG Petronas F1",
-  "marca": "Adidas",
-  "origen": "Sporting",
-  "off": 29,
-  "antes": null,
-  "ahora": 193200
- },
- {
-  "fecha": "2026-12-09 11:02",
-  "tipo": "nueva",
-  "producto": "Buzo Puma Comfort De Mujer",
-  "marca": "Puma",
-  "origen": "Sporting",
-  "off": 29,
-  "antes": null,
-  "ahora": 73600
- },
- {
-  "fecha": "2026-12-09 11:02",
-  "tipo": "nueva",
-  "producto": "Remera Puma Relaxed Graphic Tee De Hombre",
-  "marca": "Puma",
-  "origen": "Sporting",
-  "off": 29,
-  "antes": null,
-  "ahora": 41100
- },
- {
-  "fecha": "2026-12-09 11:02",
-  "tipo": "nueva",
-  "producto": "Short Under Armour Tech™ 7\" De Hombre",
-  "marca": "Under Armour",
-  "origen": "Sporting",
-  "off": 29,
-  "antes": null,
-  "ahora": 41100
- },
- {
-  "fecha": "2026-12-09 11:02",
-  "tipo": "nueva",
-  "producto": "Gorra Vaga Feather Racing Unisex",
-  "marca": "Otras",
-  "origen": "Sporting",
-  "off": 29,
-  "antes": null,
-  "ahora": 57500
- },
- {
-  "fecha": "2026-12-09 11:02",
-  "tipo": "nueva",
-  "producto": "Gorra Vaga Scribble Unisex",
-  "marca": "Otras",
-  "origen": "Sporting",
-  "off": 29,
-  "antes": null,
-  "ahora": 57500
- },
- {
-  "fecha": "2026-12-09 11:02",
-  "tipo": "nueva",
-  "producto": "Zapatillas Urbanas adidas Street Talk Unisex",
-  "marca": "Adidas",
-  "origen": "Sporting",
-  "off": 28,
-  "antes": null,
-  "ahora": 106900
- },
- {
-  "fecha": "2026-12-09 11:02",
-  "tipo": "nueva",
-  "producto": "Zapatillas Running adidas Duramo SL 2 de Hombre",
-  "marca": "Adidas",
-  "origen": "Sporting",
-  "off": 28,
-  "antes": null,
-  "ahora": 106900
- },
- {
   "fecha": "2026-12-09 11:02",
   "tipo": "nueva",
   "producto": "Musculosa Saucony Endorphin de Hombre",
@@ -2997,6 +1407,1596 @@
   "origen": "Quiksilver AR",
   "off": 50,
   "antes": 9800,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "nueva",
+  "producto": "Remera Fila Comfort Union 1911 Mujer",
+  "marca": "Fila",
+  "origen": "Stock Center",
+  "off": 46,
+  "antes": null,
+  "ahora": 23000
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "suba",
+  "producto": "ZAPATILLAS NIKE RUN SWIFT 3 HOMBRE",
+  "marca": "Nike",
+  "origen": "Dash Deportes",
+  "off": 50,
+  "antes": 82800,
+  "ahora": 103500
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "nueva",
+  "producto": "ZAPATILLAS ADDNICE DEPORTIVO OSAKA NIÑOS",
+  "marca": "Addnice",
+  "origen": "Dash Deportes",
+  "off": 40,
+  "antes": null,
+  "ahora": 34500
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "nueva",
+  "producto": "ZAPATILLAS ADDNICE DEPORTIVA OSAKA NIÑOS",
+  "marca": "Addnice",
+  "origen": "Dash Deportes",
+  "off": 40,
+  "antes": null,
+  "ahora": 34500
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "baja",
+  "producto": "ZAPATILLAS OSAKA",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 32,
+  "antes": 55200,
+  "ahora": 44800
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "suba",
+  "producto": "ZAPATILLAS SKATE URBAN",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 11,
+  "antes": 63200,
+  "ahora": 67800
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "baja",
+  "producto": "ZAPATILLAS STAR",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 29,
+  "antes": 64400,
+  "ahora": 56300
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "baja",
+  "producto": "ZAPATILLAS ENTRENAMIENTO 2.0",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 24,
+  "antes": 79300,
+  "ahora": 67800
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "nueva",
+  "producto": "ZAPATILLAS RUNNING RESPONSE RUNNER 2",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 11,
+  "antes": null,
+  "ahora": 102300
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "suba",
+  "producto": "ZAPATILLAS ADISTAR CONTROL 5",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 29,
+  "antes": 182800,
+  "ahora": 228800
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "suba",
+  "producto": "ULTIMAS UNIDADES",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 30,
+  "antes": 33300,
+  "ahora": 56300
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "suba",
+  "producto": "SHORT BOOTY ORIGINALS SUMMER GLOW",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 16,
+  "antes": 56300,
+  "ahora": 67800
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "nueva",
+  "producto": "BOTINES JR TIEMPO MAESTRO ACADEMY",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 36,
+  "antes": null,
+  "ahora": 102300
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "nueva",
+  "producto": "BOTINES TIEMPO LIGERA PRO FG",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 38,
+  "antes": null,
+  "ahora": 228800
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "nueva",
+  "producto": "BOTINES TIEMPO MAESTRO ACADEMY TF",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 41,
+  "antes": null,
+  "ahora": 136800
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "suba",
+  "producto": "Buzo adidas Essentials de Hombre",
+  "marca": "Adidas",
+  "origen": "Sporting",
+  "off": 32,
+  "antes": 67800,
+  "ahora": 70100
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "nueva",
+  "producto": "BOTAS REEBOK ROYAL BB4590 BLANCA",
+  "marca": "Reebok",
+  "origen": "Solo Deportes",
+  "off": 20,
+  "antes": null,
+  "ahora": 114300
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "nueva",
+  "producto": "BOTINES DE FUTSAL REEBOK ESSENCE NEGRO",
+  "marca": "Reebok",
+  "origen": "Solo Deportes",
+  "off": 29,
+  "antes": null,
+  "ahora": 97700
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "nueva",
+  "producto": "ZAPATILLAS TOPPER T.350 MESH NINO NINA VERDE",
+  "marca": "Topper",
+  "origen": "Solo Deportes",
+  "off": 27,
+  "antes": null,
+  "ahora": 57400
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "nueva",
+  "producto": "ZAPATILLAS DE RUNNING REEBOK FLOATZIG 1 MUJER CORAL",
+  "marca": "Reebok",
+  "origen": "Solo Deportes",
+  "off": 29,
+  "antes": null,
+  "ahora": 138000
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "nueva",
+  "producto": "ZAPATILLAS PONY SKATE CULT NINO NINA NEGRO",
+  "marca": "Otras",
+  "origen": "Solo Deportes",
+  "off": 20,
+  "antes": null,
+  "ahora": 80500
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "nueva",
+  "producto": "ZAPATILLAS DE RUNNING NIKE AIR ZOOM STRUCTURE 25 AZUL",
+  "marca": "Nike",
+  "origen": "Solo Deportes",
+  "off": 20,
+  "antes": null,
+  "ahora": 230000
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "nueva",
+  "producto": "BOTAS REEBOK BB 4000 II MID NINO NINA BLANCA",
+  "marca": "Reebok",
+  "origen": "Solo Deportes",
+  "off": 47,
+  "antes": null,
+  "ahora": 92000
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "nueva",
+  "producto": "ZAPATILLAS PUMA R78 BLANCA",
+  "marca": "Puma",
+  "origen": "Solo Deportes",
+  "off": 20,
+  "antes": null,
+  "ahora": 92000
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "suba",
+  "producto": "ZAPATILLAS JORDAN SESSION HOMBRE",
+  "marca": "Jordan",
+  "origen": "Grid",
+  "off": 50,
+  "antes": 92000,
+  "ahora": 115000
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "nueva",
+  "producto": "Ojotas Havaianas Mujer Flash Urban",
+  "marca": "Otras",
+  "origen": "IN Store",
+  "off": 25,
+  "antes": null,
+  "ahora": 25900
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "baja",
+  "producto": "Zapatillas Nike Killshot 2 Para Mujer Blanco Fz5630-102",
+  "marca": "Nike",
+  "origen": "Nike (Mercado Libre)",
+  "off": 47,
+  "antes": 138000,
+  "ahora": 121900
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "nueva",
+  "producto": "Top Deportivo Reebok Lux Tank Corpiño Espalda Mujer Dygsport Violeta Oscuro Lisa",
+  "marca": "Reebok",
+  "origen": "Dygsport (Mercado Libre)",
+  "off": 11,
+  "antes": null,
+  "ahora": 66700
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "suba",
+  "producto": "Traje De Neoprene Superflex Billabong 22 Absolute Fl B Niño",
+  "marca": "Billabong",
+  "origen": "Billabong (Mercado Libre)",
+  "off": 30,
+  "antes": 155400,
+  "ahora": 161000
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "nueva",
+  "producto": "REMERA PUMA SUPPLY MOTO HOMBRE",
+  "marca": "Puma",
+  "origen": "NBA Store AR",
+  "off": 45,
+  "antes": null,
+  "ahora": 108100
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "nueva",
+  "producto": "BOTINES DE FUTBOL ATHIX CLOUD FG NINO NINA AZUL",
+  "marca": "Athix",
+  "origen": "Solo Fútbol",
+  "off": 60,
+  "antes": null,
+  "ahora": 23000
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "nueva",
+  "producto": "BOTINES DE FUTBOL ADIDAS X CRAZYFAST MESSI. 3 TF PLATA",
+  "marca": "Adidas",
+  "origen": "Solo Fútbol",
+  "off": 40,
+  "antes": null,
+  "ahora": 103500
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "baja",
+  "producto": "Zapatillas Adidas Campus 00S Mujer Roja",
+  "marca": "Adidas",
+  "origen": "Zeus Shoes",
+  "off": 12,
+  "antes": 264500,
+  "ahora": 253000
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "Remera Running Nike Dri-fit Mujer",
+  "marca": "Nike",
+  "origen": "Stock Center",
+  "off": 68,
+  "antes": 46000,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "ZAPATILLAS TOPPER QUARTER CS NIÑOS",
+  "marca": "Topper",
+  "origen": "Dash Deportes",
+  "off": 44,
+  "antes": 40200,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "Campera NBA REGULAR FIT SUEDE BOMBER CHICAGO BULLS HOMBRE",
+  "marca": "Otras",
+  "origen": "Dash Deportes",
+  "off": 70,
+  "antes": 44800,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "CAMPERA ZUMM HOMBRE",
+  "marca": "Otras",
+  "origen": "Dash Deportes",
+  "off": 60,
+  "antes": 13800,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "ZAPATILLAS RAY CLASSIC",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 25,
+  "antes": 51700,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "ZAPATILLAS POMPEI",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 25,
+  "antes": 56300,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "ZAPATILLAS POMPEI COLEGIAL",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 25,
+  "antes": 56300,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "ZAPATILLAS LONDON CRICKET",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 20,
+  "antes": 56300,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "ZAPATILLAS INDOOR",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 14,
+  "antes": 56300,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "ZAPATILLAS LONDON",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 14,
+  "antes": 67800,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "ZAPATILLAS SKATE KIDS",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 12,
+  "antes": 50600,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "ZAPATLLAS TERRA",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 31,
+  "antes": 67800,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "ZAPATILLAS HANDBALL SPEZIAL W",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 30,
+  "antes": 194300,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "ZAPATILLAS CLIMACOOL LACED BRUSHED",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 50,
+  "antes": 217300,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "ZAPATILLAS ADIZERO GOUKANA",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 50,
+  "antes": 228800,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "CONJUNTO PIXAR TOY STORY",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 32,
+  "antes": 102300,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "ZAPATILLAS LIGHTBLAZE",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 22,
+  "antes": 171300,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "ZAPATILLAS HANDBALL SPEZIAL LOAFER",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 26,
+  "antes": 171300,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "ZAPATILLAS GRAN COURT ALPHA",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 19,
+  "antes": 148300,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "ZAPATILLA CLIMACOOL LACED SOLID",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 24,
+  "antes": 332300,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "ZAPATILLAS CAMPUS 00S",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 27,
+  "antes": 159800,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "PANTALON ADILENIUM SEASON 5",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 28,
+  "antes": 148300,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "CAMPERA ADILENIUM SEASON 5",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 28,
+  "antes": 182800,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "SHORT BALLON ADILENIUM 5",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 21,
+  "antes": 90800,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "TOP BALLON TUBETOP",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 32,
+  "antes": 50600,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "PANTALON CARGO",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 26,
+  "antes": 171300,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "ZAPATILLAS CHAVARRIA MEGARIDE AG",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 20,
+  "antes": 458800,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "ZAPATILLAS CHAVARRIA JABBAR LOW",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 25,
+  "antes": 343800,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "CAMPERA SONG FOR THE MUTE",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 15,
+  "antes": 447300,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "REMERA SONG FOR THE MUTE",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 53,
+  "antes": 113800,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "ZAPATILLAS TOKIO SONG FOR THE MUTE",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 24,
+  "antes": 263300,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "ZAPATILLAS TOKYO SONG FOR THE MUTE",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 24,
+  "antes": 263300,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "ZAPATILLAS SONG FOR THE MUTE",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 24,
+  "antes": 263300,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "ZAPATILLAS HYPERBOOST EDGE",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 33,
+  "antes": 332300,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "BUZO SEASONALS ANIMAL KIDS",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 27,
+  "antes": 79300,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "CALZA TRAIN ESSENTIALS FLARED",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 20,
+  "antes": 50600,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "CALZA ANIMAL PRINT",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 18,
+  "antes": 56300,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "BUZO ALL SZN",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 16,
+  "antes": 125300,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "BUZO ESSENTIALS 3 TIRAS",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 11,
+  "antes": 102300,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "BUZO COLLEGIATE ESSENTIALS",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 10,
+  "antes": 113800,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "CONJUNTO DEPORTIVO TRICOT COLOUR POP",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 27,
+  "antes": 79300,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "POLLERA LARGA HOUSE OF TIRO",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 10,
+  "antes": 113800,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "SHORT Z.N.E.",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 19,
+  "antes": 102300,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "PANTALON Z.N.E.",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 16,
+  "antes": 182800,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "PANTALON WIDE Z.N.E.",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 24,
+  "antes": 148300,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "PANTALON ALL SZN SOFT LUX",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 15,
+  "antes": 136800,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "PANTALON Z.N.E. AFA ARGENTINA 26",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 20,
+  "antes": 228800,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "PANTALON SEASONAL ANIMAL",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 25,
+  "antes": 73600,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "PANTALON ANIMAL",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 25,
+  "antes": 73600,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "REMERA GRAPHIC CLUB CLIMACOOL",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 15,
+  "antes": 73600,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "REMERA RUN ESS",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 16,
+  "antes": 67800,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "MUSCULOSA ADI365 CLIMACOOL",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 10,
+  "antes": 62100,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "SHORT ADIZERO ESSENTIALS",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 11,
+  "antes": 62100,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "PANTALON ADI365 RUNNING",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 29,
+  "antes": 113800,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "PANTALON ADI365 RUNNING ESSENTIALS WINTERIZED",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 16,
+  "antes": 125300,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "REMERA ESS ADI365",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 23,
+  "antes": 62100,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "CAMPERA ADIZERO ESSENTIALS",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 22,
+  "antes": 125300,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "REMERA FÓRMULA 1 MERCEDES - AMG PETRONAS SILVER ARROWS ICON",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 21,
+  "antes": 90800,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "REMERA GRAPHIC MERCEDES AMG PETRONAS F1 TEAM SILVER ARROWS 1955",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 39,
+  "antes": 56300,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "CAMPERA MERCEDES - AMG PETRONAS F1 TEAM SILVER ARROWS ICON",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 13,
+  "antes": 228800,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "CAMPERA ESPAÑA FEF EQT",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 30,
+  "antes": 136800,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "BUZO BOCA JUNIORS PREMATCH",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 26,
+  "antes": 136800,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "CONJUNTO BOCA JUNIORS",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 20,
+  "antes": 228800,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "SHORT RIVER PLATE ANNIVERSARY",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 19,
+  "antes": 79300,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "PANTALON TIRO ESSENTIALS",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 23,
+  "antes": 79300,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "PANTALON RIVER PLATE ANNIVERSARY",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 38,
+  "antes": 113800,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "REMERA CARE BEARS",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 30,
+  "antes": 96600,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "BOTIN CAMPO MUTANT",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 18,
+  "antes": 67800,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "BOTINES LIGA 5 IN",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 30,
+  "antes": 79300,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "BOTINES FUTURE 9 PLAY TT",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 18,
+  "antes": 113800,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "BOTINES FUTURE 9 PLAY FG/AG JR",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 21,
+  "antes": 90800,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "BUZO CANGURO URBAN SPORTS II",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 45,
+  "antes": 56300,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "CALZA VORTEX",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 38,
+  "antes": 33300,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "CHALECO PUFFER CRINKLEQUILT",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 13,
+  "antes": 79300,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "CHALECO CRINKLEQUILT",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 13,
+  "antes": 79300,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "CHALECO PUFFER HARMONY",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 14,
+  "antes": 73600,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "PANTUFLAS PEPPA PIG",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 36,
+  "antes": 21800,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "PANTUFLAS HELLO KITTY",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 36,
+  "antes": 21800,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "PANTUFLAS KITTY",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 16,
+  "antes": 28700,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "PANTUFLAS STITCH",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 36,
+  "antes": 21800,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "ZAPATILLAS BOUDER POWER STUDY",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 44,
+  "antes": 44800,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "MOCHILA OHLALA",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 42,
+  "antes": 56300,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "MOCHILA OHLALA CARRO",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 28,
+  "antes": 102300,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "LUNCHERA PRO GAMER",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 27,
+  "antes": 33300,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "LUNCHERA DREAM TEAM",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 27,
+  "antes": 33300,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "ZAPATILLAS CHARGED SURGE 4",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 19,
+  "antes": 79300,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "ZAPATILLAS GRAND COURT MARVEL SPIDER-MAN",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 17,
+  "antes": 90800,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "ZAPATILLAS GALAXY 8 W",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 24,
+  "antes": 113800,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "ZAPATILLAS GALAXY 8",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 24,
+  "antes": 113800,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "BOTINES FABELA 2",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 19,
+  "antes": 297800,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "ZAPATILLAS BAREEDA XLG",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 22,
+  "antes": 125300,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "ZAPATILLAS ADIZERO EVO SL ZIP-UP",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 22,
+  "antes": 297800,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "ZAPATILLAS SOUTH",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 19,
+  "antes": 67800,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "CAMPERA NBA CHICAGO BULLS EMB LOGO",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 20,
+  "antes": 90800,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "CARTERA DUBRA",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 11,
+  "antes": 56300,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "Zapatillas Urbanas Footy Paw Patrol de Niños",
+  "marca": "Otras",
+  "origen": "Sporting",
+  "off": 47,
+  "antes": 38100,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "Zapatillas Running adidas Runfalcon 5 de Hombre",
+  "marca": "Adidas",
+  "origen": "Sporting",
+  "off": 43,
+  "antes": 78200,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "Calza Fila Flat Life II De Mujer",
+  "marca": "Fila",
+  "origen": "Sporting",
+  "off": 40,
+  "antes": 31300,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "Zapatillas Trekking adidas Terrex Skychaser Ax5 de Mujer",
+  "marca": "Adidas",
+  "origen": "Sporting",
+  "off": 30,
+  "antes": 152900,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "BOTINES DE FUTBOL PUMA ULTRA MATCH FG/AG NARANJA",
+  "marca": "Puma",
+  "origen": "Solo Deportes",
+  "off": 30,
+  "antes": 128800,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "ZAPATILLAS DE RUNNING REEBOK ENERGEN TECH PLUS 2 MUJER GRIS",
+  "marca": "Reebok",
+  "origen": "Solo Deportes",
+  "off": 20,
+  "antes": 110400,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "ZAPATILLAS ADIDAS LIGHTBLAZE BLANCA",
+  "marca": "Adidas",
+  "origen": "Solo Deportes",
+  "off": 25,
+  "antes": 155200,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "ZAPATILLAS 47 STREET WIND MUJER ROJA",
+  "marca": "Otras",
+  "origen": "Solo Deportes",
+  "off": 42,
+  "antes": 80500,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "BOTAS KAPPA FILLMORE GRIS",
+  "marca": "Kappa",
+  "origen": "Solo Deportes",
+  "off": 20,
+  "antes": 89200,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "ZAPATILLAS JOHN FOOS FLASHBACK GRIS",
+  "marca": "John Foos",
+  "origen": "Solo Deportes",
+  "off": 37,
+  "antes": 57500,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "BOTINES DE FUTBOL KAPPA PLAYER BASE",
+  "marca": "Kappa",
+  "origen": "Solo Deportes",
+  "off": 20,
+  "antes": 72400,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "ZAPATILLAS REEBOK SMASH EDGE BLANCA",
+  "marca": "Reebok",
+  "origen": "Solo Deportes",
+  "off": 15,
+  "antes": 117300,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "Remera Jordan Reissue Hombre",
+  "marca": "Jordan",
+  "origen": "Cero 26",
+  "off": 25,
+  "antes": 77600,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "ZAPATILLAS ADIDAS ORIGINALS OZMILLEN DE HOMBRE",
+  "marca": "Adidas",
+  "origen": "Grid",
+  "off": 69,
+  "antes": 57500,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "REMERA JORDAN BRAND AJ11 HOMBRE",
+  "marca": "Jordan",
+  "origen": "Grid",
+  "off": 50,
+  "antes": 51700,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "Fresh Foam X Hierro Hiker GORE-TEX®",
+  "marca": "Otras",
+  "origen": "New Balance AR",
+  "off": 25,
+  "antes": 301900,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "Zapatillas Unisex Topper Terre Blanco On Sports",
+  "marca": "Topper",
+  "origen": "On Sports (Mercado Libre)",
+  "off": 30,
+  "antes": 64400,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "Bandolera Psp™",
+  "marca": "Otras",
+  "origen": "Zara AR",
+  "off": 37,
+  "antes": 55200,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "REMERA JORDAN BRAND AJ11 HOMBRE",
+  "marca": "Jordan",
+  "origen": "NBA Store AR",
+  "off": 50,
+  "antes": 51700,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "CAMISETA DE RIVER ADIDAS ALTERNATIVA NINO NINA NEGRA",
+  "marca": "Adidas",
+  "origen": "Solo Fútbol",
+  "off": 30,
+  "antes": 88500,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "BUZO DE MANCHESTER CITY PUMA FTBLCULTURE AZUL",
+  "marca": "Puma",
+  "origen": "Solo Fútbol",
+  "off": 30,
+  "antes": 95300,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "BOTINES DE FUTBOL ADIDAS PREDATOR LEAGUE FG AZUL",
+  "marca": "Adidas",
+  "origen": "Solo Fútbol",
+  "off": 40,
+  "antes": 110400,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "BOTINES DE FUTBOL ADIDAS PREDATOR CLUB FXG NINO NINA NEGRO",
+  "marca": "Adidas",
+  "origen": "Solo Fútbol",
+  "off": 40,
+  "antes": 65500,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "BOTINES DE FUTBOL ADIDAS F50 LEAGUE TF BLANCO",
+  "marca": "Adidas",
+  "origen": "Solo Fútbol",
+  "off": 40,
+  "antes": 110400,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "BOTINES DE FUTBOL ADIDAS COPA PURE 3 LEAGUE FG NINO NINA BLANCO",
+  "marca": "Adidas",
+  "origen": "Solo Fútbol",
+  "off": 40,
+  "antes": 82800,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "BOTINES DE FUTSAL ADIDAS PREDATOR LEAGUE AZUL",
+  "marca": "Adidas",
+  "origen": "Solo Fútbol",
+  "off": 40,
+  "antes": 110400,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "BOTINES DE FUTBOL KAPPA PLAYER PRO FG 2 NEGRO",
+  "marca": "Kappa",
+  "origen": "Solo Fútbol",
+  "off": 41,
+  "antes": 92000,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "SHORT DE FUTBOL TOPPER LINE GRIS",
+  "marca": "Topper",
+  "origen": "Solo Fútbol",
+  "off": 17,
+  "antes": 28700,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "BUZO PUMA WARDROBE ESSENTIALS SUEDE AZUL",
+  "marca": "Puma",
+  "origen": "Solo Urbano",
+  "off": 20,
+  "antes": 73600,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "RECIÉN LLEGADOS",
+  "marca": "Otras",
+  "origen": "Zeus Shoes",
+  "off": 12,
+  "antes": 425500,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-09 12:43",
+  "tipo": "agotada",
+  "producto": "Cap Romper Niños",
+  "marca": "Otras",
+  "origen": "Quiksilver AR",
+  "off": 30,
+  "antes": 20100,
   "ahora": null
  }
 ]
