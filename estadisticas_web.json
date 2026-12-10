@@ -1,14 +1,14 @@
 {
- "actualizado": "2026-12-09 16:04",
+ "actualizado": "2026-12-09 21:42",
  "kpis": {
-  "activas": 2842,
+  "activas": 2485,
   "off_prom": 35.8,
   "max_off": 75.0,
-  "ahorro_prom": 31700,
-  "nuevas_24h": 26,
-  "bajas_24h": 4,
-  "agotadas_24h": 255,
-  "en_minimo": 27
+  "ahorro_prom": 32500,
+  "nuevas_24h": 0,
+  "bajas_24h": 0,
+  "agotadas_24h": 300,
+  "en_minimo": 28
  },
  "por_marca": [
   {
@@ -17,14 +17,24 @@
    "off_prom": 70.0
   },
   {
+   "nombre": "On Running",
+   "cantidad": 2,
+   "off_prom": 70.0
+  },
+  {
    "nombre": "Columbia",
    "cantidad": 6,
    "off_prom": 69.0
   },
   {
-   "nombre": "On Running",
-   "cantidad": 4,
-   "off_prom": 65.0
+   "nombre": "Saucony",
+   "cantidad": 1,
+   "off_prom": 69.0
+  },
+  {
+   "nombre": "Umbro",
+   "cantidad": 16,
+   "off_prom": 61.8
   },
   {
    "nombre": "Athix",
@@ -32,14 +42,14 @@
    "off_prom": 60.0
   },
   {
-   "nombre": "Lotto",
-   "cantidad": 67,
-   "off_prom": 57.2
+   "nombre": "Asics",
+   "cantidad": 48,
+   "off_prom": 58.2
   },
   {
-   "nombre": "Asics",
-   "cantidad": 55,
-   "off_prom": 55.7
+   "nombre": "Lotto",
+   "cantidad": 68,
+   "off_prom": 57.0
   },
   {
    "nombre": "Hurley",
@@ -47,9 +57,9 @@
    "off_prom": 54.1
   },
   {
-   "nombre": "Umbro",
-   "cantidad": 23,
-   "off_prom": 53.9
+   "nombre": "Atlét",
+   "cantidad": 8,
+   "off_prom": 53.8
   },
   {
    "nombre": "Skechers",
@@ -57,9 +67,14 @@
    "off_prom": 52.4
   },
   {
+   "nombre": "Babolat",
+   "cantidad": 1,
+   "off_prom": 51.0
+  },
+  {
    "nombre": "Marcel",
-   "cantidad": 5,
-   "off_prom": 50.6
+   "cantidad": 4,
+   "off_prom": 50.8
   },
   {
    "nombre": "Levi's",
@@ -72,49 +87,34 @@
    "off_prom": 46.7
   },
   {
-   "nombre": "Babolat",
-   "cantidad": 2,
-   "off_prom": 44.5
-  },
-  {
-   "nombre": "Atlét",
-   "cantidad": 15,
-   "off_prom": 43.6
+   "nombre": "Under Armour",
+   "cantidad": 28,
+   "off_prom": 46.4
   },
   {
    "nombre": "Head",
-   "cantidad": 16,
-   "off_prom": 42.3
-  },
-  {
-   "nombre": "Under Armour",
-   "cantidad": 35,
-   "off_prom": 40.2
+   "cantidad": 18,
+   "off_prom": 42.1
   },
   {
    "nombre": "Puma",
-   "cantidad": 299,
-   "off_prom": 39.4
+   "cantidad": 226,
+   "off_prom": 41.0
   },
   {
    "nombre": "Nike",
-   "cantidad": 289,
-   "off_prom": 38.5
-  },
-  {
-   "nombre": "Saucony",
-   "cantidad": 9,
-   "off_prom": 37.8
+   "cantidad": 263,
+   "off_prom": 38.7
   },
   {
    "nombre": "Adidas",
-   "cantidad": 502,
-   "off_prom": 37.4
+   "cantidad": 346,
+   "off_prom": 38.5
   },
   {
    "nombre": "Topper",
-   "cantidad": 128,
-   "off_prom": 36.0
+   "cantidad": 122,
+   "off_prom": 35.8
   },
   {
    "nombre": "Volcom",
@@ -122,19 +122,19 @@
    "off_prom": 35.0
   },
   {
-   "nombre": "Otras",
-   "cantidad": 800,
-   "off_prom": 33.7
-  },
-  {
    "nombre": "Jordan",
-   "cantidad": 48,
-   "off_prom": 33.6
+   "cantidad": 54,
+   "off_prom": 33.4
   },
   {
    "nombre": "Joma",
-   "cantidad": 8,
-   "off_prom": 32.8
+   "cantidad": 5,
+   "off_prom": 33.4
+  },
+  {
+   "nombre": "Otras",
+   "cantidad": 767,
+   "off_prom": 33.3
   },
   {
    "nombre": "Vans",
@@ -142,19 +142,9 @@
    "off_prom": 32.4
   },
   {
-   "nombre": "Salomon",
-   "cantidad": 4,
-   "off_prom": 31.8
-  },
-  {
    "nombre": "New Balance",
    "cantidad": 7,
    "off_prom": 30.0
-  },
-  {
-   "nombre": "Crocs",
-   "cantidad": 7,
-   "off_prom": 29.6
   },
   {
    "nombre": "Element",
@@ -162,9 +152,9 @@
    "off_prom": 27.5
   },
   {
-   "nombre": "Kappa",
-   "cantidad": 42,
-   "off_prom": 26.7
+   "nombre": "Crocs",
+   "cantidad": 7,
+   "off_prom": 27.1
   },
   {
    "nombre": "Addnice",
@@ -202,19 +192,24 @@
    "off_prom": 25.0
   },
   {
-   "nombre": "Fila",
-   "cantidad": 155,
-   "off_prom": 21.8
+   "nombre": "Kappa",
+   "cantidad": 30,
+   "off_prom": 22.7
   },
   {
-   "nombre": "Reebok",
-   "cantidad": 104,
-   "off_prom": 20.4
+   "nombre": "Fila",
+   "cantidad": 143,
+   "off_prom": 20.6
   },
   {
    "nombre": "Le Coq Sportif",
    "cantidad": 3,
    "off_prom": 20.3
+  },
+  {
+   "nombre": "Reebok",
+   "cantidad": 102,
+   "off_prom": 20.1
   },
   {
    "nombre": "Olympikus",
@@ -232,6 +227,11 @@
    "off_prom": 15.0
   },
   {
+   "nombre": "Salomon",
+   "cantidad": 1,
+   "off_prom": 10.0
+  },
+  {
    "nombre": "Roxy",
    "cantidad": 1,
    "off_prom": 10.0
@@ -240,23 +240,23 @@
  "rangos": [
   {
    "rango": "10–19%",
-   "cantidad": 342
+   "cantidad": 350
   },
   {
    "rango": "20–29%",
-   "cantidad": 784
+   "cantidad": 737
   },
   {
    "rango": "30–39%",
-   "cantidad": 605
+   "cantidad": 377
   },
   {
    "rango": "40–49%",
-   "cantidad": 474
+   "cantidad": 383
   },
   {
    "rango": "50–59%",
-   "cantidad": 348
+   "cantidad": 351
   },
   {
    "rango": "60–69%",
@@ -264,7 +264,7 @@
   },
   {
    "rango": "70% o más",
-   "cantidad": 110
+   "cantidad": 108
   }
  ],
  "serie": [
@@ -305,228 +305,191 @@
   },
   {
    "fecha": "2026-12-09",
-   "ofertas": 2842,
+   "ofertas": 2485,
    "off_prom": 35.8
   }
  ],
  "movimientos": [
   {
-   "fecha": "2026-12-09 16:04",
+   "fecha": "2026-12-09 21:42",
    "tipo": "agotada",
-   "producto": "REMERA KAPPA AUTHENTIC RUNIS CELESTE",
-   "marca": "Kappa",
-   "off": 20,
-   "antes": 31500,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-09 16:04",
-   "tipo": "agotada",
-   "producto": "REMERA REEBOK NO MATTER THE TEST GFX NARANJA",
+   "producto": "CAMPERA CON CAPUCHA REEBOK MULTI BADGE NEGRA",
    "marca": "Reebok",
    "off": 20,
-   "antes": 40900,
+   "antes": 91100,
    "ahora": null
   },
   {
-   "fecha": "2026-12-09 16:04",
+   "fecha": "2026-12-09 21:42",
    "tipo": "agotada",
-   "producto": "CAMISETA DE INDEPENDIENTE PUMA ALTERNATIVA BLANCA",
-   "marca": "Puma",
-   "off": 30,
-   "antes": 91000,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-09 16:04",
-   "tipo": "agotada",
-   "producto": "BOTINES DE FUTBOL PUMA ULTRA MATCH TF NARANJA",
-   "marca": "Puma",
-   "off": 30,
-   "antes": 112700,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-09 16:04",
-   "tipo": "agotada",
-   "producto": "BOTINES DE FUTBOL NIKE PHANTOM GX 2 ACADEMY FG/MG CELESTE",
-   "marca": "Nike",
+   "producto": "CAMPERA CORTA REEBOK BROOKLYN MUJER NEGRA",
+   "marca": "Reebok",
    "off": 20,
-   "antes": 184000,
+   "antes": 143800,
    "ahora": null
   },
   {
-   "fecha": "2026-12-09 16:04",
+   "fecha": "2026-12-09 21:42",
    "tipo": "agotada",
-   "producto": "BOTINES DE FUTBOL ADIDAS F50 LEAGUE FG/MG BLANCO",
-   "marca": "Adidas",
-   "off": 15,
-   "antes": 175900,
+   "producto": "SHORT CON CALZA DE RUNNING NEGRO",
+   "marca": "Otras",
+   "off": 17,
+   "antes": 39100,
    "ahora": null
   },
   {
-   "fecha": "2026-12-09 16:04",
+   "fecha": "2026-12-09 21:42",
    "tipo": "agotada",
-   "producto": "BOTINES DE FUTSAL ADIDAS PREDATOR LEAGUE AZUL",
+   "producto": "SHORT KAPPA DE FUTBOL BORGO CELESTE",
+   "marca": "Kappa",
+   "off": 20,
+   "antes": 38100,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-09 21:42",
+   "tipo": "agotada",
+   "producto": "Short Kappa De Futbol Borgo Celeste",
+   "marca": "Kappa",
+   "off": 20,
+   "antes": 38100,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-09 21:42",
+   "tipo": "agotada",
+   "producto": "CAMISETA DE ARGENTINA ADIDAS ALTERNATIVA AZUL",
    "marca": "Adidas",
    "off": 40,
-   "antes": 110400,
+   "antes": 82800,
    "ahora": null
   },
   {
-   "fecha": "2026-12-09 16:04",
+   "fecha": "2026-12-09 21:42",
    "tipo": "agotada",
-   "producto": "BOTINES DE FUTBOL ADIDAS COPA PURE 2 LEAGUE FG BORDO",
-   "marca": "Adidas",
+   "producto": "Bamba Combinada",
+   "marca": "Otras",
+   "off": 42,
+   "antes": 57500,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-09 21:42",
+   "tipo": "agotada",
+   "producto": "Camiseta Estampada Snoopy Peanuts™",
+   "marca": "Otras",
+   "off": 42,
+   "antes": 25300,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-09 21:42",
+   "tipo": "agotada",
+   "producto": "Vestido Estampado",
+   "marca": "Otras",
+   "off": 44,
+   "antes": 36800,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-09 21:42",
+   "tipo": "agotada",
+   "producto": "Camiseta Manga Ranglán Estampado",
+   "marca": "Otras",
+   "off": 38,
+   "antes": 28700,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-09 21:42",
+   "tipo": "agotada",
+   "producto": "Camisa Regular Fit Fluida",
+   "marca": "Otras",
+   "off": 38,
+   "antes": 85100,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-09 21:42",
+   "tipo": "agotada",
+   "producto": "Sudadera Capucha Lavada",
+   "marca": "Otras",
+   "off": 47,
+   "antes": 92000,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-09 21:42",
+   "tipo": "agotada",
+   "producto": "Fresh Foam X Hierro v9",
+   "marca": "Otras",
+   "off": 25,
+   "antes": 228600,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-09 21:42",
+   "tipo": "agotada",
+   "producto": "Fresh Foam 520 v9",
+   "marca": "Otras",
+   "off": 25,
+   "antes": 112100,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-09 21:42",
+   "tipo": "agotada",
+   "producto": "Fresh Foam X Garoé V2",
+   "marca": "Otras",
+   "off": 20,
+   "antes": 151800,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-09 21:42",
+   "tipo": "agotada",
+   "producto": "Fresh Foam RCVRY Slide",
+   "marca": "Otras",
    "off": 40,
-   "antes": 103500,
+   "antes": 53100,
    "ahora": null
   },
   {
-   "fecha": "2026-12-09 16:04",
+   "fecha": "2026-12-09 21:42",
    "tipo": "agotada",
-   "producto": "PELOTA DE FUTBOL UMBRO NEO SWERVE TEAM FB NUMERO 5 ROJA",
-   "marca": "Umbro",
-   "off": 15,
-   "antes": 29200,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-09 16:04",
-   "tipo": "agotada",
-   "producto": "CAMISETA DE BELGICA ADIDAS OFICIAL AUTHENTIC ROJA",
-   "marca": "Adidas",
+   "producto": "Fresh Foam 680v9",
+   "marca": "Otras",
    "off": 30,
-   "antes": 178200,
+   "antes": 124800,
    "ahora": null
   },
   {
-   "fecha": "2026-12-09 16:04",
+   "fecha": "2026-12-09 21:42",
    "tipo": "agotada",
-   "producto": "BUZO DE MANCHESTER CITY PUMA FTBLNRGY AZUL",
+   "producto": "Fresh Foam X Hierro Trek",
+   "marca": "Otras",
+   "off": 25,
+   "antes": 228600,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-09 21:42",
+   "tipo": "agotada",
+   "producto": "Zapatillas Hombre Nike Shox Tl",
+   "marca": "Nike",
+   "off": 25,
+   "antes": 327700,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-09 21:42",
+   "tipo": "agotada",
+   "producto": "Zapatillas Mujer Puma 180 Pro",
    "marca": "Puma",
-   "off": 40,
-   "antes": 86200,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-09 16:04",
-   "tipo": "agotada",
-   "producto": "ZAPATILLAS JORDAN SESSION HOMBRE",
-   "marca": "Jordan",
-   "off": 50,
-   "antes": 115000,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-09 16:04",
-   "tipo": "agotada",
-   "producto": "Zapatillas Urbanas Asics Gel-Takumi M de Hombre",
-   "marca": "Asics",
-   "off": 36,
-   "antes": 103500,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-09 16:04",
-   "tipo": "agotada",
-   "producto": "ZAPATILLAS TERRE",
-   "marca": "Otras",
-   "off": 26,
-   "antes": 67800,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-09 16:04",
-   "tipo": "agotada",
-   "producto": "ZAPATILLAS UMPIRE",
-   "marca": "Otras",
-   "off": 30,
-   "antes": 80500,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-09 16:04",
-   "tipo": "agotada",
-   "producto": "REMERA TERMICA COMPRESSION",
-   "marca": "Otras",
-   "off": 48,
-   "antes": 44800,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-09 16:04",
-   "tipo": "agotada",
-   "producto": "CALZA TERMICA TRAINING",
-   "marca": "Otras",
-   "off": 55,
-   "antes": 33300,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-09 16:04",
-   "tipo": "agotada",
-   "producto": "SHORT JAMMER PLASTISOL PLACEMENT",
-   "marca": "Otras",
-   "off": 32,
-   "antes": 44800,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-09 16:04",
-   "tipo": "agotada",
-   "producto": "SHORT NATACION AQUASHORT JR",
-   "marca": "Otras",
-   "off": 36,
-   "antes": 33300,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-09 16:04",
-   "tipo": "agotada",
-   "producto": "SHORT NATACION AQUASHORT PLASTISOL JR",
-   "marca": "Otras",
-   "off": 36,
-   "antes": 33300,
+   "off": 25,
+   "antes": 155200,
    "ahora": null
   }
  ],
- "top_bajadas_semana": [
-  {
-   "fecha": "2026-12-09 16:04",
-   "tipo": "baja",
-   "producto": "BUZO VARSITY",
-   "marca": "Otras",
-   "off": 51,
-   "antes": 136800,
-   "ahora": 56300
-  },
-  {
-   "fecha": "2026-12-09 16:04",
-   "tipo": "baja",
-   "producto": "ZAPATILLAS OSAKA",
-   "marca": "Otras",
-   "off": 32,
-   "antes": 55200,
-   "ahora": 44800
-  },
-  {
-   "fecha": "2026-12-09 16:04",
-   "tipo": "baja",
-   "producto": "ZAPATILLAS SKATE MAX",
-   "marca": "Otras",
-   "off": 11,
-   "antes": 72400,
-   "ahora": 62100
-  },
-  {
-   "fecha": "2026-12-09 16:04",
-   "tipo": "baja",
-   "producto": "ZAPATILLAS STAR",
-   "marca": "Otras",
-   "off": 29,
-   "antes": 64400,
-   "ahora": 56300
-  }
- ]
+ "top_bajadas_semana": []
 }
