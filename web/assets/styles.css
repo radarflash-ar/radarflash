@@ -2296,3 +2296,28 @@ header.top .ico-btn small b:not(:empty) { background: var(--rojo) !important; co
 }
 @media (max-width: 767.98px) { .cz-mob { z-index: auto; } .czm-s { z-index: 0; } }
 @media (max-width: 767.98px) { .cz-in { padding-inline: 18px; } .cz-sub { font-size: 12.5px; } }
+
+/* =========================================================
+   v51 · Rendimiento (Core Web Vitals) — el diseño no cambia
+   ========================================================= */
+/* Animaciones solo con transform / opacity (aceleradas por GPU) */
+.upd-pill i { position: relative; animation: none !important; box-shadow: none !important; }
+.upd-pill i::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: rgba(225,29,72,.55); animation: rf-pulse2 1.8s ease-out infinite; will-change: transform, opacity; }
+@keyframes rf-pulse2 { 0% { transform: scale(1); opacity: .9; } 70% { transform: scale(2.6); opacity: 0; } 100% { transform: scale(2.6); opacity: 0; } }
+.czm-dots button { width: 6px !important; transition: transform .3s, background-color .3s !important; transform-origin: center; }
+.czm-dots button[aria-current="true"] { transform: scaleX(2.4); margin-inline: 4px; }
+.hero-dots button { transition: transform .3s, background-color .3s; }
+.skeleton { animation: none; background: #ECEBE6; }
+/* Secciones de abajo: el navegador no las calcula hasta que se acercan a la pantalla */
+#homeBody > .sec, #homeBody > section, .intro-x, .pay-x, .avisos-x, .foot { content-visibility: auto; contain-intrinsic-size: auto 600px; }
+.foot { contain-intrinsic-size: auto 420px; }
+/* Sin saltos mientras cargan las fotos: alto reservado */
+.tienda-tile .tlogo { height: 22px; width: auto; }
+.tile.tile-marca .mlogo { height: 28px; }
+.bt-pimg, .card .thumb, .slide .s-img { contain: layout paint; }
+@media (prefers-reduced-motion: reduce) { .upd-pill i::after, .strip-mq-in { animation: none; } }
+html { scrollbar-gutter: stable; }
+/* Alto reservado para lo que se completa con datos (evita saltos al cargar) */
+@media (min-width: 768px) { .menu-in { min-height: 40px; } }
+.paynote { min-height: 33px; }
+.hc-count:empty { display: inline-block; min-width: 1px; min-height: 25px; background: transparent; }

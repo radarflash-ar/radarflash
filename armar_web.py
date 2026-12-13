@@ -144,6 +144,21 @@ def hora_argentina(txt):
     return d.strftime("%Y-%m-%d %H:%M")
 
 
+def minificar_css(salida):
+    """Achica assets/styles.css del sitio publicado (saca comentarios y espacios). El archivo fuente en web/ no se toca."""
+    ruta = os.path.join(salida, "assets", "styles.css")
+    if not os.path.exists(ruta):
+        return
+    css = open(ruta, encoding="utf-8").read()
+    antes = len(css.encode())
+    css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+    css = re.sub(r"\s+", " ", css)
+    css = re.sub(r"\s*([{};,>])\s*", r"\1", css)
+    css = re.sub(r";}", "}", css)
+    open(ruta, "w", encoding="utf-8").write(css.strip())
+    print(f"styles.css: {antes // 1024} KB -> {len(css.encode()) // 1024} KB")
+
+
 def main():
     comp = leer_json(os.path.join(AQUI, "comparador.json"), {"productos": [], "tiendas": {}})
     tiendas_cfg = leer_json(os.path.join(AQUI, "tiendas.json"), {}).get("tiendas", [])
@@ -246,12 +261,43 @@ def main():
         print(f"Limpieza del catálogo (exclusiones.py): {descartes}")
     os.makedirs(SALIDA, exist_ok=True)
     gen = hora_argentina(comp.get("actualizado") or datetime.now(timezone(timedelta(hours=-3))).strftime("%Y-%m-%d %H:%M"))
+    # Datos más livianos (rendimiento): galería con hasta 10 fotos, sin url_afiliado repetida y sin campos vacíos/falsos
+    # (la web ya trata "ausente" igual que vacío/falso). JSON sin espacios.
+    for p in productos:
+        p["imagenes"] = p["imagenes"][:10]
+        if not p.get("patrocinado"):
+            p.pop("patrocinado", None)
+        for o in p["ofertas"]:
+            if o.get("url_afiliado") == o.get("url"):
+                o.pop("url_afiliado", None)
+            for k in [k for k, v in o.items() if v in (None, False, [], "")]:
+                o.pop(k, None)
+    datos = {"version": 2, "generado": gen, "moneda": "ARS",
+             "aviso": "Precios relevados automáticamente de cada tienda. El precio final es el de la tienda al comprar.",
+             "tiendas": tiendas, "productos": productos}
     with open(os.path.join(SALIDA, "ofertas_web.json"), "w", encoding="utf-8") as f:
-        json.dump({"version": 2, "generado": gen, "moneda": "ARS",
-                   "aviso": "Precios relevados automáticamente de cada tienda. El precio final es el de la tienda al comprar.",
-                   "tiendas": tiendas, "productos": productos}, f, ensure_ascii=False)
+        json.dump(datos, f, ensure_ascii=False, separators=(",", ":"))
+    # featured.json: ~48 productos para pintar el inicio en milisegundos; el catálogo completo se carga atrás
+    def puntaje_inicio(p):
+        o = p["ofertas"][0]
+        off = o.get("off") or 0
+        top = p.get("marca") in ("Nike", "Adidas", "Jordan", "Asics", "Under Armour", "Puma", "New Balance", "Converse", "Vans", "Reebok")
+        return (off >= 25) * 100 + min(off, 70) + (30 if top else 0) + min(len(p.get("talles") or []), 6) * 3 + (10 if len(p["imagenes"]) >= 3 else 0)
+    cands = sorted([p for p in productos if p.get("imagen") and p["rubro"] in ("calzado", "indumentaria")], key=lambda p: -puntaje_inicio(p))
+    destacados, por_tienda = [], {}
+    for rub in ("calzado", "indumentaria") * 40:        # alterna zapatillas / ropa y máx. 6 por tienda (variedad, como la vidriera)
+        for p in cands:
+            t = p["ofertas"][0]["tienda"]
+            if p["rubro"] == rub and p not in destacados and por_tienda.get(t, 0) < 6:
+                destacados.append(p); por_tienda[t] = por_tienda.get(t, 0) + 1
+                break
+        if len(destacados) >= 48:
+            break
+    with open(os.path.join(SALIDA, "featured.json"), "w", encoding="utf-8") as f:
+        json.dump({**datos, "parcial": True, "productos": destacados}, f, ensure_ascii=False, separators=(",", ":"))
     with open(os.path.join(SALIDA, "historial_precios.json"), "w", encoding="utf-8") as f:
-        json.dump({"version": 1, "actualizado": gen[:10], "series": series}, f, ensure_ascii=False)
+        json.dump({"version": 1, "actualizado": gen[:10], "series": series}, f, ensure_ascii=False, separators=(",", ":"))
+    minificar_css(SALIDA)
 
     # Promos reales (web/promos_bancos.json) + cupones cargados en tiendas_comercial.csv
     promos = leer_json(os.path.join(WEB, "promos_bancos.json"), {"entidades": [], "promos": []})

@@ -11,6 +11,7 @@
     DATA_URL: 'ofertas_web.json',
     PROMOS_URL: 'promos_bancos.json',
     HIST_URL: 'historial_precios.json',
+    FEATURED_URL: 'featured.json',   // inicio rápido: ~48 productos; el catálogo completo llega atrás
     CHART_JS: 'https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js',
     STORAGE_KEY: 'radarflash_v3',
     HERO_SLIDES: 8,
@@ -349,7 +350,17 @@
     lista.forEach(function (p) { p._k = k(p); });
     return lista.sort(function (a, b) { return a._k - b._k || a.precio_min - b.precio_min; });
   }
+  var MEMO = {};   // caché de resultados filtrados: misma combinación de filtros = respuesta instantánea
   function filtrar(excl) {
+    var clave = JSON.stringify([excl || '', S.q, S.cat, S.rubro, S.marca, S.gen, S.sale, S.extra, S.linea, S.multi, S.offMin, S.fx, S.colores, S.pmin, S.pmax,
+      S.soloMin, S.conPromo, S.otroDia, S.entidad, S.dia, S.talle, S.tiendas, S.tienda, S.soloFavs ? Object.keys(store.favs).join(',') : '', excl ? '' : S.sort]);
+    if (MEMO[clave]) return MEMO[clave].slice();
+    var r = filtrarSinCache(excl);
+    if (Object.keys(MEMO).length > 60) MEMO = {};
+    MEMO[clave] = r;
+    return r.slice();
+  }
+  function filtrarSinCache(excl) {
     var q = norm(S.q).trim();
     S.fxExcl = excl || '';
     var res = DATA.productos.filter(function (p) {
@@ -786,18 +797,18 @@
   function slugTienda(id) { return String(id).replace(/-(ar|ml)$/, '').replace(/[^a-z0-9]/g, ''); }
   function logoTiendaTag(id, nombre) {
     var base = 'assets/tiendas/' + slugTienda(id);
-    return '<img class="tlogo" src="' + base + '.svg" data-alt-src="' + base + '.png" alt="' + esc(nombre) + '" loading="lazy" decoding="async" onload="rfLogoOk(this)" onerror="rfLogoFalla(this)" />';
+    return '<img class="tlogo" src="' + base + '.svg" data-alt-src="' + base + '.webp ' + base + '.png" width="115" height="22" alt="' + esc(nombre) + '" loading="lazy" decoding="async" onload="rfLogoOk(this)" onerror="rfLogoFalla(this)" />';
   }
   function logoMarcaTag(m) {
-    if (LOGOS_PNG[m]) return '<img class="mlogo" data-png="assets/logos/' + LOGOS_PNG[m] + '" alt="' + esc(m) + '" />';
+    if (LOGOS_PNG[m]) return '<img class="mlogo" data-png="assets/logos/' + LOGOS_PNG[m] + '" alt="' + esc(m) + '" height="28" loading="lazy" decoding="async" />';
     if (LOGOS_LOCALES[m]) return '<img class="mlogo" data-src-l="' + LOGOS_LOCALES[m] + '.svg" data-alt-src="' + LOGOS_LOCALES[m] + '.png" alt="' + esc(m) + '" />';
-    if (SI_MARCAS[m]) return '<img class="mlogo" data-si="' + SI_MARCAS[m] + '" alt="' + esc(m) + '" />';
+    if (SI_MARCAS[m]) return '<img class="mlogo" data-si="' + SI_MARCAS[m] + '" alt="' + esc(m) + '" height="28" loading="lazy" decoding="async" />';
     return '';
   }
   window.rfLogoOk = function (img) { img.parentNode.classList.add('logo-ok'); };
   window.rfLogoFalla = function (img) {
-    var alt = img.getAttribute('data-alt-src');
-    if (alt) { img.removeAttribute('data-alt-src'); img.src = alt; return; }
+    var alt = (img.getAttribute('data-alt-src') || '').split(' ').filter(Boolean);
+    if (alt.length) { if (alt.length > 1) img.setAttribute('data-alt-src', alt.slice(1).join(' ')); else img.removeAttribute('data-alt-src'); img.src = alt[0]; return; }
     var p = img.parentNode; if (p) p.classList.remove('logo-ok'); img.remove();
   };
   // Pone el color del logo según el fondo real de cada tarjeta: oscuro → blanco, claro → negro tinta
@@ -806,7 +817,7 @@
       var t = img.closest('.tile'), bg = t ? getComputedStyle(t).backgroundColor : '', m = /(\d+),\s*(\d+),\s*(\d+)/.exec(bg);
       var lum = m ? (0.2126 * m[1] + 0.7152 * m[2] + 0.0722 * m[3]) : 0, oscuro = lum < 140;
       img.onload = function () { rfLogoOk(img); }; img.onerror = function () { rfLogoFalla(img); };
-      if (img.getAttribute('data-png')) img.src = img.getAttribute('data-png') + (oscuro ? '-blanco.png' : '-negro.png');
+      if (img.getAttribute('data-png')) img.src = img.getAttribute('data-png') + (oscuro ? '-blanco.webp' : '-negro.webp');
       else if (img.getAttribute('data-si')) img.src = 'https://cdn.simpleicons.org/' + img.getAttribute('data-si') + '/' + (oscuro ? 'FFFFFF' : '111111');
       else { img.src = img.getAttribute('data-src-l'); if (oscuro) img.classList.add('invertir'); }
     });
@@ -1199,7 +1210,7 @@
     if (colsMemo.w !== window.innerWidth || !colsMemo.c) { colsMemo = { w: window.innerWidth, c: columnasGrid() }; }
     return colsMemo.c;
   }
-  function loteGrid(cols, movil) { return movil ? 12 : Math.max(cols, 1) * 6; }   // celular: 12 · PC: 6 filas
+  function loteGrid(cols, movil) { var c = Math.max(cols, 1); return movil ? 12 : c * Math.ceil(24 / c); }   // celular: 12 · PC: 24 (filas completas)
   function agregarLote() {
     var g = $('grid'); if (!g) return;
     var desde = GR.n, hasta = Math.min(GR.lista.length, desde + GR.lote), h = '';
@@ -2400,10 +2411,10 @@
       p._t = window.RadarClasif ? window.RadarClasif.clasificar(p) : {};
       p._cp = p.categoria_principal || (window.RadarClasif && window.RadarClasif.catPrincipal ? window.RadarClasif.catPrincipal(p) : 'Moda');
       p._col = window.RadarClasif && window.RadarClasif.colores ? window.RadarClasif.colores(p) : [];
-      p._primera = p.ofertas.reduce(function (m, o) { var s = HIST.series[claveUrl(o.url)]; var f = s && s.puntos && s.puntos[0] ? s.puntos[0].fecha : '9999'; return f < m ? f : m; }, '9999');
       BY_ID[p.id] = p;
     });
-    DATA.productos.forEach(function (p) { p._senal = calcularSenal(p); });
+    aplicarHistorial();
+    MEMO = {};
     if (DATA.generado) $('lastUpdate').textContent = 'Precios actualizados el ' + fechaLinda(DATA.generado) + '.';
   }
   // Buscador: texto corto en pantallas chicas para que no se corte
@@ -2433,18 +2444,51 @@
     if (mq.addEventListener) mq.addEventListener('change', play); else mq.addListener(play);
     play();
   })();
+  // Datos que dependen del historial de precios (se recalculan cuando llega historial_precios.json, que carga después)
+  function aplicarHistorial() {
+    HIST_INICIO = '0000';
+    Object.keys(HIST.series || {}).forEach(function (k) { var f = (HIST.series[k].puntos[0] || {}).fecha; if (f && (HIST_INICIO === '0000' || f < HIST_INICIO)) HIST_INICIO = f; });
+    DATA.productos.forEach(function (p) {
+      p._primera = p.ofertas.reduce(function (m, o) { var s = HIST.series[claveUrl(o.url)]; var f = s && s.puntos && s.puntos[0] ? s.puntos[0].fecha : '9999'; return f < m ? f : m; }, '9999');
+      p._senal = calcularSenal(p);
+    });
+    MEMO = {};
+  }
+  // Primer pintado con featured.json mientras baja el catálogo completo
+  function pintarRapido(d) {
+    if (!d || !d.productos || DATA.productos.length || !$('homeGrid')) return;
+    var g = $('homeGrid');
+    d.productos.forEach(function (p) {
+      p.ofertas.sort(function (a, b) { return a.precio - b.precio; });
+      p._busca = ''; p._t = {}; p._col = []; p._primera = '9999'; BY_ID[p.id] = BY_ID[p.id] || p;
+      p.ofertas.forEach(function (o) { if (!DATA.tiendas[o.tienda]) DATA.tiendas[o.tienda] = { nombre: o.tienda_nombre || o.tienda }; });
+    });
+    cardPrio = esMovil() ? 2 : 4;
+    try { g.innerHTML = d.productos.slice(0, cantHome()).map(function (p, i) { return htmlCard(p, i); }).join(''); } catch (e) { /* se completa con el catálogo */ }
+    cardPrio = 0;
+  }
   function iniciar() {
     montarAds(document);
     if (location.protocol === 'file:') { $('homeBody').innerHTML = '<div class="empty">Abrí el sitio con un servidor: en la carpeta <b>sitio</b> ejecutá <code>python -m http.server 8000</code> y entrá a http://localhost:8000</div>'; return; }
     $('homeBody').innerHTML = '<section class="sec"><div class="rail">' + new Array(6).join('<div class="skeleton"></div>') + '</div></section>';
-    Promise.all([
-      getJSON(CONFIG.DATA_URL),
-      getJSON(CONFIG.PROMOS_URL).catch(function () { return { entidades: [], promos: [] }; }),
-      getJSON(CONFIG.HIST_URL).catch(function () { return { series: {} }; })
-    ]).then(function (r) {
-      PROMOS = r[1] || PROMOS; HIST = r[2] || HIST; HIST.series = HIST.series || {};
-      Object.keys(HIST.series).forEach(function (k) { var f = (HIST.series[k].puntos[0] || {}).fecha; if (f && (HIST_INICIO === '0000' || f < HIST_INICIO)) HIST_INICIO = f; });
+    var pPromos = getJSON(CONFIG.PROMOS_URL).catch(function () { return { entidades: [], promos: [] }; });
+    var pDatos = getJSON(CONFIG.DATA_URL);
+    var listo = false;
+    // 1) inicio rápido con featured.json (si llega antes que el catálogo)
+    Promise.all([getJSON(CONFIG.FEATURED_URL), pPromos]).then(function (r) { if (!listo) { PROMOS = r[1] || PROMOS; pintarRapido(r[0]); } }).catch(function () {});
+    // 2) catálogo completo; 3) historial de precios en segundo plano
+    Promise.all([pDatos, pPromos]).then(function (r) {
+      listo = true;
+      PROMOS = r[1] || PROMOS;
       preparar(r[0]); montarControles(); eventos(); montarX(); eventosX(); eventosSidebar(); montarDrawer(); eventosMenuLateral(); eventosBarrasMoviles(); eventosInfo(); contarFavs(); revisarAlertas(); contarFranja(); renderHero(); renderHome(); desdeHash();
+      var cargarHist = function () {
+        getJSON(CONFIG.HIST_URL).then(function (h) {
+          HIST = h || HIST; HIST.series = HIST.series || {}; aplicarHistorial();
+          if (S.vista === 'home' && !fichaAbierta()) renderHome(); else if (S.vista === 'list') renderGrid();
+          if (fichaAbierta()) renderFicha();
+        }).catch(function () {});
+      };
+      if (window.requestIdleCallback) requestIdleCallback(cargarHist, { timeout: 1500 }); else setTimeout(cargarHist, 300);
     }).catch(function (e) { console.error(e); $('homeBody').innerHTML = '<div class="empty">No se pudieron cargar las ofertas. Probá recargar.</div>'; });
   }
   iniciar();
