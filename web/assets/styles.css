@@ -2352,3 +2352,29 @@ html { scrollbar-gutter: stable; }
   .cz-ph.p7 { background-position: center 40%; }
   .cz-ph.p6 { background-position: center 55%; }
 }
+
+/* ===== v54: cerrar promos bancarias + precio tachado debajo ===== */
+.cal-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.cal-top h2 { margin: 0 0 4px; }
+.cal-close { flex: none; font: 600 12.5px/1 var(--sans, Inter, sans-serif); color: #111; background: #fff; border: 1.5px solid #8E8C85; border-radius: 999px; padding: 8px 12px; cursor: pointer; white-space: nowrap; }
+.cal-close:hover { border-color: #111; background: #111; color: #fff; }
+.cal-chip { white-space: normal; overflow-wrap: anywhere; box-sizing: border-box; max-width: 100%; }
+.cz-btn.ghost.on { border-color: #fff; }
+@media (max-width: 767.98px) {
+  .calendario { padding: 14px 12px; max-width: 100%; box-sizing: border-box; overflow: hidden; }
+  .cal-head h2 { font-size: 17px; }
+  .cal-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; margin: 0 -12px; padding: 0 12px 6px; }
+  .cal { min-width: 0; width: max-content; font-size: 12px; table-layout: auto; }
+  .cal th, .cal td { min-width: 104px; padding: 6px; }
+  .cal tr > th:first-child { min-width: 88px; }
+  .cal-chip { font-size: 11.5px; padding: 4px 6px; }
+}
+/* Precio anterior siempre en su propia línea, debajo del actual */
+.card-ed .price-row { display: flex !important; flex-wrap: wrap !important; align-items: baseline; align-content: flex-start; column-gap: 6px; row-gap: 0; height: 46px !important; overflow: hidden; white-space: normal; }
+.card-ed .price-row .price { line-height: 24px !important; }
+.card-ed .price-row .list { flex: 0 0 100% !important; display: block; line-height: 18px !important; margin: 1px 0 0; overflow: visible; }
+@media (max-width: 767.98px) {
+  .cal tr > th:first-child { width: 92px; min-width: 92px; max-width: 92px; position: sticky; left: 0; z-index: 2; background: #fff; box-shadow: 1px 0 0 var(--line); white-space: normal; }
+  .cal tr:first-child > th:first-child { background: var(--ice); }
+}
+@media (max-width: 767.98px) { .cal-scroll { margin: 0; padding: 0 0 6px; } }

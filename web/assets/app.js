@@ -234,7 +234,7 @@
       }).join('<br>') : (financiacion(t)[0] ? '<a href="' + esc(safeUrl(financiacion(t)[0].fuente)) + '" target="_blank" rel="noopener">Ver en la tienda ↗</a>' : '—');
       return '<tr><th>' + esc(DATA.tiendas[t].nombre) + '</th>' + cel + '<td>' + ft + '</td></tr>';
     }).join('');
-    $('calendario').innerHTML = '<div class="cal-head"><h2>Promos bancarias por día</h2><p>csi = cuotas sin interés. Tocá cada promo para ver las bases oficiales. Relevado el ' + esc(fechaLinda(PROMOS.actualizado || '')) + '.</p></div><div class="cal-scroll"><table class="cal">' + head + rows + '</table></div>';
+    $('calendario').innerHTML = '<div class="cal-head"><div class="cal-top"><h2>Promos bancarias por día</h2><button type="button" class="cal-close" data-close-cal aria-label="Cerrar promos bancarias">Cerrar ✕</button></div><p>csi = cuotas sin interés. Tocá cada promo para ver las bases oficiales. Relevado el ' + esc(fechaLinda(PROMOS.actualizado || '')) + '.</p></div><div class="cal-scroll"><table class="cal">' + head + rows + '</table></div>';
   }
 
   /* ---------- 5. HISTORIAL ---------- */
@@ -1843,6 +1843,8 @@
       if ((x = e.target.closest('[data-dia-ir]'))) { var enNota = !!x.closest('#payNote'); S.dia = x.getAttribute('data-dia-ir'); $('selDia').value = S.dia; refrescar(); if (!enNota) { if ($('calendario').hidden) toggleCal(); else renderCalendario(); } return; }
       if ((x = e.target.closest('[data-strip-alertas]'))) { $('btnMisAlertas').click(); return; }
       if ((x = e.target.closest('#btNext'))) { var rl = $('btRail'); rl.scrollBy({ left: rl.scrollLeft + rl.clientWidth >= rl.scrollWidth - 4 ? -rl.scrollWidth : rl.clientWidth, behavior: 'smooth' }); return; }
+      if ((x = e.target.closest('[data-close-cal]'))) { e.preventDefault(); cerrarCal(); return; }
+      if ((x = e.target.closest('[data-cal-toggle]'))) { e.preventDefault(); if ($('calendario').hidden) toggleCal(); else cerrarCal(); return; }
       if ((x = e.target.closest('[data-open-cal]'))) { e.preventDefault(); if ($('calendario').hidden) toggleCal(); else $('calendario').scrollIntoView({ behavior: 'smooth' }); return; }
       if ((x = e.target.closest('[data-legal]'))) { e.preventDefault(); abrirLegal(x.getAttribute('data-legal')); return; }
       if ((x = e.target.closest('[data-close-legal]'))) { $('legal').close(); return; }
@@ -1938,7 +1940,13 @@
       }, 200);
     });
   }
-  function toggleCal() { var c = $('calendario'); c.hidden = !c.hidden; $('btnCal').setAttribute('aria-expanded', !c.hidden); if (!c.hidden) { renderCalendario(); c.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }
+  function toggleCal() { var c = $('calendario'); c.hidden = !c.hidden; marcarCal(); if (!c.hidden) { renderCalendario(); c.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }
+  function marcarCal() {
+    var abierto = !$('calendario').hidden;
+    $('btnCal').setAttribute('aria-expanded', abierto);
+    document.querySelectorAll('[data-cal-toggle]').forEach(function (b) { b.textContent = abierto ? 'Cerrar promos bancarias ✕' : 'Ver promos bancarias'; b.setAttribute('aria-expanded', abierto); b.classList.toggle('on', abierto); });
+  }
+  function cerrarCal() { var c = $('calendario'); if (c.hidden) return; var top = c.getBoundingClientRect().top; c.hidden = true; marcarCal(); if (top < 0) c.scrollIntoView({ block: 'start' }); }
   function contarFavs() { var n = Object.keys(store.favs).filter(function (id) { return BY_ID[id]; }).length; $('favCount').textContent = n || ''; }
   function revisarAlertas() {
     var hits = Object.keys(store.alertas).filter(function (id) { return BY_ID[id] && BY_ID[id].precio_min <= store.alertas[id].objetivo; });
