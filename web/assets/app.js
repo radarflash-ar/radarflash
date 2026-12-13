@@ -593,18 +593,19 @@
         '<span class="s-wm" aria-hidden="true">' + esc(p.marca) + '</span>' +
         '<div class="s-in"><div class="s-txt">' +
           '<p class="s-kick">⚡ Radar de drops · Oferta destacada [' + dos(i + 1) + ' / ' + dos(top.length) + ']</p>' +
-          '<div class="s-badges"><span class="sb red">🔥 Sale -' + o.off + '%</span><span class="sb dark">' + (minimo ? '📉 Mínimo histórico' : 'Mejor precio en ' + esc(tiendaCorta(o))) + '</span></div>' +
+          '<div class="s-badges"><span class="sb red">🔥 Sale -' + o.off + '%</span><span class="sb dark">' + (minimo ? '📉 Mínimo histórico' : 'Mejor precio') + '</span></div>' +
           '<h2>' + esc(p.nombre) + '</h2>' +
           '<div class="s-store">' + esc(p.marca) + ' · en ' + esc(tiendaNombre(o)) + (v.length > 1 ? ' y ' + (v.length - 1) + (v.length === 2 ? ' tienda más' : ' tiendas más') : '') + '</div>' +
           '<div class="s-price"><b>' + $$(o.precio) + '</b>' + (o.precio_lista ? '<s>' + $$(o.precio_lista) + '</s>' : '') + '<span class="pct">' + o.off + '% OFF</span></div>' +
-          '<div class="s-cuotas"><span aria-hidden="true">💳</span> ' + (ct ? 'Hasta ' + ct.n + ' cuotas sin interés de <b>' + $$(o.precio / ct.n) + '</b>' : 'Precio en 1 pago') + (ahorro > 0 ? ' · Ahorrás <b>' + $$(ahorro) + '</b>' : '') + '</div>' +
-          '<div class="s-talles"><span class="s-tl">Talles en stock hoy:</span>' + (chips.length ? chips.map(function (c) { return '<span class="tz' + (c.ok ? '' : ' agot') + '"' + (c.ok ? '' : ' title="Agotado"') + '>' + esc(c.t) + '</span>'; }).join('') : '<span class="tz mas">Consultar en la tienda</span>') + '</div>' +
-          '<div class="s-actions"><button class="btn btn-go s-cmp" type="button" data-open="' + esc(p.id) + '">Comparar precios (' + v.length + (v.length === 1 ? ' tienda' : ' tiendas') + ')</button>' + btnIr(o, 'btn-out-d', 'Ir a ' + esc(tiendaCorta(o))) + '</div>' +
+          '<div class="s-cuotas"><span aria-hidden="true">💳</span> ' + (ct ? 'Hasta ' + ct.n + ' cuotas sin interés de ' + $$(o.precio / ct.n) : 'Precio en 1 pago') + (ahorro > 0 ? ' · <span class="s-ahorro">Ahorrás ' + $$(ahorro) + '</span>' : '') + '</div>' +
+          '<p class="s-tl2">Talles en stock hoy:</p><div class="s-talles">' + (chips.length ? chips.map(function (c) { return '<span class="tz' + (c.ok ? '' : ' agot') + '"' + (c.ok ? '' : ' title="Agotado"') + '>' + esc(c.t) + '</span>'; }).join('') : '<span class="tz mas">Consultar en la tienda</span>') + '</div>' +
+          '<div class="s-actions"><button class="btn btn-go s-cmp" type="button" data-open="' + esc(p.id) + '">Comparar precios (' + v.length + (v.length === 1 ? ' tienda' : ' tiendas') + ')</button>' + btnIr(o, 'btn-out-d', 'Ir a ' + esc(tiendaCorta(o))) +
+            '<div class="s-dots" role="group" aria-label="Elegir oferta">' + top.map(function (q, k) { return '<button type="button" data-dot="' + k + '" aria-label="Oferta ' + (k + 1) + '" aria-current="' + (k === i) + '"></button>'; }).join('') + '</div></div>' +
         '</div>' +
         '<div class="s-img"><span class="s-brand">' + esc(p.marca) + '</span>' +
           '<div class="s-shoe">' + imgTag(p.imagen, p.nombre, p === top[0], p.imagenes) + '</div>' +
           (fotos.length > 1 ? '<div class="s-thumbs">' + fotos.map(function (f, k) { return '<button type="button" data-hthumb="' + esc(f) + '" aria-label="Ver foto ' + (k + 1) + '" aria-pressed="' + (k === 0) + '"><img src="' + esc(f) + '" alt="" loading="lazy" /></button>'; }).join('') + '</div>' : '') +
-          '<div class="s-best">🏆 Mejor precio en ' + esc(tiendaCorta(o)) + ': <b>' + $$(o.precio) + '</b>' + (otras.length ? '<small>vs ' + $$(otras[0].precio) + ' en ' + esc(tiendaCorta(otras[0])) + '</small>' : '') + '</div>' +
+          '<div class="s-best"><b>🏆 Mejor precio en ' + esc(tiendaCorta(o)) + ': ' + $$(o.precio) + '</b>' + (otras.length ? '<small>vs ' + $$(otras[0].precio) + ' en ' + esc(tiendaCorta(otras[0])) + '</small>' : '') + '</div>' +
         '</div></div></article>';
     }).join('');
     $('heroDots').innerHTML = top.map(function (p, i) { return '<button type="button" aria-label="Oferta ' + (i + 1) + '" aria-selected="' + (i === 0) + '" data-dot="' + i + '"></button>'; }).join('');
@@ -1760,6 +1761,7 @@
     $('heroPrev').addEventListener('click', function () { irSlide(hero.i - 1); autoHero(); });
     $('heroNext').addEventListener('click', function () { irSlide(hero.i + 1); autoHero(); });
     $('heroDots').addEventListener('click', function (e) { var d = e.target.closest('[data-dot]'); if (d) { irSlide(+d.getAttribute('data-dot')); autoHero(); } });
+    $('heroTrack').addEventListener('click', function (e) { var d = e.target.closest('.s-dots [data-dot]'); if (d) { irSlide(+d.getAttribute('data-dot')); autoHero(); } });
     var he = document.querySelector('.hero'); he.addEventListener('mouseenter', function () { clearInterval(hero.t); }); he.addEventListener('mouseleave', autoHero);
     // swipe táctil en el carrusel
     var hx = null, hy = null;
