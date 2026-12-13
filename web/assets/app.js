@@ -575,13 +575,27 @@
   function renderHero() {
     var top = elegirHero(CONFIG.HERO_SLIDES);
     hero.n = top.length;
-    $('heroTrack').innerHTML = top.map(function (p) {
-      var o = mejorOferta(p);
-      return '<article class="slide"><div><span class="kicker">SALE -' + o.off + '%</span><h2>' + esc(p.nombre) + '</h2>' +
-        '<div class="s-store">' + esc(p.marca) + ' · en ' + esc(tiendaNombre(o)) + (p.ofertas.length > 1 ? ' y ' + (p.ofertas.length - 1) + ' tienda(s) más' : '') + '</div>' +
+    $('heroTrack').innerHTML = top.map(function (p, i) {
+      var o = mejorOferta(p), v = ofertasVisibles(p), talles = [];
+      v.forEach(function (x) { (x.talles_disponibles || []).forEach(function (t) { if (talles.indexOf(t) === -1) talles.push(t); }); });
+      talles.sort(ordenTalle);
+      var ct = cuotasTienda(o, '');
+      // Badge flotante: comparación del precio entre tiendas (o contra el precio de lista si está en una sola)
+      var precios = v.map(function (x) { return x.precio; }), caro = Math.max.apply(null, precios);
+      var cmp = v.length > 1 && caro > o.precio
+        ? '<b>' + v.length + ' tiendas</b><span>' + $$(o.precio) + ' – ' + $$(caro) + '</span><em>Ahorrás ' + $$(caro - o.precio) + ' acá</em>'
+        : v.length > 1 ? '<b>' + v.length + ' tiendas</b><span>' + $$(o.precio) + ' en todas</span><em>Mismo precio en las ' + v.length + '</em>'
+        : (o.precio_lista ? '<b>Solo en ' + esc(tiendaCorta(o)) + '</b><span>Antes ' + $$(o.precio_lista) + '</span><em>Ahorrás ' + $$(o.precio_lista - o.precio) + '</em>' : '');
+      return '<article class="slide" aria-roledescription="diapositiva" aria-label="' + (i + 1) + ' de ' + top.length + '">' +
+        '<span class="s-wm" aria-hidden="true">' + esc(p.marca) + '</span>' +
+        '<div class="s-txt"><span class="kicker">Oferta destacada · -' + o.off + '%</span><h2>' + esc(p.nombre) + '</h2>' +
+        '<div class="s-store">' + esc(p.marca) + ' · en ' + esc(tiendaNombre(o)) + (v.length > 1 ? ' y ' + (v.length - 1) + (v.length === 2 ? ' tienda más' : ' tiendas más') : '') + '</div>' +
         '<div class="s-price"><b>' + $$(o.precio) + '</b>' + (o.precio_lista ? '<s>' + $$(o.precio_lista) + '</s>' : '') + '<span class="pct">' + o.off + '% OFF</span></div>' +
-        '<div class="s-actions"><button class="btn btn-go" type="button" data-open="' + esc(p.id) + '">Comparar precios</button>' + btnIr(o, '', 'Ir a ' + esc(tiendaNombre(o))) + '</div></div>' +
-        '<div class="s-img">' + imgTag(p.imagen, p.nombre, p === top[0], p.imagenes) + '</div></article>';
+        (ct ? '<div class="s-cuotas"><span aria-hidden="true">💳</span> ' + ct.n + ' cuotas sin interés de <b>' + $$(o.precio / ct.n) + '</b></div>' : '<div class="s-cuotas">Precio en 1 pago en ' + esc(tiendaCorta(o)) + '</div>') +
+        (talles.length ? '<div class="s-talles" aria-label="Talles disponibles">' + talles.slice(0, 9).map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + (talles.length > 9 ? '<span class="mas">+' + (talles.length - 9) + '</span>' : '') + '</div>'
+                       : '<div class="s-talles"><span class="mas">Consultar talles en la tienda</span></div>') +
+        '<div class="s-actions"><button class="btn btn-go s-cmp" type="button" data-open="' + esc(p.id) + '">Comparar precios</button>' + btnIr(o, 'btn-out-d', 'Ir a ' + esc(tiendaCorta(o))) + '</div></div>' +
+        '<div class="s-img">' + (cmp ? '<div class="s-cmpb">' + cmp + '</div>' : '') + '<span class="s-off">-' + o.off + '%</span>' + imgTag(p.imagen, p.nombre, p === top[0], p.imagenes) + '</div></article>';
     }).join('');
     $('heroDots').innerHTML = top.map(function (p, i) { return '<button type="button" aria-label="Oferta ' + (i + 1) + '" aria-selected="' + (i === 0) + '" data-dot="' + i + '"></button>'; }).join('');
     irSlide(0); autoHero();
