@@ -2407,8 +2407,32 @@
     if (DATA.generado) $('lastUpdate').textContent = 'Precios actualizados el ' + fechaLinda(DATA.generado) + '.';
   }
   // Buscador: texto corto en pantallas chicas para que no se corte
-  function placeholderBuscador() { var q = $('q'); if (q) q.placeholder = window.innerWidth < 640 ? 'Buscar marca, modelo o talle...' : 'Buscar zapatillas, ropa, marcas, modelos, talles...'; }
+  function placeholderBuscador() { var q = $('q'); if (q) q.placeholder = window.innerWidth < 768 ? 'Buscar marca, modelo o talle...' : 'Buscar zapatillas, ropa, marcas, modelos, talles...'; }
   placeholderBuscador(); window.addEventListener('resize', placeholderBuscador, { passive: true });
+  // Banner en celular (< 768 px): carrusel de 1 foto por vez, cada 4 s, con swipe y pausa al tocar
+  (function () {
+    var box = $('czMob'); if (!box) return;
+    var sl = box.querySelectorAll('.czm-s'), dots = box.querySelectorAll('[data-czd]'), i = 0, t = null, x0 = null, y0 = null;
+    var mq = window.matchMedia('(max-width: 767.98px)');
+    function ir(k) {
+      i = (k + sl.length) % sl.length;
+      sl.forEach(function (s, j) { s.classList.toggle('on', j === i); });
+      dots.forEach(function (d, j) { d.setAttribute('aria-current', String(j === i)); });
+    }
+    function play() { clearInterval(t); t = null; if (mq.matches && !(window.matchMedia('(prefers-reduced-motion: reduce)').matches)) t = setInterval(function () { ir(i + 1); }, 4000); }
+    var cz = box.closest('.cz') || box;
+    box.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-czm],[data-czd]'); if (!b) return;
+      ir(b.hasAttribute('data-czd') ? +b.getAttribute('data-czd') : i + +b.getAttribute('data-czm')); play();
+    });
+    cz.addEventListener('touchstart', function (e) { clearInterval(t); t = null; x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+    cz.addEventListener('touchend', function (e) {
+      if (x0 != null) { var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) ir(i + (dx < 0 ? 1 : -1)); }
+      x0 = null; play();
+    }, { passive: true });
+    if (mq.addEventListener) mq.addEventListener('change', play); else mq.addListener(play);
+    play();
+  })();
   function iniciar() {
     montarAds(document);
     if (location.protocol === 'file:') { $('homeBody').innerHTML = '<div class="empty">Abrí el sitio con un servidor: en la carpeta <b>sitio</b> ejecutá <code>python -m http.server 8000</code> y entrá a http://localhost:8000</div>'; return; }

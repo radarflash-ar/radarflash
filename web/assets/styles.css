@@ -2276,3 +2276,23 @@ header.top .ico-btn small b:not(:empty) { background: var(--rojo) !important; co
   .ad.ad-leader { min-height: 100px; display: grid; place-items: center; text-align: center; overflow: visible; }
   .ad.ad-leader .ad-hint { padding: 18px 12px 8px; line-height: 1.3; }
 }
+
+/* v50 · Banner en celular (< 768 px): carrusel de fotos en lugar del collage. En escritorio no cambia nada. */
+.cz-mob { display: none; }
+@media (max-width: 767.98px) {
+  .cz-photos { display: none !important; }
+  .cz-mob { display: block; position: absolute; inset: 0; z-index: 0; }
+  .czm-s { position: absolute; inset: 0; background-size: cover; background-position: center; opacity: 0; transition: opacity .8s ease; }
+  .czm-s.on { opacity: 1; }
+  .cz::before { background: rgba(11, 11, 12, 0.56) !important; }
+  .czm-nav { position: absolute; top: 50%; transform: translateY(-50%); z-index: 3; width: 30px; height: 30px; border-radius: 50%; border: 1px solid rgba(255,255,255,.25); background: rgba(11,11,12,.45); color: #fff; display: grid; place-items: center; padding: 0; cursor: pointer; }
+  .czm-nav.prev { left: 6px; } .czm-nav.next { right: 6px; }
+  .czm-dots { position: absolute; left: 0; right: 0; bottom: 8px; z-index: 3; display: flex; justify-content: center; gap: 6px; }
+  .czm-dots button { width: 6px; height: 6px; padding: 0; border: 0; border-radius: 999px; background: rgba(255,255,255,.4); cursor: pointer; transition: width .3s; }
+  .czm-dots button[aria-current="true"] { width: 18px; background: #fff; }
+  .cz-in { padding-inline: 22px; padding-bottom: 26px; }
+  .cz { z-index: 0; }
+  .cz-in { z-index: 2; }
+}
+@media (max-width: 767.98px) { .cz-mob { z-index: auto; } .czm-s { z-index: 0; } }
+@media (max-width: 767.98px) { .cz-in { padding-inline: 18px; } .cz-sub { font-size: 12.5px; } }
