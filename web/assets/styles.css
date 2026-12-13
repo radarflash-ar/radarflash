@@ -2255,3 +2255,24 @@ header.top .ico-btn small b:not(:empty) { background: var(--rojo) !important; co
 .tile.tile-marca .mlogo { position: static; inset: auto; display: block; width: auto; height: 28px; max-width: 110px; object-fit: contain; object-position: left center; padding: 0; background: none !important; opacity: 1; margin-bottom: 10px; }
 .tile.tile-marca .mlogo.invertir { filter: invert(1); }
 .tile.tile-marca:hover, .tile.tile-marca:focus-visible { transform: translateY(-2px); border-color: #E11D48; box-shadow: 0 8px 20px -10px rgba(225,29,72,.55); }
+
+/* v49 · Inicio en celular (< 640 px): más compacto, sin textos cortados */
+.cz-sub .t-mob { display: none; }
+@media (max-width: 639.98px) {
+  .cz-in { padding: 24px 0 18px; gap: 14px; }
+  .cz-title { font-size: 36px !important; line-height: 1 !important; }
+  .cz-title em i { display: none; }
+  .cz-sub { margin: 8px 0 14px; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+  .cz-sub .t-desk { display: none; } .cz-sub .t-mob { display: inline; }
+  .cz-cta { flex-direction: column; gap: 8px; }
+  .cz-btn { width: 100%; text-align: center; }
+  .cz-btn.red { padding: 14px 16px; }
+  .cz-btn.ghost { padding: 10px 16px; font-size: 12.5px; }
+  .cz-bank { padding: 14px; gap: 7px; }
+  .cz-bank .bk-sec { display: none; }
+  .cz-bank .bt-badges { flex-wrap: nowrap; overflow-x: auto; gap: 6px; scrollbar-width: none; -webkit-overflow-scrolling: touch; margin-inline: -2px; padding-inline: 2px; }
+  .cz-bank .bt-badges::-webkit-scrollbar { display: none; }
+  .cz-bank .bank-b { flex: none; }
+  .ad.ad-leader { min-height: 100px; display: grid; place-items: center; text-align: center; overflow: visible; }
+  .ad.ad-leader .ad-hint { padding: 18px 12px 8px; line-height: 1.3; }
+}

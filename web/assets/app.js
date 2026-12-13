@@ -868,7 +868,7 @@
     var sigTxt = rSig.length ? 'Mañana: ' + sig.n.toLowerCase() + ' de reintegros' : 'Mañana: ' + sig.n.toLowerCase() + ' · ver promos';
     if ($('btBank')) $('btBank').innerHTML = '<p class="bk-k"><span aria-hidden="true">⚡</span> Radar bancario de hoy</p>' +
       '<p class="bt-state">' + esc(titulo) + '</p>' +
-      '<p class="bt-mini">' + (rHoy.length ? esc(rHoy.map(function (p) { return entNombre(p.entidad) + ' ' + pPct(p) + '%'; }).join(' · ')) : 'En tiendas oficiales, todos los días' + (maxC ? ' (hasta ' + maxC + ' cuotas)' : '')) + '</p>' +
+      '<p class="bt-mini bk-sec">' + (rHoy.length ? esc(rHoy.map(function (p) { return entNombre(p.entidad) + ' ' + pPct(p) + '%'; }).join(' · ')) : 'En tiendas oficiales, todos los días' + (maxC ? ' (hasta ' + maxC + ' cuotas)' : '')) + '</p>' +
       '<div class="bt-badges">' + Object.keys(ents).slice(0, 6).map(function (e) { return '<span class="bank-b">' + esc(entNombre(e).replace(/^Banco /, '')) + '</span>'; }).join('') + '</div>' +
       '<button type="button" class="bt-next-day" data-dia-ir="' + sig.id + '"><span aria-hidden="true">📅</span> ' + esc(sigTxt) + '</button>';
     // 3) Últimos pares: zapatillas de marcas top con 1 o 2 talles con stock
@@ -2406,6 +2406,9 @@
     DATA.productos.forEach(function (p) { p._senal = calcularSenal(p); });
     if (DATA.generado) $('lastUpdate').textContent = 'Precios actualizados el ' + fechaLinda(DATA.generado) + '.';
   }
+  // Buscador: texto corto en pantallas chicas para que no se corte
+  function placeholderBuscador() { var q = $('q'); if (q) q.placeholder = window.innerWidth < 640 ? 'Buscar marca, modelo o talle...' : 'Buscar zapatillas, ropa, marcas, modelos, talles...'; }
+  placeholderBuscador(); window.addEventListener('resize', placeholderBuscador, { passive: true });
   function iniciar() {
     montarAds(document);
     if (location.protocol === 'file:') { $('homeBody').innerHTML = '<div class="empty">Abrí el sitio con un servidor: en la carpeta <b>sitio</b> ejecutá <code>python -m http.server 8000</code> y entrá a http://localhost:8000</div>'; return; }
