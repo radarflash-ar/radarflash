@@ -8,8 +8,10 @@ name: Buscar ofertas y publicar la web
 #  - Botón "Run workflow" → "Dónde buscar": elegí "github" para buscar desde GitHub si la compu no está.
 
 on:
-  schedule:
-    - cron: "7 * * * *"        # cada hora, en el minuto 7
+  # PAUSADO el 13/12/2026 a pedido de Lucas ("frená la cola de las ofertas hasta nuevo aviso").
+  # Para reactivar la búsqueda automática, quitar los # de las dos líneas siguientes.
+  # schedule:
+  #   - cron: "7 * * * *"        # cada hora, en el minuto 7
   workflow_dispatch:
     inputs:
       donde:
