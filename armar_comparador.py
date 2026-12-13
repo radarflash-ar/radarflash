@@ -181,12 +181,18 @@ def limpiar_productos(productos):
                 if m:   # VTEX: mismo archivo subido con otro id/tamaño → mismo nombre de archivo
                     return "vtex:" + base.rsplit("/", 1)[-1].lower()
                 return base.lower()
-            principal = arreglar_imagen(p.get("imagen", "") if i == 0 else "", ofs[0]["url"])
-            for x in [principal] + [arreglar_imagen(y, o["url"]) for o in ofs for y in (o.get("_imgs") or [])]:
-                if x and clave_foto(x) not in claves:
-                    claves.add(clave_foto(x))
-                    fotos.append(x)
-            q["imagenes"] = fotos[:24]   # todas las de todas las tiendas (tope de seguridad)
+            # Galería = solo la variante principal: fotos de la oferta más barata; si no trae, las de la siguiente
+            # (mismo artículo y color por construcción). Se descartan fotos con otro código de artículo en el nombre.
+            cod = codigo_oferta(ofs[0]["url"], ofs[0].get("_imgs"))
+            for o in ofs:
+                for y in (o.get("_imgs") or []):
+                    x = arreglar_imagen(y, o["url"])
+                    if x and clave_foto(x) not in claves and not foto_de_otra_variante(x, cod):
+                        claves.add(clave_foto(x))
+                        fotos.append(x)
+                if fotos:
+                    break
+            q["imagenes"] = fotos[:24]
             q["imagen"] = fotos[0] if fotos else ""
             out.append(q)
     out.sort(key=lambda p: (-len(p["ofertas"]), -p["ofertas"][0]["off"]))
@@ -227,6 +233,9 @@ def stats_serie(puntos_por_tienda, hoy):
     return {"min60": min(vals), "max60": max(vals), "prom60": round(sum(vals) / len(vals), -2)}
 
 
+from variantes import separar_variantes, codigo_oferta, foto_de_otra_variante
+
+
 def main():
     hoy = datetime.now(timezone(timedelta(hours=-3))).replace(tzinfo=None)
     estado = _leer(ARCHIVO_ESTADO, {})
@@ -261,11 +270,30 @@ def main():
             "tienda": it["Origen"], "precio": precio, "lista": int(round(float(it.get("Lista") or 0))),
             "off": int(round(float(it.get("OFF") or 0))), "url": it.get("URL_Compra", ""),
             "talles": it.get("talles_disponibles") or [], "talles_agotados": it.get("talles_agotados") or [], "actualizado": it.get("Ultima_Revision", ""),
-            "_imgs": imgs})
+            "_imgs": imgs, "_nombre": nombre})
         reg = hist.get(clave_estado)
         if reg:
-            g["historial"][it["Origen"]] = [[p[0][:10], int(round(p[1]))] for p in reg["puntos"]]
-            g.setdefault("_listas", []).extend(p[2] for p in reg["puntos"] if p[2])
+            g["ofertas"][-1]["_hist"] = [[p[0][:10], int(round(p[1]))] for p in reg["puntos"]]
+            g["ofertas"][-1]["_listas"] = [p[2] for p in reg["puntos"] if p[2]]
+
+    # Separar variantes: dentro de cada grupo por nombre, solo quedan juntas las ofertas del mismo tipo,
+    # mismo código de artículo / color y precio de lista parecido (variantes.py). Las demás pasan a ser fichas propias.
+    separados = {}
+    n_partidos = 0
+    for k, g in grupos.items():
+        partes = separar_variantes(g["ofertas"])
+        n_partidos += len(partes) > 1
+        for i, ofs in enumerate(partes):
+            h = {o["tienda"]: o["_hist"] for o in ofs if o.get("_hist")}
+            listas = [x for o in ofs for x in o.get("_listas", [])]
+            q = {**g, "ofertas": ofs, "historial": h, "_listas": listas}
+            if i > 0:   # otra variante: nombre e imagen propios
+                q["nombre"] = ofs[0]["_nombre"]
+                q["categoria"] = detectar(CATEGORIAS, norm(q["nombre"]), g["categoria"])
+            q["imagen"] = next((x for o in ofs for x in o["_imgs"]), "")
+            separados[k if i == 0 else f"{k}|v{i + 1}"] = q
+    grupos = separados
+    print(f"variantes: {n_partidos} grupos con variantes distintas separados")
 
     productos = []
     for k, g in grupos.items():
@@ -297,7 +325,8 @@ def main():
     productos = limpiar_productos(productos)
     for p in productos:            # las fotos por oferta ya se juntaron en p['imagenes']
         for o in p['ofertas']:
-            o.pop('_imgs', None)
+            for k in ('_imgs', '_nombre', '_hist', '_listas'):
+                o.pop(k, None)
     try:   # programas de afiliados por tienda (definidos en el scraper)
         from scraper_ofertas import AFILIADOS_TIENDAS
     except Exception:
