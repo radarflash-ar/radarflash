@@ -2337,3 +2337,18 @@ html { scrollbar-gutter: stable; }
   .cz-in { padding-inline: 0; align-self: center; }
   .cz-sub { white-space: normal; overflow: visible; text-overflow: clip; font-size: 14px; }
 }
+
+/* v53 · Celular (< 768 px): banner más alto hasta la publicidad + chips de bancos completos. Escritorio sin cambios. */
+@media (max-width: 767.98px) {
+  .cz { min-height: calc(100svh - 237px); }
+  .cz-in { align-self: stretch; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; padding: 28px 0 24px; }
+  .cz-bank { padding: 12px; }
+  .cz-bank .bt-badges { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; overflow: visible; flex-wrap: wrap; margin: 0; padding: 0; }
+  .cz-bank .bank-b { font-size: 10px; padding: 5px 7px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: clip; }
+}
+@media (max-width: 767.98px) {
+  /* Gazelle y F50 en la franja libre entre los botones y el radar bancario, para que se vean enteras */
+  .cz-photos { grid-template-rows: 34fr 30fr 20fr 16fr; grid-template-areas: "a a b" "g g f" "d e f" "d e c"; }
+  .cz-ph.p7 { background-position: center 40%; }
+  .cz-ph.p6 { background-position: center 55%; }
+}
