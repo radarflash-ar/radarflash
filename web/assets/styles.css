@@ -2243,3 +2243,15 @@ header.top .ico-btn small b:not(:empty) { background: var(--rojo) !important; co
   .hero .hero-ctrl .hero-nav { display: none !important; }
 }
 @media (max-width: 820px) { .slide .s-kick { font-size: 10px; letter-spacing: .04em; } .slide .s-price b { font-size: 30px; } .slide .s-price { gap: 8px; } .slide .s-price s { font-size: 14px; } }
+
+/* =========================================================
+   v48 · Logos en "Tiendas deportivas" y "Marcas deportivas" (con texto de respaldo)
+   ========================================================= */
+.tienda-tile { transition: transform .2s, border-color .2s, box-shadow .2s; border: 1px solid transparent; }
+.tienda-tile .tlogo { display: block; height: 22px; width: auto; max-width: 115px; object-fit: contain; object-position: left center; margin-bottom: 4px; }
+.tienda-tile.logo-ok > b, .tile-marca.logo-ok > b { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+.tienda-tile:hover, .tienda-tile:focus-visible { transform: translateY(-2px); border-color: #E11D48; box-shadow: 0 8px 20px -10px rgba(225,29,72,.55); }
+.tile.tile-marca { transition: transform .2s, box-shadow .2s; border: 1px solid transparent; }
+.tile.tile-marca .mlogo { position: static; inset: auto; display: block; width: auto; height: 28px; max-width: 110px; object-fit: contain; object-position: left center; padding: 0; background: none !important; opacity: 1; margin-bottom: 10px; }
+.tile.tile-marca .mlogo.invertir { filter: invert(1); }
+.tile.tile-marca:hover, .tile.tile-marca:focus-visible { transform: translateY(-2px); border-color: #E11D48; box-shadow: 0 8px 20px -10px rgba(225,29,72,.55); }

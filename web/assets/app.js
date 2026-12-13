@@ -774,6 +774,38 @@
     $('btnVerTodo').textContent = 'Ver las ' + l.length + ' ofertas con filtros →';
     $('btnVerTodo').hidden = !l.length;
   }
+  /* ---------- v48 · Logos en "Tiendas deportivas" y "Marcas deportivas" ----------
+     Tiendas: archivos que sube el dueño en assets/tiendas/{slug}.svg (o .png). Marcas: Simple Icons (CDN)
+     o assets/logos/{slug}.svg. Si un logo no carga, queda el nombre en texto (nunca un ícono roto). */
+  var SI_MARCAS = { 'Nike': 'nike', 'Adidas': 'adidas', 'Puma': 'puma', 'Reebok': 'reebok', 'Asics': 'asics', 'Under Armour': 'underarmour',
+    'Jordan': 'jordan', 'New Balance': 'newbalance', 'Fila': 'fila', 'Saucony': 'saucony', 'Kappa': 'kappa', 'Converse': 'converse', 'Vans': 'vans' };
+  var LOGOS_LOCALES = { 'Topper': 'assets/logos/topper', 'Lotto': 'assets/logos/lotto' };
+  function slugTienda(id) { return String(id).replace(/-(ar|ml)$/, '').replace(/[^a-z0-9]/g, ''); }
+  function logoTiendaTag(id, nombre) {
+    var base = 'assets/tiendas/' + slugTienda(id);
+    return '<img class="tlogo" src="' + base + '.svg" data-alt-src="' + base + '.png" alt="' + esc(nombre) + '" loading="lazy" decoding="async" onload="rfLogoOk(this)" onerror="rfLogoFalla(this)" />';
+  }
+  function logoMarcaTag(m) {
+    if (LOGOS_LOCALES[m]) return '<img class="mlogo" data-src-l="' + LOGOS_LOCALES[m] + '.svg" data-alt-src="' + LOGOS_LOCALES[m] + '.png" alt="' + esc(m) + '" />';
+    if (SI_MARCAS[m]) return '<img class="mlogo" data-si="' + SI_MARCAS[m] + '" alt="' + esc(m) + '" />';
+    return '';
+  }
+  window.rfLogoOk = function (img) { img.parentNode.classList.add('logo-ok'); };
+  window.rfLogoFalla = function (img) {
+    var alt = img.getAttribute('data-alt-src');
+    if (alt) { img.removeAttribute('data-alt-src'); img.src = alt; return; }
+    var p = img.parentNode; if (p) p.classList.remove('logo-ok'); img.remove();
+  };
+  // Pone el color del logo según el fondo real de cada tarjeta: oscuro → blanco, claro → negro tinta
+  function pintarLogosMarcas(root) {
+    (root || document).querySelectorAll('img.mlogo:not([src])').forEach(function (img) {
+      var t = img.closest('.tile'), bg = t ? getComputedStyle(t).backgroundColor : '', m = /(\d+),\s*(\d+),\s*(\d+)/.exec(bg);
+      var lum = m ? (0.2126 * m[1] + 0.7152 * m[2] + 0.0722 * m[3]) : 0, oscuro = lum < 140;
+      img.onload = function () { rfLogoOk(img); }; img.onerror = function () { rfLogoFalla(img); };
+      if (img.getAttribute('data-si')) img.src = 'https://cdn.simpleicons.org/' + img.getAttribute('data-si') + '/' + (oscuro ? 'FFFFFF' : '111111');
+      else { img.src = img.getAttribute('data-src-l'); if (oscuro) img.classList.add('invertir'); }
+    });
+  }
   function htmlTiendasHome() {
     var c = {};
     DATA.productos.forEach(function (p) { if (!esHomeSport(p)) return; ofertasVisibles(p).forEach(function (o) { c[o.tienda] = (c[o.tienda] || 0) + 1; }); });
@@ -788,7 +820,8 @@
     }
     return '<section class="sec sec-tiendas"><div class="sec-head"><h2>Tiendas deportivas</h2><p>Entrá directo a las ofertas de cada tienda</p></div>' +
       '<div class="tiendas-grid">' + ids.map(function (id) {
-        return '<button class="tienda-tile" type="button" data-htienda="' + esc(id) + '"><b>' + esc(DATA.tiendas[id].nombre.replace(/ Argentina$| AR$/, '')) + '</b><small>' + c[id] + (c[id] === 1 ? ' oferta' : ' ofertas') + '</small></button>';
+        var nom = DATA.tiendas[id].nombre.replace(/ Argentina$| AR$/, '');
+        return '<button class="tienda-tile" type="button" data-htienda="' + esc(id) + '" aria-label="' + esc(nom) + ', ' + c[id] + ' ofertas">' + logoTiendaTag(id, nom) + '<b>' + esc(nom) + '</b><small>' + c[id] + (c[id] === 1 ? ' oferta' : ' ofertas') + '</small></button>';
       }).join('') + '</div>' + subDS + '</section>';
   }
   /* ---------- v44 · Bloque editorial (bento), tira de marcas y contador de la franja ---------- */
@@ -858,7 +891,7 @@
         var c = {}; DATA.productos.forEach(function (p) { if (p.marca && HOME_MARCAS.indexOf(p.marca) !== -1 && esHomeSport(p)) c[p.marca] = (c[p.marca] || 0) + 1; });
         var ms = Object.keys(c).sort(function (a, b) { return c[b] - c[a]; }).slice(0, 12);
         html += '<section class="sec"><div class="sec-head"><h2>Marcas deportivas</h2><p>Elegí tu marca y compará entre tiendas</p></div><div class="tiles">' +
-          ms.map(function (m) { return '<button class="tile" type="button" data-hmarca="' + esc(m) + '"><b>' + esc(m) + '</b><small>' + c[m] + ' productos</small></button>'; }).join('') + '</div></section>';
+          ms.map(function (m) { return '<button class="tile tile-marca" type="button" data-hmarca="' + esc(m) + '" aria-label="' + esc(m) + ', ' + c[m] + ' productos">' + logoMarcaTag(m) + '<b>' + esc(m) + '</b><small>' + c[m] + ' productos</small></button>'; }).join('') + '</div></section>';
         return;
       }
       if (sec.tipo === 'rubros') {
@@ -872,6 +905,7 @@
       html += filaHtml(sec);
     });
     $('homeBody').innerHTML = html + htmlInfoHome();
+    pintarLogosMarcas($('homeBody'));
     montarAds($('homeBody'));
   }
 
