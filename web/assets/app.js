@@ -780,12 +780,16 @@
   var SI_MARCAS = { 'Nike': 'nike', 'Adidas': 'adidas', 'Puma': 'puma', 'Reebok': 'reebok', 'Asics': 'asics', 'Under Armour': 'underarmour',
     'Jordan': 'jordan', 'New Balance': 'newbalance', 'Fila': 'fila', 'Saucony': 'saucony', 'Kappa': 'kappa', 'Converse': 'converse', 'Vans': 'vans' };
   var LOGOS_LOCALES = { 'Topper': 'assets/logos/topper', 'Lotto': 'assets/logos/lotto' };
+  // Logos que subió el dueño, procesados en versión blanca y negra: assets/logos/{slug}-blanco.png / -negro.png
+  var LOGOS_PNG = { 'Nike': 'nike', 'Adidas': 'adidas', 'Puma': 'puma', 'Reebok': 'reebok', 'Asics': 'asics', 'Under Armour': 'underarmour',
+    'Jordan': 'jordan', 'Fila': 'fila', 'Saucony': 'saucony', 'Kappa': 'kappa', 'Lotto': 'lotto' };
   function slugTienda(id) { return String(id).replace(/-(ar|ml)$/, '').replace(/[^a-z0-9]/g, ''); }
   function logoTiendaTag(id, nombre) {
     var base = 'assets/tiendas/' + slugTienda(id);
     return '<img class="tlogo" src="' + base + '.svg" data-alt-src="' + base + '.png" alt="' + esc(nombre) + '" loading="lazy" decoding="async" onload="rfLogoOk(this)" onerror="rfLogoFalla(this)" />';
   }
   function logoMarcaTag(m) {
+    if (LOGOS_PNG[m]) return '<img class="mlogo" data-png="assets/logos/' + LOGOS_PNG[m] + '" alt="' + esc(m) + '" />';
     if (LOGOS_LOCALES[m]) return '<img class="mlogo" data-src-l="' + LOGOS_LOCALES[m] + '.svg" data-alt-src="' + LOGOS_LOCALES[m] + '.png" alt="' + esc(m) + '" />';
     if (SI_MARCAS[m]) return '<img class="mlogo" data-si="' + SI_MARCAS[m] + '" alt="' + esc(m) + '" />';
     return '';
@@ -802,7 +806,8 @@
       var t = img.closest('.tile'), bg = t ? getComputedStyle(t).backgroundColor : '', m = /(\d+),\s*(\d+),\s*(\d+)/.exec(bg);
       var lum = m ? (0.2126 * m[1] + 0.7152 * m[2] + 0.0722 * m[3]) : 0, oscuro = lum < 140;
       img.onload = function () { rfLogoOk(img); }; img.onerror = function () { rfLogoFalla(img); };
-      if (img.getAttribute('data-si')) img.src = 'https://cdn.simpleicons.org/' + img.getAttribute('data-si') + '/' + (oscuro ? 'FFFFFF' : '111111');
+      if (img.getAttribute('data-png')) img.src = img.getAttribute('data-png') + (oscuro ? '-blanco.png' : '-negro.png');
+      else if (img.getAttribute('data-si')) img.src = 'https://cdn.simpleicons.org/' + img.getAttribute('data-si') + '/' + (oscuro ? 'FFFFFF' : '111111');
       else { img.src = img.getAttribute('data-src-l'); if (oscuro) img.classList.add('invertir'); }
     });
   }
