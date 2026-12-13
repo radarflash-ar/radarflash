@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/styles.css?v=45" />
+  <link rel="stylesheet" href="assets/styles.css?v=46" />
   <!-- PUBLICIDAD: pegá acá el script de tu red (ej. AdSense) y completá CONFIG.ADS en assets/app.js -->
 </head>
 <body>
@@ -39,6 +39,26 @@
   <!-- Menú por categoría y marca -->
   <nav class="menu" aria-label="Categorías"><div class="wrap menu-in" id="menu"></div></nav>
 
+  <!-- Banner principal: collage de fotos (Pexels, licencia libre) -->
+  <section class="cz" aria-labelledby="czTitle">
+    <div class="cz-photos" aria-hidden="true">
+      <div class="cz-ph p1" style="background-image:url(assets/hero/calle-mural.jpg)"></div>
+      <div class="cz-ph p2" style="background-image:url(assets/hero/futbol-pasaje.jpg)"></div>
+      <div class="cz-col"><div class="cz-ph p3" style="background-image:url(assets/hero/cancha-blancas.jpg)"></div><div class="cz-ph p4" style="background-image:url(assets/hero/blancas-pared.jpg)"></div></div>
+      <div class="cz-ph p5" style="background-image:url(assets/hero/navidad-cajas.jpg)"></div>
+      <div class="cz-ph p6" style="background-image:url(assets/hero/botines-bn.jpg)"></div>
+      <div class="cz-ph p7" style="background-image:url(assets/hero/gazelle-amarillas.jpg)"></div>
+    </div>
+    <div class="cz-in">
+      <div class="cz-txt">
+        <h1 class="cz-title" id="czTitle">Cazador de ofertas <em><span id="btHasta">hasta 70% OFF</span> <i aria-hidden="true">✦</i></em></h1>
+        <p class="cz-sub">El radar definitivo de zapatillas y streetwear en tiendas oficiales de Argentina</p>
+        <div class="cz-cta"><button class="cz-btn red" type="button" data-q="sale">Explorar drops <span aria-hidden="true">→</span></button><button class="cz-btn ghost" type="button" data-open-cal>Ver promos bancarias</button></div>
+      </div>
+      <aside class="cz-bank" id="btBank" aria-label="Radar bancario de hoy"></aside>
+    </div>
+  </section>
+
   <!-- Filtros rápidos + medio de pago -->
   <section class="toolbar" aria-label="Filtros rápidos y medio de pago">
     <div class="wrap toolbar-in">
@@ -59,19 +79,6 @@
 
   <!-- INICIO: catálogo directo, sin banners arriba -->
   <main id="viewHome">
-    <section class="bento wrap" aria-label="Destacados del día">
-      <article class="bt-hero" id="btHero">
-        <div class="bt-hero-txt"><p class="bt-kicker">Radar del día</p><h2 class="bt-title">Bombas del día <em id="btHasta">hasta 70% OFF</em></h2>
-          <p class="bt-sub">Las rebajas más reales en tiendas oficiales de Argentina</p>
-          <button class="bt-cta" type="button" data-q="sale">Explorar drops <span aria-hidden="true">→</span></button></div>
-        <div class="bt-hero-img" id="btHeroImg" aria-hidden="true"></div>
-      </article>
-      <article class="bt-card bt-bank" id="btBank" aria-label="Radar bancario"></article>
-      <article class="bt-card bt-last" aria-labelledby="btLastT">
-        <h3 id="btLastT" class="bt-h">Últimos pares 🔥</h3><p class="bt-mini">Nike, Adidas, New Balance con stock crítico</p>
-        <div class="bt-rail-wrap"><div class="bt-rail" id="btRail"></div><button class="bt-next" id="btNext" type="button" aria-label="Ver más últimos pares"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
-      </article>
-    </section>
     <nav class="brands wrap" id="brandStrip" aria-label="Marcas"></nav>
     <section class="hc wrap" aria-labelledby="hcTitle">
       <div class="hc-head">
@@ -235,7 +242,7 @@
   </dialog>
 
   <script src="assets/clasificacion.js?v=5" defer></script>
-  <script src="assets/app.js?v=43" defer></script>
+  <script src="assets/app.js?v=44" defer></script>
   <div class="sm-back" id="smBack" hidden></div>
   <nav class="side-menu" id="sideMenu" aria-label="Menú" hidden>
     <div class="sm-head"><span class="logo-txt">Radar<em>Flash</em></span><button type="button" class="drw-x" id="smClose" aria-label="Cerrar menú">✕</button></div>
