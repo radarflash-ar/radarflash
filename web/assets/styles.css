@@ -2389,3 +2389,25 @@ html { scrollbar-gutter: stable; }
 /* v57: con la ficha abierta, el fondo no se desplaza (una sola barra de desplazamiento) */
 html.ficha-lock, html.ficha-lock body { overflow: hidden; }
 html.ficha-lock { scrollbar-gutter: auto; }   /* sin el carril vacío de la barra de atrás: la barra de la ficha queda en el mismo lugar */
+
+/* v58: ficha en PC con layout editorial: fotos grandes en grilla 2xN a la izquierda y panel de compra fijo a la derecha */
+.gal-grid { display: none; }
+@media (min-width: 1024px) {
+  .pdp.wrap { width: min(1680px, 100% - 48px); }
+  .pdp .pdp-main { overflow: visible; }                         /* "hidden" impedía que el panel quede fijo (sticky) */
+  .pdp .ficha-top { grid-template-columns: minmax(0, 2.15fr) minmax(340px, 1fr); gap: 36px; padding: 24px; align-items: start; }
+  .pdp .ficha-gal, .pdp .ficha-gal.con-thumbs { display: block; padding: 0; background: none; border: 0; }
+  .pdp .ficha-gal .thumbs, .pdp .ficha-gal .main { display: none !important; }
+  .gal-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .gal-grid .gg-it { margin: 0; aspect-ratio: 4 / 5; background: #F3F3F1; display: grid; place-items: center; overflow: hidden; border-radius: 4px; }
+  .gal-grid .gg-it img { width: 100%; height: 100%; object-fit: contain; padding: 7%; mix-blend-mode: multiply; display: block; }
+  .gal-grid.uno { grid-template-columns: 1fr; }
+  .gal-grid.uno .gg-it { aspect-ratio: 4 / 3; }
+  .pdp .ficha-info { position: sticky; top: 24px; align-self: start; padding: 4px 0 8px; }
+  .pdp .ficha-info h2 { font-size: 30px; line-height: 1.15; }
+  .pdp .ficha-info .pp-actions { flex-wrap: wrap; }
+}
+@media (min-width: 1024px) {
+  .gal-grid:empty { grid-template-columns: 1fr; }
+  .gal-grid:empty::before { content: "Sin foto"; aspect-ratio: 4 / 3; display: grid; place-items: center; background: #F3F3F1; color: #8E8C85; border-radius: 4px; }
+}

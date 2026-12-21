@@ -1438,6 +1438,15 @@
       return { o: o, disp: disp, sinDato: F.talle && !conTalles };
     });
   }
+  // PC: el panel de compra queda fijo mientras bajás por las fotos. Si es más alto que la pantalla,
+  // se le da un "top" negativo para que igual se pueda ver hasta los talles antes de quedar fijo.
+  function ajustarPanelFicha() {
+    var info = document.querySelector('#fichaBody .ficha-info'), capa = $('fichaCapa'); if (!info || !capa) return;
+    if (window.innerWidth < 1024) { info.style.top = ''; return; }
+    var alto = capa.clientHeight || window.innerHeight;
+    info.style.top = Math.min(24, alto - info.offsetHeight - 24) + 'px';
+  }
+  window.addEventListener('resize', function () { if (fichaAbierta()) ajustarPanelFicha(); }, { passive: true });
   function renderFicha() {
     var p = BY_ID[F.id]; if (!p) return;
     var lista = ofertasFicha(p);
@@ -1461,7 +1470,14 @@
     if (F.img >= imgs.length) F.img = 0;
     var top = '<div class="ficha-top"><div class="ficha-gal' + (imgs.length > 1 ? ' con-thumbs' : '') + '" data-nombre="' + esc(p.nombre) + '">' +
       (imgs.length > 1 ? '<div class="thumbs" role="group" aria-label="Fotos del producto">' + imgs.map(function (u, i) { return '<button type="button" data-img="' + i + '" aria-current="' + (i === F.img) + '" aria-label="Foto ' + (i + 1) + '">' + galImg(u, '', 'th') + '</button>'; }).join('') + '</div>' : '') +
-      '<div class="main">' + galImg(imgs[F.img], p.nombre, 'main') + '</div></div>' +
+      '<div class="main">' + galImg(imgs[F.img], p.nombre, 'main') + '</div>' +
+      // PC: todas las fotos grandes en grilla de 2 columnas (estilo editorial); en celular se oculta y queda la galería de siempre
+      (imgs.length ? '<div class="gal-grid' + (imgs.length === 1 ? ' uno' : '') + '">' + imgs.map(function (u, i) {
+        var su = safeUrl(u); if (!su) return '';
+        return '<figure class="gg-it"><img src="' + esc(su) + '" alt="' + esc(p.nombre + (imgs.length > 1 ? ' · foto ' + (i + 1) : '')) + '"' + (i < 2 ? '' : ' loading="lazy"') +
+          ' decoding="async" referrerpolicy="no-referrer" onerror="this.closest(\'.gg-it\').remove()"></figure>';
+      }).join('') + '</div>' : '') +
+      '</div>' +
       '<div class="ficha-info"><span class="brand">' + esc(p.marca) + (p._linea ? ' · ' + esc(p._linea) : '') + '</span>' +
       '<h2 id="fichaTitle">' + esc(p.nombre) + '</h2>' +
       '<p class="ficha-sub">' + esc([p.categoria, p.genero].filter(Boolean).join(' · ')) + ' · ' + p.ofertas.length + (p.ofertas.length > 1 ? ' tiendas' : ' tienda') + '</p>' +
@@ -1551,6 +1567,7 @@
     var aviso = '<div class="pdp-ad">' + htmlAd('producto', 'ad-slot-producto') + '</div>';
     var simHtml = sims.length ? '<section class="ficha-sec pdp-sim"><h3>Ofertas similares · Más de ' + esc(p.marca || 'esta marca') + '</h3><div class="grid pdp-sim-grid">' + sims.map(htmlCard).join('') + '</div></section>' : '';
     $('fichaBody').innerHTML = nav + '<div class="pdp-main">' + top + tabla + ana + '</div>' + hist + aviso + simHtml;
+    ajustarPanelFicha();
     montarAds($('fichaBody'));
     renderHistorial(p, base);
   }
