@@ -1415,6 +1415,49 @@
     }).join('') + '</ul></details>';
   }
   /* Talles: grilla de botones; disponibles, agotados (tachados) y el elegido */
+  // PC: "qué tarjeta conviene hoy" para la tienda con mejor precio. Usa la misma lógica de promos que el resto de la web
+  // (promoOferta con la mejor entidad del día): primero el mayor reintegro/descuento; si no hay, la mayor cantidad de cuotas.
+  function htmlTarjetaHoy(p, o) {
+    if (!o) return '';
+    var tienda = esc(tiendaNombre(o));
+    function etiqueta(r) {
+      if (!r || !r.aplica) return null;
+      var pr = r.promo, partes = [], chico = [];
+      if (pr && r.reintegro > 0) {
+        partes.push('<b>' + pPct(pr) + '% ' + (pr.tipo === 'descuento' ? 'OFF' : 'de reintegro') + '</b> · Pagás <b class="th-final">' + $$(r.final) + '</b>');
+        if (pTope(pr) != null) chico.push('Tope ' + $$(pTope(pr)) + (pr.tope_periodo === 'mensual' ? ' por mes' : '') + (r.topeado ? ' (ya aplicado al cálculo)' : ''));
+        if (r.cuotas) chico.push('+ ' + r.cuotas.n + ' cuotas sin interés');
+      } else if (r.cuotas) {
+        partes.push('<b>' + r.cuotas.n + ' cuotas sin interés</b> de <b class="th-final">' + $$(o.precio / r.cuotas.n) + '</b>');
+        if (r.cuotas.de === 'tienda') chico.push('Financiación de la tienda');
+      }
+      if (!r.verificado) chico.push('Promo a confirmar');
+      return { txt: partes.join(''), chico: chico.join(' · '), ent: r.entidad ? entNombre(r.entidad) : '' };
+    }
+    var r = promoOferta(o, p, '*', hoy), e = etiqueta(r);
+    var link = '<button type="button" class="th-link" data-ver-ana>Ver todos los bancos y días →</button>';
+    if (e) {
+      return '<div class="tarjeta-hoy"><div class="th-k">' + (e.ent ? 'Conviene hoy con <span class="th-bank">' + esc(e.ent.replace(/^Banco /, '')) + '</span>' : 'Conviene hoy') +
+        '<small>' + esc(diaNombre(hoy)) + ' · en ' + tienda + '</small></div>' +
+        '<div class="th-v">' + e.txt + '</div>' + (e.chico ? '<div class="th-s">' + esc(e.chico) + '</div>' : '') + link + '</div>';
+    }
+    // Sin promo hoy: el mejor día de los próximos 6 (más ahorro; a igualdad, el más cercano)
+    var i0 = DIAS.map(function (d) { return d.id; }).indexOf(hoy), mejor = null;
+    for (var k = 1; k < 7; k++) {
+      var d = DIAS[(i0 + k) % 7], rr = promoOferta(o, p, '*', d.id);
+      if (!rr || !rr.aplica) continue;
+      var val = rr.reintegro > 0 ? 1e9 + rr.reintegro : (rr.cuotas ? rr.cuotas.n : 0);
+      if (!mejor || val > mejor.val) mejor = { d: d, r: rr, val: val };
+    }
+    var prox = '';
+    if (mejor) {
+      var pr = mejor.r.promo, ben = mejor.r.reintegro > 0 ? pPct(pr) + '% ' + (pr.tipo === 'descuento' ? 'OFF' : 'de reintegro') : mejor.r.cuotas.n + ' cuotas sin interés';
+      prox = 'El <b>' + esc(mejor.d.n.toLowerCase()) + '</b> tenés <b>' + esc(ben) + '</b>' + (mejor.r.entidad ? ' con ' + esc(entNombre(mejor.r.entidad)) : '') +
+        (mejor.r.reintegro > 0 ? ' · pagás ' + $$(mejor.r.final) : '');
+    } else prox = 'No encontramos promos bancarias esta semana para ' + tienda + '.';
+    return '<div class="tarjeta-hoy sin"><div class="th-k">Hoy sin promo bancaria<small>' + esc(diaNombre(hoy)) + ' · en ' + tienda + '</small></div>' +
+      '<div class="th-v th-prox">' + prox + '</div>' + link + '</div>';
+  }
   function htmlTallesFicha(p) {
     var disp = {}, todos = [];
     p.ofertas.forEach(function (o) {
@@ -1486,6 +1529,7 @@
         '<button class="btn btn-sm" type="button" data-fav="' + esc(p.id) + '" aria-pressed="' + fav + '">' + (fav ? '♥ Guardado' : '♡ Favorito') + '</button>' +
         '<button class="btn btn-sm" type="button" data-alerta="' + esc(p.id) + '" aria-pressed="' + !!alerta + '">🔔 ' + (alerta ? (alerta.tipo === 'menos' ? 'Alerta debajo de ' + $$(alerta.objetivo) : 'Alerta activa') : 'Avisame cuando baje') + '</button></div>' +
       htmlTallesFicha(p) +
+      htmlTarjetaHoy(p, barata) +
       '</div></div>';
 
     // Tabla por tienda (menor a mayor)
@@ -1528,7 +1572,7 @@
     // Reintegro disponible aunque no gane al más barato
     var conReint = ofsAna.map(function (o) { return promoOferta(o, p, F.ent || '*', F.dia); }).filter(function (r) { return r.reintegro > 0; }).sort(function (a, b) { return a.final - b.final; })[0];
     var entLbl = !F.ent || F.ent === '*' ? 'la tarjeta que más conviene' : entNombre(F.ent);
-    var ana = '<details class="ficha-sec pdp-more"' + (F.anaOpen ? ' open' : '') + '><summary><h3>¿Qué tarjeta y qué día conviene?</h3><span>Ver análisis por banco y por día</span></summary><p class="sub">Reintegro = mín(precio × % / 100, tope). Precio neto estimado = precio − reintegro. Orientativo: el tope puede consumirse con otras compras y cada entidad tiene sus condiciones.</p>' +
+    var ana = '<details class="ficha-sec pdp-more" id="fichaAna"' + (F.anaOpen ? ' open' : '') + '><summary><h3>¿Qué tarjeta y qué día conviene?</h3><span>Ver análisis por banco y por día</span></summary><p class="sub">Reintegro = mín(precio × % / 100, tope). Precio neto estimado = precio − reintegro. Orientativo: el tope puede consumirse con otras compras y cada entidad tiene sus condiciones.</p>' +
       '<div class="ana-ctrl"><label>Banco / tarjeta<select id="anaEnt"><option value="*">Todas las tarjetas</option>' + entidadesReales().map(function (e) { return '<option value="' + esc(e.id) + '"' + (F.ent === e.id ? ' selected' : '') + '>' + esc(e.nombre) + '</option>'; }).join('') + '</select></label>' +
       '<label>Día<select id="anaDia">' + DIAS.map(function (d) { return '<option value="' + d.id + '"' + (d.id === F.dia ? ' selected' : '') + '>' + (d.id === hoy ? 'Hoy (' + d.n.toLowerCase() + ')' : d.n) + '</option>'; }).join('') + '</select></label></div>' +
       (r0 && r0.aplica && r0.reintegro > 0
@@ -1970,6 +2014,12 @@
     });
 
     document.addEventListener('toggle', function (e) { if (e.target.classList && e.target.classList.contains('pb-all')) pbAbierto = e.target.open; }, true);
+    $('ficha').addEventListener('click', function (e) {
+      if (!e.target.closest('[data-ver-ana]')) return;
+      var d = $('fichaAna'); if (!d) return;
+      d.open = true; F.anaOpen = true;
+      d.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
     $('ficha').addEventListener('toggle', function (e) { if (e.target.classList && e.target.classList.contains('pdp-more')) F.anaOpen = e.target.open; }, true);
     $('ficha').addEventListener('click', function (e) {
       var x;

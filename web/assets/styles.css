@@ -2427,3 +2427,20 @@ html.ficha-lock, html.ficha-lock body { overflow: visible; }
 @media (min-width: 1024px) {
   .pdp .ficha-info { top: calc(var(--hdr-h, 84px) + 24px); }
 }
+
+/* v60: "Conviene hoy con…" en el panel de compra (solo PC; en celular queda igual) */
+.tarjeta-hoy { display: none; }
+@media (min-width: 1024px) {
+  .tarjeta-hoy { display: block; margin-top: 16px; padding: 14px 16px; background: #FAFAFA; border: 1px solid #E5E5E5; border-radius: 12px; font-size: 14px; line-height: 1.4; color: #111; }
+  .tarjeta-hoy .th-k { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; font-weight: 700; font-size: 13.5px; }
+  .tarjeta-hoy .th-k small { font-weight: 500; font-size: 12px; color: #6B6A64; white-space: nowrap; }
+  .tarjeta-hoy .th-bank { display: inline-block; background: #111; color: #fff; border-radius: 6px; padding: 1px 7px; font-size: 12.5px; margin-left: 2px; }
+  .tarjeta-hoy .th-v { margin-top: 6px; font-size: 15px; }
+  .tarjeta-hoy .th-v .th-final { color: #E11D48; }
+  .tarjeta-hoy.sin .th-k { color: #4B4A45; }
+  .tarjeta-hoy .th-prox { font-size: 14px; }
+  .tarjeta-hoy .th-s { margin-top: 3px; font-size: 12px; color: #6B6A64; }
+  .tarjeta-hoy .th-link { margin-top: 8px; padding: 0; border: 0; background: none; font: inherit; font-size: 13px; font-weight: 600; color: #111; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+  .tarjeta-hoy .th-link:hover { color: #E11D48; }
+  #fichaAna { scroll-margin-top: calc(var(--hdr-h, 84px) + 16px); }
+}
