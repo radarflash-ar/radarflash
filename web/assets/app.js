@@ -1251,7 +1251,7 @@
     a.innerHTML = '<div class="side-seg">' + htmlAd('side', 'ad-slot-sidebar') + '</div>' + (dos ? '<div class="side-seg">' + htmlAd('side2', 'ad-slot-sidebar ad-slot-sidebar--2') + '</div>' : '');
     montarAds(a);
   }
-  function render() { if (S.vista === 'home') renderHome(); else renderGrid(); }
+  function render() { if (fichaAbierta()) catalogoSucio = true; if (S.vista === 'home') renderHome(); else renderGrid(); }
   function irListado(o) {
     o = o || {};
     if (fichaAbierta()) { cerrarFicha(true); }
@@ -1274,7 +1274,18 @@
   /* ---------- 12. FICHA DE PRODUCTO ---------- */
   var F = { id: null, talle: '', img: 0, ent: '', dia: hoy, rango: 90, desde: '', hasta: '' };
   /* Página de producto: ruta propia #p=ID (se puede compartir, y "atrás" vuelve al catálogo) */
-  var TITULO_BASE = document.title, fichaScroll = 0, fichaPush = false, fichaAncla = null, cardsQuietas = false;
+  var TITULO_BASE = document.title, fichaScroll = 0, fichaPush = false, fichaAncla = null, cardsQuietas = false, catalogoSucio = false;
+  // la capa de la ficha empieza justo debajo del encabezado fijo, así el buscador y el menú siguen visibles
+  function ubicarCapa() {
+    var capa = $('fichaCapa'); if (!capa) return;
+    var b = 0;   // la barra fija más baja que esté visible arriba (encabezado en PC, barra del celular)
+    [document.querySelector('header.top'), $('mbar')].forEach(function (el) {
+      if (!el || getComputedStyle(el).display === 'none') return;
+      var r = el.getBoundingClientRect(); if (r.height && r.top <= 1) b = Math.max(b, Math.round(r.bottom));
+    });
+    capa.style.top = b + 'px';
+  }
+  window.addEventListener('resize', function () { if (fichaAbierta()) ubicarCapa(); }, { passive: true });
   // la tarjeta que se tocó y a qué altura de la pantalla estaba: al volver se la deja en el mismo lugar aunque algo de arriba haya cambiado de alto
   function tarjetaVisible(id) {
     var vista = S.vista === 'home' ? $('viewHome') : $('viewList'); if (!vista) return null;
@@ -1291,12 +1302,16 @@
     if (!fichaAbierta()) { fichaScroll = window.scrollY; fichaAncla = anclaDe(id); }
     F = { id: id, talle: S.talle || '', img: 0, ent: S.entidad || '*', dia: S.dia, rango: 90, desde: '', hasta: '', anaOpen: false };
     if (chartInst) { chartInst.destroy(); chartInst = null; }
-    $('viewHome').hidden = true; $('viewList').hidden = true; $('ficha').hidden = false;
+    // La ficha se abre como una capa encima del catálogo: el catálogo queda intacto debajo y la página no se mueve.
+    var capa = $('fichaCapa');
+    $('ficha').hidden = false;
     document.body.classList.add('en-ficha');
+    ubicarCapa();
     cerrarTodos();
     renderFicha();
     document.title = p.nombre + ' · RadarFlash';
-    irA(0);   // la ficha es una página aparte: abre arriba, sin animación (el html tiene scroll-behavior: smooth)
+    capa.scrollTop = 0;   // la ficha arranca arriba (se desplaza la capa, no la página)
+    try { capa.focus({ preventScroll: true }); } catch (e) {}
     if (!sinHash) { history.pushState({ p: id }, '', '#p=' + encodeURIComponent(id)); fichaPush = true; }
     if (store.alertas[id]) { store.alertas[id].visto = p.precio_min; guardarLocal(); }
   }
@@ -1305,10 +1320,13 @@
     if (desdeRuta !== true && fichaPush && /#p=/.test(location.hash)) { history.back(); return; }   // el popstate vuelve a llamar acá
     if (chartInst) { chartInst.destroy(); chartInst = null; }
     $('ficha').hidden = true; document.body.classList.remove('en-ficha');
-    $('viewHome').hidden = S.vista !== 'home'; $('viewList').hidden = S.vista === 'home';
     document.title = TITULO_BASE;
     if (/#p=/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search);
     fichaPush = false;
+    var vistaOk = $('viewHome').hidden === (S.vista !== 'home') && $('viewList').hidden === (S.vista === 'home');
+    if (!catalogoSucio && vistaOk) return;   // el catálogo no cambió mientras estaba la ficha: queda tal cual, sin moverse
+    catalogoSucio = false;
+    $('viewHome').hidden = S.vista !== 'home'; $('viewList').hidden = S.vista === 'home';
     var lotes = GR.n;   // cuántos productos había cargados en el listado
     cardsQuietas = true;   // al volver, las tarjetas se dibujan sin la animación de entrada: todo tiene que quedar quieto
     render();

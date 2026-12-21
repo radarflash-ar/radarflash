@@ -917,7 +917,7 @@ table.cmp td:last-child { width: 1%; }
    v17 · Página de producto propia (#p=ID): bloque compacto arriba,
    historial → publicidad discreta → ofertas similares
    ============================================================= */
-.en-ficha .toolbar { display: none; }
+/* (v56) la barra ya no se oculta: la ficha es una capa encima y ocultarla corría el catálogo */
 .pdp { padding: 10px 0 44px; }
 .pdp-nav { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding: 6px 0 12px; }
 .pdp-back { border: 1.5px solid var(--carbon, #111111); background: #fff; color: var(--carbon, #111111); border-radius: 999px; padding: 8px 18px; font-weight: 700; font-size: 14px; cursor: pointer; transition: background .15s, color .15s; }
@@ -2381,3 +2381,7 @@ html { scrollbar-gutter: stable; }
 
 /* v55: al volver de la ficha, las tarjetas no se animan (evita el corrimiento de la posición) */
 .card.quieta { animation: none !important; }
+
+/* v56: la ficha de producto es una capa encima del catálogo (el catálogo no se mueve ni se vuelve a dibujar) */
+.ficha-capa { display: none; position: fixed; left: 0; right: 0; bottom: 0; top: 0; z-index: 38; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; background: var(--bg, #F5F4F0); outline: none; }
+.en-ficha .ficha-capa { display: block; }
