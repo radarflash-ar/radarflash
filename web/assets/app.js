@@ -1286,6 +1286,13 @@
     capa.style.top = b + 'px';
   }
   window.addEventListener('resize', function () { if (fichaAbierta()) ubicarCapa(); }, { passive: true });
+  // Con la ficha abierta, la página de atrás no se desplaza: queda una sola barra (la de la ficha). Al cerrar, todo vuelve donde estaba.
+  var fondoY = 0;
+  function bloquearFondo(si) {
+    var h = document.documentElement;
+    if (si) { if (!h.classList.contains('ficha-lock')) { fondoY = window.scrollY; h.classList.add('ficha-lock'); } }
+    else if (h.classList.contains('ficha-lock')) { h.classList.remove('ficha-lock'); if (Math.abs(window.scrollY - fondoY) > 1) irA(fondoY); }
+  }
   // la tarjeta que se tocó y a qué altura de la pantalla estaba: al volver se la deja en el mismo lugar aunque algo de arriba haya cambiado de alto
   function tarjetaVisible(id) {
     var vista = S.vista === 'home' ? $('viewHome') : $('viewList'); if (!vista) return null;
@@ -1306,6 +1313,7 @@
     var capa = $('fichaCapa');
     $('ficha').hidden = false;
     document.body.classList.add('en-ficha');
+    bloquearFondo(true);
     ubicarCapa();
     cerrarTodos();
     renderFicha();
@@ -1320,6 +1328,7 @@
     if (desdeRuta !== true && fichaPush && /#p=/.test(location.hash)) { history.back(); return; }   // el popstate vuelve a llamar acá
     if (chartInst) { chartInst.destroy(); chartInst = null; }
     $('ficha').hidden = true; document.body.classList.remove('en-ficha');
+    bloquearFondo(false);
     document.title = TITULO_BASE;
     if (/#p=/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search);
     fichaPush = false;

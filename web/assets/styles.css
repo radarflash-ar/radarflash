@@ -2385,3 +2385,7 @@ html { scrollbar-gutter: stable; }
 /* v56: la ficha de producto es una capa encima del catálogo (el catálogo no se mueve ni se vuelve a dibujar) */
 .ficha-capa { display: none; position: fixed; left: 0; right: 0; bottom: 0; top: 0; z-index: 38; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; background: var(--bg, #F5F4F0); outline: none; }
 .en-ficha .ficha-capa { display: block; }
+
+/* v57: con la ficha abierta, el fondo no se desplaza (una sola barra de desplazamiento) */
+html.ficha-lock, html.ficha-lock body { overflow: hidden; }
+html.ficha-lock { scrollbar-gutter: auto; }   /* sin el carril vacío de la barra de atrás: la barra de la ficha queda en el mismo lugar */
