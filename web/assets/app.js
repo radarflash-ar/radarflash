@@ -1279,7 +1279,7 @@
   function ubicarCapa() {
     var capa = $('fichaCapa'); if (!capa) return;
     var b = 0;   // la barra fija más baja que esté visible arriba (encabezado en PC, barra del celular)
-    [document.querySelector('header.top'), $('mbar')].forEach(function (el) {
+    [document.querySelector('header.top'), $('mbar'), document.querySelector('nav.menu')].forEach(function (el) {
       if (!el || getComputedStyle(el).display === 'none') return;
       var r = el.getBoundingClientRect(); if (r.height && r.bottom > 0) b = Math.max(b, Math.round(r.bottom));
     });
