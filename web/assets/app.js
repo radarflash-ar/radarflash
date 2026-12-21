@@ -1296,7 +1296,7 @@
     cerrarTodos();
     renderFicha();
     document.title = p.nombre + ' · RadarFlash';
-    window.scrollTo({ top: 0, behavior: 'instant' });   // la ficha es una página aparte: abre arriba, sin animación (el html tiene scroll-behavior: smooth)
+    irA(0);   // la ficha es una página aparte: abre arriba, sin animación (el html tiene scroll-behavior: smooth)
     if (!sinHash) { history.pushState({ p: id }, '', '#p=' + encodeURIComponent(id)); fichaPush = true; }
     if (store.alertas[id]) { store.alertas[id].visto = p.precio_min; guardarLocal(); }
   }
@@ -1317,15 +1317,22 @@
     cardsQuietas = false;
     volverA(fichaScroll);
   }
+  // Desplazamiento sin animación que funciona en todos los navegadores (Safari viejo no acepta behavior:'instant' y corta el código):
+  // se apaga un momento el scroll-behavior:smooth del html y se usa scrollTo(x, y) clásico.
+  function irA(y) {
+    var h = document.documentElement, prev = h.style.scrollBehavior;
+    h.style.scrollBehavior = 'auto'; void getComputedStyle(h).scrollBehavior;   // fuerza a aplicar el cambio antes de mover
+    window.scrollTo(0, y); h.style.scrollBehavior = prev;
+  }
   function volverA(y) {   // vuelve a la posición exacta, sin animación, y la reafirma cuando terminan de acomodarse las imágenes
     var ancla = fichaAncla;
     function ajustar() {
       if (fichaAbierta()) return;
       var el = ancla && tarjetaVisible(ancla.id);
       var destino = el ? window.scrollY + el.getBoundingClientRect().top - ancla.top : y;
-      if (Math.abs(window.scrollY - destino) > 2) window.scrollTo({ top: destino, behavior: 'instant' });
+      if (Math.abs(window.scrollY - destino) > 2) irA(destino);
     }
-    window.scrollTo({ top: y, behavior: 'instant' }); ajustar();
+    irA(y); ajustar();
     requestAnimationFrame(ajustar); setTimeout(ajustar, 250);
   }
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';   // la posición la maneja la web, no el navegador
