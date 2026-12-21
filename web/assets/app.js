@@ -512,7 +512,7 @@
       var od = otroDiaMejor(p, v);
       if (od) lineas += '<span class="netline otro">El ' + od.d.n.toLowerCase() + ' con ' + esc(entNombre(od.r.entidad)) + ': <b>' + $$(od.r.final) + '</b> (te ahorrás ' + $$(od.ahorro) + ' más)</span>';
     }
-    return '<article class="card card-ed" data-pid="' + esc(p.id) + '" style="animation-delay:' + Math.min(i || 0, 10) * 25 + 'ms">' +
+    return '<article class="card card-ed' + (cardsQuietas ? ' quieta' : '') + '" data-pid="' + esc(p.id) + '" style="animation-delay:' + Math.min(i || 0, 10) * 25 + 'ms">' +
       '<button class="fav" type="button" data-fav="' + esc(p.id) + '" aria-pressed="' + fav + '" aria-label="Favorito: ' + esc(p.nombre) + '">' + (fav ? '♥' : '♡') + '</button>' +
       '<button class="card-open" type="button" data-open="' + esc(p.id) + '" aria-label="Comparar precios de ' + esc(p.nombre) + '">' +
         '<div class="thumb">' + imgTag(p.imagen, p.nombre, cardPrio > 0 && cardPrio--, p.imagenes) + '<span class="cb-row">' + badge + patro + '</span></div>' +
@@ -1274,11 +1274,21 @@
   /* ---------- 12. FICHA DE PRODUCTO ---------- */
   var F = { id: null, talle: '', img: 0, ent: '', dia: hoy, rango: 90, desde: '', hasta: '' };
   /* Página de producto: ruta propia #p=ID (se puede compartir, y "atrás" vuelve al catálogo) */
-  var TITULO_BASE = document.title, fichaScroll = 0, fichaPush = false;
+  var TITULO_BASE = document.title, fichaScroll = 0, fichaPush = false, fichaAncla = null, cardsQuietas = false;
+  // la tarjeta que se tocó y a qué altura de la pantalla estaba: al volver se la deja en el mismo lugar aunque algo de arriba haya cambiado de alto
+  function tarjetaVisible(id) {
+    var vista = S.vista === 'home' ? $('viewHome') : $('viewList'); if (!vista) return null;
+    var mejor = null, dist = 1e9, mid = window.innerHeight / 2;
+    vista.querySelectorAll('[data-open="' + (window.CSS && CSS.escape ? CSS.escape(id) : id) + '"]').forEach(function (el) {
+      var r = el.getBoundingClientRect(); if (!r.height) return;
+      var d = Math.abs(r.top + r.height / 2 - mid); if (d < dist) { dist = d; mejor = el; } });
+    return mejor;
+  }
+  function anclaDe(id) { var el = tarjetaVisible(id); return el ? { id: id, top: el.getBoundingClientRect().top } : null; }
   function fichaAbierta() { return !$('ficha').hidden; }
   function abrirFicha(id, sinHash) {
     var p = BY_ID[id]; if (!p) return;
-    if (!fichaAbierta()) fichaScroll = window.scrollY;
+    if (!fichaAbierta()) { fichaScroll = window.scrollY; fichaAncla = anclaDe(id); }
     F = { id: id, talle: S.talle || '', img: 0, ent: S.entidad || '*', dia: S.dia, rango: 90, desde: '', hasta: '', anaOpen: false };
     if (chartInst) { chartInst.destroy(); chartInst = null; }
     $('viewHome').hidden = true; $('viewList').hidden = true; $('ficha').hidden = false;
@@ -1286,7 +1296,7 @@
     cerrarTodos();
     renderFicha();
     document.title = p.nombre + ' · RadarFlash';
-    window.scrollTo(0, 0);
+    window.scrollTo({ top: 0, behavior: 'instant' });   // la ficha es una página aparte: abre arriba, sin animación (el html tiene scroll-behavior: smooth)
     if (!sinHash) { history.pushState({ p: id }, '', '#p=' + encodeURIComponent(id)); fichaPush = true; }
     if (store.alertas[id]) { store.alertas[id].visto = p.precio_min; guardarLocal(); }
   }
@@ -1299,9 +1309,26 @@
     document.title = TITULO_BASE;
     if (/#p=/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search);
     fichaPush = false;
+    var lotes = GR.n;   // cuántos productos había cargados en el listado
+    cardsQuietas = true;   // al volver, las tarjetas se dibujan sin la animación de entrada: todo tiene que quedar quieto
     render();
-    window.scrollTo(0, fichaScroll);
+    // render() vuelve a cargar solo el primer lote: se recargan los que ya estaban para que la página tenga el mismo alto
+    if (S.vista !== 'home') while (GR.n < lotes && GR.n < GR.lista.length) agregarLote();
+    cardsQuietas = false;
+    volverA(fichaScroll);
   }
+  function volverA(y) {   // vuelve a la posición exacta, sin animación, y la reafirma cuando terminan de acomodarse las imágenes
+    var ancla = fichaAncla;
+    function ajustar() {
+      if (fichaAbierta()) return;
+      var el = ancla && tarjetaVisible(ancla.id);
+      var destino = el ? window.scrollY + el.getBoundingClientRect().top - ancla.top : y;
+      if (Math.abs(window.scrollY - destino) > 2) window.scrollTo({ top: destino, behavior: 'instant' });
+    }
+    window.scrollTo({ top: y, behavior: 'instant' }); ajustar();
+    requestAnimationFrame(ajustar); setTimeout(ajustar, 250);
+  }
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';   // la posición la maneja la web, no el navegador
   function similares(p) {
     var otros = DATA.productos.filter(function (q) { return q.id !== p.id && ofertasVisibles(q).length; });
     var misma = otros.filter(function (q) { return q.categoria === p.categoria && q.genero === p.genero; });
@@ -2112,7 +2139,7 @@
   function abrirDlg(html) {
     $('dlgBody').innerHTML = html;
     var d = $('dlg'); if (!d.open) { if (d.showModal) d.showModal(); else d.setAttribute('open', ''); }
-    var f = d.querySelector('input:not([type=checkbox]):not([type=radio]), select'); if (f) setTimeout(function () { f.focus(); }, 30);
+    var f = d.querySelector('input:not([type=checkbox]):not([type=radio]), select'); if (f) setTimeout(function () { f.focus({ preventScroll: true }); }, 30);
   }
   function cerrarDlg() { var d = $('dlg'); if (d.open) { if (d.close) d.close(); else d.removeAttribute('open'); } }
   function abrirAvisosGeneral() {

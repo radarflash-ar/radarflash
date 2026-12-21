@@ -2378,3 +2378,6 @@ html { scrollbar-gutter: stable; }
   .cal tr:first-child > th:first-child { background: var(--ice); }
 }
 @media (max-width: 767.98px) { .cal-scroll { margin: 0; padding: 0 0 6px; } }
+
+/* v55: al volver de la ficha, las tarjetas no se animan (evita el corrimiento de la posición) */
+.card.quieta { animation: none !important; }
