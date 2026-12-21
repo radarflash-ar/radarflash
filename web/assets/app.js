@@ -1309,17 +1309,14 @@
     if (!fichaAbierta()) { fichaScroll = window.scrollY; fichaAncla = anclaDe(id); }
     F = { id: id, talle: S.talle || '', img: 0, ent: S.entidad || '*', dia: S.dia, rango: 90, desde: '', hasta: '', anaOpen: false };
     if (chartInst) { chartInst.destroy(); chartInst = null; }
-    // La ficha se abre como una capa encima del catálogo: el catálogo queda intacto debajo y la página no se mueve.
-    var capa = $('fichaCapa');
+    // La ficha es una página dentro del flujo normal, debajo del encabezado (un solo scroll del navegador).
+    // El catálogo no se borra: se oculta con CSS (.en-ficha) y al volver aparece intacto, en la misma posición.
     $('ficha').hidden = false;
     document.body.classList.add('en-ficha');
-    bloquearFondo(true);
-    ubicarCapa();
     cerrarTodos();
     renderFicha();
     document.title = p.nombre + ' · RadarFlash';
-    capa.scrollTop = 0;   // la ficha arranca arriba (se desplaza la capa, no la página)
-    try { capa.focus({ preventScroll: true }); } catch (e) {}
+    irA(0);   // arriba de todo: encabezado completo + ruta + fotos
     if (!sinHash) { history.pushState({ p: id }, '', '#p=' + encodeURIComponent(id)); fichaPush = true; }
     if (store.alertas[id]) { store.alertas[id].visto = p.precio_min; guardarLocal(); }
   }
@@ -1327,13 +1324,14 @@
     if (!fichaAbierta()) return;
     if (desdeRuta !== true && fichaPush && /#p=/.test(location.hash)) { history.back(); return; }   // el popstate vuelve a llamar acá
     if (chartInst) { chartInst.destroy(); chartInst = null; }
+    // las tarjetas que ya estaban no repiten su animación de entrada al reaparecer (si no, se corren unos píxeles)
+    document.querySelectorAll('#viewHome .card, #viewList .card').forEach(function (c) { c.classList.add('quieta'); });
     $('ficha').hidden = true; document.body.classList.remove('en-ficha');
-    bloquearFondo(false);
     document.title = TITULO_BASE;
     if (/#p=/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search);
     fichaPush = false;
     var vistaOk = $('viewHome').hidden === (S.vista !== 'home') && $('viewList').hidden === (S.vista === 'home');
-    if (!catalogoSucio && vistaOk) return;   // el catálogo no cambió mientras estaba la ficha: queda tal cual, sin moverse
+    if (!catalogoSucio && vistaOk) { volverA(fichaScroll); return; }   // el catálogo no cambió: reaparece igual y se vuelve a la misma posición
     catalogoSucio = false;
     $('viewHome').hidden = S.vista !== 'home'; $('viewList').hidden = S.vista === 'home';
     var lotes = GR.n;   // cuántos productos había cargados en el listado
@@ -1441,10 +1439,11 @@
   // PC: el panel de compra queda fijo mientras bajás por las fotos. Si es más alto que la pantalla,
   // se le da un "top" negativo para que igual se pueda ver hasta los talles antes de quedar fijo.
   function ajustarPanelFicha() {
-    var info = document.querySelector('#fichaBody .ficha-info'), capa = $('fichaCapa'); if (!info || !capa) return;
+    var info = document.querySelector('#fichaBody .ficha-info'); if (!info) return;
     if (window.innerWidth < 1024) { info.style.top = ''; return; }
-    var alto = capa.clientHeight || window.innerHeight;
-    info.style.top = Math.min(24, alto - info.offsetHeight - 24) + 'px';
+    var hd = document.querySelector('header.top'), hh = hd ? hd.offsetHeight : 0;   // el encabezado queda fijo arriba
+    var alto = window.innerHeight - hh;
+    info.style.top = (hh + Math.min(24, alto - info.offsetHeight - 24)) + 'px';
   }
   window.addEventListener('resize', function () { if (fichaAbierta()) ajustarPanelFicha(); }, { passive: true });
   function renderFicha() {
@@ -1562,8 +1561,9 @@
 
     var sims = similares(p);
     var cat = [p.marca, p.categoria].filter(Boolean);
-    var nav = '<nav class="pdp-nav" aria-label="Ruta"><button class="pdp-back" id="fichaClose" type="button">← Volver al catálogo</button>' +
-      '<span class="pdp-crumbs">' + cat.map(esc).join(' <i aria-hidden="true">/</i> ') + '</span></nav>';
+    var nav = '<nav class="pdp-nav" aria-label="Ruta">' +
+      '<span class="pdp-crumbs"><button type="button" class="crumb-home" data-crumb-home>Inicio</button> <i aria-hidden="true">/</i> ' + cat.map(esc).join(' <i aria-hidden="true">/</i> ') + '</span>' +
+      '<button class="pdp-back" id="fichaClose" type="button">← Volver al catálogo</button></nav>';
     var aviso = '<div class="pdp-ad">' + htmlAd('producto', 'ad-slot-producto') + '</div>';
     var simHtml = sims.length ? '<section class="ficha-sec pdp-sim"><h3>Ofertas similares · Más de ' + esc(p.marca || 'esta marca') + '</h3><div class="grid pdp-sim-grid">' + sims.map(htmlCard).join('') + '</div></section>' : '';
     $('fichaBody').innerHTML = nav + '<div class="pdp-main">' + top + tabla + ana + '</div>' + hist + aviso + simHtml;
@@ -1879,6 +1879,7 @@
     $('selDia').addEventListener('change', function (e) { S.dia = e.target.value; refrescar(); });
     $('sort').addEventListener('change', function (e) { S.sort = e.target.value; guardarLocal(); renderGrid(); });
     $('btnHome').addEventListener('click', irInicio);
+    document.addEventListener('click', function (e) { if (e.target.closest('[data-crumb-home]')) { e.preventDefault(); cerrarFicha(true); irInicio(); } });
     $('fMulti').addEventListener('change', function (e) { S.multi = e.target.checked; syncFiltrosX(); renderGrid(); });
     $('fSale').addEventListener('change', function (e) { S.sale = e.target.checked; renderGrid(); });
     $('btnReset').addEventListener('click', function () { S.q = S.cat = S.rubro = S.marca = S.talle = S.gen = ''; S.extra = null; S.multi = S.sale = false; S.tiendas = {}; S.tienda = ''; S.offMin = 0; S.soloMin = S.conPromo = S.otroDia = false; S.pmin = S.pmax = 0; limpiarFacetas(); syncFiltrosX(); $('q').value = ''; $('fMulti').checked = $('fSale').checked = false; montarControles(); syncToolbar(); renderGrid(); });

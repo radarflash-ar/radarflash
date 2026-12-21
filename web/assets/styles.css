@@ -917,7 +917,7 @@ table.cmp td:last-child { width: 1%; }
    v17 · Página de producto propia (#p=ID): bloque compacto arriba,
    historial → publicidad discreta → ofertas similares
    ============================================================= */
-/* (v56) la barra ya no se oculta: la ficha es una capa encima y ocultarla corría el catálogo */
+.en-ficha .toolbar { display: none; }
 .pdp { padding: 10px 0 44px; }
 .pdp-nav { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding: 6px 0 12px; }
 .pdp-back { border: 1.5px solid var(--carbon, #111111); background: #fff; color: var(--carbon, #111111); border-radius: 999px; padding: 8px 18px; font-weight: 700; font-size: 14px; cursor: pointer; transition: background .15s, color .15s; }
@@ -2410,4 +2410,20 @@ html.ficha-lock { scrollbar-gutter: auto; }   /* sin el carril vacío de la barr
 @media (min-width: 1024px) {
   .gal-grid:empty { grid-template-columns: 1fr; }
   .gal-grid:empty::before { content: "Sin foto"; aspect-ratio: 4 / 3; display: grid; place-items: center; background: #F3F3F1; color: #8E8C85; border-radius: 4px; }
+}
+
+/* v59: la ficha vuelve al flujo normal de la página, debajo del encabezado completo (un solo scroll) */
+.ficha-capa, .en-ficha .ficha-capa { display: block; position: static; overflow: visible; background: none; z-index: auto; top: auto !important; }
+.en-ficha #viewHome, .en-ficha #viewList, .en-ficha .cz { display: none !important; }   /* el catálogo se oculta sin borrarse */
+html.ficha-lock, html.ficha-lock body { overflow: visible; }
+/* ruta limpia en una sola línea + "Volver" discreto, sin borde de píldora */
+.pdp-nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: nowrap; padding: 14px 0 14px; }
+.pdp-crumbs { font-size: 13px; color: #6B6A64; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.pdp-crumbs i { font-style: normal; margin: 0 6px; color: #B8B6AE; }
+.crumb-home { background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; }
+.crumb-home:hover { color: #111; text-decoration: underline; }
+.pdp-back, .pdp-back:hover, .pdp-back:focus-visible { border: 0 !important; background: none !important; color: #111 !important; padding: 4px 0 !important; border-radius: 0 !important; font-size: 13.5px !important; font-weight: 600 !important; flex: none; }
+.pdp-back:hover { text-decoration: underline; }
+@media (min-width: 1024px) {
+  .pdp .ficha-info { top: calc(var(--hdr-h, 84px) + 24px); }
 }
