@@ -2444,3 +2444,15 @@ html.ficha-lock, html.ficha-lock body { overflow: visible; }
   .tarjeta-hoy .th-link:hover { color: #E11D48; }
   #fichaAna { scroll-margin-top: calc(var(--hdr-h, 84px) + 16px); }
 }
+
+/* v61: logo nuevo (etiqueta + "radarflash.") — un solo SVG con currentColor; el punto rojo es fijo */
+.logo-mark { display: block; height: 30px; width: auto; flex: none; color: inherit; }
+.logo .logo-mark { color: #fff; }
+header.top .logo, .mbar .logo, .foot .logo { color: #fff !important; }
+.logo-txts .logo-mark { height: 30px; }
+.logo-txts .logo-sub { margin-top: 6px; }
+.mbar .logo-mark { height: 24px; }
+.foot .logo-mark { height: 34px; }
+.sm-head .sm-logo { height: 26px; color: #fff; }
+@media (max-width: 1023.98px) { header.top .logo-mark { height: 26px; } }
+body.scrolled header.top .logo-mark { height: 24px; }
