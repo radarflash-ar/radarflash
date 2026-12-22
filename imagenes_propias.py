@@ -87,6 +87,12 @@ def fotos_propias(url, imgs, principal=""):
     pats = patrones(cods, imgs)
     propias = [u for u in imgs if foto_tiene_codigo(u, pats)]
     if not propias:
+        # Digital Sport a veces usa para las fotos el número de otra variante (link ...-747386/, fotos
+        # ...-747387-500x500): ahí valen solo las del mismo número que la foto principal.
+        ids = [re.search(r"/files/products/[0-9a-f]+-(\d+)-", u) for u in imgs]
+        if all(ids):
+            ref = re.search(r"/files/products/[0-9a-f]+-(\d+)-", principal or "") or ids[0]
+            return [u for u, m in zip(imgs, ids) if m.group(1) == ref.group(1)]
         return imgs
     propias = [u for u in imgs if u in propias or foto_anonima(u)]   # mismo orden de la galería
     if principal and principal in propias:          # la foto de la tarjeta, primero
