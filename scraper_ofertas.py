@@ -7,6 +7,7 @@ from playwright.async_api import async_playwright
 import pandas as pd
 from historial_precios import actualizar_historial
 from exclusiones import motivo_baja
+from imagenes_propias import fotos_propias, limpiar_lote
 
 DESCUENTO_MINIMO = 10   # se muestran todas las ofertas desde 10% OFF; la web filtra por % y por marca
 DESCUENTO_MAXIMO = 75
@@ -163,7 +164,8 @@ def cargar_estado_anterior():
 PALABRAS_IMG_RUIDO = re.compile(
     r"(logo|icon|icono|sprite|favicon|banner|placeholder|loading|loader|spinner|badge|"
     r"flag|bandera|payment|tarjeta|medios-de-pago|whatsapp|facebook|instagram|"
-    r"tiktok|youtube|arrow|flecha|star|rating|size-?guide|guia-de-talles|blank|pixel|1x1|/brands?/|/marcas?/)",
+    r"tiktok|youtube|arrow|flecha|star|rating|size-?guide|guia-de-talles|blank|pixel|1x1|/brands?/|/marcas?/|"
+    r"/pagos/|metodos-?de-?pago|metodos-pago|/wysiwyg/|-library/|/upload/f_auto$)",
     re.IGNORECASE,
 )
 
@@ -437,12 +439,23 @@ JS_DETALLE = r"""
 
   // 2) Galería: imágenes del área de producto, sin recomendados/header/footer
   const fuera = '[class*="related" i],[class*="recommend" i],[class*="similar" i],[class*="shelf" i],[class*="upsell" i],[class*="crosssell" i],[class*="cross-sell" i],[class*="you-may" i],[class*="also" i],[id*="recommend" i],header,footer,nav,[class*="header" i],[class*="footer" i],[class*="minicart" i],[class*="mini-cart" i]';
-  const cont = '[class*="gallery" i],[class*="carousel" i],[class*="slider" i],[class*="swiper" i],[class*="product-image" i],[class*="productImage" i],[class*="primary-images" i],[class*="pdp" i],[class*="zoom" i],[data-testid*="image" i]';
+  const cont = '[class*="gallery" i],[class*="carousel" i],[class*="slider" i],[class*="swiper" i],[class*="product-image" i],[class*="productImage" i],[class*="primary-images" i],[class*="pdp" i],[class*="zoom" i],[data-testid*="image" i],[class*="product_center" i],[class*="product-center" i],[class*="product-detail" i],[class*="productDetail" i],[class*="product-main" i]';
   // closest() que ignora <html>/<body>: hay tiendas que ponen "light-header" en <html> y se descartaba toda la galería
   const dentro = (el, q) => { const c = el.closest(q); return !!c && c !== document.documentElement && c !== document.body; };
   const seen = new Set();
+  // tarjeta de OTRO producto: la foto está dentro de un link a otra página (no a una imagen ampliada)
+  const aOtroProducto = (el) => {
+    const a = el.closest('a[href]');
+    if (!a) return false;
+    try {
+      const u = new URL(a.href, location.href);
+      if (/\.(jpe?g|png|webp|avif)$/i.test(u.pathname) || u.href.startsWith('javascript')) return false;
+      return u.pathname.replace(/\/$/, '') !== location.pathname.replace(/\/$/, '');
+    } catch (e) { return false; }
+  };
+  const widgets = '[class*="widget" i][class*="products" i],[class*="complete-the-look" i],[class*="completa-el-look" i],[class*="te-puede-interesar" i],[class*="tambien" i]';
   document.querySelectorAll(`:is(${cont}) img, :is(${cont}) source`).forEach(el => {
-    if (dentro(el, fuera)) return;
+    if (dentro(el, fuera) || dentro(el, widgets) || aOtroProducto(el)) return;
     let src = el.currentSrc || el.getAttribute('src') || el.getAttribute('data-src') || el.getAttribute('data-zoom-image') || el.getAttribute('data-lazy') || '';
     const ss = el.getAttribute('srcset') || el.getAttribute('data-srcset');
     if (ss) {   // el candidato más grande del srcset
@@ -528,20 +541,9 @@ async def detalle_dom(context, url, img_card=""):
     # Imágenes: JSON-LD (orden oficial) + og + galería (descarta miniaturas < 200 px)
     gal = [g["src"] for g in d.get("gal", []) if not (0 < (g.get("w") or 0) < 200 and 0 < (g.get("h") or 0) < 200)]
     candidatas = list(d.get("jsonld_imgs", [])) + [d.get("og", "")] + gal
-    # Seguridad: si el código del producto (ej. PU410189-06 en Moov, 406164 en Puma)
-    # aparece en las URLs de las fotos, nos quedamos solo con esas (evita fotos de otros productos)
-    m = re.search(r"/([A-Za-z0-9][A-Za-z0-9\-_]{4,})\.html", url)
-    if m:
-        cod = m.group(1).lower()
-        propias = []
-        # a veces la URL dice ABC1234BR y las fotos ABC1234 -> probamos recortando el final
-        for n in range(len(cod), 5, -1):
-            propias = [u for u in candidatas if u and cod[:n] in u.lower()]
-            if propias or n <= len(cod) - 3:
-                break
-        if propias:
-            candidatas = propias
-    imgs = deduplicar_imagenes(candidatas, url)
+    # Seguridad: si el código del producto (Digital Sport ...-759570/, Moov PU410189-06, Puma 406164,
+    # Reebok ...-rbk1100225472) aparece en las URLs de las fotos, solo quedan esas (imagenes_propias.py)
+    imgs = deduplicar_imagenes(fotos_propias(url, [normalizar_img(u, url) for u in candidatas if u]), url)
 
     # Talles: 0) Tiendanube data-variants (todas las variantes con stock real)
     tn = d.get("tn") or []
@@ -664,6 +666,7 @@ def aplicar_detalle(item, res, ahora):
     # si la galería trae fotos, usamos el orden de la galería (foto principal primero)
     if res.get("imagenes"):
         imgs = deduplicar_imagenes(res["imagenes"] + [item.get("Imagen", "")], item.get("URL_Compra", ""))
+    imgs = fotos_propias(item.get("URL_Compra", ""), imgs, normalizar_img(item.get("Imagen", ""), item.get("URL_Compra", "")))
     item["imagenes"] = imgs
     if imgs:
         item["Imagen"] = imgs[0]
@@ -1157,7 +1160,7 @@ async def correr_buscador():
                                 "Ultima_Revision": ahora
                             }
                             try:   # todas las fotos que ya trae la tarjeta (galería, carga diferida)
-                                fotos_card = deduplicar_imagenes(await card.evaluate(JS_FOTOS_TARJETA), href or u)  # sin logos ni rellenos
+                                fotos_card = fotos_propias(href, deduplicar_imagenes(await card.evaluate(JS_FOTOS_TARJETA), href or u))  # sin logos ni rellenos ni fotos de otros artículos
                                 if fotos_card:
                                     if not normalizar_img(item["Imagen"], href or u):   # la 1ª imagen era un logo/relleno
                                         item["Imagen"] = fotos_card[0]
@@ -1198,7 +1201,7 @@ async def correr_buscador():
                                     "Precio_Venta": p_cli, "Ganancia": p_cli - p_of, "Modalidad_Promo": "ENVIO_ESTANDAR",
                                     "Imagen": g["img"], "URL_Compra": g["href"], "Estado": est, "Ultima_Revision": ahora}
                             if len(g.get("imgs") or []) > 1:   # la tarjeta ya trae su galería (Digital Sport, etc.)
-                                item["imagenes"] = deduplicar_imagenes(g["imgs"], g["href"])
+                                item["imagenes"] = fotos_propias(g["href"], deduplicar_imagenes(g["imgs"], g["href"]))
                             hallazgos.append(item)
                             estado_actual[clave] = item
                             c += 1
@@ -1243,6 +1246,9 @@ async def correr_buscador():
 
     for item in hallazgos:
         completar_campos_detalle(item)
+    # Fotos de otros artículos (relacionados, banners, logos de pago): fuera de todas las galerías
+    r_img = limpiar_lote(hallazgos)
+    print(f"Fotos ajenas quitadas: {r_img['fotos_quitadas']} en {r_img['productos_corregidos']} productos")
 
     # Historial de precios, movimientos y estadisticas_web.json (antes de pisar el estado)
     try:

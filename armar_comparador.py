@@ -242,6 +242,12 @@ def main():
     hist = _leer(ARCHIVO_HISTORIAL, {"productos": {}}).get("productos", {})
     patrocinados = {norm(x) for x in _leer(ARCHIVO_PATROCINADOS, [])}
 
+    # Red de seguridad: nunca mezclar fotos de otros artículos en una galería (imagenes_propias.py)
+    from imagenes_propias import limpiar_lote
+    r_img = limpiar_lote(list(estado.values()))
+    if r_img["fotos_quitadas"]:
+        print(f"fotos ajenas quitadas: {r_img['fotos_quitadas']} en {r_img['productos_corregidos']} productos")
+
     grupos = {}
     for clave_estado, it in estado.items():
         if float(it.get("OFF") or 0) < MIN_OFF:

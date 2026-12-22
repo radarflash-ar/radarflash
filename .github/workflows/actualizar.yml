@@ -8,10 +8,9 @@ name: Buscar ofertas y publicar la web
 #  - Botón "Run workflow" → "Dónde buscar": elegí "github" para buscar desde GitHub si la compu no está.
 
 on:
-  # PAUSADO el 13/12/2026 a pedido de Lucas ("frená la cola de las ofertas hasta nuevo aviso").
-  # Para reactivar la búsqueda automática, quitar los # de las dos líneas siguientes.
-  # schedule:
-  #   - cron: "7 * * * *"        # cada hora, en el minuto 7
+  # Reactivado el 22/12/2026 (estuvo pausado desde el 13/12). Para pausarlo, poner # adelante de las dos líneas.
+  schedule:
+    - cron: "7 * * * *"        # cada hora, en el minuto 7
   workflow_dispatch:
     inputs:
       donde:
@@ -21,7 +20,7 @@ on:
         default: ""
   push:
     branches: [main]
-    paths: ["web/**", "armar_web.py", "categorias.py", "exclusiones.py", "armar_comparador.py", "variantes.py", "comparador.html", "privacidad.html", "promos_bancarias.json", "tiendas.json", "tiendas_comercial.csv"]
+    paths: ["web/**", "armar_web.py", "categorias.py", "exclusiones.py", "armar_comparador.py", "variantes.py", "imagenes_propias.py", "comparador.html", "privacidad.html", "promos_bancarias.json", "tiendas.json", "tiendas_comercial.csv"]
 
 permissions:
   contents: write
