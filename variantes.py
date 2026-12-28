@@ -59,6 +59,80 @@ def codigo_oferta(url, imgs=()):
     return c
 
 
+# ---------------------------------------------------------------------------------------------------
+# Código del fabricante CON color, leído del link según cómo lo escribe cada tienda.
+# Sirve para decidir si dos ofertas son el mismo artículo y el mismo color, aunque las tiendas
+# usen nombres distintos. Si no se puede leer con seguridad, devuelve "" (nunca se inventa).
+# ---------------------------------------------------------------------------------------------------
+# prefijos de marca que Moov, Dexter y Stock Center le pegan al código (ADJI2062, NIHF5441-007, PU393094-02…)
+_PREFIJOS_MARCA = ("sch", "ni", "ad", "pu", "to", "hv", "vr", "ua", "ub", "re", "fi", "as", "co", "um", "ki")
+_TIENDAS_PREFIJO = {"moov", "dexter", "stock center"}
+_TIENDAS_FINAL = {"cero 26", "fuencarral", "templo del futbol", "newsport"}
+_TIENDAS_DASH = {"dash deportes", "grid", "nba store ar"}        # comparten un número interno de 7 dígitos
+
+
+def _ultimo_tramo(url):
+    from urllib.parse import urlparse
+    partes = [x for x in urlparse(url or "").path.lower().split("/") if x and x not in ("p", "prod", "producto", "productos")]
+    return re.sub(r"\.html?$", "", partes[-1]) if partes else ""
+
+
+def _plano(c):
+    return re.sub(r"[^a-z0-9]", "", c)
+
+
+def _parece_codigo(c):
+    return len(c) >= 5 and len(re.findall(r"\d", c)) >= 4
+
+
+def clave_articulo(tienda, url):
+    """Código del fabricante con el color, en minúsculas y sin guiones (o "" si no se puede leer).
+    ADJI2062 → ji2062 · PU393094-02 → 39309402 · hf5441117-000 → hf5441117 · 108837.html?color=01 → 10883701
+    Dash Deportes / Grid / NBA Store AR → "dash:3280974" (solo comparable entre esas tres)."""
+    from urllib.parse import urlparse, parse_qs
+    t = _norm(tienda or "").strip()
+    tramo = _ultimo_tramo(url)
+    if not tramo or "(mercado libre)" in t:
+        return ""
+    if t in _TIENDAS_PREFIJO:
+        for pre in _PREFIJOS_MARCA:
+            if tramo.startswith(pre):
+                c = _plano(tramo[len(pre):])
+                return c if _parece_codigo(c) else ""
+        return ""
+    ultimo = tramo.rsplit("-", 1)[-1]
+    if t == "sporting":
+        m = re.search(r"-([a-z0-9]+)-(?:000|unico)$", tramo)
+        if not m:
+            return ""
+        c = m.group(1)
+        if re.fullmatch(r"6[a-z]{2}\d{4}", c):          # adidas: Sporting le agrega un 6 adelante
+            c = c[1:]
+        return c if _parece_codigo(c) else ""
+    if t == "in store":
+        m = re.search(r"-([a-z0-9]+)(?:-1)?$", tramo)
+        c = m.group(1) if m else ""
+        return c if _parece_codigo(c) else ""
+    if t in _TIENDAS_FINAL:
+        return ultimo if _parece_codigo(ultimo) else ""
+    if t == "nike ar":
+        m = re.search(r"([a-z]{2}\d{4})-(\d{3})$", tramo)
+        return (m.group(1) + m.group(2)) if m else ""
+    if t == "puma ar":
+        color = (parse_qs(urlparse(url).query).get("color") or [""])[0]
+        if re.fullmatch(r"\d{6}", tramo) and re.fullmatch(r"\d{2}", color):
+            return tramo + color
+        return ""
+    if t in _TIENDAS_DASH:
+        return ("dash:" + ultimo) if re.fullmatch(r"\d{7}", ultimo) else ""
+    return ""
+
+
+def codigos_comparables(a, b):
+    """Los dos códigos existen y son del mismo tipo (los "dash:" solo se comparan entre sí)."""
+    return bool(a and b) and a.startswith("dash:") == b.startswith("dash:")
+
+
 def colores(texto):
     return {COLORES[w] for w in re.split(r"[^a-z]+", _norm(texto)) if w in COLORES}
 
@@ -72,14 +146,20 @@ def tipo(texto):
 
 
 def perfil(o):
-    """Datos de variante de una oferta (dict con url, precio, lista, _nombre y _imgs)."""
+    """Datos de variante de una oferta (dict con tienda, url, precio, lista, _nombre y _imgs)."""
     url, nombre = o.get("url", ""), o.get("_nombre", "")
-    return {"cod": codigo_oferta(url, o.get("_imgs")), "col": colores(slug_url(url) + " " + nombre),
+    art = o.get("cod")
+    if art is None:
+        art = clave_articulo(o.get("tienda", ""), url)
+    return {"art": art, "cod": codigo_oferta(url, o.get("_imgs")), "col": colores(slug_url(url) + " " + nombre),
             "tipo": tipo(nombre) or tipo(slug_url(url)), "precio": o.get("precio") or 0, "lista": o.get("lista") or 0}
 
 
 def compatibles(a, b):
     """¿Las ofertas a y b (perfiles) son el mismo artículo y la misma variante?"""
+    # Si las dos tiendas muestran el código del fabricante con el color, el código decide.
+    if codigos_comparables(a.get("art"), b.get("art")):
+        return a["art"] == b["art"]
     if a["tipo"] and b["tipo"] and a["tipo"] != b["tipo"]:
         return False
     if a["cod"] and b["cod"]:

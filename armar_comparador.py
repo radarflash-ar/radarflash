@@ -159,7 +159,8 @@ def limpiar_productos(productos):
             q["nombre"] = nombre
             n = norm(nombre)
             if i > 0:   # producto separado: recalcular datos propios
-                q["id"] = (p["id"] + "-" + str(i))[:90]
+                cod_i = ofs[0].get("cod") or ""
+                q["id"] = (p["id"] + "-" + (re.sub(r"[^a-z0-9]+", "", cod_i) if cod_i and not cod_i.startswith("dash:") else str(i)))[:90]
                 q["categoria"] = detectar(CATEGORIAS, n, p["categoria"])
                 q["historial"] = {ofs[0]["tienda"]: [[ofs[0].get("actualizado", "")[:10], ofs[0]["precio"]]]}
                 q["stats"] = {**p["stats"], "min60": ofs[0]["precio"], "max60": ofs[0]["precio"], "prom60": ofs[0]["precio"]}
@@ -233,7 +234,7 @@ def stats_serie(puntos_por_tienda, hoy):
     return {"min60": min(vals), "max60": max(vals), "prom60": round(sum(vals) / len(vals), -2)}
 
 
-from variantes import separar_variantes, codigo_oferta, foto_de_otra_variante
+from variantes import separar_variantes, codigo_oferta, foto_de_otra_variante, clave_articulo
 
 
 def main():
@@ -275,6 +276,8 @@ def main():
         g["ofertas"].append({
             "tienda": it["Origen"], "precio": precio, "lista": int(round(float(it.get("Lista") or 0))),
             "off": int(round(float(it.get("OFF") or 0))), "url": it.get("URL_Compra", ""),
+            # código del fabricante con color (variantes.clave_articulo): mismo cod = mismo artículo y color
+            "cod": clave_articulo(it["Origen"], it.get("URL_Compra", "")),
             "talles": it.get("talles_disponibles") or [], "talles_agotados": it.get("talles_agotados") or [], "actualizado": it.get("Ultima_Revision", ""),
             "_imgs": imgs, "_nombre": nombre})
         reg = hist.get(clave_estado)
@@ -297,9 +300,38 @@ def main():
                 q["nombre"] = ofs[0]["_nombre"]
                 q["categoria"] = detectar(CATEGORIAS, norm(q["nombre"]), g["categoria"])
             q["imagen"] = next((x for o in ofs for x in o["_imgs"]), "")
-            separados[k if i == 0 else f"{k}|v{i + 1}"] = q
+            # id estable: una variante separada con código usa su código (no -v2/-v3, que cambian entre corridas)
+            cods = {o.get("cod") for o in ofs}
+            clave = k
+            if i > 0:
+                clave = f"{k}|{cods.pop()}" if len(cods) == 1 and "" not in cods and None not in cods else f"{k}|v{i + 1}"
+                while clave in separados:
+                    clave += "x"
+            separados[clave] = q
     grupos = separados
     print(f"variantes: {n_partidos} grupos con variantes distintas separados")
+
+    # Unir fichas de la misma marca con el mismo código aunque cada tienda use otro nombre
+    # ("Puma CA Match" en Cero 26 = "Puma Cai Match" en IN Store, código 40077921). Nunca dos ofertas de la misma tienda.
+    por_cod, n_unidos = {}, 0
+    for k in list(grupos):
+        g = grupos[k]
+        cods = {o.get("cod") for o in g["ofertas"]}
+        if len(cods) != 1 or "" in cods or None in cods or g["marca"] == "Otras":
+            continue
+        clave_cod = (norm(g["marca"]).strip(), cods.pop())
+        if clave_cod not in por_cod:
+            por_cod[clave_cod] = k
+            continue
+        dest = grupos[por_cod[clave_cod]]
+        if {o["tienda"] for o in dest["ofertas"]} & {o["tienda"] for o in g["ofertas"]}:
+            continue
+        dest["ofertas"] += g["ofertas"]
+        dest["historial"] = {**dest["historial"], **g["historial"]}
+        dest["_listas"] = dest.get("_listas", []) + g.get("_listas", [])
+        del grupos[k]
+        n_unidos += 1
+    print(f"fichas unidas por código de artículo: {n_unidos}")
 
     productos = []
     for k, g in grupos.items():

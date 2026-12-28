@@ -376,6 +376,17 @@
     MEMO[clave] = r;
     return r.slice();
   }
+  // "En 2+ tiendas": el MISMO artículo y color (mismo código "cod" del fabricante) en 2 o más tiendas
+  // distintas y a precios distintos. Los productos sin código no entran en este filtro (siguen en el listado).
+  function mismoArticuloEnVarias(v) {
+    for (var i = 0; i < v.length; i++) {
+      if (!v[i].cod) continue;
+      for (var j = i + 1; j < v.length; j++) {
+        if (v[j].cod === v[i].cod && v[j].tienda !== v[i].tienda && v[j].precio !== v[i].precio) return true;
+      }
+    }
+    return false;
+  }
   function filtrarSinCache(excl) {
     var q = norm(S.q).trim();
     S.fxExcl = excl || '';
@@ -386,7 +397,7 @@
       if (S.linea && p._linea !== S.linea) return false;
       if (q && !palabrasBusqueda(q).every(function (w) { return coincidePalabra(p._busca, w); })) return false;
       var v = ofertasVisibles(p);
-      if (!v.length || (S.multi && v.length < 2)) return false;
+      if (!v.length || (S.multi && !mismoArticuloEnVarias(v))) return false;
       if (S.offMin && maxOff(p) < S.offMin) return false;
       if (!pasaFacetas(p, excl)) return false;
       if (S.pmin || S.pmax) { var pm = Math.min.apply(null, v.map(function (o) { return o.precio; })); if ((S.pmin && pm < S.pmin) || (S.pmax && pm > S.pmax)) return false; }

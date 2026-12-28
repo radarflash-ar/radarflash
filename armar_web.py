@@ -207,6 +207,7 @@ def main():
                 # "Consultar talles en tienda" en vez de dejar el espacio en blanco
                 "sin_talles_informados": not (o.get("talles") or o.get("talles_agotados")),
                 "url": o["url"], "url_afiliado": url_afiliado(o["url"], comercial.get(nom)),
+                "cod": o.get("cod") or "",        # código del fabricante con color (filtro "En 2+ tiendas")
                 "patrocinado": (str((comercial.get(nom) or {}).get("is_sponsored", "")).lower() in ("si", "sí", "yes", "true", "1")),
             })
             # historial: un punto por día y tienda
