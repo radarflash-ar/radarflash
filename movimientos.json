@@ -2,816 +2,6 @@
  {
   "fecha": "2026-12-27 20:45",
   "tipo": "agotada",
-  "producto": "Sandalia Piel Nudo",
-  "marca": "Otras",
-  "origen": "Zara AR",
-  "off": 33,
-  "antes": 115000,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-27 20:45",
-  "tipo": "agotada",
-  "producto": "Camisa Oversize Bolsillo",
-  "marca": "Otras",
-  "origen": "Zara AR",
-  "off": 25,
-  "antes": 69000,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-27 20:45",
-  "tipo": "agotada",
-  "producto": "Camiseta Efecto Lavado Texto",
-  "marca": "Otras",
-  "origen": "Zara AR",
-  "off": 32,
-  "antes": 57500,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-27 20:45",
-  "tipo": "agotada",
-  "producto": "Vestido Mini Combinado Crochet",
-  "marca": "Otras",
-  "origen": "Zara AR",
-  "off": 33,
-  "antes": 115000,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-27 20:45",
-  "tipo": "agotada",
-  "producto": "Falda Midi Cuadros Asimétrica",
-  "marca": "Otras",
-  "origen": "Zara AR",
-  "off": 53,
-  "antes": 57500,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-27 20:45",
-  "tipo": "agotada",
-  "producto": "Trench Corta Capucha",
-  "marca": "Otras",
-  "origen": "Zara AR",
-  "off": 27,
-  "antes": 172500,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-27 20:45",
-  "tipo": "agotada",
-  "producto": "Trench Corto Zw Collection",
-  "marca": "Otras",
-  "origen": "Zara AR",
-  "off": 39,
-  "antes": 172500,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-27 20:45",
-  "tipo": "agotada",
-  "producto": "Jersey Punto Pointelle",
-  "marca": "Otras",
-  "origen": "Zara AR",
-  "off": 30,
-  "antes": 75900,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-27 20:45",
-  "tipo": "agotada",
-  "producto": "Top Jacquard Alamares",
-  "marca": "Otras",
-  "origen": "Zara AR",
-  "off": 34,
-  "antes": 80500,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-27 20:45",
-  "tipo": "agotada",
-  "producto": "Vestido Camisero Cuadros Zw Collection",
-  "marca": "Otras",
-  "origen": "Zara AR",
-  "off": 32,
-  "antes": 161000,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-27 20:45",
-  "tipo": "agotada",
-  "producto": "Pantalón Con Lino Jacquard Zw Collection",
-  "marca": "Otras",
-  "origen": "Zara AR",
-  "off": 32,
-  "antes": 161000,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-27 20:45",
-  "tipo": "agotada",
-  "producto": "Top Globo Nido De Abeja Bordados",
-  "marca": "Otras",
-  "origen": "Zara AR",
-  "off": 34,
-  "antes": 80500,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-27 20:45",
-  "tipo": "agotada",
-  "producto": "Camisa Botones Manga Sisa",
-  "marca": "Otras",
-  "origen": "Zara AR",
-  "off": 34,
-  "antes": 80500,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-27 20:45",
-  "tipo": "agotada",
-  "producto": "Chaqueta Efecto Piel Volumen",
-  "marca": "Otras",
-  "origen": "Zara AR",
-  "off": 34,
-  "antes": 126500,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-27 20:45",
-  "tipo": "agotada",
-  "producto": "Top Halter Punto Hilo Metalizado",
-  "marca": "Otras",
-  "origen": "Zara AR",
-  "off": 30,
-  "antes": 75900,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-27 20:45",
-  "tipo": "agotada",
-  "producto": "Top Punto Crochet",
-  "marca": "Otras",
-  "origen": "Zara AR",
-  "off": 30,
-  "antes": 75900,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-27 20:45",
-  "tipo": "agotada",
-  "producto": "Vestido Mini Satinado Fajín",
-  "marca": "Otras",
-  "origen": "Zara AR",
-  "off": 34,
-  "antes": 80500,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-27 20:45",
-  "tipo": "agotada",
-  "producto": "Camisa Puntilla",
-  "marca": "Otras",
-  "origen": "Zara AR",
-  "off": 33,
-  "antes": 92000,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-27 20:45",
-  "tipo": "agotada",
-  "producto": "Falda Midi Con Lino",
-  "marca": "Otras",
-  "origen": "Zara AR",
-  "off": 33,
-  "antes": 92000,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-27 20:45",
-  "tipo": "agotada",
-  "producto": "Zapato Destalonado Lazo",
-  "marca": "Otras",
-  "origen": "Zara AR",
-  "off": 33,
-  "antes": 92000,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-27 20:45",
-  "tipo": "agotada",
-  "producto": "Shorts Punto Calado",
-  "marca": "Otras",
-  "origen": "Zara AR",
-  "off": 39,
-  "antes": 46000,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-27 20:45",
-  "tipo": "agotada",
-  "producto": "Vestido Mini Stretch Bandas",
-  "marca": "Otras",
-  "origen": "Zara AR",
-  "off": 33,
-  "antes": 92000,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-27 20:45",
-  "tipo": "agotada",
-  "producto": "Jeans Z1975 Barrel Tiro Alto Perlas",
-  "marca": "Otras",
-  "origen": "Zara AR",
-  "off": 34,
-  "antes": 126500,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-27 20:45",
-  "tipo": "agotada",
-  "producto": "Jeans Z1975 Wide Leg Tiro Alto Combinado Crochet",
-  "marca": "Otras",
-  "origen": "Zara AR",
-  "off": 34,
-  "antes": 126500,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-27 20:45",
-  "tipo": "agotada",
-  "producto": "Chaqueta Punto Pointelle Flores",
-  "marca": "Otras",
-  "origen": "Zara AR",
-  "off": 34,
-  "antes": 80500,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-27 20:45",
-  "tipo": "agotada",
-  "producto": "Camisa Corta Rayas Encaje",
-  "marca": "Otras",
-  "origen": "Zara AR",
-  "off": 34,
-  "antes": 80500,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-27 20:45",
-  "tipo": "agotada",
-  "producto": "Chaleco Satinado Doble Botonadura",
-  "marca": "Otras",
-  "origen": "Zara AR",
-  "off": 34,
-  "antes": 80500,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-27 20:45",
-  "tipo": "agotada",
-  "producto": "Sandalia Plana Tejido Hebilla",
-  "marca": "Otras",
-  "origen": "Zara AR",
-  "off": 34,
-  "antes": 80500,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-27 20:45",
-  "tipo": "agotada",
-  "producto": "Falda Pareo Midi Flecos",
-  "marca": "Otras",
-  "origen": "Zara AR",
-  "off": 33,
-  "antes": 115000,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-27 20:45",
-  "tipo": "agotada",
-  "producto": "Bañador Vivo Contraste",
-  "marca": "Otras",
-  "origen": "Zara AR",
-  "off": 33,
-  "antes": 92000,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-27 20:45",
-  "tipo": "agotada",
-  "producto": "Camiseta Fornitura Botones",
-  "marca": "Otras",
-  "origen": "Zara AR",
-  "off": 24,
-  "antes": 57500,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-27 20:45",
-  "tipo": "agotada",
-  "producto": "Vestido Midi Globo Rayas",
-  "marca": "Otras",
-  "origen": "Zara AR",
-  "off": 33,
-  "antes": 115000,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-27 20:45",
-  "tipo": "agotada",
-  "producto": "Sandalia Cuña",
-  "marca": "Otras",
-  "origen": "Zara AR",
-  "off": 33,
-  "antes": 92000,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-27 20:45",
-  "tipo": "agotada",
-  "producto": "Top Crop Lazos",
-  "marca": "Otras",
-  "origen": "Zara AR",
-  "off": 32,
-  "antes": 34500,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-27 20:45",
-  "tipo": "agotada",
-  "producto": "Camiseta Algodón Corset",
-  "marca": "Otras",
-  "origen": "Zara AR",
-  "off": 32,
-  "antes": 57500,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-27 20:45",
-  "tipo": "agotada",
-  "producto": "Chaqueta Punto Botones Flor",
-  "marca": "Otras",
-  "origen": "Zara AR",
-  "off": 31,
-  "antes": 92000,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-27 20:45",
-  "tipo": "agotada",
-  "producto": "Sandalia Plana Hebilla",
-  "marca": "Otras",
-  "origen": "Zara AR",
-  "off": 33,
-  "antes": 92000,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-27 20:45",
-  "tipo": "agotada",
-  "producto": "Vestido Denim Trf Halter Asimétrico",
-  "marca": "Otras",
-  "origen": "Zara AR",
-  "off": 33,
-  "antes": 92000,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-27 20:45",
-  "tipo": "agotada",
-  "producto": "Top Satinado Halter Alamares",
-  "marca": "Otras",
-  "origen": "Zara AR",
-  "off": 36,
-  "antes": 69000,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-27 20:45",
-  "tipo": "agotada",
-  "producto": "Vestido Midi Encaje Zw Collection",
-  "marca": "Otras",
-  "origen": "Zara AR",
-  "off": 32,
-  "antes": 161000,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-27 20:45",
-  "tipo": "agotada",
-  "producto": "Camisa Bordada Entredos Zw Collection",
-  "marca": "Otras",
-  "origen": "Zara AR",
-  "off": 32,
-  "antes": 161000,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-27 20:45",
-  "tipo": "agotada",
-  "producto": "Camisa Cuello Encaje",
-  "marca": "Otras",
-  "origen": "Zara AR",
-  "off": 34,
-  "antes": 80500,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-27 20:45",
-  "tipo": "agotada",
-  "producto": "Pantalón Barrel Cintura Elástica",
-  "marca": "Otras",
-  "origen": "Zara AR",
-  "off": 42,
-  "antes": 80500,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-27 20:45",
-  "tipo": "agotada",
-  "producto": "Top Punto Halter Flores",
-  "marca": "Otras",
-  "origen": "Zara AR",
-  "off": 34,
-  "antes": 80500,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-27 20:45",
-  "tipo": "agotada",
-  "producto": "Falda Pantalón Encaje",
-  "marca": "Otras",
-  "origen": "Zara AR",
-  "off": 34,
-  "antes": 80500,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-27 20:45",
-  "tipo": "agotada",
-  "producto": "Top Halter Gasa Bordados",
-  "marca": "Otras",
-  "origen": "Zara AR",
-  "off": 25,
-  "antes": 69000,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-27 20:45",
-  "tipo": "agotada",
-  "producto": "Pantalón Fluido Cintura Elástica",
-  "marca": "Otras",
-  "origen": "Zara AR",
-  "off": 36,
-  "antes": 69000,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-27 20:45",
-  "tipo": "agotada",
-  "producto": "Camisa Entallada Frunces",
-  "marca": "Otras",
-  "origen": "Zara AR",
-  "off": 36,
-  "antes": 69000,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-27 20:45",
-  "tipo": "agotada",
-  "producto": "Shorts Waffle Algodón",
-  "marca": "Otras",
-  "origen": "Zara AR",
-  "off": 39,
-  "antes": 46000,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-27 20:45",
-  "tipo": "agotada",
-  "producto": "Top Crop Lentejuelas",
-  "marca": "Otras",
-  "origen": "Zara AR",
-  "off": 36,
-  "antes": 69000,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-27 20:45",
-  "tipo": "agotada",
-  "producto": "Jeans Z1975 Straight Tiro Medio Long Length Estampado Floral",
-  "marca": "Otras",
-  "origen": "Zara AR",
-  "off": 34,
-  "antes": 126500,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-27 20:45",
-  "tipo": "agotada",
-  "producto": "Trench Corta Cruzada",
-  "marca": "Otras",
-  "origen": "Zara AR",
-  "off": 34,
-  "antes": 126500,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-27 20:45",
-  "tipo": "agotada",
-  "producto": "Sandalia Tacón Brillos",
-  "marca": "Otras",
-  "origen": "Zara AR",
-  "off": 34,
-  "antes": 126500,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-27 20:45",
-  "tipo": "agotada",
-  "producto": "Cazadora Efecto Ante Alamares",
-  "marca": "Otras",
-  "origen": "Zara AR",
-  "off": 34,
-  "antes": 126500,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-27 20:45",
-  "tipo": "agotada",
-  "producto": "Mocasín Destalonado Piel",
-  "marca": "Otras",
-  "origen": "Zara AR",
-  "off": 34,
-  "antes": 126500,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-27 20:45",
-  "tipo": "agotada",
-  "producto": "Jeans Cinturón Pliegues Tiro Medio Trf",
-  "marca": "Otras",
-  "origen": "Zara AR",
-  "off": 33,
-  "antes": 115000,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-27 20:45",
-  "tipo": "agotada",
-  "producto": "Vestido Midi Popelín Lazos",
-  "marca": "Otras",
-  "origen": "Zara AR",
-  "off": 33,
-  "antes": 115000,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-27 20:45",
-  "tipo": "agotada",
-  "producto": "Jeans Zw Collection Relaxed Bootcut Tiro Medio Cropped",
-  "marca": "Otras",
-  "origen": "Zara AR",
-  "off": 33,
-  "antes": 115000,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-27 20:45",
-  "tipo": "agotada",
-  "producto": "Top Rayas Asimétrico",
-  "marca": "Otras",
-  "origen": "Zara AR",
-  "off": 32,
-  "antes": 57500,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-27 20:45",
-  "tipo": "agotada",
-  "producto": "Camiseta Flor Relieve",
-  "marca": "Otras",
-  "origen": "Zara AR",
-  "off": 32,
-  "antes": 57500,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-27 20:45",
-  "tipo": "agotada",
-  "producto": "Top Lencero Combinado Encaje",
-  "marca": "Otras",
-  "origen": "Zara AR",
-  "off": 32,
-  "antes": 57500,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-27 20:45",
-  "tipo": "agotada",
-  "producto": "Sudadera Felpa Básica",
-  "marca": "Otras",
-  "origen": "Zara AR",
-  "off": 24,
-  "antes": 57500,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-27 20:45",
-  "tipo": "agotada",
-  "producto": "Falda Mini Volantes",
-  "marca": "Otras",
-  "origen": "Zara AR",
-  "off": 24,
-  "antes": 57500,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-27 20:45",
-  "tipo": "agotada",
-  "producto": "Top Bikini Aros Pieza Combinada",
-  "marca": "Otras",
-  "origen": "Zara AR",
-  "off": 30,
-  "antes": 75900,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-27 20:45",
-  "tipo": "agotada",
-  "producto": "Camiseta Rib Manga Corta",
-  "marca": "Otras",
-  "origen": "Zara AR",
-  "off": 32,
-  "antes": 34500,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-27 20:45",
-  "tipo": "agotada",
-  "producto": "Camisa 100% Algodón",
-  "marca": "Otras",
-  "origen": "Zara AR",
-  "off": 33,
-  "antes": 92000,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-27 20:45",
-  "tipo": "agotada",
-  "producto": "Top Popelín Tachas",
-  "marca": "Otras",
-  "origen": "Zara AR",
-  "off": 31,
-  "antes": 92000,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-27 20:45",
-  "tipo": "agotada",
-  "producto": "Vestido Corto Volantes",
-  "marca": "Otras",
-  "origen": "Zara AR",
-  "off": 33,
-  "antes": 92000,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-27 20:45",
-  "tipo": "agotada",
-  "producto": "Top Tirantes Punto",
-  "marca": "Otras",
-  "origen": "Zara AR",
-  "off": 38,
-  "antes": 57500,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-27 20:45",
-  "tipo": "agotada",
-  "producto": "Pantalón Tobillero Cinturón",
-  "marca": "Otras",
-  "origen": "Zara AR",
-  "off": 31,
-  "antes": 92000,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-27 20:45",
-  "tipo": "agotada",
-  "producto": "Zapato Destalonado Efecto Relieve",
-  "marca": "Otras",
-  "origen": "Zara AR",
-  "off": 33,
-  "antes": 92000,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-27 20:45",
-  "tipo": "agotada",
-  "producto": "Chaqueta Organza Plisada",
-  "marca": "Otras",
-  "origen": "Zara AR",
-  "off": 33,
-  "antes": 92000,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-27 20:45",
-  "tipo": "agotada",
-  "producto": "Jeans Z1975 Culotte Tiro Alto Lunares",
-  "marca": "Otras",
-  "origen": "Zara AR",
-  "off": 33,
-  "antes": 92000,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-27 20:45",
-  "tipo": "agotada",
-  "producto": "Vestido Corto Satinado",
-  "marca": "Otras",
-  "origen": "Zara AR",
-  "off": 33,
-  "antes": 92000,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-27 20:45",
-  "tipo": "agotada",
-  "producto": "Sandalia Tiras Cruzadas",
-  "marca": "Otras",
-  "origen": "Zara AR",
-  "off": 33,
-  "antes": 92000,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-27 20:45",
-  "tipo": "agotada",
-  "producto": "Jeans Trf Rectos Tiro Medio",
-  "marca": "Otras",
-  "origen": "Zara AR",
-  "off": 33,
-  "antes": 92000,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-27 20:45",
-  "tipo": "agotada",
-  "producto": "Zueco Piel Efecto Borreguito",
-  "marca": "Otras",
-  "origen": "Zara AR",
-  "off": 33,
-  "antes": 92000,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-27 20:45",
-  "tipo": "agotada",
-  "producto": "Jeans Z1975 Barrel Wide Leg Tiro Medio",
-  "marca": "Otras",
-  "origen": "Zara AR",
-  "off": 42,
-  "antes": 80500,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-27 20:45",
-  "tipo": "agotada",
-  "producto": "Top Punto Abalorios",
-  "marca": "Otras",
-  "origen": "Zara AR",
-  "off": 34,
-  "antes": 80500,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-27 20:45",
-  "tipo": "agotada",
-  "producto": "Pantalón Palazzo Zw Collection",
-  "marca": "Otras",
-  "origen": "Zara AR",
-  "off": 42,
-  "antes": 80500,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-27 20:45",
-  "tipo": "agotada",
-  "producto": "Camisa Rayas Lentejuelas",
-  "marca": "Otras",
-  "origen": "Zara AR",
-  "off": 34,
-  "antes": 80500,
-  "ahora": null
- },
- {
-  "fecha": "2026-12-27 20:45",
-  "tipo": "agotada",
   "producto": "Pantalón Raya Planchada Zw Collection",
   "marca": "Otras",
   "origen": "Zara AR",
@@ -2997,6 +2187,816 @@
   "origen": "Rusty AR",
   "off": 25,
   "antes": 51700,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-27 21:26",
+  "tipo": "nueva",
+  "producto": "LeBron XXIII “Chosen One”",
+  "marca": "Otras",
+  "origen": "Nike AR",
+  "off": 45,
+  "antes": null,
+  "ahora": 278300
+ },
+ {
+  "fecha": "2026-12-27 21:26",
+  "tipo": "baja",
+  "producto": "Nike Air Max Bia",
+  "marca": "Nike",
+  "origen": "Nike AR",
+  "off": 25,
+  "antes": 207000,
+  "ahora": 172500
+ },
+ {
+  "fecha": "2026-12-27 21:26",
+  "tipo": "nueva",
+  "producto": "Nike Air Max Nuaxis SE",
+  "marca": "Nike",
+  "origen": "Nike AR",
+  "off": 35,
+  "antes": null,
+  "ahora": 149500
+ },
+ {
+  "fecha": "2026-12-27 21:26",
+  "tipo": "nueva",
+  "producto": "REMERA TERMICA KIDS",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 32,
+  "antes": null,
+  "ahora": 21800
+ },
+ {
+  "fecha": "2026-12-27 21:26",
+  "tipo": "nueva",
+  "producto": "CHALECO LILLY",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 57,
+  "antes": null,
+  "ahora": 56300
+ },
+ {
+  "fecha": "2026-12-27 21:26",
+  "tipo": "nueva",
+  "producto": "SHORT TRAINING BÁSICO",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 14,
+  "antes": null,
+  "ahora": 33300
+ },
+ {
+  "fecha": "2026-12-27 21:26",
+  "tipo": "nueva",
+  "producto": "REMERA TERMICA",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 37,
+  "antes": null,
+  "ahora": 21800
+ },
+ {
+  "fecha": "2026-12-27 21:26",
+  "tipo": "nueva",
+  "producto": "SHORT TEAMRISE",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 15,
+  "antes": null,
+  "ahora": 39100
+ },
+ {
+  "fecha": "2026-12-27 21:26",
+  "tipo": "nueva",
+  "producto": "ZAPATILLAS TYLER II",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 13,
+  "antes": null,
+  "ahora": 79300
+ },
+ {
+  "fecha": "2026-12-27 21:26",
+  "tipo": "nueva",
+  "producto": "ZAPATILLAS MAMBA II",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 23,
+  "antes": null,
+  "ahora": 56300
+ },
+ {
+  "fecha": "2026-12-27 21:26",
+  "tipo": "nueva",
+  "producto": "BOTINES AVANT ADP",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 42,
+  "antes": null,
+  "ahora": 113800
+ },
+ {
+  "fecha": "2026-12-27 21:26",
+  "tipo": "nueva",
+  "producto": "ZAPATILLAS SPEED 22",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 21,
+  "antes": null,
+  "ahora": 90800
+ },
+ {
+  "fecha": "2026-12-27 21:26",
+  "tipo": "nueva",
+  "producto": "ZAPATILLAS NANOFLEX ADVENTURE TR",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 21,
+  "antes": null,
+  "ahora": 90800
+ },
+ {
+  "fecha": "2026-12-27 21:26",
+  "tipo": "suba",
+  "producto": "GRIP PADEL PERFORMANCE",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 12,
+  "antes": 24100,
+  "ahora": 25300
+ },
+ {
+  "fecha": "2026-12-27 21:26",
+  "tipo": "nueva",
+  "producto": "REMERA PRINTS BABY",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 34,
+  "antes": null,
+  "ahora": 21800
+ },
+ {
+  "fecha": "2026-12-27 21:26",
+  "tipo": "nueva",
+  "producto": "REMREA PRINTS BABY",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 34,
+  "antes": null,
+  "ahora": 21800
+ },
+ {
+  "fecha": "2026-12-27 21:26",
+  "tipo": "suba",
+  "producto": "BUZO VARSITY",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 15,
+  "antes": 56300,
+  "ahora": 136800
+ },
+ {
+  "fecha": "2026-12-27 21:26",
+  "tipo": "nueva",
+  "producto": "REMERA RUSH-GUARD RS UVF50",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 36,
+  "antes": null,
+  "ahora": 33300
+ },
+ {
+  "fecha": "2026-12-27 21:26",
+  "tipo": "nueva",
+  "producto": "CAMPERA ANORAK CHALET",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 25,
+  "antes": null,
+  "ahora": 343800
+ },
+ {
+  "fecha": "2026-12-27 21:26",
+  "tipo": "nueva",
+  "producto": "CAMPERA ANORAK SNOW DC-43",
+  "marca": "DC Shoes",
+  "origen": "Digital Sport",
+  "off": 25,
+  "antes": null,
+  "ahora": 343800
+ },
+ {
+  "fecha": "2026-12-27 21:26",
+  "tipo": "nueva",
+  "producto": "CAMPERA MISSION KIDS",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 20,
+  "antes": null,
+  "ahora": 228800
+ },
+ {
+  "fecha": "2026-12-27 21:26",
+  "tipo": "nueva",
+  "producto": "BUZO CAMPERA CC SNOW STEP POINT",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 37,
+  "antes": null,
+  "ahora": 90800
+ },
+ {
+  "fecha": "2026-12-27 21:26",
+  "tipo": "nueva",
+  "producto": "MOCHILA OVERTIME 30L",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 23,
+  "antes": null,
+  "ahora": 115000
+ },
+ {
+  "fecha": "2026-12-27 21:26",
+  "tipo": "nueva",
+  "producto": "ZAPATILLAS CALDRONE SUEDE MESH",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 18,
+  "antes": null,
+  "ahora": 159800
+ },
+ {
+  "fecha": "2026-12-27 21:26",
+  "tipo": "nueva",
+  "producto": "CAMPERA SNOW OLLY",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 20,
+  "antes": null,
+  "ahora": 228800
+ },
+ {
+  "fecha": "2026-12-27 21:26",
+  "tipo": "nueva",
+  "producto": "CONJUNTO ESSENTIALS FLEECE KIDS",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 24,
+  "antes": null,
+  "ahora": 79300
+ },
+ {
+  "fecha": "2026-12-27 21:26",
+  "tipo": "nueva",
+  "producto": "ZAPATILLAS GLIDE LOW",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 31,
+  "antes": null,
+  "ahora": 79300
+ },
+ {
+  "fecha": "2026-12-27 21:26",
+  "tipo": "suba",
+  "producto": "Falda Midi Pliegues",
+  "marca": "Otras",
+  "origen": "Zara AR",
+  "off": 34,
+  "antes": 57500,
+  "ahora": 126500
+ },
+ {
+  "fecha": "2026-12-27 21:26",
+  "tipo": "suba",
+  "producto": "Pantalón Chino Straight Fit",
+  "marca": "Otras",
+  "origen": "Zara AR",
+  "off": 34,
+  "antes": 103500,
+  "ahora": 126500
+ },
+ {
+  "fecha": "2026-12-27 21:26",
+  "tipo": "suba",
+  "producto": "Pantalón Relaxed Fit Algodón - Lino",
+  "marca": "Otras",
+  "origen": "Zara AR",
+  "off": 32,
+  "antes": 126500,
+  "ahora": 161000
+ },
+ {
+  "fecha": "2026-12-27 21:26",
+  "tipo": "suba",
+  "producto": "Polo Punto Cáñamo - Algodón",
+  "marca": "Otras",
+  "origen": "Zara AR",
+  "off": 37,
+  "antes": 126500,
+  "ahora": 149500
+ },
+ {
+  "fecha": "2026-12-27 21:26",
+  "tipo": "baja",
+  "producto": "Jeans Regular Fit",
+  "marca": "Otras",
+  "origen": "Zara AR",
+  "off": 33,
+  "antes": 126500,
+  "ahora": 92000
+ },
+ {
+  "fecha": "2026-12-27 21:26",
+  "tipo": "baja",
+  "producto": "Bóxer Popelín Combinado Pack 2",
+  "marca": "Otras",
+  "origen": "Zara AR",
+  "off": 36,
+  "antes": 80500,
+  "ahora": 69000
+ },
+ {
+  "fecha": "2026-12-27 21:26",
+  "tipo": "baja",
+  "producto": "Bermuda Chino Regular Fit",
+  "marca": "Otras",
+  "origen": "Zara AR",
+  "off": 34,
+  "antes": 126500,
+  "ahora": 80500
+ },
+ {
+  "fecha": "2026-12-27 21:26",
+  "tipo": "baja",
+  "producto": "Zapato Volumen",
+  "marca": "Otras",
+  "origen": "Zara AR",
+  "off": 34,
+  "antes": 167900,
+  "ahora": 126500
+ },
+ {
+  "fecha": "2026-12-27 21:26",
+  "tipo": "suba",
+  "producto": "SHORT DE SAN LORENZO ATOMIK ALTERNATIVO BLANCO",
+  "marca": "Otras",
+  "origen": "Solo Fútbol",
+  "off": 30,
+  "antes": 39400,
+  "ahora": 56200
+ },
+ {
+  "fecha": "2026-12-27 21:26",
+  "tipo": "nueva",
+  "producto": "CAMISETA DE TIGRE KAPPA KOMBAT HOME REGULAR AZUL",
+  "marca": "Kappa",
+  "origen": "Solo Fútbol",
+  "off": 30,
+  "antes": null,
+  "ahora": 64200
+ },
+ {
+  "fecha": "2026-12-27 21:26",
+  "tipo": "nueva",
+  "producto": "BOTINES DE FUTBOL PUMA ULTRA MATCH FG/AG NARANJA",
+  "marca": "Puma",
+  "origen": "Solo Fútbol",
+  "off": 30,
+  "antes": null,
+  "ahora": 128800
+ },
+ {
+  "fecha": "2026-12-27 21:26",
+  "tipo": "nueva",
+  "producto": "BOTINES DE FUTBOL PUMA FUTURE 7 PLAY TF NINO NINA BLANCO",
+  "marca": "Puma",
+  "origen": "Solo Fútbol",
+  "off": 30,
+  "antes": null,
+  "ahora": 68400
+ },
+ {
+  "fecha": "2026-12-27 21:26",
+  "tipo": "agotada",
+  "producto": "REMERA BOXY NEW DEADLY",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 27,
+  "antes": 27600,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-27 21:26",
+  "tipo": "agotada",
+  "producto": "SHORT BAÑO STYLE 2",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 13,
+  "antes": 39100,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-27 21:26",
+  "tipo": "agotada",
+  "producto": "REMERA RLX NEW WAVE",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 17,
+  "antes": 33300,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-27 21:26",
+  "tipo": "agotada",
+  "producto": "REMERA LOOSE PROCESS SKULL",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 12,
+  "antes": 50600,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-27 21:26",
+  "tipo": "agotada",
+  "producto": "REMERA BARREL OVER",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 21,
+  "antes": 39100,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-27 21:26",
+  "tipo": "agotada",
+  "producto": "REMERA ROCKAWAY",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 17,
+  "antes": 33300,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-27 21:26",
+  "tipo": "agotada",
+  "producto": "REMERA MIDNIGHT SESSION OVER",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 18,
+  "antes": 56300,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-27 21:26",
+  "tipo": "agotada",
+  "producto": "REMERA SUN DAY",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 22,
+  "antes": 33300,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-27 21:26",
+  "tipo": "agotada",
+  "producto": "REMERA DC OMEGA SS KIDS",
+  "marca": "DC Shoes",
+  "origen": "Digital Sport",
+  "off": 17,
+  "antes": 33300,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-27 21:26",
+  "tipo": "agotada",
+  "producto": "ZAPATILLAS GAVELER 2.0 KIDS",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 15,
+  "antes": 97700,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-27 21:26",
+  "tipo": "agotada",
+  "producto": "ZAPATILLAS PURE",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 14,
+  "antes": 148300,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-27 21:26",
+  "tipo": "agotada",
+  "producto": "ZAPATILLAS MANTECA 4 PLATFORM",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 38,
+  "antes": 113800,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-27 21:26",
+  "tipo": "agotada",
+  "producto": "ZAPATILLAS COMMAND W",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 31,
+  "antes": 159800,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-27 21:26",
+  "tipo": "agotada",
+  "producto": "BOTAS MANTECA 4",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 48,
+  "antes": 102300,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-27 21:26",
+  "tipo": "agotada",
+  "producto": "ZAPATILLAS STAG",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 20,
+  "antes": 147200,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-27 21:26",
+  "tipo": "agotada",
+  "producto": "ZAPATILLAS COMMAND",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 20,
+  "antes": 184000,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-27 21:26",
+  "tipo": "agotada",
+  "producto": "BERMUDA LOGGER KIDS",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 35,
+  "antes": 44800,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-27 21:26",
+  "tipo": "agotada",
+  "producto": "ZAPATILLAS COURTGLIDE",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 31,
+  "antes": 159800,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-27 21:26",
+  "tipo": "agotada",
+  "producto": "BOTAS FREESTYLE HI KIDS",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 30,
+  "antes": 56300,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-27 21:26",
+  "tipo": "agotada",
+  "producto": "REMREA DANIEL SHEPARD",
+  "marca": "Otras",
+  "origen": "Digital Sport",
+  "off": 12,
+  "antes": 50600,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-27 21:26",
+  "tipo": "agotada",
+  "producto": "Zapatillas Urbanas Asics Japan S M De Hombre",
+  "marca": "Asics",
+  "origen": "Sporting",
+  "off": 59,
+  "antes": 85100,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-27 21:26",
+  "tipo": "agotada",
+  "producto": "Zapatillas Hockey adidas Fabela Zone de Mujer",
+  "marca": "Adidas",
+  "origen": "Sporting",
+  "off": 50,
+  "antes": 143700,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-27 21:26",
+  "tipo": "agotada",
+  "producto": "Remera Topper Brand Tee De Hombre",
+  "marca": "Topper",
+  "origen": "Sporting",
+  "off": 25,
+  "antes": 22400,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-27 21:26",
+  "tipo": "agotada",
+  "producto": "Pañuelo Con Seda Estampado Paisley",
+  "marca": "Otras",
+  "origen": "Zara AR",
+  "off": 39,
+  "antes": 46000,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-27 21:26",
+  "tipo": "agotada",
+  "producto": "Jeans Z1975 Wide Leg Tiro Medio Raya Planchada",
+  "marca": "Otras",
+  "origen": "Zara AR",
+  "off": 42,
+  "antes": 80500,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-27 21:26",
+  "tipo": "agotada",
+  "producto": "Sandalia Plana Serraje",
+  "marca": "Otras",
+  "origen": "Zara AR",
+  "off": 31,
+  "antes": 92000,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-27 21:26",
+  "tipo": "agotada",
+  "producto": "Camisa Manga Remangada",
+  "marca": "Otras",
+  "origen": "Zara AR",
+  "off": 34,
+  "antes": 80500,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-27 21:26",
+  "tipo": "agotada",
+  "producto": "Bermuda Denim Tiro Medio Zw Collection",
+  "marca": "Otras",
+  "origen": "Zara AR",
+  "off": 33,
+  "antes": 92000,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-27 21:26",
+  "tipo": "agotada",
+  "producto": "Jeans Z1975 Relax Fit Bajo Vuelta",
+  "marca": "Otras",
+  "origen": "Zara AR",
+  "off": 33,
+  "antes": 92000,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-27 21:26",
+  "tipo": "agotada",
+  "producto": "Camiseta Velour Flores",
+  "marca": "Otras",
+  "origen": "Zara AR",
+  "off": 40,
+  "antes": 34500,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-27 21:26",
+  "tipo": "agotada",
+  "producto": "BOTINES DE BOCA ADIDAS GOLETTO VIII TF AZUL",
+  "marca": "Adidas",
+  "origen": "Solo Fútbol",
+  "off": 40,
+  "antes": 62100,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-27 21:26",
+  "tipo": "agotada",
+  "producto": "BUZO DE MANCHESTER CITY PUMA FTBLNRGY AZUL",
+  "marca": "Puma",
+  "origen": "Solo Fútbol",
+  "off": 40,
+  "antes": 86200,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-27 21:26",
+  "tipo": "agotada",
+  "producto": "PELOTA DE FUTBOL UMBRO NEO SWERVE TEAM FB NUMERO 5 ROJA",
+  "marca": "Umbro",
+  "origen": "Solo Fútbol",
+  "off": 15,
+  "antes": 29200,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-27 21:26",
+  "tipo": "agotada",
+  "producto": "BOTINES DE FUTBOL ADIDAS COPA PURE 2 LEAGUE FG BORDO",
+  "marca": "Adidas",
+  "origen": "Solo Fútbol",
+  "off": 40,
+  "antes": 103500,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-27 21:26",
+  "tipo": "agotada",
+  "producto": "BOTINES DE FUTSAL ADIDAS PREDATOR LEAGUE AZUL",
+  "marca": "Adidas",
+  "origen": "Solo Fútbol",
+  "off": 40,
+  "antes": 110400,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-27 21:26",
+  "tipo": "agotada",
+  "producto": "BOTINES DE FUTBOL ADIDAS F50 LEAGUE FG/MG BLANCO",
+  "marca": "Adidas",
+  "origen": "Solo Fútbol",
+  "off": 15,
+  "antes": 175900,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-27 21:26",
+  "tipo": "agotada",
+  "producto": "BOTINES DE FUTBOL NIKE PHANTOM GX 2 ACADEMY FG/MG CELESTE",
+  "marca": "Nike",
+  "origen": "Solo Fútbol",
+  "off": 20,
+  "antes": 184000,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-27 21:26",
+  "tipo": "agotada",
+  "producto": "PANTALON DE SAN LORENZO ATOMIK CUFF NEGRO",
+  "marca": "Otras",
+  "origen": "Solo Fútbol",
+  "off": 30,
+  "antes": 104500,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-27 21:26",
+  "tipo": "agotada",
+  "producto": "BOTINES DE FUTBOL PUMA ULTRA MATCH TF NARANJA",
+  "marca": "Puma",
+  "origen": "Solo Fútbol",
+  "off": 30,
+  "antes": 112700,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-27 21:26",
+  "tipo": "agotada",
+  "producto": "CALZA CORTA KAPPA 222 BANDA LILA",
+  "marca": "Kappa",
+  "origen": "Solo Urbano",
+  "off": 12,
+  "antes": 40500,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-27 21:26",
+  "tipo": "agotada",
+  "producto": "TOP DE ENTRENAMIENTO REFORZADO MUJER AZULINO",
+  "marca": "Otras",
+  "origen": "Solo Urbano",
+  "off": 29,
+  "antes": 41400,
+  "ahora": null
+ },
+ {
+  "fecha": "2026-12-27 21:26",
+  "tipo": "agotada",
+  "producto": "RECIÉN LLEGADOS",
+  "marca": "Otras",
+  "origen": "Zeus Shoes",
+  "off": 12,
+  "antes": 425500,
   "ahora": null
  }
 ]
