@@ -52,7 +52,7 @@
   var HOY_ISO = isoHoy();
   var S = {
     vista: 'home', titulo: 'Productos', q: '', cat: '', rubro: '', marca: '', talle: '', gen: '', tiendas: {}, multi: false, sale: false, extra: null,
-    sort: store.sort || 'relevantes', entidad: store.entidad != null ? store.entidad : '*', dia: hoy, soloFavs: false, linea: '', filtrosVisibles: true,
+    sort: 'relevantes', /* al cargar la página siempre arranca en "Más relevantes" */ entidad: store.entidad != null ? store.entidad : '*', dia: hoy, soloFavs: false, linea: '', filtrosVisibles: true,
     tienda: '', offMin: 0, soloMin: false, conPromo: false, otroDia: false, pmin: 0, pmax: 0, hc: 'todo', colores: {}, fx: { cp: {}, cat: {}, gen: {}, marca: {}, talle: {}, desc: {}, tienda: {} }, fxExcl: ''
   };
 
@@ -340,7 +340,8 @@
       final: function (p) { var r = mejorDelProducto(p, ofertasVisibles(p), S.entidad || '*', S.dia); return r ? r.final : p.precio_min; },
       off: function (p) { return -maxOff(p); },
       relevantes: function (p) { return -puntajeVidriera(p) + (esBotin(p) ? 6 : 0); },
-      tiendas: function (p) { return -ofertasVisibles(p).length * 1e9 + p.precio_min; },
+      // Mayor precio: de más caro a más barato (según el mejor precio visible de cada producto)
+      mayor: function (p) { return -Math.min.apply(null, ofertasVisibles(p).map(function (o) { return o.precio; })); },
       nuevo: function (p) { return (esNuevo(p) ? 0 : 1e12) + p.precio_min; },
       // Mayor ahorro: diferencia entre el precio de referencia más alto y tu precio final (con tu banco)
       ahorro: function (p) { var v = ofertasVisibles(p), r = mejorDelProducto(p, v, S.entidad || '*', S.dia); var ref = Math.max.apply(null, v.map(function (o) { return Math.max(o.precio_lista || 0, o.precio); })); return -(ref - (r ? r.final : p.precio_min)); },
@@ -348,7 +349,7 @@
       momento: function (p) { return ((p._senal && SENAL_ORDEN[p._senal.k]) || 3) * 1000 - maxOff(p); }
     }[orden] || function (p) { return p.precio_min; };
     lista.forEach(function (p) { p._k = k(p); });
-    return lista.sort(function (a, b) { return a._k - b._k || a.precio_min - b.precio_min; });
+    return lista.sort(function (a, b) { return a._k - b._k || (orden === 'mayor' ? b.precio_min - a.precio_min : a.precio_min - b.precio_min); });
   }
   var MEMO = {};   // caché de resultados filtrados: misma combinación de filtros = respuesta instantánea
   function filtrar(excl) {
@@ -1256,7 +1257,7 @@
     o = o || {};
     if (fichaAbierta()) { cerrarFicha(true); }
     S.vista = 'list'; S.extra = o.extra || null; S.titulo = o.titulo || S.titulo || 'Productos'; S.linea = o.linea || '';
-    if (o.sort) { S.sort = o.sort; $('sort').value = o.sort; }
+    if (o.sort) { S.sort = o.sort === 'tiendas' ? 'relevantes' : o.sort; $('sort').value = S.sort; }
     $('viewHome').hidden = true; $('viewList').hidden = false;
     marcarMenu(); renderGrid();
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1458,11 +1459,21 @@
     return '<div class="tarjeta-hoy sin"><div class="th-k">Hoy sin promo bancaria<small>' + esc(diaNombre(hoy)) + ' · en ' + tienda + '</small></div>' +
       '<div class="th-v th-prox">' + prox + '</div>' + link + '</div>';
   }
+  // Talles que corresponden al tipo de producto: calzado nunca muestra S/M/L/XL y la ropa nunca medios
+  // números de calzado (40.5). Si la tienda trajo talles de otro tipo, se muestra "Consultar talles en tienda".
+  var RE_TALLE_LETRA = /^(XXS|XS|S|M|L|XL|XXL|XXXL|[2-5]XL)(\s*\/\s*(XXS|XS|S|M|L|XL|XXL|XXXL|[2-5]XL))?$/i;
+  function talleValido(t, p) {
+    t = String(t == null ? '' : t).trim();
+    if (!t) return false;
+    if (p.rubro === 'calzado') return !RE_TALLE_LETRA.test(t);
+    if (p.rubro === 'indumentaria') return !/^\d{2}[.,]5$/.test(t);
+    return true;
+  }
   function htmlTallesFicha(p) {
     var disp = {}, todos = [];
     p.ofertas.forEach(function (o) {
-      (o.talles_disponibles || []).forEach(function (t) { disp[t] = 1; if (todos.indexOf(t) === -1) todos.push(t); });
-      (o.talles_agotados || []).forEach(function (t) { if (todos.indexOf(t) === -1) todos.push(t); });
+      (o.talles_disponibles || []).forEach(function (t) { if (!talleValido(t, p)) return; disp[t] = 1; if (todos.indexOf(t) === -1) todos.push(t); });
+      (o.talles_agotados || []).forEach(function (t) { if (talleValido(t, p) && todos.indexOf(t) === -1) todos.push(t); });
     });
     if (!todos.length) return '<div class="tl"><div class="tl-head"><span>Talles</span></div><p class="tl-none">Consultar talles en tienda: esta publicación no informa talles. Revisalos en la página de la tienda antes de comprar.</p></div>';
     todos.sort(ordenTalle);
@@ -1978,7 +1989,7 @@
         if (k === 'sale') irListado({ extra: { sale: true }, titulo: 'Sale', sort: 'off' });
         if (k === 'nuevo') irListado({ extra: { nuevo: true }, titulo: 'Nuevos ingresos', sort: 'nuevo' });
         if (k === 'bajo') irListado({ extra: { max: 50000 }, titulo: 'Menos de $50.000', sort: 'precio' });
-        if (k === 'multi') { S.multi = true; $('fMulti').checked = true; irListado({ titulo: 'Comparables en 2+ tiendas', sort: 'tiendas' }); }
+        if (k === 'multi') { S.multi = true; $('fMulti').checked = true; irListado({ titulo: 'Comparables en 2+ tiendas', sort: 'relevantes' }); }
         return;
       }
       if ((x = e.target.closest('[data-k]'))) {

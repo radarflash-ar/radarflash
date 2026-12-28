@@ -2456,3 +2456,11 @@ header.top .logo, .mbar .logo, .foot .logo { color: #fff !important; }
 .sm-head .sm-logo { height: 26px; color: #fff; }
 @media (max-width: 1023.98px) { header.top .logo-mark { height: 26px; } }
 body.scrolled header.top .logo-mark { height: 24px; }
+
+/* v62 · talles: botones prolijos en móvil (sin cortes ni desbordes) */
+.tl-grid { grid-template-columns: repeat(auto-fill, minmax(min(64px, 100%), 1fr)); }
+.tl-b { min-width: 0; padding: 0 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 480px) {
+  .tl-grid { grid-template-columns: repeat(auto-fill, minmax(56px, 1fr)); gap: 6px; }
+  .tl-b { height: 44px; font-size: 14px; }
+}

@@ -20,7 +20,7 @@ on:
         default: ""
   push:
     branches: [main]
-    paths: ["web/**", "armar_web.py", "categorias.py", "exclusiones.py", "armar_comparador.py", "variantes.py", "imagenes_propias.py", "comparador.html", "privacidad.html", "promos_bancarias.json", "tiendas.json", "tiendas_comercial.csv"]
+    paths: ["web/**", "armar_web.py", "categorias.py", "exclusiones.py", "armar_comparador.py", "variantes.py", "imagenes_propias.py", "talles_categoria.py", "comparador.html", "privacidad.html", "promos_bancarias.json", "tiendas.json", "tiendas_comercial.csv"]
 
 permissions:
   contents: write

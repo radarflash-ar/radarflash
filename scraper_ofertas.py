@@ -8,6 +8,7 @@ import pandas as pd
 from historial_precios import actualizar_historial
 from exclusiones import motivo_baja
 from imagenes_propias import fotos_propias, limpiar_lote
+from talles_categoria import filtrar as filtrar_talles
 
 DESCUENTO_MINIMO = 10   # se muestran todas las ofertas desde 10% OFF; la web filtra por % y por marca
 DESCUENTO_MAXIMO = 75
@@ -515,7 +516,12 @@ JS_DETALLE = r"""
     out.sizes.push({ txt, off });
   });
   // 4) Tiendanube: todas las variantes con stock en data-variants
-  const dv = document.querySelector('[data-variants]');
+  // Ojo: en la página puede haber varias (tarjetas de "relacionados" con compra rápida).
+  // Vale la del formulario principal del producto, no la de otra tarjeta.
+  const dvs = [...document.querySelectorAll('[data-variants]')];
+  const enTarjeta = (el) => !!el.closest('.js-item-product,.item-product,[data-store^="product-item"],[class*="related" i],[class*="quickshop" i],[class*="recommend" i],[class*="similar" i]');
+  const dv = dvs.find(el => el.closest('#product_form,.js-product-form,[data-store^="product-form"],form[action*="cart"]') && !enTarjeta(el))
+          || dvs.find(el => !enTarjeta(el));
   if (dv) { try {
     out.tn = JSON.parse(dv.getAttribute('data-variants')).map(v => ({
       o: [v.option0, v.option1, v.option2], ok: v.available !== false && (v.stock === null || v.stock === undefined || v.stock > 0),
@@ -617,6 +623,10 @@ async def enriquecer_detalles(context, hallazgos, estado_anterior, ahora):
         pv = previo(x)
         nunca = not pv.get("talles_revisado")
         vacio = (pv.get("talles_fuente") or "sin_datos").startswith("sin_datos") or len(pv.get("imagenes") or []) < 2
+        # calzado con talles de ropa (S/M/L/XL): se leyeron mal, hay que volver a revisarlo pronto
+        if re.search(r"zapatill|botin|botín|ojota|sandalia", x.get("Producto") or "", re.I) and \
+                len(filtrar_talles(pv.get("talles_disponibles") or [], "calzado")) < len(pv.get("talles_disponibles") or []):
+            vacio = True
         return (0 if nunca else 1 if vacio else 2, -antiguedad(x), -x["OFF"])
     candidatos = [x for x in hallazgos if x.get("talles_fuente") != "api_tienda"
                   and not (antiguedad(x) < HORAS_REUSO_DETALLE and not prioridad(x)[0] < 2)]

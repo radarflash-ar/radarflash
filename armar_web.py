@@ -12,6 +12,7 @@ Uso:  python armar_web.py [carpeta_salida]      (por defecto: _site)
 """
 from categorias import categoria_principal
 from exclusiones import motivo_baja, menciona_baja
+from talles_categoria import filtrar as filtrar_talles
 import csv
 import json
 import os
@@ -233,6 +234,13 @@ def main():
             rubro, cat = "accesorios", ("Accesorios" if cat == "Otros" else cat)
         else:
             rubro = "indumentaria"
+        # talles coherentes con el tipo de producto: una zapatilla nunca muestra S/M/L/XL (talles_categoria.py)
+        for o in ofs:
+            disp, agot = filtrar_talles(o["talles_disponibles"], rubro), filtrar_talles(o["talles_agotados"], rubro)
+            if len(disp) + len(agot) < len(o["talles_disponibles"]) + len(o["talles_agotados"]):
+                descartes["talles_de_otro_tipo"] = descartes.get("talles_de_otro_tipo", 0) + 1
+            o["talles_disponibles"], o["talles_agotados"] = disp, agot
+            o["sin_talles_informados"] = not (disp or agot)
         talles = []
         for o in ofs:
             for t in o["talles_disponibles"]:
