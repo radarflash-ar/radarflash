@@ -51,6 +51,8 @@ RECLASIFICAR = [
     ("Remeras", r"\b(remer(o|ó)n|remeras?|camisetas?|blusas?|stadium|match)\b"),
     ("Accesorios", r"\b(viseras?|vicera|piluso|bucket|beanie|gorros?|gorras?|lentes|anteojos|gafas|morral|bolsas?|tote|carteras?|clutch|monedero|"
                    r"cuello t(e|é)rmico|neck warmer|canilleras?|tobilleras?|musleras?|mochilas?|bolsos?|saco)\b"),
+    # botines que la tienda publica sin decir "botín": terminan con el tipo de suela (442 V2 Team FG, Tekela … FG V5)
+    ("Botines", r"\b(fg|ag|sg|mg|tf|fg/ag|mg/ag|tf/ic|turf|futsal)(\s*v\d+)?\s*$|\b(botin(es)?|botín)\b"),
 ]
 RECLASIFICAR = [(c, re.compile(rx, re.I)) for c, rx in RECLASIFICAR]
 

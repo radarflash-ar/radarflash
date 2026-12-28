@@ -64,6 +64,20 @@
   function $$(n) { return fmt.format(Math.round(n || 0)); }
   function pct(a) { return (a > 0 ? '+' : '') + a.toFixed(1).replace('.', ',') + '%'; }
   function norm(s) { return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); }
+  /* ---------- Buscador: palabras sueltas, en cualquier orden, sin tildes ni mayúsculas ---------- */
+  var ALIAS_MARCA = { 'New Balance': 'nb newbalance', 'Under Armour': 'ua underarmour', 'Le Coq Sportif': 'lecoq le coq',
+    'Mitchell & Ness': 'mitchell ness', 'On Running': 'on cloud', 'DC Shoes': 'dc', 'Rip Curl': 'ripcurl', 'John Foos': 'johnfoos' };
+  var SINONIMOS_CAT = { 'Botines': 'botin botines futbol calzado', 'Zapatillas': 'zapatilla zapatillas calzado sneakers', 'Ojotas': 'ojota ojotas chinelas sandalias calzado',
+    'Remeras': 'remera remeras camiseta camisetas', 'Buzos': 'buzo buzos hoodie canguro', 'Camperas': 'campera camperas', 'Shorts': 'short shorts',
+    'Pantalones': 'pantalon pantalones jogger', 'Calzas': 'calza calzas leggings', 'Musculosas': 'musculosa musculosas' };
+  function textoBusqueda(s) { return norm(s).replace(/[^a-z0-9ñ]+/g, ' ').replace(/\s+/g, ' ').trim(); }
+  function palabrasBusqueda(q) { return textoBusqueda(q).split(' ').filter(Boolean); }
+  // "botines" también encuentra "botín", "zapatillas" encuentra "zapatilla", etc.
+  function coincidePalabra(texto, w) {
+    if (texto.indexOf(w) > -1) return true;
+    var raiz = w.length > 4 ? w.replace(/(es|s)$/, '') : w;
+    return raiz !== w && texto.indexOf(raiz) > -1;
+  }
   function diaHoyAR() {
     try { return norm(new Intl.DateTimeFormat('es-AR', { weekday: 'long', timeZone: 'America/Argentina/Buenos_Aires' }).format(new Date())); }
     catch (e) { return DIAS[(new Date().getDay() + 6) % 7].id; }
@@ -306,6 +320,7 @@
     if (excl !== 'color' && Object.keys(S.colores).length && !p._col.some(function (c) { return S.colores[c]; })) return false;
     return true;
   }
+  function hayFacetas() { return Object.keys(S.fx || {}).some(function (k) { return Object.keys(S.fx[k] || {}).length; }) || Object.keys(S.colores || {}).length > 0; }
   function limpiarFacetas() { S.fx = { cp: {}, cat: {}, gen: {}, marca: {}, talle: {}, desc: {}, tienda: {} }; S.colores = {}; }
   function esFutbol(p) { return p.categoria === 'Botines' || /camiseta|futbol|fútbol/i.test(p.nombre); }
   var HIST_INICIO = '0000';
@@ -369,7 +384,7 @@
       if (!cumple(p, { cat: S.cat, rubro: S.rubro, marca: S.marca, gen: S.gen, sale: S.sale })) return false;
       if (S.extra && !cumple(p, S.extra)) return false;
       if (S.linea && p._linea !== S.linea) return false;
-      if (q && !q.split(/\s+/).every(function (w) { return p._busca.indexOf(w) > -1; })) return false;
+      if (q && !palabrasBusqueda(q).every(function (w) { return coincidePalabra(p._busca, w); })) return false;
       var v = ofertasVisibles(p);
       if (!v.length || (S.multi && v.length < 2)) return false;
       if (S.offMin && maxOff(p) < S.offMin) return false;
@@ -1923,7 +1938,8 @@
       t = setTimeout(function () {
         S.q = e.target.value.trim();
         if (S.q) { if (S.vista !== 'list') irListado({ titulo: 'Resultados' }); else renderGrid(); }
-        else if (S.vista === 'list' && !S.extra && !S.cat && !S.rubro && !S.marca) irInicio(); else renderGrid();
+        // borrar la búsqueda NO borra los filtros tildados (marca, talle, categoría…): solo vuelve al inicio si no hay ninguno
+        else if (S.vista === 'list' && !S.extra && !S.cat && !S.rubro && !S.marca && !hayFacetas()) irInicio(); else renderGrid();
       }, 200);
     });
     $('searchForm').addEventListener('submit', function (e) { e.preventDefault(); S.q = $('q').value.trim(); irListado({ titulo: 'Resultados' }); });
@@ -2468,7 +2484,7 @@
     if ($('fCatP')) $('fCatP').innerHTML = cpLista.map(function (k) { return (k === 'Otros deportes' ? '<hr class="ck-sep">' : '') + ckHtml('cp', k, k, ccp[k], S.fx.cp[k]); }).join('');
     $('fCats').innerHTML = lista('cat', function (p) { return p.categoria; }).map(function (x) { return ckHtml('cat', x[0], x[0], x[1], S.fx.cat[x[0]]); }).join('');
     $('fGen').innerHTML = lista('gen', function (p) { return p.genero; }, function (a, b) { return GENEROS.indexOf(a) - GENEROS.indexOf(b); }).map(function (x) { return ckHtml('gen', x[0], x[0], x[1], S.fx.gen[x[0]]); }).join('');
-    mBox.innerHTML = lista('marca', function (p) { return p.marca; }).map(function (x) { return ckHtml('marca', x[0], x[0], x[1], S.fx.marca[x[0]]); }).join('');
+    mBox.innerHTML = lista('marca', function (p) { return String(p.marca || '').trim(); }, function (a, b) { return (a === 'Otras') - (b === 'Otras') || a.localeCompare(b, 'es', { sensitivity: 'base' }); }).map(function (x) { return ckHtml('marca', x[0], x[0], x[1], S.fx.marca[x[0]]); }).join('');
     var cBox = $('fColores');
     if (cBox && window.RadarClasif && window.RadarClasif.COLORES) {
       var cc = contar(filtrar('color'), function (p) { return p._col; });
@@ -2554,10 +2570,13 @@
     DATA.productos.forEach(function (p) {
       p.ofertas.sort(function (a, b) { return a.precio - b.precio; });
       p.ofertas.forEach(function (o) { if (!DATA.tiendas[o.tienda]) DATA.tiendas[o.tienda] = { nombre: o.tienda_nombre || o.tienda }; });
-      p._busca = norm([p.nombre, p.marca, p.categoria, p.genero].concat(p.ofertas.map(function (o) { return o.producto_tienda + ' ' + tiendaNombre(o); })).join(' '));
       p._linea = lineaDe(p);
       p._t = window.RadarClasif ? window.RadarClasif.clasificar(p) : {};
       p._cp = p.categoria_principal || (window.RadarClasif && window.RadarClasif.catPrincipal ? window.RadarClasif.catPrincipal(p) : 'Moda');
+      // Texto donde busca el buscador: nombre, marca (con sus apodos), categoría (con sinónimos), deporte,
+      // género y el nombre que le pone cada tienda. Sin tildes, sin mayúsculas y sin signos.
+      p._busca = ' ' + textoBusqueda([p.nombre, p.marca, ALIAS_MARCA[p.marca] || '', p.categoria, SINONIMOS_CAT[p.categoria] || '', p._cp, p.genero]
+        .concat(p.ofertas.map(function (o) { return o.producto_tienda + ' ' + tiendaNombre(o); })).join(' ')) + ' ';
       p._col = window.RadarClasif && window.RadarClasif.colores ? window.RadarClasif.colores(p) : [];
       BY_ID[p.id] = p;
     });
