@@ -1,14 +1,14 @@
 {
- "actualizado": "2026-12-29 17:39",
+ "actualizado": "2026-12-29 18:19",
  "kpis": {
-  "activas": 3376,
-  "off_prom": 33.3,
+  "activas": 3649,
+  "off_prom": 33.5,
   "max_off": 74.0,
-  "ahorro_prom": 29400,
-  "nuevas_24h": 0,
-  "bajas_24h": 0,
-  "agotadas_24h": 300,
-  "en_minimo": 163
+  "ahorro_prom": 30200,
+  "nuevas_24h": 44,
+  "bajas_24h": 16,
+  "agotadas_24h": 230,
+  "en_minimo": 166
  },
  "por_marca": [
   {
@@ -28,8 +28,8 @@
   },
   {
    "nombre": "Umbro",
-   "cantidad": 22,
-   "off_prom": 44.9
+   "cantidad": 21,
+   "off_prom": 45.6
   },
   {
    "nombre": "Marcel",
@@ -49,12 +49,17 @@
   {
    "nombre": "Head",
    "cantidad": 6,
-   "off_prom": 41.5
+   "off_prom": 40.2
   },
   {
    "nombre": "Under Armour",
    "cantidad": 43,
    "off_prom": 39.9
+  },
+  {
+   "nombre": "Zara",
+   "cantidad": 1,
+   "off_prom": 39.0
   },
   {
    "nombre": "Salomon",
@@ -67,14 +72,14 @@
    "off_prom": 37.3
   },
   {
-   "nombre": "Puma",
-   "cantidad": 331,
-   "off_prom": 37.0
-  },
-  {
    "nombre": "On Running",
    "cantidad": 5,
    "off_prom": 37.0
+  },
+  {
+   "nombre": "Puma",
+   "cantidad": 334,
+   "off_prom": 36.9
   },
   {
    "nombre": "Hurley",
@@ -93,8 +98,8 @@
   },
   {
    "nombre": "Nike",
-   "cantidad": 279,
-   "off_prom": 34.4
+   "cantidad": 275,
+   "off_prom": 34.7
   },
   {
    "nombre": "Adidas",
@@ -112,14 +117,14 @@
    "off_prom": 33.2
   },
   {
+   "nombre": "Otras",
+   "cantidad": 1717,
+   "off_prom": 32.5
+  },
+  {
    "nombre": "Topper",
    "cantidad": 177,
    "off_prom": 32.4
-  },
-  {
-   "nombre": "Otras",
-   "cantidad": 1445,
-   "off_prom": 31.9
   },
   {
    "nombre": "Crocs",
@@ -133,8 +138,8 @@
   },
   {
    "nombre": "Jordan",
-   "cantidad": 42,
-   "off_prom": 28.3
+   "cantidad": 43,
+   "off_prom": 29.1
   },
   {
    "nombre": "Joma",
@@ -192,14 +197,14 @@
    "off_prom": 22.5
   },
   {
-   "nombre": "Le Coq Sportif",
-   "cantidad": 3,
+   "nombre": "Reebok",
+   "cantidad": 80,
    "off_prom": 20.7
   },
   {
-   "nombre": "Reebok",
-   "cantidad": 79,
-   "off_prom": 20.6
+   "nombre": "Le Coq Sportif",
+   "cantidad": 3,
+   "off_prom": 20.7
   },
   {
    "nombre": "Addnice",
@@ -235,27 +240,27 @@
  "rangos": [
   {
    "rango": "10–19%",
-   "cantidad": 344
+   "cantidad": 330
   },
   {
    "rango": "20–29%",
-   "cantidad": 924
+   "cantidad": 920
   },
   {
    "rango": "30–39%",
-   "cantidad": 1114
+   "cantidad": 1387
   },
   {
    "rango": "40–49%",
-   "cantidad": 579
+   "cantidad": 592
   },
   {
    "rango": "50–59%",
-   "cantidad": 287
+   "cantidad": 290
   },
   {
    "rango": "60–69%",
-   "cantidad": 78
+   "cantidad": 80
   },
   {
    "rango": "70% o más",
@@ -335,191 +340,282 @@
   },
   {
    "fecha": "2026-12-29",
-   "ofertas": 3376,
-   "off_prom": 33.3
+   "ofertas": 3649,
+   "off_prom": 33.5
   }
  ],
  "movimientos": [
   {
-   "fecha": "2026-12-29 17:39",
+   "fecha": "2026-12-29 18:19",
    "tipo": "agotada",
-   "producto": "BERMUDA RIP CURL SLIM INDIGO BLUE 19″",
-   "marca": "Rip Curl",
-   "off": 44,
-   "antes": 57500,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-29 17:39",
-   "tipo": "agotada",
-   "producto": "CAMISA RIP CURL GASA PRINT",
-   "marca": "Rip Curl",
-   "off": 57,
-   "antes": 34500,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-29 17:39",
-   "tipo": "agotada",
-   "producto": "POLLERA RIP CURL LOW DESTROY BLUE",
-   "marca": "Rip Curl",
-   "off": 29,
-   "antes": 57500,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-29 17:39",
-   "tipo": "agotada",
-   "producto": "CAMISA RIP CURL TEXTURED SHACKET",
-   "marca": "Rip Curl",
-   "off": 23,
-   "antes": 115000,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-29 17:39",
-   "tipo": "agotada",
-   "producto": "CAMISA RIP CURL PACIFIC RIDER",
-   "marca": "Rip Curl",
-   "off": 44,
-   "antes": 115000,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-29 17:39",
-   "tipo": "agotada",
-   "producto": "CORPIÑO RIP CURL TOP PREMIUM RIBB",
-   "marca": "Rip Curl",
-   "off": 29,
-   "antes": 57500,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-29 17:39",
-   "tipo": "agotada",
-   "producto": "Zapatillas Adidas Formotion F50 Blanca",
+   "producto": "Zapatillas Adidas Campus 00S Mujer Azul",
    "marca": "Adidas",
-   "off": 61,
-   "antes": 149500,
+   "off": 15,
+   "antes": 322000,
    "ahora": null
   },
   {
-   "fecha": "2026-12-29 17:39",
+   "fecha": "2026-12-29 18:19",
    "tipo": "agotada",
-   "producto": "ZAPATILLAS TOPPER BANGLE KING OF THE KONGO UNISEX BLANCA",
-   "marca": "Topper",
-   "off": 33,
-   "antes": 81000,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-29 17:39",
-   "tipo": "agotada",
-   "producto": "Zapatillas Topper Bangle King Of The Kongo Unisex Blanca",
-   "marca": "Topper",
-   "off": 33,
-   "antes": 81000,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-29 17:39",
-   "tipo": "agotada",
-   "producto": "CAMPERA PUFFER DE ABRIGO CON CAPUCHA SHORT VERDE",
+   "producto": "CHALECO PUFFER DE ABRIGO VEST AZUL",
    "marca": "Otras",
    "off": 20,
-   "antes": 78200,
+   "antes": 60400,
    "ahora": null
   },
   {
-   "fecha": "2026-12-29 17:39",
+   "fecha": "2026-12-29 18:19",
    "tipo": "agotada",
-   "producto": "REMERA KAPPA AUTHENTIC RUNIS CELESTE",
+   "producto": "BOTINES DE FUTBOL KAPPA SORANO TF NEGRO",
    "marca": "Kappa",
    "off": 20,
-   "antes": 31500,
+   "antes": 88300,
    "ahora": null
   },
   {
-   "fecha": "2026-12-29 17:39",
+   "fecha": "2026-12-29 18:19",
    "tipo": "agotada",
-   "producto": "BUZO CON CAPUCHA REEBOK LOGO TRENT 2 ROJO",
+   "producto": "BOTINES DE FUTBOL UMBRO MUTANT FG NARANJA",
+   "marca": "Umbro",
+   "off": 30,
+   "antes": 58000,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-29 18:19",
+   "tipo": "agotada",
+   "producto": "BOTINES DE FUTBOL NIKE PHANTOM 6 ACADEMY TF ROJO",
+   "marca": "Nike",
+   "off": 20,
+   "antes": 184000,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-29 18:19",
+   "tipo": "agotada",
+   "producto": "CAMISETA DE MILAN PUMA ALTERNATIVA BLANCA",
+   "marca": "Puma",
+   "off": 20,
+   "antes": 110400,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-29 18:19",
+   "tipo": "agotada",
+   "producto": "BOTINES DE FUTBOL KAPPA MERANO FG NEGRO",
+   "marca": "Kappa",
+   "off": 20,
+   "antes": 60000,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-29 18:19",
+   "tipo": "agotada",
+   "producto": "BOTINES DE FUTBOL PUMA ULTRA 6 MATCH FG/AG AZUL",
+   "marca": "Puma",
+   "off": 20,
+   "antes": 138000,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-29 18:19",
+   "tipo": "agotada",
+   "producto": "BOTINES DE FUTBOL NIKE MERCURIAL VAPOR 16 ACADEMY FG/MG GRIS",
+   "marca": "Nike",
+   "off": 20,
+   "antes": 184000,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-29 18:19",
+   "tipo": "agotada",
+   "producto": "BOTINES DE FUTBOL ADIDAS X SPEEDPORTAL MESSI. 3 FG NINO NINA BLANCO",
+   "marca": "Adidas",
+   "off": 40,
+   "antes": 72400,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-29 18:19",
+   "tipo": "agotada",
+   "producto": "BOTINES DE FUTBOL HEAD SPRINT TF NINO NINA NEGRO",
+   "marca": "Head",
+   "off": 25,
+   "antes": 69000,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-29 18:19",
+   "tipo": "agotada",
+   "producto": "Pantalón Volumen Plisado Zw Collection",
+   "marca": "Otras",
+   "off": 32,
+   "antes": 161000,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-29 18:19",
+   "tipo": "agotada",
+   "producto": "Camiseta Algodón Supima®",
+   "marca": "Otras",
+   "off": 32,
+   "antes": 57500,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-29 18:19",
+   "tipo": "agotada",
+   "producto": "Top Volantes Con Ramio Zw Collection",
+   "marca": "Otras",
+   "off": 32,
+   "antes": 161000,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-29 18:19",
+   "tipo": "agotada",
+   "producto": "Pantalón Palazzo Semitransparente",
+   "marca": "Otras",
+   "off": 31,
+   "antes": 92000,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-29 18:19",
+   "tipo": "agotada",
+   "producto": "Vestido Midi Rayas Cinturón",
+   "marca": "Otras",
+   "off": 42,
+   "antes": 126500,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-29 18:19",
+   "tipo": "agotada",
+   "producto": "Cazadora Globo Capucha",
+   "marca": "Otras",
+   "off": 33,
+   "antes": 115000,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-29 18:19",
+   "tipo": "agotada",
+   "producto": "ZAPATILLAS ENTRENAMIENTO REEBOK SPEED 22 TR UNISEX BLANCA",
    "marca": "Reebok",
    "off": 20,
-   "antes": 71800,
+   "antes": 133300,
    "ahora": null
   },
   {
-   "fecha": "2026-12-29 17:39",
+   "fecha": "2026-12-29 18:19",
    "tipo": "agotada",
-   "producto": "SHORT DE SAN LORENZO ATOMIK TRAVEL AZUL",
+   "producto": "ZAPATILLAS ATOMIK SHADE DEGRADE MUJER NEGRA",
    "marca": "Otras",
-   "off": 30,
-   "antes": 95800,
+   "off": 33,
+   "antes": 57400,
    "ahora": null
   },
   {
-   "fecha": "2026-12-29 17:39",
+   "fecha": "2026-12-29 18:19",
    "tipo": "agotada",
-   "producto": "Short De San Lorenzo Atomik Travel Azul",
-   "marca": "Otras",
-   "off": 30,
-   "antes": 95800,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-29 17:39",
-   "tipo": "agotada",
-   "producto": "REMERA DE SAN LORENZO ATOMIK ENTRENAMIENTO AZUL",
-   "marca": "Otras",
-   "off": 30,
-   "antes": 63600,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-29 17:39",
-   "tipo": "agotada",
-   "producto": "Remera De San Lorenzo Atomik Entrenamiento Azul",
-   "marca": "Otras",
-   "off": 30,
-   "antes": 63600,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-29 17:39",
-   "tipo": "agotada",
-   "producto": "REMERA DE SAN LORENZO ATOMIK TRAVEL BLANCA",
-   "marca": "Otras",
-   "off": 30,
-   "antes": 56200,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-29 17:39",
-   "tipo": "agotada",
-   "producto": "Remera De San Lorenzo Atomik Travel Blanca",
-   "marca": "Otras",
-   "off": 30,
-   "antes": 56200,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-29 17:39",
-   "tipo": "agotada",
-   "producto": "CAMPERON DE SAN LORENZO ATOMIK PARKA AZUL",
-   "marca": "Otras",
-   "off": 30,
-   "antes": 200400,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-29 17:39",
-   "tipo": "agotada",
-   "producto": "Camperon De San Lorenzo Atomik Parka Azul",
-   "marca": "Otras",
-   "off": 30,
-   "antes": 200400,
+   "producto": "ZAPATILLAS DE RUNNING REEBOK ZTAUR RUN II NEGRA",
+   "marca": "Reebok",
+   "off": 25,
+   "antes": 172500,
    "ahora": null
   }
  ],
- "top_bajadas_semana": []
+ "top_bajadas_semana": [
+  {
+   "fecha": "2026-12-29 18:19",
+   "tipo": "baja",
+   "producto": "Air Jordan 4 RM",
+   "marca": "Jordan",
+   "off": 50,
+   "antes": 261600,
+   "ahora": 201200
+  },
+  {
+   "fecha": "2026-12-29 18:19",
+   "tipo": "baja",
+   "producto": "Pantalón Balloon Zw Collection",
+   "marca": "Otras",
+   "off": 34,
+   "antes": 172500,
+   "ahora": 126500
+  },
+  {
+   "fecha": "2026-12-29 18:19",
+   "tipo": "baja",
+   "producto": "Vestido Corto Lazada",
+   "marca": "Otras",
+   "off": 33,
+   "antes": 126500,
+   "ahora": 92000
+  },
+  {
+   "fecha": "2026-12-29 18:19",
+   "tipo": "baja",
+   "producto": "Jeans Zw Collection Curved Straight Tiro Medio",
+   "marca": "Otras",
+   "off": 33,
+   "antes": 126500,
+   "ahora": 92000
+  },
+  {
+   "fecha": "2026-12-29 18:19",
+   "tipo": "baja",
+   "producto": "BUZO CANGURO COLLEGE",
+   "marca": "Otras",
+   "off": 25,
+   "antes": 79300,
+   "ahora": 56300
+  },
+  {
+   "fecha": "2026-12-29 18:19",
+   "tipo": "baja",
+   "producto": "Chaqueta Punto Rib",
+   "marca": "Otras",
+   "off": 36,
+   "antes": 92000,
+   "ahora": 69000
+  },
+  {
+   "fecha": "2026-12-29 18:19",
+   "tipo": "baja",
+   "producto": "ZAPATILLAS CLASSIC AZ",
+   "marca": "Otras",
+   "off": 31,
+   "antes": 90800,
+   "ahora": 79300
+  },
+  {
+   "fecha": "2026-12-29 18:19",
+   "tipo": "baja",
+   "producto": "ZAPATILLAS REEBOK COURT ADVANCE",
+   "marca": "Reebok",
+   "off": 34,
+   "antes": 79300,
+   "ahora": 67800
+  },
+  {
+   "fecha": "2026-12-29 18:19",
+   "tipo": "baja",
+   "producto": "BUZO CANGURO GROOVE",
+   "marca": "Otras",
+   "off": 48,
+   "antes": 56300,
+   "ahora": 44800
+  },
+  {
+   "fecha": "2026-12-29 18:19",
+   "tipo": "baja",
+   "producto": "Cazadora Alamares",
+   "marca": "Otras",
+   "off": 39,
+   "antes": 172500,
+   "ahora": 161000
+  }
+ ]
 }
