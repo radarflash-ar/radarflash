@@ -1,20 +1,20 @@
 {
- "actualizado": "2026-12-30 20:50",
+ "actualizado": "2026-12-31 12:35",
  "kpis": {
-  "activas": 6281,
-  "off_prom": 33.9,
+  "activas": 6366,
+  "off_prom": 34.0,
   "max_off": 74.0,
-  "ahorro_prom": 33400,
-  "nuevas_24h": 0,
-  "bajas_24h": 0,
-  "agotadas_24h": 300,
-  "en_minimo": 196
+  "ahorro_prom": 33600,
+  "nuevas_24h": 23,
+  "bajas_24h": 16,
+  "agotadas_24h": 246,
+  "en_minimo": 197
  },
  "por_marca": [
   {
    "nombre": "Lotto",
    "cantidad": 56,
-   "off_prom": 55.7
+   "off_prom": 55.8
   },
   {
    "nombre": "Skechers",
@@ -22,34 +22,34 @@
    "off_prom": 51.9
   },
   {
-   "nombre": "Asics",
-   "cantidad": 69,
-   "off_prom": 50.3
-  },
-  {
    "nombre": "Levi's",
    "cantidad": 1,
    "off_prom": 50.0
   },
   {
+   "nombre": "Asics",
+   "cantidad": 79,
+   "off_prom": 49.8
+  },
+  {
    "nombre": "Mitchell & Ness",
-   "cantidad": 11,
-   "off_prom": 49.7
+   "cantidad": 14,
+   "off_prom": 49.8
   },
   {
    "nombre": "Umbro",
-   "cantidad": 19,
-   "off_prom": 47.9
-  },
-  {
-   "nombre": "Head",
-   "cantidad": 3,
-   "off_prom": 46.3
+   "cantidad": 20,
+   "off_prom": 47.0
   },
   {
    "nombre": "Olympikus",
-   "cantidad": 5,
-   "off_prom": 44.4
+   "cantidad": 7,
+   "off_prom": 45.0
+  },
+  {
+   "nombre": "On Running",
+   "cantidad": 4,
+   "off_prom": 44.0
   },
   {
    "nombre": "Marcel",
@@ -57,24 +57,29 @@
    "off_prom": 44.0
   },
   {
+   "nombre": "Under Armour",
+   "cantidad": 70,
+   "off_prom": 43.7
+  },
+  {
    "nombre": "Hurley",
    "cantidad": 18,
    "off_prom": 43.6
   },
   {
-   "nombre": "Under Armour",
-   "cantidad": 69,
-   "off_prom": 43.1
+   "nombre": "Atlét",
+   "cantidad": 18,
+   "off_prom": 40.9
   },
   {
-   "nombre": "Atlét",
-   "cantidad": 16,
-   "off_prom": 42.9
+   "nombre": "Athix",
+   "cantidad": 1,
+   "off_prom": 40.0
   },
   {
    "nombre": "Zara",
-   "cantidad": 14,
-   "off_prom": 39.6
+   "cantidad": 13,
+   "off_prom": 39.3
   },
   {
    "nombre": "Babolat",
@@ -93,8 +98,8 @@
   },
   {
    "nombre": "Puma",
-   "cantidad": 328,
-   "off_prom": 36.5
+   "cantidad": 340,
+   "off_prom": 36.7
   },
   {
    "nombre": "Saucony",
@@ -108,28 +113,33 @@
   },
   {
    "nombre": "Nike",
-   "cantidad": 250,
-   "off_prom": 34.9
-  },
-  {
-   "nombre": "Adidas",
-   "cantidad": 428,
-   "off_prom": 33.7
+   "cantidad": 254,
+   "off_prom": 35.0
   },
   {
    "nombre": "Otras",
-   "cantidad": 4405,
-   "off_prom": 33.6
+   "cantidad": 4417,
+   "off_prom": 33.5
   },
   {
-   "nombre": "Jordan",
-   "cantidad": 47,
-   "off_prom": 31.8
+   "nombre": "Adidas",
+   "cantidad": 441,
+   "off_prom": 33.5
   },
   {
    "nombre": "Rip Curl",
    "cantidad": 28,
-   "off_prom": 30.8
+   "off_prom": 32.9
+  },
+  {
+   "nombre": "Head",
+   "cantidad": 6,
+   "off_prom": 32.7
+  },
+  {
+   "nombre": "Jordan",
+   "cantidad": 52,
+   "off_prom": 31.5
   },
   {
    "nombre": "Joma",
@@ -137,19 +147,29 @@
    "off_prom": 28.0
   },
   {
+   "nombre": "Element",
+   "cantidad": 2,
+   "off_prom": 28.0
+  },
+  {
+   "nombre": "Converse",
+   "cantidad": 17,
+   "off_prom": 27.9
+  },
+  {
    "nombre": "Crocs",
-   "cantidad": 8,
-   "off_prom": 26.8
+   "cantidad": 9,
+   "off_prom": 26.6
   },
   {
    "nombre": "Fila",
-   "cantidad": 66,
-   "off_prom": 25.9
+   "cantidad": 67,
+   "off_prom": 26.4
   },
   {
    "nombre": "Vans",
-   "cantidad": 81,
-   "off_prom": 25.7
+   "cantidad": 82,
+   "off_prom": 26.0
   },
   {
    "nombre": "Rusty",
@@ -157,14 +177,9 @@
    "off_prom": 25.3
   },
   {
-   "nombre": "Kappa",
-   "cantidad": 38,
+   "nombre": "New Balance",
+   "cantidad": 7,
    "off_prom": 24.7
-  },
-  {
-   "nombre": "Converse",
-   "cantidad": 16,
-   "off_prom": 24.2
   },
   {
    "nombre": "Kevingston",
@@ -172,9 +187,9 @@
    "off_prom": 23.9
   },
   {
-   "nombre": "New Balance",
-   "cantidad": 6,
-   "off_prom": 23.3
+   "nombre": "Kappa",
+   "cantidad": 45,
+   "off_prom": 23.8
   },
   {
    "nombre": "John Foos",
@@ -182,24 +197,9 @@
    "off_prom": 23.3
   },
   {
-   "nombre": "Billabong",
-   "cantidad": 3,
-   "off_prom": 23.0
-  },
-  {
    "nombre": "Volcom",
    "cantidad": 2,
    "off_prom": 22.5
-  },
-  {
-   "nombre": "DC Shoes",
-   "cantidad": 4,
-   "off_prom": 22.5
-  },
-  {
-   "nombre": "Element",
-   "cantidad": 3,
-   "off_prom": 22.0
   },
   {
    "nombre": "Le Coq Sportif",
@@ -207,12 +207,22 @@
    "off_prom": 20.7
   },
   {
+   "nombre": "DC Shoes",
+   "cantidad": 4,
+   "off_prom": 20.5
+  },
+  {
    "nombre": "Reebok",
-   "cantidad": 81,
-   "off_prom": 20.2
+   "cantidad": 86,
+   "off_prom": 20.1
   },
   {
    "nombre": "Diadora",
+   "cantidad": 1,
+   "off_prom": 15.0
+  },
+  {
+   "nombre": "Billabong",
    "cantidad": 1,
    "off_prom": 15.0
   },
@@ -223,8 +233,8 @@
   },
   {
    "nombre": "Addnice",
-   "cantidad": 5,
-   "off_prom": 11.8
+   "cantidad": 4,
+   "off_prom": 12.0
   },
   {
    "nombre": "Roxy",
@@ -240,31 +250,31 @@
  "rangos": [
   {
    "rango": "10–19%",
-   "cantidad": 362
+   "cantidad": 368
   },
   {
    "rango": "20–29%",
-   "cantidad": 1166
+   "cantidad": 1198
   },
   {
    "rango": "30–39%",
-   "cantidad": 3380
+   "cantidad": 3374
   },
   {
    "rango": "40–49%",
-   "cantidad": 795
+   "cantidad": 829
   },
   {
    "rango": "50–59%",
-   "cantidad": 443
+   "cantidad": 468
   },
   {
    "rango": "60–69%",
-   "cantidad": 85
+   "cantidad": 81
   },
   {
    "rango": "70% o más",
-   "cantidad": 50
+   "cantidad": 48
   }
  ],
  "serie": [
@@ -347,189 +357,285 @@
    "fecha": "2026-12-30",
    "ofertas": 6281,
    "off_prom": 33.9
+  },
+  {
+   "fecha": "2026-12-31",
+   "ofertas": 6366,
+   "off_prom": 34.0
   }
  ],
  "movimientos": [
   {
-   "fecha": "2026-12-30 20:50",
+   "fecha": "2026-12-31 12:35",
    "tipo": "agotada",
-   "producto": "Camisa Mc Cosmos",
+   "producto": "Remera Mc Global Heat Niño",
    "marca": "Otras",
-   "off": 24,
-   "antes": 57500,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-30 20:50",
-   "tipo": "agotada",
-   "producto": "VESTIDO RIP CURL BOBBI KNIT",
-   "marca": "Rip Curl",
-   "off": 38,
-   "antes": 57500,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-30 20:50",
-   "tipo": "agotada",
-   "producto": "POLLERA RIP CURL MID BLACK",
-   "marca": "Rip Curl",
-   "off": 38,
-   "antes": 57500,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-30 20:50",
-   "tipo": "agotada",
-   "producto": "POLLERA RIP CURL DESTROY",
-   "marca": "Rip Curl",
-   "off": 29,
-   "antes": 57500,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-30 20:50",
-   "tipo": "agotada",
-   "producto": "REMERA RIP CURL BABY RINGER",
-   "marca": "Rip Curl",
-   "off": 11,
-   "antes": 46000,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-30 20:50",
-   "tipo": "agotada",
-   "producto": "REMERA RIP CURL OVER-RLX PIGMENT",
-   "marca": "Rip Curl",
-   "off": 11,
-   "antes": 46000,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-30 20:50",
-   "tipo": "agotada",
-   "producto": "CAMPERA RIP CURL CRUSISIN",
-   "marca": "Rip Curl",
-   "off": 12,
-   "antes": 172500,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-30 20:50",
-   "tipo": "agotada",
-   "producto": "BOARDSHORT RIP CURL SPLIT 20″",
-   "marca": "Rip Curl",
-   "off": 29,
-   "antes": 57500,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-30 20:50",
-   "tipo": "agotada",
-   "producto": "ONE PIECE RIP CURL SUNSET LUAU",
-   "marca": "Rip Curl",
-   "off": 50,
-   "antes": 34500,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-30 20:50",
-   "tipo": "agotada",
-   "producto": "BOMBACHA RIP CURL CALA NIGHTS HIGH LEG SKIMPY",
-   "marca": "Rip Curl",
-   "off": 50,
-   "antes": 34500,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-30 20:50",
-   "tipo": "agotada",
-   "producto": "CORPIÑO RIP CURL CALA NIGHTS X BACK",
-   "marca": "Rip Curl",
-   "off": 57,
-   "antes": 34500,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-30 20:50",
-   "tipo": "agotada",
-   "producto": "ONE PIECE RIP CURL HI WELSH",
-   "marca": "Rip Curl",
-   "off": 57,
-   "antes": 34500,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-30 20:50",
-   "tipo": "agotada",
-   "producto": "CORPIÑO RIP CURL TOP MIRAGE",
-   "marca": "Rip Curl",
-   "off": 38,
-   "antes": 115000,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-30 20:50",
-   "tipo": "agotada",
-   "producto": "LYCRA RIP CURL KEEP UV50",
-   "marca": "Rip Curl",
-   "off": 29,
-   "antes": 57500,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-30 20:50",
-   "tipo": "agotada",
-   "producto": "LYCRA RIP CURL REVIVAL",
-   "marca": "Rip Curl",
-   "off": 38,
-   "antes": 57500,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-30 20:50",
-   "tipo": "agotada",
-   "producto": "SANDALIAS RIP CURL ARCHIVE",
-   "marca": "Rip Curl",
-   "off": 22,
-   "antes": 80500,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-30 20:50",
-   "tipo": "agotada",
-   "producto": "Zapatillas Adidas Adistar MLD Crudo",
-   "marca": "Adidas",
-   "off": 32,
-   "antes": 218500,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-30 20:50",
-   "tipo": "agotada",
-   "producto": "BUZO CON CAPUCHA PUMA WARDROBE ESSENTIALS SUEDE GRIS",
-   "marca": "Puma",
    "off": 20,
+   "antes": 36800,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-31 12:35",
+   "tipo": "agotada",
+   "producto": "REMERA RIP CURL FITTED FARM",
+   "marca": "Rip Curl",
+   "off": 20,
+   "antes": 46000,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-31 12:35",
+   "tipo": "agotada",
+   "producto": "REMERA RIP CURL OVER HERITAGE",
+   "marca": "Rip Curl",
+   "off": 11,
+   "antes": 46000,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-31 12:35",
+   "tipo": "agotada",
+   "producto": "VESTIDO RIP CURL PROCESS ACID PRINT",
+   "marca": "Rip Curl",
+   "off": 33,
+   "antes": 34500,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-31 12:35",
+   "tipo": "agotada",
+   "producto": "RECIÉN LLEGADOS",
+   "marca": "Otras",
+   "off": 12,
+   "antes": 425500,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-31 12:35",
+   "tipo": "agotada",
+   "producto": "Pantalon Adidas Firebird Adilenium Mujer Rojo",
+   "marca": "Adidas",
+   "off": 40,
+   "antes": 124200,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-31 12:35",
+   "tipo": "agotada",
+   "producto": "CAMISETA DE SAN LORENZO ATOMIK CUARTO RECAMBIO CRUDO",
+   "marca": "Otras",
+   "off": 30,
+   "antes": 119900,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-31 12:35",
+   "tipo": "agotada",
+   "producto": "Camiseta De San Lorenzo Atomik Cuarto Recambio Crudo",
+   "marca": "Otras",
+   "off": 30,
+   "antes": 119900,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-31 12:35",
+   "tipo": "agotada",
+   "producto": "BOTINES DE FUTSAL TOPPER SAN CIRO V UNISEX BLANCO",
+   "marca": "Topper",
+   "off": 16,
+   "antes": 68900,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-31 12:35",
+   "tipo": "agotada",
+   "producto": "ZAPATILLAS JORDAN MVP 92 HOMBRE",
+   "marca": "Jordan",
+   "off": 45,
+   "antes": 207000,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-31 12:35",
+   "tipo": "agotada",
+   "producto": "Remera NBA FRONT WORDMARK PATCH REGULAR FIT JERSEY CHICAGO BULLS HOMBRE",
+   "marca": "Otras",
+   "off": 46,
+   "antes": 40200,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-31 12:35",
+   "tipo": "agotada",
+   "producto": "REMERA NBA CHICAGO BULLS MUJER",
+   "marca": "Otras",
+   "off": 50,
+   "antes": 14900,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-31 12:35",
+   "tipo": "agotada",
+   "producto": "POLLERA JORDAN KNIT SKORT MUJER",
+   "marca": "Jordan",
+   "off": 60,
+   "antes": 57500,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-31 12:35",
+   "tipo": "agotada",
+   "producto": "Body Estampado Cuadro Vichy",
+   "marca": "Otras",
+   "off": 29,
+   "antes": 57500,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-31 12:35",
+   "tipo": "agotada",
+   "producto": "Sudadera Bordados",
+   "marca": "Otras",
+   "off": 47,
+   "antes": 34500,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-31 12:35",
+   "tipo": "agotada",
+   "producto": "Gorro Punto Etiqueta",
+   "marca": "Otras",
+   "off": 33,
+   "antes": 23000,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-31 12:35",
+   "tipo": "agotada",
+   "producto": "Pack Cinco Bodies Flores",
+   "marca": "Otras",
+   "off": 33,
+   "antes": 46000,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-31 12:35",
+   "tipo": "agotada",
+   "producto": "Camiseta Canalé Estampado Frutas",
+   "marca": "Otras",
+   "off": 50,
+   "antes": 23000,
+   "ahora": null
+  },
+  {
+   "fecha": "2026-12-31 12:35",
+   "tipo": "agotada",
+   "producto": "Camisa Relaxed Fit Textura",
+   "marca": "Otras",
+   "off": 33,
    "antes": 92000,
    "ahora": null
   },
   {
-   "fecha": "2026-12-30 20:50",
+   "fecha": "2026-12-31 12:35",
    "tipo": "agotada",
-   "producto": "CALZA CORTA KAPPA 222 BANDA LILA",
-   "marca": "Kappa",
-   "off": 12,
-   "antes": 40500,
-   "ahora": null
-  },
-  {
-   "fecha": "2026-12-30 20:50",
-   "tipo": "agotada",
-   "producto": "PANTALON KAPPA LOGO ZALIA 2 MUJER GRIS",
-   "marca": "Kappa",
-   "off": 10,
-   "antes": 60000,
+   "producto": "Sudadera Cuello Cremallera Usa 94 Fifa World Cup™ Fifa Classics",
+   "marca": "Otras",
+   "off": 40,
+   "antes": 115000,
    "ahora": null
   }
  ],
- "top_bajadas_semana": []
+ "top_bajadas_semana": [
+  {
+   "fecha": "2026-12-31 12:35",
+   "tipo": "baja",
+   "producto": "Chaqueta Alamares Zw Collection",
+   "marca": "Otras",
+   "off": 39,
+   "antes": 345000,
+   "ahora": 230000
+  },
+  {
+   "fecha": "2026-12-31 12:35",
+   "tipo": "baja",
+   "producto": "Polo Punto Algodón - Lino",
+   "marca": "Otras",
+   "off": 33,
+   "antes": 184000,
+   "ahora": 92000
+  },
+  {
+   "fecha": "2026-12-31 12:35",
+   "tipo": "baja",
+   "producto": "Camisa Relaxed Fit Cuadros",
+   "marca": "Otras",
+   "off": 33,
+   "antes": 172500,
+   "ahora": 115000
+  },
+  {
+   "fecha": "2026-12-31 12:35",
+   "tipo": "baja",
+   "producto": "REMERA JORDAN BROOKLYN HOMBRE",
+   "marca": "Jordan",
+   "off": 58,
+   "antes": 165600,
+   "ahora": 115000
+  },
+  {
+   "fecha": "2026-12-31 12:35",
+   "tipo": "baja",
+   "producto": "Pantalón Bombacho Satinado",
+   "marca": "Otras",
+   "off": 42,
+   "antes": 115000,
+   "ahora": 80500
+  },
+  {
+   "fecha": "2026-12-31 12:35",
+   "tipo": "baja",
+   "producto": "Pantalón Pinzas",
+   "marca": "Otras",
+   "off": 39,
+   "antes": 80500,
+   "ahora": 46000
+  },
+  {
+   "fecha": "2026-12-31 12:35",
+   "tipo": "baja",
+   "producto": "Mallas Cortas Running",
+   "marca": "Otras",
+   "off": 33,
+   "antes": 126500,
+   "ahora": 92000
+  },
+  {
+   "fecha": "2026-12-31 12:35",
+   "tipo": "baja",
+   "producto": "ZAPATILLAS JORDAN 23/7 EASYON NIÑOS",
+   "marca": "Jordan",
+   "off": 53,
+   "antes": 117300,
+   "ahora": 92000
+  },
+  {
+   "fecha": "2026-12-31 12:35",
+   "tipo": "baja",
+   "producto": "Pantalón Fluido Ancho",
+   "marca": "Otras",
+   "off": 36,
+   "antes": 92000,
+   "ahora": 69000
+  },
+  {
+   "fecha": "2026-12-31 12:35",
+   "tipo": "baja",
+   "producto": "Pantalón Jogger Relaxed Fit",
+   "marca": "Otras",
+   "off": 40,
+   "antes": 126500,
+   "ahora": 103500
+  }
+ ]
 }
