@@ -833,7 +833,17 @@ def _agregar_oferta(tienda, titulo, p_lista, p_of, img, url, ahora, estado_anter
         return 0
     clave = f"{tienda}_{titulo}"
     if clave in estado_actual:
-        return 0
+        # mismo nombre pero otro link = otro color/variante: antes se perdía; ahora entra con su propia clave
+        otro = estado_actual[clave].get("URL_Compra", "")
+        if not url or not otro or url.split("#")[0] == otro.split("#")[0]:
+            return 0
+        sufijo = re.sub(r"\.html?$", "", [x for x in url.split("?")[0].rstrip("/").split("/") if x and x != "p"][-1])[-30:]
+        m_color = re.search(r"[?&]color=(\w+)", url)
+        if m_color:
+            sufijo += "-" + m_color.group(1)
+        clave = f"{tienda}_{titulo} #{sufijo}"
+        if clave in estado_actual:
+            return 0
     est = "NUEVA" if clave not in estado_anterior else ("CAMBIO_PRECIO" if estado_anterior[clave]["Costo_Oferta"] != p_of else "ACTIVA")
     p_cli = round(p_of * MARGEN_GANANCIA, -2)
     item = {"Origen": tienda, "Producto": titulo, "Lista": p_lista, "Costo_Oferta": p_of, "OFF": off,
@@ -897,6 +907,73 @@ async def raspar_vtex_api(page, fuente, ahora, estado_anterior, estado_actual, h
         if bajo_minimo == len(filas):   # ya no quedan descuentos de 10 % o más
             break
         await page.wait_for_timeout(400)
+    return c
+
+
+# Listados paginados leídos desde la propia página (fetch + DOMParser): mucho más rápido que abrir cada página
+# y sin depender de cuánto se muestra en pantalla. Lo usan Moov, Dexter, Stock Center, Digital Sport, Solo Deportes…
+JS_HTML_PAGINADO = r"""
+async ({plantilla, desde, paso, max_paginas, card, en_paralelo}) => {
+  const vistos = new Set(), out = [];
+  const textoDe = (el) => { const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); const t = []; let n;
+    while ((n = w.nextNode())) { const s = n.nodeValue.replace(/\s+/g, ' ').trim(); if (s) t.push(s); } return t.join('\n'); };
+  let fin = false;
+  for (let i = 0; i < max_paginas && !fin; i += en_paralelo) {
+    const urls = [];
+    for (let k = 0; k < en_paralelo && i + k < max_paginas; k++) urls.push(plantilla.replace('{n}', String(desde + (i + k) * paso)));
+    const htmls = await Promise.all(urls.map(u => fetch(u, {credentials: 'include'}).then(r => r.ok ? r.text() : '').catch(() => '')));
+    for (const h of htmls) {
+      const d = new DOMParser().parseFromString(h, 'text/html');
+      d.querySelectorAll('script,style,noscript').forEach(x => x.remove());
+      let nuevos = 0;
+      for (const c of d.querySelectorAll(card)) {
+        const a = c.matches('a[href]') ? c : c.querySelector('a[href]');
+        if (!a) continue;
+        const href = new URL(a.getAttribute('href'), location.href).href.split('#')[0];
+        if (vistos.has(href)) continue;
+        vistos.add(href); nuevos++;
+        const t = c.getAttribute('data-title') || (c.querySelector('.pdp-link a, .product-item-link, h3, h2, [class*="name" i], [class*="title" i]') || {}).textContent || a.getAttribute('title') || '';
+        const imgs = [...c.querySelectorAll('img, source')].map(x => x.getAttribute('big') || x.getAttribute('data-src') || x.getAttribute('data-srcset') || x.getAttribute('srcset') || x.getAttribute('src') || '')
+          .map(u => u.split(',')[0].trim().split(' ')[0]).filter(u => u && !u.startsWith('data:')).map(u => new URL(u, location.href).href);
+        out.push({href, titulo: t.replace(/\s+/g, ' ').trim(), texto: textoDe(c), imgs});
+      }
+      if (!nuevos) { fin = true; }
+    }
+  }
+  return out;
+}
+"""
+
+
+async def raspar_html_paginado(page, fuente, ahora, estado_anterior, estado_actual, hallazgos):
+    """Recorre TODO el listado de ofertas de la tienda (config "paginado" en tiendas.json) leyendo cada página con fetch."""
+    tienda, c = fuente["tienda"], 0
+    cfg = fuente["paginado"]
+    await page.goto(fuente["url"], timeout=55000, wait_until="domcontentloaded")
+    await page.wait_for_timeout(4000)
+    for plantilla in cfg["plantillas"]:
+        filas = await page.evaluate(JS_HTML_PAGINADO, {
+            "plantilla": plantilla, "desde": int(cfg.get("desde", 0)), "paso": int(cfg.get("paso", 1)),
+            "max_paginas": int(cfg.get("max_paginas", 50)), "card": cfg["card"], "en_paralelo": int(cfg.get("en_paralelo", 4))})
+        print(f"   {plantilla[:70]}: {len(filas)} productos en el listado")
+        for g in filas:
+            nums = extraer_precios_sin_cuotas(g["texto"])
+            if len(nums) < 2:
+                continue
+            nums_ord = sorted(set(nums), reverse=True)
+            p_lista, p_of = nums_ord[0], nums_ord[1]
+            if not (p_lista > p_of > 0):
+                continue
+            off = round((p_lista - p_of) / p_lista * 100)
+            if off < DESCUENTO_MINIMO or off > DESCUENTO_MAXIMO:
+                continue
+            titulo = g["titulo"]
+            if not titulo_valido(titulo):
+                lineas = [l.strip() for l in g["texto"].splitlines() if titulo_valido(l) and "$" not in l and "%" not in l]
+                titulo = lineas[0] if lineas else ""
+            imgs = fotos_propias(g["href"], deduplicar_imagenes(g["imgs"], g["href"]))
+            c += _agregar_oferta(tienda, titulo, p_lista, p_of, (imgs or [""])[0], g["href"],
+                                 ahora, estado_anterior, estado_actual, hallazgos, imgs if len(imgs) > 1 else None, None)
     return c
 
 
@@ -1084,7 +1161,12 @@ async def correr_buscador():
             print(f"Analizando {tienda}...")
             c = 0
             try:
-                if tienda == "Dash Deportes":
+                if fuente.get("paginado"):
+                    c = await raspar_html_paginado(page, fuente, ahora, estado_anterior, estado_actual, hallazgos)
+                    print(f" -> {c} ofertas reales en {tienda}")
+                    conteo[tienda] = c
+                    continue
+                if tienda == "Dash Deportes" and fuente.get("tipo") != "vtex_api":
                     c = await raspar_dash_directo(page, tienda, ahora, estado_anterior, estado_actual, hallazgos)
                     print(f" -> {c} ofertas reales en {tienda}")
                     conteo[tienda] = c

@@ -17,7 +17,7 @@
    },
    "promos_url": "",
    "nota": "Dic 2026: lectura por catálogo VTEX ordenado por mayor descuento (antes solo la primera pantalla de /oportunidades)",
-   "max_productos": 600
+   "max_productos": 2500
   },
   {
    "tienda": "Puma AR",
@@ -34,10 +34,16 @@
     "fuente": "https://affi.io/m/puma"
    },
    "promos_url": "",
-   "nota": "Dic 2026: se recorren todas las páginas del sale (antes solo la primera)",
-   "paginar": {
-    "paso": 48,
-    "max_paginas": 20
+   "nota": "Dic 2026: se lee el listado completo del sale página por página (antes solo la primera pantalla)",
+   "paginado": {
+    "plantillas": [
+     "https://ar.puma.com/outlet?page={n}"
+    ],
+    "desde": 1,
+    "paso": 1,
+    "max_paginas": 30,
+    "card": "a.product-tile",
+    "en_paralelo": 4
    }
   },
   {
@@ -80,18 +86,17 @@
     "fuente": "https://affi.io/m/stock-center"
    },
    "promos_url": "",
-   "nota": "",
-   "urls_extra": [
-    "https://www.stockcenter.com.ar/ofertas?start=48&sz=48",
-    "https://www.stockcenter.com.ar/ofertas?start=96&sz=48",
-    "https://www.stockcenter.com.ar/ofertas?start=144&sz=48",
-    "https://www.stockcenter.com.ar/ofertas?start=192&sz=48",
-    "https://www.stockcenter.com.ar/ofertas?start=240&sz=48",
-    "https://www.stockcenter.com.ar/ofertas?start=288&sz=48",
-    "https://www.stockcenter.com.ar/ofertas?start=336&sz=48",
-    "https://www.stockcenter.com.ar/ofertas?start=384&sz=48",
-    "https://www.stockcenter.com.ar/ofertas?start=432&sz=48"
-   ]
+   "nota": "Dic 2026: se lee el listado completo del sale página por página (antes solo la primera pantalla)",
+   "paginado": {
+    "plantillas": [
+     "https://www.stockcenter.com.ar/ofertas?start={n}&sz=96"
+    ],
+    "desde": 0,
+    "paso": 96,
+    "max_paginas": 40,
+    "card": ".product[data-pid]",
+    "en_paralelo": 4
+   }
   },
   {
    "tienda": "Champion AR",
@@ -109,7 +114,7 @@
    },
    "promos_url": "",
    "nota": "Falta la URL de su sección sale",
-   "max_productos": 200
+   "max_productos": 2500
   },
   {
    "tienda": "Devre",
@@ -161,16 +166,22 @@
     "nota_af": "Monetizable vía su tienda oficial en Mercado Libre"
    },
    "promos_url": "https://www.moov.com.ar/metodos-de-pago.html",
-   "nota": "Dic 2026: se recorren todas las páginas del sale (antes solo la primera)",
-   "paginar": {
-    "paso": 48,
-    "max_paginas": 20
+   "nota": "Dic 2026: se lee el listado completo del sale página por página (antes solo la primera pantalla)",
+   "paginado": {
+    "plantillas": [
+     "https://www.moov.com.ar/sale?start={n}&sz=96"
+    ],
+    "desde": 0,
+    "paso": 96,
+    "max_paginas": 40,
+    "card": ".product[data-pid]",
+    "en_paralelo": 4
    }
   },
   {
    "tienda": "Dash Deportes",
    "url": "https://www.dashdeportes.com.ar/calzado/zapatillas",
-   "tipo": "web",
+   "tipo": "vtex_api",
    "rubro": "multimarca deportiva",
    "activa": true,
    "url_verificada": true,
@@ -182,7 +193,8 @@
     "fuente": ""
    },
    "promos_url": "",
-   "nota": ""
+   "nota": "Dic 2026: lectura por catálogo VTEX ordenado por mayor descuento (antes solo la primera pantalla)",
+   "max_productos": 2500
   },
   {
    "tienda": "Dexter",
@@ -199,10 +211,16 @@
     "fuente": ""
    },
    "promos_url": "",
-   "nota": "Link de ofertas actualizado (diciembre 2026) · Dic 2026: se recorren todas las páginas del sale (antes solo la primera)",
-   "paginar": {
-    "paso": 48,
-    "max_paginas": 20
+   "nota": "Dic 2026: se lee el listado completo del sale página por página (antes solo la primera pantalla)",
+   "paginado": {
+    "plantillas": [
+     "https://www.dexter.com.ar/sale?start={n}&sz=96"
+    ],
+    "desde": 0,
+    "paso": 96,
+    "max_paginas": 40,
+    "card": ".product[data-pid]",
+    "en_paralelo": 4
    }
   },
   {
@@ -220,18 +238,18 @@
     "fuente": ""
    },
    "promos_url": "https://www.digitalsport.com.ar/sport78/promociones-bancarias/",
-   "nota": "Sale de fin de temporada + Adidas en sale + secciones On Running, Tienda Fútbol 78, Team Sport Argentina, Blast, Dionysos, Fluid y Sport78",
-   "urls_extra": [
-    "https://www.digitalsport.com.ar/sale/prods/?&brand=AD",
-    "https://www.digitalsport.com.ar/on-running/",
-    "https://www.digitalsport.com.ar/tienda-futbol-78/",
-    "https://www.digitalsport.com.ar/team-sport-argentina/",
-    "https://www.digitalsport.com.ar/blast/",
-    "https://www.digitalsport.com.ar/dionysos/",
-    "https://www.digitalsport.com.ar/fluid/",
-    "https://www.digitalsport.com.ar/sport78/",
-    "https://www.digitalsport.com.ar/sale"
-   ]
+   "nota": "Dic 2026: se lee el listado completo del sale página por página (antes solo la primera pantalla)",
+   "paginado": {
+    "plantillas": [
+     "https://www.digitalsport.com.ar/sale-fin-de-temporada/prods/?page={n}",
+     "https://www.digitalsport.com.ar/sale/prods/?page={n}"
+    ],
+    "desde": 1,
+    "paso": 1,
+    "max_paginas": 60,
+    "card": "a.product",
+    "en_paralelo": 4
+   }
   },
   {
    "tienda": "Sporting",
@@ -249,7 +267,7 @@
    },
    "promos_url": "",
    "nota": "",
-   "max_productos": 600
+   "max_productos": 2500
   },
   {
    "tienda": "Solo Deportes",
@@ -266,7 +284,17 @@
     "fuente": ""
    },
    "promos_url": "",
-   "nota": "Link de ofertas actualizado (diciembre 2026)"
+   "nota": "Dic 2026: se lee el listado completo del sale página por página (antes solo la primera pantalla)",
+   "paginado": {
+    "plantillas": [
+     "https://www.solodeportes.com.ar/ofertas.html?p={n}"
+    ],
+    "desde": 1,
+    "paso": 1,
+    "max_paginas": 420,
+    "card": "li.product-item",
+    "en_paralelo": 8
+   }
   },
   {
    "tienda": "Open Sports",
@@ -288,7 +316,7 @@
   {
    "tienda": "Cero 26",
    "url": "https://www.cero26.com.ar/cero26/240?map=productClusterIds&order=OrderByTopSaleDESC",
-   "tipo": "web",
+   "tipo": "vtex_api",
    "rubro": "multimarca deportiva",
    "activa": true,
    "url_verificada": false,
@@ -300,10 +328,8 @@
     "fuente": ""
    },
    "promos_url": "",
-   "nota": "Link de ofertas actualizado (diciembre 2026)",
-   "urls_extra": [
-    "https://www.cero26.com.ar/sale"
-   ]
+   "nota": "Dic 2026: lectura por catálogo VTEX ordenado por mayor descuento (antes solo la primera pantalla)",
+   "max_productos": 2500
   },
   {
    "tienda": "Tripstore",
@@ -325,7 +351,7 @@
   {
    "tienda": "Grid",
    "url": "https://www.grid.com.ar/sale-diciembre?map=productClusternames&order=OrderByBestDiscountDESC",
-   "tipo": "web",
+   "tipo": "vtex_api",
    "rubro": "urbana",
    "activa": true,
    "url_verificada": false,
@@ -337,7 +363,8 @@
     "fuente": ""
    },
    "promos_url": "",
-   "nota": "Link de ofertas actualizado (diciembre 2026)"
+   "nota": "Dic 2026: lectura por catálogo VTEX ordenado por mayor descuento (antes solo la primera pantalla)",
+   "max_productos": 2500
   },
   {
    "tienda": "Aurelius",
@@ -372,12 +399,12 @@
    },
    "promos_url": "",
    "nota": "",
-   "max_productos": 600
+   "max_productos": 2500
   },
   {
    "tienda": "Fuencarral",
    "url": "https://www.tiendafuencarral.com.ar/tienda-fuencarral/241?map=productClusterIds&order=OrderByReleaseDateDESC",
-   "tipo": "web",
+   "tipo": "vtex_api",
    "rubro": "urbana",
    "activa": true,
    "url_verificada": false,
@@ -389,7 +416,8 @@
     "fuente": ""
    },
    "promos_url": "",
-   "nota": "Link de ofertas actualizado (diciembre 2026)"
+   "nota": "Dic 2026: lectura por catálogo VTEX ordenado por mayor descuento (antes solo la primera pantalla)",
+   "max_productos": 2500
   },
   {
    "tienda": "Fila AR",
@@ -407,7 +435,7 @@
    },
    "promos_url": "",
    "nota": "Tiene outlet online oficial; Fila está en tu lista de marcas excluidas",
-   "max_productos": 600
+   "max_productos": 2500
   },
   {
    "tienda": "New Balance AR",
@@ -449,7 +477,7 @@
    "url": "https://reebok.com.ar/collections/off-season",
    "tipo": "web",
    "rubro": "marca",
-   "activa": true,
+   "activa": false,
    "url_verificada": false,
    "afiliado": {
     "estado": "no_encontrado",
@@ -459,7 +487,7 @@
     "fuente": ""
    },
    "promos_url": "",
-   "nota": "Link de ofertas actualizado (diciembre 2026)"
+   "nota": "Dic 2026: la web está cerrada con contraseña; se reactiva cuando vuelva"
   },
   {
    "tienda": "Asics AR",
@@ -477,7 +505,7 @@
    },
    "promos_url": "",
    "nota": "Dic 2026: casi sin descuentos propios en su web (su sección SALE está a precio lleno)",
-   "max_productos": 200
+   "max_productos": 2500
   },
   {
    "tienda": "Vans AR",
@@ -996,7 +1024,7 @@
   {
    "tienda": "Newsport",
    "url": "https://www.newsport.com.ar/rebajas?map=productClusternames&order=OrderByReleaseDateDESC",
-   "tipo": "web",
+   "tipo": "vtex_api",
    "rubro": "deportes",
    "activa": true,
    "url_verificada": false,
@@ -1008,12 +1036,13 @@
     "fuente": ""
    },
    "promos_url": "",
-   "nota": "Agregada en diciembre 2026"
+   "nota": "Dic 2026: lectura por catálogo VTEX ordenado por mayor descuento (antes solo la primera pantalla)",
+   "max_productos": 2500
   },
   {
    "tienda": "Templo del Fútbol",
    "url": "https://www.templodelfutbol.com.ar/templo-del-futbol/176?map=productClusterIds&order=OrderByReleaseDateDESC",
-   "tipo": "web",
+   "tipo": "vtex_api",
    "rubro": "deportes",
    "activa": true,
    "url_verificada": false,
@@ -1025,12 +1054,13 @@
     "fuente": ""
    },
    "promos_url": "",
-   "nota": "Agregada en diciembre 2026"
+   "nota": "Dic 2026: lectura por catálogo VTEX ordenado por mayor descuento (antes solo la primera pantalla)",
+   "max_productos": 2500
   },
   {
    "tienda": "NBA Store AR",
    "url": "https://www.nbastore.com.ar/sale-diciembre?map=productClusternames&order=OrderByBestDiscountDESC",
-   "tipo": "web",
+   "tipo": "vtex_api",
    "rubro": "deportes",
    "activa": true,
    "url_verificada": false,
@@ -1042,7 +1072,8 @@
     "fuente": ""
    },
    "promos_url": "",
-   "nota": "Agregada en diciembre 2026"
+   "nota": "Dic 2026: lectura por catálogo VTEX ordenado por mayor descuento (antes solo la primera pantalla)",
+   "max_productos": 2500
   },
   {
    "tienda": "Seven Sport",
@@ -1076,7 +1107,17 @@
     "fuente": ""
    },
    "promos_url": "",
-   "nota": "Agregada en diciembre 2026"
+   "nota": "Dic 2026: se lee el listado completo del sale página por página (antes solo la primera pantalla)",
+   "paginado": {
+    "plantillas": [
+     "https://www.solofutbol.com/ofertas.html?p={n}"
+    ],
+    "desde": 1,
+    "paso": 1,
+    "max_paginas": 420,
+    "card": "li.product-item",
+    "en_paralelo": 8
+   }
   },
   {
    "tienda": "Solo Urbano",
@@ -1093,7 +1134,17 @@
     "fuente": ""
    },
    "promos_url": "",
-   "nota": "Agregada en diciembre 2026"
+   "nota": "Dic 2026: se lee el listado completo del sale página por página (antes solo la primera pantalla)",
+   "paginado": {
+    "plantillas": [
+     "https://www.solourbano.com/ofertas.html?p={n}"
+    ],
+    "desde": 1,
+    "paso": 1,
+    "max_paginas": 420,
+    "card": "li.product-item",
+    "en_paralelo": 8
+   }
   },
   {
    "tienda": "Zeus Shoes",
