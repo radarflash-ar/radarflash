@@ -4,7 +4,7 @@
   {
    "tienda": "Nike AR",
    "url": "https://www.nike.com.ar/oportunidades",
-   "tipo": "web",
+   "tipo": "vtex_api",
    "rubro": "marca",
    "activa": true,
    "url_verificada": true,
@@ -16,7 +16,8 @@
     "fuente": "https://affi.io/m/nike"
    },
    "promos_url": "",
-   "nota": ""
+   "nota": "Dic 2026: lectura por catálogo VTEX ordenado por mayor descuento (antes solo la primera pantalla de /oportunidades)",
+   "max_productos": 600
   },
   {
    "tienda": "Puma AR",
@@ -33,7 +34,11 @@
     "fuente": "https://affi.io/m/puma"
    },
    "promos_url": "",
-   "nota": ""
+   "nota": "Dic 2026: se recorren todas las páginas del sale (antes solo la primera)",
+   "paginar": {
+    "paso": 48,
+    "max_paginas": 20
+   }
   },
   {
    "tienda": "Adidas AR",
@@ -156,7 +161,11 @@
     "nota_af": "Monetizable vía su tienda oficial en Mercado Libre"
    },
    "promos_url": "https://www.moov.com.ar/metodos-de-pago.html",
-   "nota": ""
+   "nota": "Dic 2026: se recorren todas las páginas del sale (antes solo la primera)",
+   "paginar": {
+    "paso": 48,
+    "max_paginas": 20
+   }
   },
   {
    "tienda": "Dash Deportes",
@@ -190,7 +199,11 @@
     "fuente": ""
    },
    "promos_url": "",
-   "nota": "Link de ofertas actualizado (diciembre 2026)"
+   "nota": "Link de ofertas actualizado (diciembre 2026) · Dic 2026: se recorren todas las páginas del sale (antes solo la primera)",
+   "paginar": {
+    "paso": 48,
+    "max_paginas": 20
+   }
   },
   {
    "tienda": "Digital Sport",
@@ -587,6 +600,24 @@
    },
    "promos_url": "",
    "nota": ""
+  },
+  {
+   "tienda": "Adidas (Mercado Libre)",
+   "url": "https://www.mercadolibre.com.ar/tienda/adidas",
+   "tipo": "mercadolibre",
+   "rubro": "tienda oficial en Mercado Libre",
+   "activa": true,
+   "url_verificada": false,
+   "afiliado": {
+    "estado": "si",
+    "via": "mercadolibre",
+    "red": "Mercado Libre Afiliados",
+    "comision": "hasta 15 % según categoría",
+    "cookie": "24 h",
+    "fuente": "https://www.mercadolibre.com.ar/l/afiliados"
+   },
+   "promos_url": "",
+   "nota": "Dic 2026: la web de adidas bloquea al buscador; su tienda oficial en Mercado Libre es la alternativa"
   },
   {
    "tienda": "Open Sports (Mercado Libre)",

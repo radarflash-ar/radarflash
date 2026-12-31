@@ -1101,8 +1101,17 @@ async def correr_buscador():
                     conteo[tienda] = c
                     continue
 
-                # una tienda puede tener varias páginas de ofertas: "url" + "urls_extra"
-                for u in [fuente["url"]] + list(fuente.get("urls_extra") or []):
+                # una tienda puede tener varias páginas de ofertas: "url" + "urls_extra".
+                # Con "paginar" (tiendas Salesforce: Moov, Dexter, Puma…) recorre ?start=0,48,96… hasta que una página
+                # no traiga ofertas nuevas: antes solo se leía la primera página (24-48 productos de cientos).
+                pag = fuente.get("paginar")
+                urls_t = [fuente["url"]] + list(fuente.get("urls_extra") or [])
+                if pag:
+                    paso, maxp = int(pag.get("paso", 48)), int(pag.get("max_paginas", 20))
+                    base = re.sub(r"[?&](start|sz)=\d+", "", fuente["url"])
+                    sep = "&" if "?" in base else "?"
+                    urls_t = [f"{base}{sep}start={i * paso}&sz={paso}" for i in range(maxp)]
+                for u in urls_t:
                   c_ini = c
                   try:
                     await page.goto(u, timeout=55000, wait_until="domcontentloaded")
@@ -1215,8 +1224,14 @@ async def correr_buscador():
                             hallazgos.append(item)
                             estado_actual[clave] = item
                             c += 1
+                    if pag:
+                        print(f"   página {u[-24:]}: {c - c_ini} ofertas nuevas")
+                        if c == c_ini:      # se terminó el listado
+                            break
                   except Exception as e:
                     print(f"   ({u[:70]} no cargó: {str(e)[:60]})")
+                    if pag:
+                        break
                 print(f" -> {c} ofertas reales en {tienda}")
                 conteo[tienda] = c
             except Exception as e:
